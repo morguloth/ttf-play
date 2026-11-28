@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="1f2874c120";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-frm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("frm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="bcc09e4e27";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-frm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("frm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5721,6 +5721,18 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .so-offers.mu .so-acad .so-fx { font-size: var(--fs-xs, 13px); padding: 1px 8px; }
 .so-offers.mu .so-acad .so-fr { width: 38px; height: 38px; }
 .so-offers.mu .so-acad .so-fr .l1fex, .so-offers.mu .so-acad .so-fr .l1fan { --fc: 5px; }
+/* owner 2026-11-28: an Improvement name keeps its whole line (Reinforcements ran past the panel beside its emblem): the
+   name across the offer, its emblem beside the level line under it */
+#stage:not([data-shape="tall"]) .so-imp .sa-io1 .n { grid-column: 1 / -1; grid-row: 1; overflow-wrap: normal; }
+#stage:not([data-shape="tall"]) .so-imp .sa-io1 .sa-ib { grid-column: 1; grid-row: 2; width: 30px; height: 30px; font-size: 16px; /* off-step: a glyph box */ }
+#stage:not([data-shape="tall"]) .so-imp .sa-io1 .tr { grid-column: 2; grid-row: 2; align-self: center; }
+#stage:not([data-shape="tall"]) .so-imp .sa-io1 { grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; }
+/* a cramped Quartermaster (short wording): Choose beside the short line, so no button hangs past its row */
+#stage:not([data-shape="tall"]) .so-qm.tight .so-qws:not(.n1) > .so-ware, #stage:not([data-shape="tall"]) .so-qm.tight .so-qws:not(.n1) > .so-ware.ln { grid-template-areas: "e h h" "d d f"; }
+#stage:not([data-shape="tall"]) .so-qm:not(.tight) .so-qws:not(.n1) > .so-ware .qm-mb.qm-tbtn { height: 26px; }
+#stage:not([data-shape="tall"]) .so-qm:not(.tight) .so-qws:not(.n1) > .so-ware { row-gap: 1px; padding-top: 3px; padding-bottom: 3px; }
+#stage:not([data-shape="tall"]) .so-qm:not(.tight) .so-qws:not(.n1) { grid-template-rows: repeat(var(--qn, 3), auto); align-content: space-between; }
+#stage:not([data-shape="tall"]) .so-qm:not(.tight) .so-qws:not(.n1) > .so-ware { padding-bottom: 5px; }
 </style>
 <style>
 /* frm002/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
