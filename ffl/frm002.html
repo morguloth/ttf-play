@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="301feeeaa0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-frm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("frm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="1f2874c120";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-frm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("frm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5699,6 +5699,28 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .so-imp .sa-io1 .sa-id .is { display: none; }
 .so-imp .sa-io1.dn3 .sa-id .il { display: none; }
 .so-imp .sa-io1.dn3 .sa-id .is { display: inline; }
+/* owner 2026-11-28: a ware name keeps its whole line (Conscription broke mid-word beside Choose): the name, its rule across
+   the row, then Choose at the right under them; the same three lines in every row */
+#stage:not([data-shape="tall"]) .so-qm .so-qws:not(.n1) > .so-ware, #stage:not([data-shape="tall"]) .so-qm .so-qws:not(.n1) > .so-ware.ln { grid-template-areas: "e h h" "d d d" ". . f"; }
+#stage:not([data-shape="tall"]) .so-qm .so-qws:not(.n1) > .so-ware .qh b, #stage:not([data-shape="tall"]) .so-qm .so-qws:not(.n1) > .so-ware.ln .qh b, #stage:not([data-shape="tall"]) .so-qm .so-qws:not(.n1) > .so-ware.so-rm .qh b { white-space: nowrap; overflow-wrap: normal; }
+.so-acad .so-fx { white-space: nowrap; }
+/* owner 2026-11-28: a formation name keeps its whole line too (Emplacement was cut beside the roundel): the name over
+   the roundel, its ×N beside the roundel */
+.so-acad .so-fpl { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n n" "r x"; gap: 6px 12px; align-items: center; }
+.so-acad .so-fnm { display: contents; }
+.so-acad .so-fnm b { grid-area: n; white-space: nowrap; }
+.so-acad .so-fr { grid-area: r; }
+.so-acad .so-fx { grid-area: x; justify-self: start; font-size: var(--fs-sm, 15px); padding: 2px 10px; }
+.so-offers.mu .so-acad .so-fpl { gap: 3px 10px; }
+.so-offers.mu .so-acad .so-fr { width: 46px; height: 46px; }
+.so-offers.mu .so-acad .so-fr .l1fex, .so-offers.mu .so-acad .so-fr .l1fan { --fc: 6px; }
+/* the name and its ×N on one line, the roundel centred under them: the plaque reads as a small card */
+.so-acad .so-fpl { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n x" "r r"; }
+.so-acad .so-fr { justify-self: center; }
+.so-acad .so-fx { justify-self: end; }
+.so-offers.mu .so-acad .so-fx { font-size: var(--fs-xs, 13px); padding: 1px 8px; }
+.so-offers.mu .so-acad .so-fr { width: 38px; height: 38px; }
+.so-offers.mu .so-acad .so-fr .l1fex, .so-offers.mu .so-acad .so-fr .l1fan { --fc: 5px; }
 </style>
 <style>
 /* frm002/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -45125,7 +45147,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         // frm002 rules 5 (owner: "maybe we keep just the name, circle and formation shape"): the roundel with its shape, drawn
         // larger, the name beside it and its ×N as a badge; the plaque's small line went (the whole rule is written below)
         '<div class="so-fpl" data-a="formdetail" data-fid="' + esc(a.id) + '" role="button" aria-label="' + esc(a.name + ': ' + a.rule) + '"><span class="so-fr">' + (K.formGlyph ? K.formGlyph(a.id, 1) : '') + '</span>' +
-          '<span class="so-fnm"><b>' + esc(a.name) + '</b>' + (C.formPct ? '<span class="so-fx">×' + (K.fmt ? K.fmt(1 + C.formPct(T, a.id, 1)) : 1 + C.formPct(T, a.id, 1)) + ' at level 1</span>' : '') + '</span></div>' +
+          '<span class="so-fnm"><b>' + esc(a.name) + '</b>' + (C.formPct ? '<span class="so-fx">×' + (K.fmt ? K.fmt(1 + C.formPct(T, a.id, 1)) : 1 + C.formPct(T, a.id, 1)) + '</span>' : '') + '</span></div>' +
         '<p class="so-t">' + emph(desc) + '</p><div class="so-foot"><span class="sub">' + (a.state === 'learned' ? 'Yours from the next battle' : R.formsFull(v) ? 'Your slots are full: one of yours leaves' : 'Joins your formations') + '</span>' + act + '</div></div>';
     }
     /** One of the Quartermaster's wares in a stall: its emblem, name and rarity, its whole rule, Choose and its price (a
