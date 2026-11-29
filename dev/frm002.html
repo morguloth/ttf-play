@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="8">
-<script>(function(){var B="554da64c84";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=8;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-frm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("frm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="608ff4fa04";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=8;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-frm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("frm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27139,7 +27139,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
    * last (C.turnsCap: a hand a turn, the pile left; tri001's cards-for-turns cap is in turnsOf), piece cards still to come
    * (hand, pile, the Citadel's heroes held back)) plus one for every card or call that may land, move or copy a piece
    * beyond its own turn (a free play, a move or swap, The Twin Blades, the Squire, a Second Wave, a hired company in the
-   * hand, a call for aid or a last stand still possible, a choice pending) - or a type, a hero, a tile it needs can no
+   * hand, a choice pending; NOT a call for aid or a last stand to come: the owner's ruling) - or a type, a hero, a tile it needs can no
    * longer come at all. Every bound is generous to the player (a card's draw order is never read), so a closed door is
    * certain; a door that cannot be proved closed this way counts as open (missed, never a false warning).
    * Pure: reads the states, keeps nothing, draws nothing.
@@ -27168,7 +27168,9 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     }
     // a hired company still to call (once a battle: a call or a last stand), a choice pending (its answer moves, swaps or
     // puts a piece; The King's Command's and a free play's keep the turn)
-    if (!s.aid && !s.aidNo) { let a = null; try { a = C.Run && C.Run.aidState ? C.Run.aidState(run, Object.assign({}, s, { phase: 'draft' })) : null; } catch (e) { a = null; } if (a) B.extra++; }
+    // (2026-11-29, the owner's Pass - no warning for leaving the mouth with 218,654 scored - and his ruling after: "the
+    // possibility of hiring a company should not be counted for warnings". A call for aid or a last stand to come is no
+    // slack: the warning asks, and the player who means to hire places anyway)
     let left = Math.max(0, C.turnsCap(s) - (s.turn || 0));
     if (s.phase === 'choose') {
       B.extra++;
@@ -27369,6 +27371,37 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       const o = now.find((x) => x.id !== 'together') || now[0];
       return { id: o.id, line: o.line, goal: o.goal, ids: now.map((x) => x.id) };
     } catch (e) { return null; }
+  }
+
+  // ---- 2026-11-29 (UI only, no rule change): ground won, then lost -------------------------------------------------------
+  /*
+   * The owner lost battle 50 (the Field of Kings) with 435 million scored: on the play before the last all three fronts
+   * stood at their targets; the starred tile for his next card scored the highest total and, by regrouping the formations,
+   * took the Right Wing from 65,685 to 13,446 of 57,024; no last play could bring it back. The last-play check sees only the
+   * final play and the door check no points, so nothing asked and the star pointed at the losing tile.
+   * marksDropped: the points conditions that stand MET on `st` and UNMET on `nx` (one play later): a front of the Field of
+   * Kings, a side of the walled Siege, the battle's own target (never a part that is not judged: battle 20's part 1, a
+   * field of The Three Fields before the last). -> [{id, name, from, to, target, line}] ([] when none; never throws).
+   * The star (ui/battle.js hintsOf) ranks a tile that drops one below every tile that does not; a play that drops one asks.
+   */
+  const DROP_MEMO = new WeakMap();
+  function marksDropped(run, st, nx) {
+    try {
+      if (!st || !nx || battleOver(st)) return [];
+      // (the standing of `st` is kept while `st` lives: the star asks once a tile of every card in the hand)
+      let a = DROP_MEMO.get(st);
+      if (!a || a.run !== run) { a = { run, sd: standing(run, st) }; DROP_MEMO.set(st, a); }
+      a = a.sd;
+      const b = standing(run, nx), out = [], n = (x) => Math.round(x).toLocaleString('en-US');
+      const add = (id, name, from, to, target) => out.push({ id, name, from, to, target,
+        line: 'After this ' + name + ' falls below its target: ' + n(from) + ' to ' + n(to) + ' of ' + n(target) + '.' });
+      if (a.fronts && b.fronts) {
+        for (const f of a.fronts) { const g = b.fronts.find((x) => x.id === f.id); if (f.met && g && !g.met) add('front:' + f.id, 'the ' + f.name, f.total, g.total, g.target); }
+      } else if (a.siege && b.siege) {
+        for (const k of ['inside', 'outside']) if (a.siege[k].met && !b.siege[k].met) add('siege:' + k, k === 'inside' ? 'the city' : 'the ground outside the walls', a.siege[k].total, b.siege[k].total, b.siege[k].target);
+      } else if (a.won !== null && b.won !== null && a.target > 0 && a.sum >= a.target - 1e-9 && b.sum < b.target - 1e-9) add('target', 'your score', a.sum, b.sum, b.target);
+      return out;
+    } catch (e) { return []; }
   }
 
   /** uids of the cards on the board that earn level pips: units, heroes and officers. */
@@ -29799,7 +29832,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // the start
     startRun, startDeck, draftStep, draftOptions, draftPick,
     // battles and bosses
-    battleSeed, targetFor, partTarget, twistFactorOf, bossMultOf, skirmishOf, bossKind, isBoss, twistsFor, bossFor, finalBoss, lastBoss, partOf, battleFor, overshootOf, tableOf, battleOver, standing, winnable, endsLost, winningPlay, lastPlayLoses, doorsOf, doorClosedBy, siegeTargets,
+    battleSeed, targetFor, partTarget, twistFactorOf, bossMultOf, skirmishOf, bossKind, isBoss, twistsFor, bossFor, finalBoss, lastBoss, partOf, battleFor, overshootOf, tableOf, battleOver, standing, winnable, endsLost, winningPlay, lastPlayLoses, doorsOf, doorClosedBy, marksDropped, siegeTargets,
     endBattle, finishBattle: endBattle,
     // war050 rules 4: the Military Scenarios
     scenarioPlan, scenarioFor, scenarioSwap, missionPack, missionPending, chooseMission, scenarioMult, scenarioIntro, rescueBattle, scenarioSwapNote,
@@ -38672,7 +38705,9 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       let pv = null;
       try { pv = C.predict(st, i, s); } catch (e) { pv = null; }
       if (!pv) continue;
-      slots[s] = { total: pv.total, delta: pv.delta, win: !(R && R.winnable) || !pv.after ? true : R.winnable(rn, pv.after) };
+      // (2026-11-29: a tile that takes a front, a side of the Siege or the target from met to unmet ranks with the unwinnable
+      // ones - Run.marksDropped; the owner's Field of Kings, lost on the starred tile)
+      slots[s] = { total: pv.total, delta: pv.delta, win: !(R && R.winnable) || !pv.after ? true : R.winnable(rn, pv.after) && !(R.marksDropped && R.marksDropped(rn, st, pv.after).length) };
       const u = pv.breakdown;
       if (!u) continue;
       if ((u.parts || []).some((q) => q.src === 'home')) home.push(s);
@@ -40504,11 +40539,13 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
      *  battle (S.doorsGone). It replaces the 2026-11-16 objectives guard (C.objectivesLostBy: a count that could miss a long
      *  link and could ask where a move would still save the tile). `o` is no longer read (kept for the callers). */
     function guardLoss(nx, verb, go, o) {
-      const last = lastPlayLost(nx), door = last ? null : doorShut(nx);
-      if ((!last && !door) || !globalThis.L1Screens || !L1Screens.modal) return go();
+      // (2026-11-29: a play that takes a met front, side or target below its mark asks too - Run.marksDropped; every time,
+      // never memoised: each such play is its own loss)
+      const last = lastPlayLost(nx), drop = last ? null : marksLost(nx), door = last || drop ? null : doorShut(nx);
+      if ((!last && !door && !drop) || !globalThis.L1Screens || !L1Screens.modal) return go();
       const before = S.st;
       const m = L1Screens.modal(app.stage, {
-        w: 560, top: 190, title: last ? 'This loses the battle' : 'This makes the battle unwinnable', line: last ? 'Another play would win it.' : door.line,
+        w: 560, top: 190, title: last ? 'This loses the battle' : drop ? 'This loses ground you have won' : 'This makes the battle unwinnable', line: last ? 'Another play would win it.' : drop ? drop.map((d) => d.line).join(' ') : door.line,
         buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'ok', label: verb, cls: 'ghost' }],
         on: { ok: (b) => {
           b.closest('.l1-modal').remove(); S.guard = null;
@@ -40538,6 +40575,11 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       return S.doorsGone.ids;
     }
     /** Run.doorClosedBy on the play to `nx` (null on any error, or without the engine's check). */
+    /** Run.marksDropped on the play to `nx`: the fronts, sides or target it takes from met to unmet (null: none). */
+    function marksLost(nx) {
+      if (!R.marksDropped) return null;
+      try { const d = R.marksDropped(S.run, S.st, nx); return d && d.length ? d : null; } catch (e) { return null; }
+    }
     function doorShut(nx) {
       if (!R.doorClosedBy) return null;
       try { return R.doorClosedBy(S.run, S.st, nx, doorsGone()); } catch (e) { return null; }
