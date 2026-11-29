@@ -9,7 +9,7 @@
 <title>Take the Field · dev</title>
 <link rel="icon" href="data:,">
 <!-- 2026-11-12 (user): the dev home (ttf-play/dev/). 2026-11-14 (user): loop001 removed. 2026-11-17 (user):
-     war001 removed; war050 (The Long War, 50 battles), then str001 (Store & Packs). 2026-11-20 (user): war050 unlinked; str001 plain, then wmp001 (The War Map) in the legendary look. 2026-11-27 (user): only hlp001 (Call for Aid, plain) and frm001 (Formations that Grow, legendary look). 2026-11-28 (user): frm002 (the one-screen store) replaces frm001. The look is loop001's title screen (loop001/css/home.css, shell.css .btn-go/.pnl,
+     war001 removed; war050 (The Long War, 50 battles), then str001 (Store & Packs). 2026-11-20 (user): war050 unlinked; str001 plain, then wmp001 (The War Map) in the legendary look. 2026-11-27 (user): only hlp001 (Call for Aid, plain) and frm001 (Formations that Grow, legendary look). 2026-11-28 (user): frm002 (the one-screen store) replaces frm001. 2026-11-29 (user): hlp001 removed; tri001 (Four Companies) added in a purple glow with an Experimental tag. The look is loop001's title screen (loop001/css/home.css, shell.css .btn-go/.pnl,
      moments.css .mo-glow). Source: site/dev/index.html; node tools/build-dev-home.js inlines the
      fonts into dist/dev-home.html, which is what gets published as dev/index.html. -->
 <style>
@@ -107,6 +107,21 @@ h1 { margin: 14px 0 0; font-family: var(--label); font-weight: 700; font-size: c
 @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 70% { opacity: .8; } 100% { transform: translate(8px, -90px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lgaura i { animation: none; opacity: .7; } .lgaura i:nth-child(odd) { bottom: 35%; } .lgaura i:nth-child(3n) { bottom: 62%; } }
 @media (prefers-reduced-motion: reduce) { .motes { display: none; } }
+/* 2026-11-29 (user): Four Companies (tri001), the experiment: a violet panel, a purple ring and glow, an Experimental tag */
+.opt.ex { background: linear-gradient(180deg, #33224a, #170f24);
+  box-shadow: inset 0 0 0 1px rgba(214,190,255,.22), 0 0 0 1px #0c0a08, 0 0 0 3px #9a6fe0, 0 0 0 4px #150a26, 0 0 30px 5px rgba(150,90,255,.5), 0 16px 30px -10px rgba(0,0,0,.95); }
+.opt.ex::before { border-color: rgba(190,160,255,.32); }
+.opt.ex .nm { color: #e6d6ff; text-shadow: 0 0 10px rgba(160,100,255,.55), 0 2px 3px rgba(0,0,0,.8); flex-wrap: wrap; row-gap: 6px; }
+.opt.ex .ln { color: #c9bbe6; }
+.opt.ex .ver { color: rgba(201,187,230,.6); }
+.opt.ex .txt, .opt.ex .go { position: relative; z-index: 2; }
+.opt.ex .exaura { position: absolute; inset: 0; border-radius: 12px; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse 60% 80% at 30% 120%, rgba(160,100,255,.3), rgba(110,60,220,.1) 55%, transparent 76%); box-shadow: inset 0 0 26px rgba(70,30,150,.55);
+  animation: expulse 3.6s ease-in-out infinite; }
+@keyframes expulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+.exp { padding: 3px 10px 2px; border-radius: 999px; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; color: #f3eaff;
+  background: linear-gradient(180deg, #8a5ad6, #4d2a94); box-shadow: 0 0 0 1px #0c0a08, 0 0 10px rgba(160,100,255,.6); text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .opt.ex .exaura { animation: none; } }
 </style>
 </head>
 <body>
@@ -121,15 +136,16 @@ h1 { margin: 14px 0 0; font-family: var(--label); font-weight: 700; font-size: c
   <div class="kick">Development</div>
   <h1>Take the Field</h1>
   <p class="invite">Pick a version to test.</p>
-  <a class="opt" href="hlp001.html">
-    <div class="txt"><div class="nm">Call for Aid</div><div class="ln">Seventy battles: objectives, chests, mercenary aid, siege engines and the Quartermaster</div>
-      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="hlp001"></span></div></div>
-    <span class="go">Play</span></a>
   <a class="opt lg" href="frm002.html">
     <span class="lgaura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="lgcrown" aria-hidden="true"><svg viewBox="0 0 40 28" focusable="false"><path d="M3 24 L1 7 L11 15 L20 2 L29 15 L39 7 L37 24Z" fill="#f3c95a" stroke="#5a3608" stroke-width="2" stroke-linejoin="round"/><path d="M5 20 L35 20" stroke="#b97c1c" stroke-width="2"/><path d="M6 12 L11 16.5 L20 4.5" stroke="#fff3c0" stroke-width="1.4" fill="none" opacity=".75"/><circle cx="20" cy="15" r="3" fill="#c8321e" stroke="#5a1408" stroke-width="1"/><circle cx="11" cy="19" r="1.9" fill="#3f74c2"/><circle cx="29" cy="19" r="1.9" fill="#3f74c2"/><circle cx="1.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="20" cy="2" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="38.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/></svg></span>
     <div class="txt"><div class="nm">Formations that Grow <span class="new">New</span></div><div class="ln">Formations that level up, a one-screen store of few offers drawn by luck, Improvements and Artillery</div>
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="frm002"></span></div></div>
+    <span class="go">Play</span></a>
+  <a class="opt ex" href="tri001.html">
+    <span class="exaura" aria-hidden="true"></span>
+    <div class="txt"><div class="nm">Four Companies <span class="exp">Experimental</span></div><div class="ln">Start with four basic units: choose your formation, your troops and your first general as the army grows</div>
+      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="tri001"></span></div></div>
     <span class="go">Play</span></a>
   <div class="foot">Each version keeps its own saved run in this browser.</div>
 </main>
