@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="dd7de6159d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="53d721ee8b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -53388,6 +53388,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   // the daily mode: L1App.run is the daily run; mainRun the normal run set aside meanwhile
   let dailyMode = false, mainRun = null, dailyUi = {}, dailyOpts = {};
   const D = () => C.Daily;
+  /** The rules version below which a saved run starts over (boot). */
+  const RUN_EPOCH = 11;
   const runKey = () => (dailyMode ? KEY.daily : KEY.run);
   const battleStore = () => (dailyMode ? KEY.dailyBattle : KEY.battle);
   const Rec = () => globalThis.L1Records || null;
@@ -54090,6 +54092,14 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     let saved = store.get(KEY.run);
     if (saved) { try { saved = R.migrate(saved); } catch (e) { saved = null; } }
     let run = fresh ? null : saved;
+    // 2026-11-29 (owner: "force his run to reset"): rules 9-11 changed the whole run (a company a battle, a formation scored
+    // only at its level, larger boards late, new targets), so a run saved before them starts over, once: this browser's
+    // run epoch (P + 'epoch') below RUN_EPOCH drops the saved run and its battle (its records are kept, as for any run
+    // left: keepRecords below). Nothing else in storage is touched (settings, records, the coach, the Daily).
+    if ((store.get(P + 'epoch') || 0) < RUN_EPOCH) {
+      if (run) { run = null; store.del(KEY.run); store.del(KEY.battle); }
+      store.set(P + 'epoch', RUN_EPOCH);
+    }
     if (run && seedQ !== null && run.seed !== seedQ) run = null;
     if (run && dbg && (run.battle !== dbg || (run.results || []).length)) run = null;
     // str001 rules 11: the dev hooks with ?debugBattle (a saved run without them is made again)
