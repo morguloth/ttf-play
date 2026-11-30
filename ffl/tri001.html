@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="13">
-<script>(function(){var B="bdf98495cc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="d71e812674";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5861,8 +5861,24 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 /* owner, 2026-11-30: what the tab's dot points at wears it too - the formation whose free level waits (an orange ring on its
    box, the dot on its Take button) and the Improvements button (The King's Own without its card) */
 .so-own .so-fb.wait { outline: 2px solid #ff9a3c; outline-offset: -2px; }
-.so-pf .sa-rb.take, .so-imps { position: relative; }
-.so-pf .sa-rb.take > .so-dot, .so-imps > .so-dot { position: absolute; top: -4px; left: -4px; }
+.so-pf .sa-rb.take, .so-oim .sa-rb.ko { position: relative; }
+.so-pf .sa-rb.take > .so-dot, .so-oim .sa-rb.ko > .so-dot { position: absolute; top: -4px; left: -4px; }
+/* tab 3, Improvements (owner, 2026-11-30: a tab of its own, never a button inside tab 2): a row each - glyph, name and
+   level, the whole rule, The King's Own's card, Dismiss; two columns past five; The King's Own without its card ringed */
+.so-imt { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.so-oim .so-in { flex: none; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+.so-oim .im-l { flex: 0 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; text-align: left; }
+.so-oim .im-l.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.so-oim .im-b { align-items: center; }
+.so-oim .im-b .sa-rb { height: 40px; }
+.so-oim .im-l.two .im-t p { font-size: var(--fs-xs, 13px); line-height: 1.2; }
+.so-oim .im-l.two .im-b { flex-direction: column; align-items: stretch; gap: 4px; }
+.so-oim .im-l.two .im-b .sa-rb { height: 34px; }
+.so-oim .im-r.wait { outline: 2px solid #ff9a3c; outline-offset: -2px; }
+.so-oim .im-none { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; border-radius: 12px; border: 1.5px dashed rgba(214,177,104,.35); }
+.so-oim .im-none b { font-family: var(--label); font-size: var(--fs-md, 17px); color: var(--ink-mid, #cdbf9f); }
+.so-oim .im-none .sub { font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+#stage[data-shape="tall"] .so-oim .im-l.two { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
 .so-tabs .sa-rs { flex: none; height: 44px; margin-left: auto; }
 .so-tabs .sa-rs .b { width: 34px; height: 34px; }
 /* (Offers: the two rows of stalls, no Restock bar in them) */
@@ -5998,13 +6014,7 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .qm-genpop .gp-u .gw { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
 /* (the Offers tab: the Royal Muster's cards need no more height than one general's - both rows share the height evenly) */
 .so-one.t1 .so-offers.mu:not(.so-cur) { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-/* (tab 2's tab row: Improvements · n at its right, the deck chip's quiet look; its pop-up: a row each - name and level,
-   the whole rule, The King's Own's Choose, Dismiss) */
-.so-imps { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
-  font-family: var(--label); font-size: var(--fs-sm, 15px); font-weight: 700; color: var(--ink-hi, #f1dfb2); background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(214,177,104,.45); }
-.so-imps .ic { color: var(--ink-brass, #f3d58e); }
-.so-imps b { color: var(--ink-brass, #f3d58e); }
-.so-imps:active { filter: brightness(1.25); }
+/* (an improvement's row: name and level, the whole rule, The King's Own's Choose, Dismiss) */
 .qm-impv .im-l { display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .im-r { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.2); box-shadow: inset 0 0 0 1px rgba(214,177,104,.25); }
 .im-r.lg { box-shadow: inset 0 0 0 1px rgba(255,236,170,.35), 0 0 0 2px #f3c95a; }
@@ -45160,9 +45170,9 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
  *   what this visit sells, and Restock on the tab row (the top bar's generals and formations chips carry the counts). Tab 2, Generals and
  *   formations: a box each with its own buttons (Improve / Sell; a formation's whole ladder - In use / Use / Locked, a tap on
  *   an unlocked level uses it - its experience, Improve or Take the level, Sell), the seat and the slot to buy in the column heads, the improvements as chips (openImp: rule, Dismiss,
- *   The King's Own's picker). Tab 2's tab wears a dot while a free formation level (or The King's Own's card) waits. A
+ *   The King's Own's picker). Tab 3, Improvements (impTabHtml). A tab wears a dot while a free formation level (tab 2) or The King's Own's card (tab 3) waits. A
  *   tab-1 offer that needs an owned thing opens its own pop-up (seats full: openGens; slots full: openFormReplace; a pack's
- *   who-leaves pick; a Quartermaster pick); The King's Own bought shows tab 2 for its card.
+ *   who-leaves pick; a Quartermaster pick); The King's Own bought shows tab 3 for its card.
  */
 (function () {
   'use strict';
@@ -46030,7 +46040,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     { id: 'qmware', what: 'A Quartermaster ware (its pick\'s Confirm buys it)', how: 'picker', sel: '[data-a="qmw"]' },
     { id: 'remove', what: 'Remove a card (its pick\'s Remove confirms)', how: 'picker', sel: '[data-a="svc"][data-s="remove"]' },
     { id: 'improve', what: 'Buy an improvement (each level)', how: 'arm', sel: '[data-a="imp"]' },
-    // (tri001 2026-11-30: in the improvement's pop-up on tab 2, openImp)
+    // (tri001 2026-11-30: on tab 3, impTabHtml)
     { id: 'dismiss', what: 'Dismiss an improvement', how: 'arm', sel: '[data-a="impd"], [data-p="dis"]' }
   ];
   function pressedOn(r, down, slack, now) {
@@ -46778,7 +46788,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // (a row each; a tapped row opens as a panel floating over the rail with its full text and buttons). No rooms. ----
     /** tri001 (2026-11-30): the store's tab on show (1 Offers, 2 Generals and formations); every store entry opens on 1. */
     let tab = 1;
-    const TAB_LABEL = { 1: 'Offers', 2: 'Generals and formations' };
+    const TAB_LABEL = { 1: 'Offers', 2: 'Generals and formations', 3: 'Improvements' };
     /**
      * The offers: each stall kind's panel (one table: a new kind is one line here). `cell`: a card stall drawn as a Troops
      * cell (cellA: its cards sized by fitOne); the rest their own panels. Pseudo-stalls until the engine's drawn-stall
@@ -46975,30 +46985,40 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // slim line of counts. Tab 2, Generals and formations: everything you own and every spend on it, each general and
     // formation in its own box with its buttons (no rows to open: what the old rail's floating panel held is on the box).
     // The pop-ups a tab-1 offer opens (seats full, slots full, a pack, a Quartermaster pick) show their own targets. ----
-    /** Is something on tab 2 waiting (its tab marked): a free formation level to take, The King's Own without its card? */
-    function ownWaiting(v) {
-      const fs = v.formations || [];
-      try { if (R.drillPrice && fs.some((id) => R.drillPrice(v, id) === 0)) return true; } catch (e) { /* no mark */ }
-      return impRows(v, T).some((x) => x.id === 'kings_own') && !koCard(v);
+    /** Is something waiting on tab k (its tab marked): on 2 a free formation level to take, on 3 The King's Own without
+     *  its card? */
+    function tabWaiting(v, k) {
+      if (k === 2) { try { return !!(R.drillPrice && (v.formations || []).some((id) => R.drillPrice(v, id) === 0)); } catch (e) { return false; } }
+      return k === 3 && impRows(v, T).some((x) => x.id === 'kings_own') && !koCard(v);
     }
     /** "3 of 4" for the seats, "2 of 3" for the formation slots ("4 in 3" past them). */
     function countsOf(v) {
       const K = Cards(), g = (v.generals || []).length, seats = R.maxGeneralsOf(v), sv = K.formSlotsView ? K.formSlotsView(v) : null, f = (v.formations || []).length;
       return { g: g + (g > seats ? ' in ' : ' of ') + seats, f: sv ? f + (sv.over ? ' in ' : ' of ') + sv.slots : String(f) };
     }
-    /** Tab 2's tab row: Improvements · n, its pop-up (openImp); '' with none. */
-    function impsBtn(v) {
-      const n = impRows(v, T).length, wait = impRows(v, T).some((x) => x.id === 'kings_own') && !koCard(v);
-      return n ? '<button class="so-imps" data-a="impv" data-sfx="none" aria-label="' + esc('Your improvements: ' + n + (wait ? ', The King’s Own waits for its card' : '')) + '">' + icon('star') + '<span class="v">Improvements</span><b>' + n + '</b>' + (wait ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>' : '';
-    }
-    /** The tab row: the two tabs (tab 2 marked while something there waits); on tab 1 Restock (the top bar's chips carry the
-     *  counts). */
+    /** The tab row: the three tabs (a tab marked while something on it waits); on tab 1 Restock (the top bar's chips carry
+     *  the counts). 2026-11-30 (owner): Improvements a tab of its own, never a button inside tab 2. */
     function tabsHtml(v, rsHtml) {
-      const dot = ownWaiting(v);
-      const b = (k) => '<button class="so-tab' + (tab === k ? ' on' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-a="tab" data-t="' + k + '" data-sfx="none"' +
-        (k === 2 && dot ? ' aria-label="' + esc(TAB_LABEL[2] + ': something is waiting there') + '"' : '') + '><span class="v">' + TAB_LABEL[k] + '</span>' + (k === 2 && dot ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>';
-      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + '</div>' +
-        (tab === 1 ? rsHtml || '' : impsBtn(v)) + '</div>';
+      const b = (k) => { const dot = tabWaiting(v, k);
+        return '<button class="so-tab' + (tab === k ? ' on' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-a="tab" data-t="' + k + '" data-sfx="none"' +
+          (dot ? ' aria-label="' + esc(TAB_LABEL[k] + ': something is waiting there') + '"' : '') + '><span class="v">' + TAB_LABEL[k] + '</span>' + (dot ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>'; };
+      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + b(3) + '</div>' + (tab === 1 ? rsHtml || '' : '') + '</div>';
+    }
+    /** Tab 3, Improvements (2026-11-30, owner): each improvement you hold in a row - its glyph, name and level, its whole
+     *  rule, The King's Own's card and its picker, Dismiss (asked twice: impdTap); two columns past five. None yet: where
+     *  they come from. */
+    function impTabHtml(v) {
+      const rows = impRows(v, T);
+      const cells = rows.map((x) => {
+        const ko = x.id === 'kings_own', wait = ko && !koCard(v);
+        const kob = ko ? '<button class="sa-rb ko" data-a="kopick" data-sfx="none"><span class="v">' + (koCard(v) ? 'Change card' : 'Choose a card') + '</span>' + (wait ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>' : '';
+        return '<div class="im-r so-ib' + (ko ? ' lg ko' : '') + (wait ? ' wait' : '') + '" data-k="' + esc(x.id) + '"><span class="gi">' + x.glyph + '</span><div class="im-t"><div class="im-h"><b>' + esc(x.name) + '</b>' + (x.top > 1 ? '<span class="lv">Lv ' + x.tier + ' of ' + x.top + '</span>' : '') + '</div>' +
+          '<p>' + emph(x.desc) + (ko ? ' <span class="kc">' + esc(koWords(v)) + '</span>' : '') + '</p></div><div class="im-b">' + kob + impDismissHtml(v, x) + '</div></div>';
+      });
+      const body = cells.length ? '<div class="im-l' + (cells.length > 5 ? ' two' : '') + '">' + cells.join('') + '</div>'
+        : '<div class="im-none"><b>No improvements yet</b><span class="sub">They are sold on the Offers tab when one is on offer.</span></div>';
+      return '<div class="so-imt"><section class="pnl so-oc so-oim"><div class="so-oh"><h4 class="so-h">Your improvements<i>' + rows.length + '</i></h4>' +
+        '<span class="so-in">They need no seat.' + (canDismiss() && rows.length ? ' Dismiss one for part of its price back.' : '') + '</span></div>' + body + '</section></div>';
     }
     /** One of your generals as a box: his glyph, name and level; his one-line rule and number (the whole rule and what the next level gives: a tap; an armed Improve says it too); what
      *  his next level gives (class gw: an armed Improve lights it, gproTap); Improve at his price and Sell. */
@@ -47037,57 +47057,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         '<section class="pnl so-oc so-ogs">' + head('', 'Your generals', c.g + ' seats', seatBuy) + '<div class="so-gg n' + gcells.length + '">' + gcells.join('') + '</div></section>' +
         '<section class="pnl so-oc so-ofs">' + head(' f', 'Your formations', c.f + ' slots', slotBuy) + '<div class="so-fg n' + fcells.length + '">' + fcells.join('') + '</div></section></div>';
     }
-    /** tri001 (2026-11-30, owner: seven generals and four formations must fit): your improvements in one pop-up, opened from
-     *  tab 2's tab row ("Improvements · n"): each its glyph, name and level, its whole rule, The King's Own's card and its
-     *  picker, Dismiss (asked twice, as everywhere: Run.dismissImprovement); Close. */
-    function openImp() {
-      if (dead || !impRows(run, T).length) return;
-      closePop(true);
-      hideTip();
-      const el = document.createElement('div');
-      el.className = 'qm-pop' + (calm() ? '' : ' anim');
-      let armId = null, armAt = 0;
-      const can = (id) => { try { return typeof R.canDismissImprovement === 'function' ? R.canDismissImprovement(run, id) || { ok: true } : { ok: true }; } catch (e) { return { ok: false }; } };
-      const paint = () => {
-        const rows = impRows(run, T).map((x) => {
-          let pay = 0;
-          try { pay = R.improvementRefund(run, x.id) || 0; } catch (e) { pay = 0; }
-          const cd = can(x.id), ko = x.id === 'kings_own', arm = armId === x.id;
-          const dis = canDismiss() ? '<button class="qm-mb cancel qm-sell' + (cd.ok ? '' : ' off') + (arm ? ' arm' : '') + '" data-p="dis" data-k="' + esc(x.id) + '" data-sfx="none" aria-label="' + esc('Dismiss ' + x.name + ' for ' + pay + ' gold') + '"><span class="v">' + (arm ? 'Confirm' : 'Dismiss') + '</span><span class="qm-mp">' + icon('gold') + '+' + pay + '</span></button>' : '';
-          const kob = ko ? '<button class="qm-mb cancel" data-p="ko" data-sfx="none">' + (koCard(run) ? 'Change card' : 'Choose a card') + '</button>' : '';
-          return '<div class="im-r' + (ko ? ' lg' : '') + '" data-k="' + esc(x.id) + '"><span class="gi">' + x.glyph + '</span><div class="im-t"><div class="im-h"><b>' + esc(x.name) + '</b>' + (x.top > 1 ? '<span class="lv">Lv ' + x.tier + ' of ' + x.top + '</span>' : '') + '</div>' +
-            '<p>' + emph(x.desc) + (ko ? ' <span class="kc">' + esc(koWords(run)) + '</span>' : '') + (cd.ok ? '' : ' <span class="sub">' + esc(cd.why || 'It cannot be dismissed now') + '</span>') + '</p></div><div class="im-b">' + kob + dis + '</div></div>';
-        });
-        el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full qm-impv' + (rows.length > 4 ? ' two' : '') + '" ' + mstyle(rows.length > 4 ? 1120 : 820) + '>' +
-          '<div class="qm-mh">Your improvements</div><div class="qm-ms">They need no seat. Dismiss one for part of its price back.</div><div class="im-l">' + rows.join('') + '</div>' +
-          '<div class="qm-mbtns"><button class="qm-mb ok" data-p="cancel" data-sfx="none">Close</button></div></div>';
-      };
-      paint();
-      root.appendChild(el);
-      sfx('open');
-      pop = {
-        el, busy: false,
-        tap(n) {
-          if (n.dataset.p === 'ko') { openKoPick(); return true; }
-          if (n.dataset.p !== 'dis') return false;
-          const id = n.dataset.k, x = impRows(run, T).find((y) => y.id === id), cd = can(id);
-          if (!x) return true;
-          if (!cd.ok) { refuse(cd.why || 'It cannot be dismissed now', n); return true; }
-          const now = Date.now();
-          if (armId !== id || now - armAt > 5000) { armId = id; armAt = now; sfx('pick'); el.classList.remove('anim'); paint(); return true; }
-          if (now - armAt < 250) return true;
-          const g0 = run.gold || 0;
-          let r;
-          try { r = R.dismissImprovement(run, id); } catch (err) { sfx('refuse'); app.toast('It cannot be dismissed now'); return true; }
-          sfx('coin', { n: 3 });
-          closePop(true);
-          set(r, { goldFrom: g0 });
-          app.toast(x.name + ' dismissed: +' + Math.max(0, (r.gold || 0) - g0) + ' gold');
-          return true;
-        }
-      };
-      return pop;
-    }
     /** A formation in its box on tab 2 (the part Improve and Sell redraw: .sa-fr, rowHtml): its shape, name, level and
      *  ×N; its experience bar and words; Improve at its price (armed: the next level's ×) and Sell. (rowOf finds it) */
     function floForm(v, id, o) {
@@ -47119,7 +47088,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     /** tri001 (2026-11-30): show tab k (1 Offers, 2 Generals and formations): everything armed back to rest, the screen
      *  drawn again (no deal). */
     function setTab(k) {
-      k = k === 2 ? 2 : 1;
+      k = k === 2 || k === 3 ? k : 1;
       if (dead || k === tab) return;
       disarmEverything();
       hideTip();
@@ -47159,7 +47128,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       // top bar holds the run (title, track, deck, gold, debt, help, menu, March On); Restock heads the offers it re-rolls
       layer.innerHTML = app.topbar({ title: 'Store', sub: 'Then march to Battle ' + next, battle: next, deckTitle: 'View deck: ' + (v.deck || []).length + ' cards' }) +
         // tri001 (2026-11-30): the tab row (the two tabs; on Offers Restock), then the tab on show
-        '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : offersHtml(v, stalls, dealCls, '')) + '</div>';
+        '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
       // (March On at the top bar's end, as the owner's mock; on the portrait stage, under your army)
       const res = layer.querySelector('.top2 .res'), one = layer.querySelector('.so-one');
       if (tall() && one) one.insertAdjacentHTML('beforeend', go); else if (res) res.insertAdjacentHTML('beforeend', go);
@@ -47600,7 +47569,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       let r;
       try { r = R.buySlot(run, slot, p ? leave : undefined, buyPick(slot, pick)); } catch (err) { if (p) closePop(); sfx('refuse'); app.toast('That card cannot be bought now'); return; }
       // frm002 rules 3: The King's Own joins your Improvements (no card flies to the deck); its card is chosen in its panel
-      if ((itemAt(slot, pick) || {}).kind === 'improvement') { sfx('buy'); tab = 2; set(r, { goldFrom: g0 }); app.toast("The King's Own is yours: choose its card", layer.querySelector('.so-ib.ko [data-a="kopick"]') || undefined); return; }
+      if ((itemAt(slot, pick) || {}).kind === 'improvement') { sfx('buy'); tab = 3; set(r, { goldFrom: g0 }); app.toast("The King's Own is yours: choose its card", layer.querySelector('.so-ib.ko [data-a="kopick"]') || undefined); return; }
       // (layout A: a Recruit bought from the stack's front: the next one unbought comes forward)
       if (slot === stackAt) stackAt = null;
       sfx('buy');
@@ -48772,7 +48741,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       else if (a === 'imp') impTap(n);
       else if (a === 'impd' && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now())) idDisarm();
       else if (a === 'impd') impdTap(n);
-      else if (a === 'impv') openImp();
       else if (a === 'kopick') openKoPick();
       else if (a === 'ware') tapWare(n);
       // 2026-11-24: only a press on the Sell button itself (not a finger's tap moved onto it) arms a sale
