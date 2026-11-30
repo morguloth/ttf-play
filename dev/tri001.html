@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="13">
-<script>(function(){var B="dfb478eea1";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="bdf98495cc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5858,6 +5858,11 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .so-tab:not(.on):active { filter: brightness(1.25); }
 .so-tab.on { color: #2b2219; background: linear-gradient(180deg, #f3d58e, #c99a45); box-shadow: 0 0 0 1px #5a3e14; cursor: default; }
 .so-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff9a3c; box-shadow: 0 0 0 2px #2b2219, 0 0 8px rgba(255,154,60,.8); }
+/* owner, 2026-11-30: what the tab's dot points at wears it too - the formation whose free level waits (an orange ring on its
+   box, the dot on its Take button) and the Improvements button (The King's Own without its card) */
+.so-own .so-fb.wait { outline: 2px solid #ff9a3c; outline-offset: -2px; }
+.so-pf .sa-rb.take, .so-imps { position: relative; }
+.so-pf .sa-rb.take > .so-dot, .so-imps > .so-dot { position: absolute; top: -4px; left: -4px; }
 .so-tabs .sa-rs { flex: none; height: 44px; margin-left: auto; }
 .so-tabs .sa-rs .b { width: 34px; height: 34px; }
 /* (Offers: the two rows of stalls, no Restock bar in them) */
@@ -47022,7 +47027,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       if (!gcells.length) gcells.push('<div class="so-gb so-seat"><b>No generals yet</b><span class="sub">' + (cur ? 'Generals are for hire from the next store' : 'Hire one on the Offers tab') + '</span></div>');
       // tri001 rules 4: the curated first store sells no seat and no slot
       const seatBuy = !cur && typeof sp === 'number' ? buyRow('seat', tileBtn('seat', gi, 'Buy seat', sp, R.canBuyGenSlot(v), 'Buy general seat ' + (seats + 1) + ' for ' + sp + ' gold')) : '';
-      const fBox = (id) => '<div class="so-fb">' + floForm(v, id, { arm: drArm.id === id && Date.now() - drArm.at <= 5000, sellArm: fsArm.id === id }) + '</div>';
+      const fBox = (id) => '<div class="so-fb' + (R.drillPrice && R.drillPrice(v, id) === 0 ? ' wait' : '') + '">' + floForm(v, id, { arm: drArm.id === id && Date.now() - drArm.at <= 5000, sellArm: fsArm.id === id }) + '</div>';
       const slotCell = () => '<div class="so-fb so-seat"><b>Open slot</b><span class="sub">Learn a formation at the Military Academy on the Offers tab</span></div>';
       const fcells = fs.map(fBox).concat(Array.from({ length: (sv && sv.open) || 0 }, slotCell));
       if (cur && typeof fsp === 'number') fcells.push('<div class="so-fb so-seat"><b>A third slot</b><span class="sub">Sold from the next store</span></div>');
@@ -47095,7 +47100,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       try { sp = R.formSellPrice(v, id); } catch (e) { sp = null; }
       const ok = typeof price === 'number' && (v.gold || 0) >= price && !(v.store && v.store.open);
       const imp = typeof price === 'number' ? '<button class="sa-rb drill' + (ok ? '' : ' no') + (o.arm ? ' arm' : '') + (price === 0 ? ' take' : '') + '" data-a="fdrill" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc(drillAria(f.name, un, price)) + '">' +
-        '<span class="v">' + (o.arm ? (price === 0 ? 'Take it?' : 'Improve?') : drillWord(price)) + '</span><span class="pp">' + drillCost(price) + '</span></button>' : xv && xv.top > 1 && !low ? '' : '<span class="sa-tl">Top level</span>'; // (at the top, its bar's words say it)
+        '<span class="v">' + (o.arm ? (price === 0 ? 'Take it?' : 'Improve?') : drillWord(price)) + '</span><span class="pp">' + drillCost(price) + '</span>' + (price === 0 ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>' : xv && xv.top > 1 && !low ? '' : '<span class="sa-tl">Top level</span>'; // (at the top, its bar's words say it)
       const sell = typeof sp === 'number' ? '<button class="sa-rb sell' + (o.sellArm ? ' arm' : '') + '" data-a="fsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + f.name + ' for ' + sp + ' gold') + '"><span class="v">' + (o.sellArm ? 'Sell?' : 'Sell') + '</span><span class="pp">+' + icon('gold') + '<span class="n">' + sp + '</span></span></button>' : '';
       const x = o.arm && un < top ? '<span class="x up">Lv ' + (un + 1) + ': ×' + fm(xOf(un)) + ' → ×' + fm(xOf(un + 1)) + '</span>' : '<span class="x">×' + fm(xOf(lv)) + '</span>';
       // tri001 (2026-11-30, owner): the head (shape, name, ×N, Sell: the ladder says the level), the whole ladder (L1Cards.formLevelRow: a tap on
@@ -47104,6 +47109,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       const ladder = top > 1 && K.formLevelRow ? K.formLevelRow(v, id, { T, pick: true }) : '';
       const xpOrLine = low ? '<span class="so-la">Experience only at Lv ' + un + ', the highest unlocked.</span>'
         : xv && xv.top > 1 && K.formXpBar ? '<div class="so-xp">' + K.formXpBar(xv, { cls: 'so', max: true }) + '<span>' + esc(K.xpWords ? K.xpWords(xv) : '') + '</span></div>' : '<span class="so-la"></span>';
+      // (owner, 2026-11-30: the tab's dot says something waits; the same dot and an orange ring say what - the box and its button)
       return '<div class="so-pf" data-k="' + esc(id) + '"><div class="so-ph2"><span class="fg">' + (K.formGlyph ? K.formGlyph(id, lv) : '') + '</span><b class="n">' + esc(f.name) + '</b>' + (top > 1 ? '' : '<span class="lv">One level</span>') + x + (sell ? '<span class="so-sp"></span>' + sell : '') + '</div>' +
         ladder + '<div class="so-pfx">' + xpOrLine + imp + '</div></div>';
     }
