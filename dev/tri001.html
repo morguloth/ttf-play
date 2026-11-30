@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="13">
-<script>(function(){var B="d71e812674";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="90f1b23753";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6864,6 +6864,15 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .mo-wst .mo-stat b small { font-size: var(--fs-xl, 24px); color: var(--sub, #b9ab8f); }
 .mo-wst .mo-stat .s { white-space: nowrap; }
 .mo-won .mo-foot.mo-two { margin-top: 24px; }
+/* 2026-11-30 (owner: the win screen's generals were clipped): six or seven generals in two rows (3 + 3, 4 + 3), the scene
+   smaller and the gaps closer so the whole screen still stands under the top bar */
+.mo-won.g2 .mo-center { padding-top: 4px; padding-bottom: 10px; }
+.mo-won.g2 .mo-scn { zoom: .62; }
+.mo-won.g2 .mo-wst { margin-top: 8px; }
+.mo-won.g2 .mo-sec { margin-top: 6px; }
+.mo-won.g2 .mo-gens { flex-wrap: wrap; justify-content: center; gap: 8px 22px; max-width: 900px; margin-top: 8px; }
+.mo-won.g2.n6 .mo-gens { max-width: 660px; }
+.mo-won.g2 .mo-foot.mo-two { margin-top: 8px; }
 .mo-deckb { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px; }
 .mo-deckb .ic { font-size: var(--fs-lg, 20px); }
 
@@ -35545,6 +35554,38 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   var tunOf = function (o) { return (o && o.T) || (o && o.run && o.run.tun) || C.TUN_DEFAULT; };
   /** A number as the cards print it: up to 3 decimals, trailing zeros dropped (1.7000000002 -> 1.7). */
   function fmt(x) { return String(Number((+x).toFixed(3))); }
+  /** tri001 (2026-11-30, owner): a score-sized number as the battle screen shows it. Under 1,000,000 the exact integer with
+   *  a thousands comma (92,000; 999 as it is); from 1,000,000 `figs` significant figures (3 when not given) and a letter
+   *  (4.76M, 47.6M, 210M, 1.27B, 12.7B, then T, then Qa), cut down, never rounded up (a score just short of its target never
+   *  reads as the target), trailing zeros after the point dropped (1M, 4.7M). Negative: a leading '-'. Pure (node tests). */
+  var SHORT_U = ['', '', 'M', 'B', 'T', 'Qa'];
+  function commas(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function short(n, figs) {
+    var x = Math.round(+n || 0), a = Math.abs(x), sg = x < 0 ? '-' : '';
+    if (!isFinite(a)) return String(x);
+    var s = a < 1e21 ? String(a) : BigInt(a).toString();
+    if (a < 1e6) return sg + commas(s);
+    // the letter: a group of three digits each (Qa and on: as many digits as it takes before Qa)
+    var grp = Math.min(Math.floor((s.length - 1) / 3), SHORT_U.length - 1), i = s.length - 3 * grp;
+    var f = Math.max(1, Math.floor(+figs || 3)), dec = Math.max(0, f - i);
+    // the figures cut from the digit string itself (no float rounding: 4,760,000 stays 4.76M)
+    var frac = s.slice(i, i + dec).replace(/0+$/, '');
+    return sg + s.slice(0, i) + (frac ? '.' + frac : '') + SHORT_U[grp];
+  }
+  /** tri001 (2026-11-30, owner): two numbers shown side by side (a score and its target): each short(); when they would
+   *  read the same but are not equal, both with more figures (4, then 5, ...) until the texts differ. -> [textA, textB]. */
+  function shortPair(a, b) {
+    var x = Math.round(+a || 0), y = Math.round(+b || 0);
+    for (var f = 3; f < 24; f++) {
+      var ta = short(x, f), tb = short(y, f);
+      if (x === y || ta !== tb) return [ta, tb];
+    }
+    return [short(x, 24), short(y, 24)];
+  }
+  /** The same with its sign in front, as the "+N" bubbles show it: '+' for 0 and up, '−' (U+2212) below. */
+  function shortSigned(n, figs) { var x = Math.round(+n || 0); return (x < 0 ? '−' + short(-x, figs) : '+' + short(x, figs)); }
+  /** The exact integer with thousands commas (a title / aria-label under a shortened number). */
+  function exact(n) { var x = Math.round(+n || 0), a = Math.abs(x); return (x < 0 ? '-' : '') + commas(a < 1e21 ? String(a) : BigInt(a).toString()); }
 
   // the recipe builders the ported data below is written in (RECIPE FORMAT: js/data/art-figures.js)
   var ERMINE = '#ddd5c4', GOLD = '#e7bf5c', INKT = '#1e140b';   // ermine: the kit's fur; gold trim; ink
@@ -38363,6 +38404,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // hlp001 rules 6 (Wave 5): a mercenary captain's portrait (SVG, '' without the figure kit)
     captainArt: function (id) { return portrait('l1c_' + id, 1); },
     figure: figure, unitRec: unitRec, portrait: portrait, isTop: isTop, goldStandard: goldStandard, gildPortrait: gildPortrait, gildFigures: gildFigures, fexact: fexact, fany: fany, formGlyph: formGlyph, fmt: fmt,
+    // tri001 (2026-11-30, owner): score-sized numbers in the battle screen (4.76M, 1.27B; 92,000)
+    short: short, shortPair: shortPair, shortSigned: shortSigned, exact: exact,
     // str001 rules 7 (2026-11-13): the Legendary look and moment
     legendFlash: legendFlash, CROWN_SVG: CROWN_SVG, orderRule: orderRuleOf,
     // wmp001 rules 5 (2026-11-18): the general seats and the formations drawer
@@ -38825,11 +38868,16 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
    *  digits at full size; the sizes (css/board.css .pf1 ... .pf4): 4x4 22 / 20 / 18 / 16 / 14 px,
    *  the Siege's 5x5 18 / 16 / 14 / 12.5 / 11.5 px. -> the step 0 (full size) ... 4. */
   // rules 15 (2026-11-10, review D): the digit face's advances (as battle.js SG_ADV, measured in the page)
-  const PL_ADV = { 0: 0.561, 1: 0.438, 2: 0.496, 3: 0.487, 4: 0.531, 5: 0.504, 6: 0.554, 7: 0.48, 8: 0.554, 9: 0.548, '-': 0.38 };
+  // tri001 (2026-11-30, owner): the plate shows the shortened number (L1Cards.short: 92,000, 4.76M, 210M, 1.27B), so the
+  // comma, the point and the letters have their advances too (Cinzel 700, measured in the page at 100 px)
+  const PL_ADV = { 0: 0.561, 1: 0.438, 2: 0.496, 3: 0.487, 4: 0.531, 5: 0.504, 6: 0.554, 7: 0.48, 8: 0.554, 9: 0.548, '-': 0.38,
+    ',': 0.231, '.': 0.222, M: 0.953, B: 0.67, T: 0.683, Q: 0.893, a: 0.644 };
   const PL_SIZE = { big: [22, 20, 18, 16, 14], small: [18, 16, 14, 12.5, 11.5] };
+  /** The plate's text for value v: the shortened number (L1Cards.short), the bare number without the cards module. */
+  const plateText = (v) => { const K = globalThis.L1Cards; return K && K.short ? K.short(v) : String(Math.round(+v || 0)); };
   function plateFit(v, small) {
     const sz = PL_SIZE[small ? 'small' : 'big'], room = 3 * PL_ADV[0] * sz[0] + 0.5;
-    const em = String(Math.round(+v || 0)).split('').reduce((a, c) => a + (PL_ADV[c] || 0.65), 0);
+    const em = plateText(v).split('').reduce((a, c) => a + (PL_ADV[c] || 0.65), 0);
     for (let k = 0; k < sz.length; k++) if (em * sz[k] <= room) return k;
     return sz.length - 1;
   }
@@ -38847,7 +38895,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     const b = dotOf(u);
     const form = u && u.formations && u.formations.length, v = u ? u.final : '';
     return '<span class="num u-plate ' + type + (form ? ' form' : '') + (u ? pfCls(v, o.small) : '') + (o.cls ? ' ' + o.cls : '') + '" data-v="' + v + '"' +
-      (o.lift ? ' style="' + o.lift + '"' : '') + '><b>' + v + '</b>' + dotHtml(b) + plateSeal(o.mark) + '</span>';
+      (o.lift ? ' style="' + o.lift + '"' : '') + '><b>' + (u ? plateText(v) : v) + '</b>' + dotHtml(b) + plateSeal(o.mark) + '</span>';
   }
   /** hlp001 rules 10 (2026-11-23): a marked piece's wax seal on its plate's left end (L1Cards.markSeal; the plate stands in
    *  front of every figure, liftOf), '' without a mark. `p`: the piece (or the held card of a preview). */
@@ -39216,7 +39264,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     el.querySelectorAll('.num.chg, .num.pform, .num.pnoform').forEach((n) => {
       n.classList.remove('chg', 'gain', 'loss', 'pform', 'pnoform');
       const b = n.querySelector('b');
-      if (b && n.dataset.v !== undefined) { b.textContent = n.dataset.v; setPf(n, n.dataset.v); }
+      if (b && n.dataset.v !== undefined) { b.textContent = plateText(n.dataset.v); setPf(n, n.dataset.v); }
       if (n._nmk !== undefined) { const m = n.querySelector('.u-dot'); if (m) m.remove(); if (n._nmk) n.insertAdjacentHTML('beforeend', n._nmk); delete n._nmk; }
     });
     el.querySelectorAll('.up.unit.dimmed').forEach((n) => n.classList.remove('dimmed'));
@@ -39226,7 +39274,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     const t = tileEl(el, slot), n = t && t.querySelector('.up.unit:not(.ghostp) .num');
     if (!n) return;
     const b = n.querySelector('b'), was = +n.dataset.v;
-    if (b) { b.textContent = v; setPf(n, v); }
+    if (b) { b.textContent = plateText(v); setPf(n, v); }
     // a pop still on the disc would hold its breathing still (battle.css: the later rule wins)
     n.classList.remove('bump', 'bumpl', 'fpop');
     n.classList.add('chg');
@@ -39684,12 +39732,15 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
    *  target's size at each (css/battle.css .fz44 ... .fz20). -> ' fz44' ... ' fz20', or '' (50 px). */
   // rules 15 (2026-11-10, review D): the digit face (fonts.css: Cormorant Garamond Bold's lining digits at
   // size-adjust 112% behind Cinzel), measured in the page at 100 px; '/' stays Cinzel's
-  const SG_ADV = { 0: 0.561, 1: 0.438, 2: 0.496, 3: 0.487, 4: 0.531, 5: 0.504, 6: 0.554, 7: 0.48, 8: 0.554, 9: 0.548, '/': 0.426 };
+  // tri001 (2026-11-30, owner): the sides show shortened numbers (big: 92,000, 4.76M), so the comma, the point and the
+  // letters (Cinzel 700) have their advances too
+  const SG_ADV = { 0: 0.561, 1: 0.438, 2: 0.496, 3: 0.487, 4: 0.531, 5: 0.504, 6: 0.554, 7: 0.48, 8: 0.554, 9: 0.548, '/': 0.426,
+    ',': 0.231, '.': 0.222, M: 0.953, B: 0.67, T: 0.683, Q: 0.893, a: 0.644 };
   const SG_ROOM = { inside: 239 - 71 - 40, outside: 239 - 88 - 40 };
   const SG_STEPS = [[50, 22], [44, 20], [40, 19], [36, 17], [32, 15], [28, 13], [24, 12], [20, 11]];
   const sgEm = (s) => String(s).split('').reduce((a, c) => a + (SG_ADV[c] || 0.65), 0);
   const sgFit = (v, tg, side) => {
-    const ev = sgEm(Math.max(0, Math.round(+v || 0))), et = sgEm('/' + Math.max(0, Math.round(+tg || 0)));
+    const ev = sgEm(big(Math.max(0, Math.round(+v || 0)))), et = sgEm('/' + big(Math.max(0, Math.round(+tg || 0))));
     const room = SG_ROOM[side] || SG_ROOM.outside;
     const step = SG_STEPS.find((x) => ev * x[0] + et * x[1] <= room) || SG_STEPS[SG_STEPS.length - 1];
     return step[0] >= 50 ? '' : ' fz' + step[0];
@@ -39713,7 +39764,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       return '<div class="sg-side sg-' + k + (met ? ' met' : '') + (locked ? ' locked' : '') + (opens ? ' opens' : '') + (fl ? ' flip' : '') + (pvMet ? ' cross' : '') + '" data-side="' + k + '"' + fe + '>' +
         // 2026-11-27 (owner: "the gate unit counts for inside score"): the Inside names what it holds, always
         '<div class="sg-h"><span class="sg-l"><span class="lab">' + name + '</span>' + (k === 'inside' ? '<small class="sg-sub">city + gate</small>' : '') + dh + '</span><span class="sg-v' + sgFit(chg ? pvT : tot, tg, k) + '"><span class="sg-ic">' + icon(ic) + '</span>' +
-        '<b data-r="sv-' + k + '" class="' + (chg ? (pvT > tot ? 'up' : 'down') : '') + '">' + big(chg ? pvT : tot) + '</b><span class="sg-t">/' + big(tg) + '</span></span></div>' +
+        '<b data-r="sv-' + k + '" class="' + (chg ? (pvT > tot ? 'up' : 'down') : '') + '">' + bigPair(chg ? pvT : tot, tg).join('</b><span class="sg-t">/') + '</span></span></div>' +
         // 2026-11-07 (user): the locked Inside says how it opens, in place of its empty bar
         (locked && !opens ? '<div class="sg-lockl">' + icon('lock') + 'Locked until a piece stands on the gate</div>'
           : '<div class="sg-bar"><i class="p' + (chg && pvT < tot ? ' down' : '') + '" style="width:' + pct(hi, tg).toFixed(1) + '%"></i><i class="f" style="width:' + pct(lo, tg).toFixed(1) + '%"></i></div>') + '</div>';
@@ -39730,13 +39781,23 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   /** 2026-11-21 (owner: "numbers get big, errors occur" - a front's 22682864/24360 broke over three lines): a number
    *  for a tight place - as it is under 100,000, then three figures and K, M or B (243K, 22.7M, 1.23B), never rounded up
    *  (a total short of its target never reads as the target). */
+  // tri001 (2026-11-30, owner): one notation for every score-sized number in the battle screen (L1Cards.short): under
+  // 1,000,000 exact with a thousands comma, then three figures and M, B, T (never rounded up); the K step is gone
   function big(n) {
-    const x = Math.round(+n || 0), a = Math.abs(x);
-    if (a < 100000) return String(x);
-    const u = a >= 1e9 ? [1e9, 'B'] : a >= 1e6 ? [1e6, 'M'] : [1e3, 'K'], v = a / u[0];
-    const d = v >= 100 ? 0 : v >= 10 ? 1 : 2, f = Math.pow(10, d);
-    return (x < 0 ? '-' : '') + (Math.floor(v * f) / f).toFixed(d).replace(/\.?0+$/, (m) => (m.indexOf('.') >= 0 ? '' : m)) + u[1];
+    const K = globalThis.L1Cards;
+    return K && K.short ? K.short(n) : String(Math.round(+n || 0));
   }
+  /** A score and its target side by side (L1Cards.shortPair: more figures when the two would read the same). */
+  const bigPair = (a, b) => { const K = globalThis.L1Cards; return K && K.shortPair ? K.shortPair(a, b) : [big(a), big(b)]; };
+  /** A change's "+N" / "−N" (U+2212) in the same notation. */
+  const bigSigned = (d) => (Math.round(+d || 0) < 0 ? '−' + big(-Math.round(+d || 0)) : '+' + big(d));
+  /** The exact number with its commas (a shortened number's title and aria-label). */
+  const exactNum = (n) => { const K = globalThis.L1Cards; return K && K.exact ? K.exact(n) : String(Math.round(+n || 0)); };
+  /** A shortened number's width in digit widths (digits 1, the comma and the point under half, the letters wider; as
+   *  Barlow Condensed 700 draws a long score, measured in the page), for the size steps chosen by how long a number reads
+   *  (the score's .dN, the target's .tN, the end plate's .l7 / .l9). */
+  const NUM_W = { ',': 0.45, '.': 0.45, '-': 0.7, M: 1.25, B: 1.1, T: 1.1, Q: 1.05, a: 1 };
+  const numW = (s) => Math.round(String(s).split('').reduce((a, c) => a + (NUM_W[c] !== undefined ? NUM_W[c] : 1), 0));
   function frontRows(fronts, o) {
     const x = o || {}, Mo = globalThis.L1Moments;
     const twOf = (id) => (C.BOSSES || []).find((b) => b.id === id) || { id, name: id };
@@ -39752,7 +39813,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       const dh = d === null ? '' : '<em class="sg-d ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'zero') + '" data-r="kd-' + f.id + '">' + (d < 0 ? '−' + big(-d) : '+' + big(d)) + '</em>';
       return '<button class="kf-side' + (met ? ' met' : '') + (pvMet ? ' cross' : '') + (x.open && x.open[f.id] ? ' open' : '') + '" data-a="front" data-front="' + f.id + '" aria-label="' + esc(f.name + ': ' + (tw.name || '')) + '">' +
         '<span class="kf-h"><span class="kti">' + (met ? icon('check') : Mo && Mo.twistIcon ? Mo.twistIcon(f.twist) : icon('boss')) + '</span><span class="lab">' + esc(f.name) + '</span>' +
-        '<span class="kf-v"><b data-r="kv-' + f.id + '" class="' + (chg ? (pvT > tot ? 'up' : 'down') : '') + '">' + big(chg ? pvT : tot) + '</b><small>/' + big(tg) + '</small></span></span>' +
+        '<span class="kf-v"><b data-r="kv-' + f.id + '" class="' + (chg ? (pvT > tot ? 'up' : 'down') : '') + '">' + bigPair(chg ? pvT : tot, tg).join('</b><small>/') + '</small></span></span>' +
         // (the change sits at the end of the front's bar: the row keeps its height with or without it)
         '<span class="kf-b"><span class="sg-bar"><i class="p' + (chg && pvT < tot ? ' down' : '') + '" style="width:' + pct(hi, tg).toFixed(1) + '%"></i><i class="f" style="width:' + pct(lo, tg).toFixed(1) + '%"></i></span>' + dh + '</span>' +
         '<span class="kf-tw"><b>' + esc(tw.name || '') + '</b><span class="kl"> · ' + esc(line) + '</span></span></button>';
@@ -39879,7 +39940,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   function wagerTag(sd) {
     if (!sd || !sd.wager) return '';
     const f = Number((+sd.wager.factor || 4).toFixed(2)), rz = sd.wager.raised;
-    return ' <span class="wgt' + (sd.wager.met ? ' met' : '') + '" aria-label="' + esc("The King's Wager at " + rz + ' (×' + f + '): reach it for a Gold chest; win short of it and the battle pays nothing') + '">' + icon(sd.wager.met ? 'check' : 'wager') + 'Wager <b>' + rz + '</b></span>';
+    return ' <span class="wgt' + (sd.wager.met ? ' met' : '') + '" aria-label="' + esc("The King's Wager at " + exactNum(rz) + ' (×' + f + '): reach it for a Gold chest; win short of it and the battle pays nothing') + '">' + icon(sd.wager.met ? 'check' : 'wager') + 'Wager <b>' + big(rz) + '</b></span>';
   }
   /** frm002 rules 5: a reward row of the Victory plate voided by a missed Wager: struck, "Void: Wager missed". */
   const voidRow = (h) => (h ? h.replace('class="er ', 'class="er void ').replace(/<em>[^<]*<\/em>/, '<em>Void: Wager missed</em>') : h);
@@ -39927,10 +39988,14 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   /** The end plate's verdict numbers (2026-11-27): the score, the target and by how much it was beaten ("+16 over") or
    *  missed ("6 short"), each a number over its small-caps word; a long number takes a smaller size. Pure (tests). */
   function scoreBlock(sum, target) {
-    const s = Math.round(+sum || 0), t = Math.round(+target || 0), d = s - t, len = Math.max(String(s).length, String(t).length);
-    const cell = (cls, n, w) => '<span class="ex ' + cls + '"><b>' + n + '</b><i>' + w + '</i></span>';
-    return '<div class="esc' + (len >= 9 ? ' l9' : len >= 7 ? ' l7' : '') + (d >= 0 ? ' over' : ' short') + '">' + cell('me', s, 'Score') + cell('tg', t, 'Target') +
-      (d >= 0 ? cell('df', '+' + d, 'Over') : cell('df', -d, 'Short')) + '</div>';
+    const s = Math.round(+sum || 0), t = Math.round(+target || 0), d = s - t;
+    // tri001 (2026-11-30, owner): the numbers shortened (big; the score and target as a pair), the exact ones in the title;
+    // the size step by how long the shortened texts read
+    const [ts, tt] = bigPair(s, t), td = d >= 0 ? '+' + big(d) : big(-d);
+    const len = Math.max(numW(ts), numW(tt), numW(td));
+    const cell = (cls, n, w, x) => '<span class="ex ' + cls + '" title="' + exactNum(x) + '" aria-label="' + w + ' ' + exactNum(x) + '"><b>' + n + '</b><i>' + w + '</i></span>';
+    return '<div class="esc' + (len >= 9 ? ' l9' : len >= 7 ? ' l7' : '') + (d >= 0 ? ' over' : ' short') + '">' + cell('me', ts, 'Score', s) + cell('tg', tt, 'Target', t) +
+      (d >= 0 ? cell('df', td, 'Over', d) : cell('df', td, 'Short', -d)) + '</div>';
   }
   /** A Victory's strength by total / target: tier 0..3 and its second word ('' | Strong | Crushing |
    *  Total) at x2, x5 and x10; label the plate's words in full ("Total victory"). */
@@ -40164,7 +40229,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     if (!miss.length) return null;
     const r = sd.target > 0 ? sd.sum / sd.target : 0;
     const x = r >= 1.05 ? '×' + (Math.round(r * 10) / 10) : '';
-    return '<div class="om-score">You scored <b>' + sd.sum + '</b>' + (x ? ', <b>' + x + '</b> the <b>' + sd.target + '</b> you needed. A great score!' : ', enough for the <b>' + sd.target + '</b> you needed.') + '</div>' +
+    const [ts, tt] = bigPair(sd.sum, sd.target);
+    return '<div class="om-score">You scored <b>' + ts + '</b>' + (x ? ', <b>' + x + '</b> the <b>' + tt + '</b> you needed. A great score!' : ', enough for the <b>' + tt + '</b> you needed.') + '</div>' +
       '<div class="om-why">But a scenario is only won with every objective met, and ' + (miss.length > 1 ? 'these were not' : 'this one was not') + ':</div>' +
       '<div class="eobj">' + miss.map((o) => '<span>' + icon('xmark') + esc(o.goal) + (o.text ? ' <i>(' + esc(o.text) + ')</i>' : '') + '</span>').join('') + '</div>';
   }
@@ -40305,7 +40371,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   function frontLine(fronts) {
     return '<div class="es sg-es kf-es">' + (fronts || []).map((f) => {
       const ok = f.total >= f.target;
-      return '<span class="' + (ok ? 'ok' : 'no') + '">' + icon(ok ? 'check' : 'target') + esc(f.name) + ' <b>' + big(f.total) + '</b>/' + big(f.target) + '</span>';
+      return '<span class="' + (ok ? 'ok' : 'no') + '">' + icon(ok ? 'check' : 'target') + esc(f.name) + ' <b>' + bigPair(f.total, f.target).join('</b>/') + '</span>';
     }).join('') + '</div>';
   }
   const sfx = (n, o) => { if (globalThis.L1Sfx && L1Sfx.play) { try { L1Sfx.play(n, o); } catch (e) { /* sound only */ } } };
@@ -40899,14 +40965,21 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       return h + '</span>';
     }
     /** after rules 15 (owner): the target's size by its digits (battle.css .sc-tgt.tN: from 6 digits a step smaller). */
-    const tdz = (v) => { const n = String(Math.round(v || 0)).length; return n >= 6 ? ' t' + Math.min(n, 11) : ''; };
+    // tri001 (2026-11-30, owner): by how long its shortened text reads (numW), so 1.27B is a five, not a ten
+    const tdz = (txt) => { const n = numW(txt); return n >= 6 ? ' t' + Math.min(n, 11) : ''; };
+    /** The target's number in the panel: its shortened text (paired with the score's), the exact number in its title. */
+    const totAttrs = (v) => ' title="' + exactNum(v) + '" aria-label="Score ' + exactNum(v) + '"';
+    const tgtSpan = (txt, v) => '<span data-r="tgt" title="' + exactNum(v) + '" aria-label="Target ' + exactNum(v) + '">' + txt + '</span>';
     function scoreHtml() {
       const sd = R.standing(S.run, S.st);
       // a preview shows the total the placement would make, the badge what it adds (2026-11-05, user)
       // str001 rules 6: a held order that is met now shows what taking it adds (S.opv)
       const pd = S.pv && !S.ending ? S.pv.delta : S.opv && !S.ending ? S.opv.d : 0;
       const show = S.ending ? S.shown : sd.sum + pd;
-      const digits = String(Math.max(show, sd.sum)).length;
+      // tri001 (2026-11-30, owner): the score and the target shortened as a pair (L1Cards.shortPair: 1.27B, 92,000; more
+      // figures when the two would read the same); the size steps by how long the shortened text reads
+      const [showT, tgtT] = bigPair(show, sd.target);
+      const digits = Math.max(numW(showT), numW(big(sd.sum)));
       // rules 15 (2026-11-10, review): never under 64 px; four digits and more in condensed figures
       // after rules 15 (owner, a 9-digit score ran off the panel): from 7 digits a step smaller a digit (battle.css .dN,
       // down to 32 px at 11 and more), so the number always fits the panel's width
@@ -40942,7 +41015,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       const mf = sd.target > 0 ? Math.max(0, Math.min(1, cur / sd.target)) : 0;
       if (S.meterW !== mf) { S.meterFrom = typeof S.meterW === 'number' ? S.meterW : mf; S.meterW = mf; S.meterT = app.reducedMotion() ? 0 : performance.now(); }
       const meter = '<span class="sc-meter' + (met ? ' met' : '') + '" aria-hidden="true"><i style="width:' + (mf * 100).toFixed(1) + '%"></i></span>';
-      let dl = S.flyD > 0 ? '<span class="dlt up fly">+' + S.flyD + '</span>' : '<span class="dlt hide">+0</span>';
+      let dl = S.flyD > 0 ? '<span class="dlt up fly" title="+' + exactNum(S.flyD) + '">' + bigSigned(S.flyD) + '</span>' : '<span class="dlt hide">+0</span>';
       if ((S.pv || (S.opv && S.opv.d)) && !S.ending) {
         const d = pd, hc = heldCard();
         // a preview that would win: the walled Siege only when both sides would be met; rules 15: once
@@ -40955,7 +41028,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         // (frm001 rules 7: a category card's badge is its work)
         const hwd = hc && hc.kind === 'engineer' && hc.id && C.worksDef ? C.worksDef(hc.id) : null;
         if (hc && hc.kind === 'engineer' && d === 0) dl = '<span class="dlt fortd" aria-label="Builds ' + (hwd ? 'a ' + hwd.work.toLowerCase() : 'a fort') + '">' + icon(hwd ? 'w-' + hwd.id : 'fort') + '</span>';
-        else dl = '<span class="dlt ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'zero') + cross + '">' + (d < 0 ? '−' + (-d) : '+' + d) + '</span>';
+        else dl = '<span class="dlt ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'zero') + cross + '" title="' + (d < 0 ? '−' + exactNum(-d) : '+' + exactNum(d)) + '">' + bigSigned(d) + '</span>';
       }
       const M = turnsCap(), done = S.st.phase === 'done', N = done ? Math.min(S.st.turn, M) : Math.min(S.st.turn + 1, M);
       // PLAN 63: the last turn's pip glows once as it begins (carried on through a re-render)
@@ -40973,10 +41046,10 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       if (kx && !done && N === kFrom && S.khanSeen !== S.st.turn) { S.khanSeen = S.st.turn; setTimeout(() => legendCall('The Khan: ' + (/^(8|11|18)$/.test(String(M)) ? 'an ' : 'a ') + M + 'th turn'), 600); }
       let part = '';
       // rules 9: each part has its own target (a rules 8 save: the two parts add up)
-      if (sd.fields) part = '<div class="sc-part">Field ' + sd.fields.n + ' of ' + sd.fields.of + ' · ' + esc(sd.fields.name || '') + (sd.part1 ? ' · so far <b>' + sd.part1 + '</b>' : '') + '</div>';
+      if (sd.fields) part = '<div class="sc-part">Field ' + sd.fields.n + ' of ' + sd.fields.of + ' · ' + esc(sd.fields.name || '') + (sd.part1 ? ' · so far <b>' + big(sd.part1) + '</b>' : '') + '</div>';
       else if (sd.part === 1) part = '<div class="sc-part">Part 1 of 2 · ' + (sd.split ? 'each part has its own target' : 'both parts add up') + '</div>';
-      else if (sd.part === 2) part = sd.split ? '<div class="sc-part">Part 2 of 2 · part 1 ' + icon('check') + '<b>' + sd.part1 + '</b>/' + sd.part1Target + '</div>'
-        : '<div class="sc-part">Part 2 · part 1 scored <b>' + sd.part1 + '</b></div>';
+      else if (sd.part === 2) part = sd.split ? '<div class="sc-part">Part 2 of 2 · part 1 ' + icon('check') + '<b>' + bigPair(sd.part1, sd.part1Target).join('</b>/') + '</div>'
+        : '<div class="sc-part">Part 2 · part 1 scored <b>' + big(sd.part1) + '</b></div>';
       // the twists in the boss intro's words and glyphs (s-moments.js: twistLine / twistIcon)
       const Mo = globalThis.L1Moments, turns = C.turnsOf(S.st);
       // each twist is a chip: its glyph and a short name; a tap shows its line
@@ -41025,10 +41098,10 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         // before it was met; the next bonus's gold coin and the band pips sit beside them (wrapping under
         // a long number); user: "just add the attached stuff to the right" (the label stays Target)
         head = '<div class="lab">Target' + wagerTag(sd) + '</div>' +
-          '<div class="sc-tgt mb' + tdz(sd.target) + (fe >= 0 ? flip : stampB) + '"><span class="v">' + icon('target') + '<span data-r="tgt">' + sd.target + '</span></span>' +
+          '<div class="sc-tgt mb' + tdz(tgtT) + (fe >= 0 ? flip : stampB) + '"><span class="v">' + icon('target') + tgtSpan(tgtT, sd.target) + '</span>' +
           '<span class="mbx">' + (bs.next ? '<span class="bcoin" aria-label="+' + b.gold + ' gold">+' + b.gold + '</span>' : '') + pipsHtml(bs, true, be) + '</span></div>';
       } else {
-        head = '<div class="lab">Target' + wagerTag(sd) + '</div><div class="sc-tgt' + tdz(sd.target) + (met ? ' met' : '') + flip + '"><span class="v">' + icon(met ? 'check' : 'target') + '<span data-r="tgt">' + sd.target + '</span></span>' +
+        head = '<div class="lab">Target' + wagerTag(sd) + '</div><div class="sc-tgt' + tdz(tgtT) + (met ? ' met' : '') + flip + '"><span class="v">' + icon(met ? 'check' : 'target') + tgtSpan(tgtT, sd.target) + '</span>' +
           (bs ? pipsHtml(bs, met, -1) : '') + '</div>';
       }
       // PLAN 63: a preview's total is what it WOULD make: pale brass
@@ -41039,16 +41112,32 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       // war050 rules 5: the Citadel's tiers under the turns
       const tz = S.st.scenario && S.st.scenario.tiers && C.tiersOf ? tierRows(C.tiersOf(S.st)) : '';
       // P1 (PERF-12): the parts a preview changes, for renderTotal (rows: the walled Siege's bars)
+      S.tgtV = sg || kf ? null : sd.target;
       return {
-        totCls, show, dl, rows, head, rowsSel,
+        totCls, show, showT, tgtT, dl, rows, head, rowsSel,
         html: head +
           (sg || kf ? '' : '<div class="lab sc-ml">Score' + meter + '</div>') +
-          '<div class="' + totCls + '">' + (sg || kf ? '<span class="sgl">Total</span>' : '') + '<span data-r="tot">' + show + '</span>' + dl + '</div>' + part +
+          '<div class="' + totCls + '">' + (sg || kf ? '<span class="sgl">Total</span>' : '') + '<span data-r="tot"' + totAttrs(show) + '>' + showT + '</span>' + dl + '</div>' + part +
           '<div class="lab sc-tnl' + (kf ? ' kf' : '') + '">' + turnLabel(N, M) + '</div>' +
           '<div class="tn' + (M > 10 ? ' lots' : M > 8 ? ' many' : '') + '">' + pips + '</div>' + tz + tw + objHtml(S.st) + boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null)
       };
     }
     function renderScore() { renderScoreFrom(scoreHtml()); }
+    /** tri001 (2026-11-30, owner): the score's exact number in its title and aria-label (the text is shortened). */
+    function setTotTitle(tot, v) {
+      const x = exactNum(v);
+      if (tot.getAttribute('title') !== x) { tot.setAttribute('title', x); tot.setAttribute('aria-label', 'Score ' + x); }
+    }
+    /** A count-up's frame: the score's shortened text, paired with the target's (S.tgtV, as the last render drew it: its
+     *  text follows when the two would read the same); `last`: the frame it lands on also sets the exact title. */
+    function paintTot(tot, v, last) {
+      if (!tot) return;
+      const tg = typeof S.tgtV === 'number' ? el.score.querySelector('[data-r="tgt"]') : null;
+      const p = tg ? bigPair(v, S.tgtV) : [big(v), null];
+      setText(tot, p[0]);
+      if (p[1] !== null) setText(tg, p[1]);
+      if (last) setTotTitle(tot, v);
+    }
     /** P1 (PERF-12): a preview, or its end, changes only the total, its tint and its badge (the walled
      *  Siege: its two bars too); those are patched in place, the rest of the panel (and what plays on
      *  it: a flip, the stamp, the last pip's glow) stays as it is. A count-up still running stops, as
@@ -41059,7 +41148,11 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       if (!tot || !dlt || (p.rows !== null && !rows)) { renderScoreFrom(p); return; }
       S.cuTok++;
       box.className = p.totCls;
-      tot.textContent = p.show;
+      tot.textContent = p.showT;
+      setTotTitle(tot, p.show);
+      // (a preview can bring the score to read as its target: the pair's target text follows)
+      const tg = el.score.querySelector('[data-r="tgt"]');
+      if (tg && p.tgtT) setText(tg, p.tgtT);
       dlt.insertAdjacentHTML('afterend', p.dl);
       dlt.remove();
       // (the walled Siege: the bars' box as a render makes it, its stamp's class included)
@@ -41402,16 +41495,16 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         if (S.ending || S.destroyed || !tot.isConnected || tok !== S.cuTok) return;
         // (a frame's time may come before t0)
         const f = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - f, 2), v = Math.round(a + (b - a) * e);
-        setText(tot, v);
+        paintTot(tot, v, f >= 1);
         // a tick per step the eye can follow (the sound is rate-limited too)
         if (v !== shown && t - lastTick >= 40) { lastTick = t; sfx('tick', { pitch: b >= a ? f : 1 - f }); }
         shown = v;
         if (f < 1) requestAnimationFrame(tick);
       };
-      setText(tot, a);
+      paintTot(tot, a, false);
       requestAnimationFrame(tick);
       // frames may be throttled: the total always ends where it belongs
-      S.dtimers.push(setTimeout(() => { if (!S.ending && tot.isConnected && tok === S.cuTok) setText(tot, b); }, ms + 60));
+      S.dtimers.push(setTimeout(() => { if (!S.ending && tot.isConnected && tok === S.cuTok) paintTot(tot, b, true); }, ms + 60));
     }
 
     // ---- preview --------------------------------------------------------------------------------
@@ -41792,7 +41885,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       if (o.ok) {
         const card = R.aidCard(o);
         mid = '<div class="aidrow"><div class="aidcw">' + (Cards ? Cards.html(card, { T, st: S.st }) : '') + '</div></div>' +
-          '<div class="aidto">Best placed, brings you to <b>' + o.to + '</b> <span>(target ' + O.target + ')</span></div>' +
+          '<div class="aidto">Best placed, brings you to <b>' + bigPair(o.to, O.target).join('</b> <span>(target ') + ')</span></div>' +
           // ptl001 rules 3: on credit, what is paid now and what is owed in place of the price; in debt, "In debt"
           (o.credit ? '<div class="aidpr cred" aria-label="' + esc(creditTag(o)) + '">' + icon('gold') + '<span>' + o.now + ' gold now</span><span class="ow">owe ' + o.owe + '</span></div>'
             : '<div class="aidpr' + (o.afford ? '' : ' no') + '">' + icon('gold') + o.price + (o.afford ? '' : '<small>' + (o.inDebt ? 'In debt' : o.noCredit ? 'Coin only' : 'not enough gold') + '</small>') + '</div>');
@@ -42320,7 +42413,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         if (S.revealed || S.destroyed || !tot) return;
         const f = Math.max(0, Math.min(1, (t - t0) / ms));
         S.shown = Math.round(a + (b - a) * f);
-        setText(tot, S.shown);
+        paintTot(tot, S.shown, f >= 1);
         if (kfId) setFront(kfId, s0 + add * f);
         else if (side) setSide(side, s0 + add * f);
         // the running total passes the target: the target flips to gold, as in play
@@ -42418,7 +42511,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       // gate never fell)
       const sideLine = (sg) => '<div class="es sg-es">' + SIDES.map(([k, name]) => {
         const x = sg[k], ok = x.total >= x.target && !(k === 'inside' && !sg.breached);
-        return '<span class="' + (ok ? 'ok' : 'no') + '">' + icon(ok ? 'check' : k === 'inside' && !sg.breached ? 'lock' : 'target') + name + ' <b>' + big(x.total) + '</b>/' + big(x.target) + '</span>';
+        return '<span class="' + (ok ? 'ok' : 'no') + '">' + icon(ok ? 'check' : k === 'inside' && !sg.breached ? 'lock' : 'target') + name + ' <b>' + bigPair(x.total, x.target).join('</b>/') + '</span>';
       }).join('') + '</div>';
       // war050 rules 5: the Field of Kings names its three fronts (a check where met)
       const kfs = Array.isArray(sd.fronts) && sd.fronts.length ? sd.fronts : null;
@@ -42427,14 +42520,14 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         head = esc(sd.fields.name || ('Field ' + sd.fields.n)) + ' done';
         let left = 0;
         try { left = (S.st.pileLeft || S.st.deck || []).length; } catch (e) { left = 0; }
-        line = '<div class="es"><b>' + sd.sum + '</b> so far of the <b>' + sd.target + '</b> for all three · field ' + (sd.fields.n + 1) + ' of ' + sd.fields.of + ' next, ' + left + ' card' + (left === 1 ? '' : 's') + ' left</div>';
+        line = '<div class="es"><b>' + bigPair(sd.sum, sd.target).join('</b> so far of the <b>') + '</b> for all three · field ' + (sd.fields.n + 1) + ' of ' + sd.fields.of + ' next, ' + left + ' card' + (left === 1 ? '' : 's') + ' left</div>';
       } else if (sd.won === null) {
         head = 'Part 1 done';
-        line = '<div class="es"><b>' + sd.sum + '</b> scored · part 2 adds to it against <b>' + sd.target + '</b></div>';
+        line = '<div class="es"><b>' + bigPair(sd.sum, sd.target).join('</b> scored · part 2 adds to it against <b>') + '</b></div>';
       } else if (sd.won && sd.part === 1) {
         // rules 9: part 1 won; the pay comes after part 2
         head = 'Part 1 won';
-        line = '<div class="es"><b>' + sd.sum + '</b> against a target of <b>' + sd.target + '</b> · on to part 2</div>';
+        line = '<div class="es"><b>' + bigPair(sd.sum, sd.target).join('</b> against a target of <b>') + '</b> · on to part 2</div>';
       } else if (sd.won) {
         head = 'Victory';
         cls = ' won';
@@ -42456,7 +42549,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
         // frm002 rules 5: a missed Wager voids it all: the rows struck, the total +0, a line that says why
         const missed = !!(sd.wager && !sd.wager.met);
         if (missed) {
-          notes += '<div class="ewg">' + icon('wager') + 'Wager missed: <b>' + sd.sum + '</b> of the <b>' + sd.wager.raised + '</b> it needed. The battle pays nothing: no gold, no chests.</div>';
+          notes += '<div class="ewg">' + icon('wager') + 'Wager missed: <b>' + bigPair(sd.sum, sd.wager.raised).join('</b> of the <b>') + '</b> it needed. The battle pays nothing: no gold, no chests.</div>';
           if (pay) goldSec = '<div class="esec egold void"><div class="esh">Gold</div>' + payRows(pay).map((p) => ledgerRow({ cls: 'pay void', text: esc(p.label.charAt(0).toUpperCase() + p.label.slice(1)), val: signed(p.gold) })).join('') +
             (obGold ? voidRow(boardObjRow(sd, true, false)) : '') + ledgerRow({ cls: 'tot', ic: icon('gold'), text: 'Total: void', val: '<b class="eg">+0</b>' }) + '</div>';
           const noW = Object.assign({}, S.st, { wager: undefined });
@@ -42494,7 +42587,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       if (sd.fields && sd.won !== null) {
         let fs = [];
         try { fs = (R.bossFor(S.run) || {}).fields || []; } catch (e) { fs = []; }
-        notes = '<div class="ef3">' + (sd.fields.totals || []).map((t, k) => '<span>' + esc((fs[k] || {}).name || 'Field ' + (k + 1)) + ' <b>' + t + '</b></span>').join('') + '</div>' + notes;
+        notes = '<div class="ef3">' + (sd.fields.totals || []).map((t, k) => '<span>' + esc((fs[k] || {}).name || 'Field ' + (k + 1)) + ' <b>' + big(t) + '</b></span>').join('') + '</div>' + notes;
       }
       // str001 rules 6: the orders taken, met (their ×N, Plunder's gold) or not
       const ob = orderBeats(C.score(S.st), 0);
@@ -51552,12 +51645,13 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // rules 15 (2026-11-10, review, D1): the breached wall, battles won, the best battle and the
     // biggest unit; the deck one tap away (the deck view; its minis used to fill the screen)
     root.innerHTML = app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }) +
-      '<div class="mo mo-won' + (reduced(ctx) ? ' still' : '') + '"><div class="mo-rays won"></div><div class="mo-glow gold"></div><div class="mo-flecks" data-r="flecks" aria-hidden="true"></div><div class="mo-center">' +
+      // (2026-11-30, owner: "winscreen generals are clipped": six or seven generals stand in two rows, g2, the scene a little smaller)
+      '<div class="mo mo-won' + (reduced(ctx) ? ' still' : '') + (run.generals.length > 5 ? ' g2 n' + run.generals.length : '') + '"><div class="mo-rays won"></div><div class="mo-glow gold"></div><div class="mo-flecks" data-r="flecks" aria-hidden="true"></div><div class="mo-center">' +
       '<div class="mo-kick mo-rise">Victory</div>' +
       // war050 rules 2 (2026-11-14): a run that goes on past the capital ends at the coast: the war won,
       // the shore with the player's own camp (campScene) where the breached wall stood
       '<div class="mo-title huge gold mo-rise" style="--d:60ms">' + (cap ? 'The capital falls' : 'The war is won') + '</div>' +
-      '<div class="mo-rise" style="--d:100ms">' + (cap ? breachedWall() : campScene(ws.battles > 50 ? 'throne' : 'coast', { team: 'player', cls: 'won' }) || breachedWall()) + '</div>' +
+      '<div class="mo-rise mo-scn" style="--d:100ms">' + (cap ? breachedWall() : campScene(ws.battles > 50 ? 'throne' : 'coast', { team: 'player', cls: 'won' }) || breachedWall()) + '</div>' +
       // (no 30-battle track: every battle is won, and the line says so)
       '<div class="mo-rise" style="--d:140ms">' + wonCells(ws) + '</div>' +
       '<div class="mo-sec mo-rise" style="--d:220ms">Your generals</div>' +
