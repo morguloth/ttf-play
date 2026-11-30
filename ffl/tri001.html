@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="13">
-<script>(function(){var B="2e21367b62";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="dfb478eea1";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-tri001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("tri001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1245,6 +1245,46 @@
 .l1card.k-li .liart .lie { color: #6a3f0e; }
 .l1card.k-li .liart .lie .ic { font-size: 74px; /* off-step: a glyph box */ }
 
+/* tri001 (2026-11-30, owner): the top bar's read-only views (cards.js openOwned): Your generals - a row each (glyph, name,
+   level, the whole rule); Your formations - each learned one's drawer cell; the head's count; a labelled Close. The panel as
+   tall as its rows, up to the stage. */
+.pnl.fdraw.ow { width: 720px; height: auto; max-height: 760px; }
+.fdraw.ow .ow-x { flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 10px; cursor: pointer; font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-md, 17px); font-weight: 700;
+  color: var(--ink-hi, #f1dfb2); background: var(--pill-bg, linear-gradient(180deg, #3a3027, #1d1813)); box-shadow: inset 0 0 0 1.5px var(--edge, rgba(214,177,104,.55)); }
+.fdraw.ow .ow-x:active { filter: brightness(1.25); }
+.fdraw.ow .ow-b { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.ow-r { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.2); box-shadow: inset 0 0 0 1px rgba(214,177,104,.25); }
+.ow-r.lg { box-shadow: inset 0 0 0 1px rgba(255,236,170,.35), 0 0 0 2px #f3c95a; }
+.ow-g { flex: none; width: 32px; display: inline-flex; justify-content: center; padding-top: 2px; color: var(--ink-brass, #f3d58e); }
+.ow-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ow-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+.ow-h b { font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-md, 17px); color: var(--ink-top, #f6e6c0); }
+.ow-lv { font-size: var(--fs-sm, 15px); color: var(--ink-brass, #f3d58e); white-space: nowrap; }
+.ow-t p { margin: 0; font-size: var(--fs-sm, 15px); line-height: 1.3; color: var(--ink-hi, #f1dfb2); }
+.ow-none { margin: 12px 4px; font-size: var(--fs-md, 17px); color: var(--ink-mid, #cdbf9f); }
+.ow-mx { font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-sm, 15px); font-weight: 700; color: var(--ink-form, #c8b4ec); }
+.ow-f .ow-g .l1fex, .ow-f .ow-g .l1fan { --fc: 7px; gap: 1px; }
+.ow-f .flrow { margin-top: 4px; }
+.ow-t p.ow-xp { font-size: var(--fs-xs, 13px); color: var(--ink-brass, #f3d58e); }
+#stage[data-shape="tall"] .pnl.fdraw.ow { width: 760px; }
+
+/* tri001 (2026-11-30, owner): a formation's whole ladder in one row of tiles (cards.js formLevelRow; the store's second tab,
+   the top bar's Formations view): each level its shape, "Lv k ×N" and its state in words - In use (lit gold), Use (an unlocked
+   level, a button in the store; "Unlocked" read-only), Locked (dimmed, dashed) */
+.flrow { display: flex; gap: 6px; }
+.flt { flex: 1 1 0; min-width: 0; min-height: 46px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 3px 4px; border: 0; border-radius: 10px;
+  font-family: var(--body, 'Barlow Condensed', sans-serif); color: var(--ink-hi, #f1dfb2); background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(214,177,104,.5); }
+.flt .lg { display: inline-flex; align-items: center; min-height: 12px; }
+.flt .lg .l1fex, .flt .lg .l1fan { --fc: 4px; gap: 1px; }
+.flt .lk { font-size: var(--fs-xs, 13px); line-height: 1.1; white-space: nowrap; }
+.flt .lk b { color: var(--ink-form, #c8b4ec); }
+.flt .ls { font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-xs, 13px); font-weight: 700; line-height: 1.1; white-space: nowrap; color: var(--ink-brass, #f3d58e); }
+button.flt { cursor: pointer; }
+.flt.on { color: #2b2219; background: linear-gradient(180deg, #f3d58e, #c99a45); box-shadow: 0 0 0 1px #5a3e14, 0 0 10px rgba(243,213,142,.45); }
+.flt.on .lk b, .flt.on .ls { color: #2b2219; }
+.flt.locked { opacity: .5; background: none; box-shadow: inset 0 0 0 1px rgba(214,177,104,.35); border: 1px dashed rgba(214,177,104,.45); }
+.flt.locked .ls { color: var(--sub, #b9ab8f); }
+
 /* ======================================================================= after rules 15: the parchment look
    (After rules 16: not in the store's scope, so each selector ends in :where(:not(:is(.qm-scr, ...) *)); tokens.css.)
    (docs/HLP001.md): the formations drawer on paper - the learned cells a pale violet wash with a violet edge, the
@@ -1367,9 +1407,9 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .chip2.short { color: #ffd08a; box-shadow: inset 0 0 0 2px #e08a2a, 0 0 10px rgba(224,138,42,.45); }
 .chip2.short .ic, .chip2.short .n { color: #f0a03a; }
 /* ptl001 rules 3: the debt of a company hired on credit, beside the gold */
-.chip2.debt { gap: 6px; padding: 0 10px; color: #ffd0c4; background: rgba(120,20,14,.55); box-shadow: inset 0 0 0 2px #c8402c; font-size: var(--fs-sm, 15px); }
-.chip2.debt .dl { text-transform: uppercase; letter-spacing: .04em; color: #ff9a86; }
-.chip2.debt .n { font-size: var(--fs-md, 17px); color: #ffe2da; }
+/* tri001 (2026-11-30, owner): the gold chip in red - a dark red coin with a lighter red glow, the amount in red */
+.chip2.debt .ic { color: #b3261a; filter: drop-shadow(0 0 1px #ff8a72) drop-shadow(0 0 5px rgba(255,106,82,.75)); }
+.chip2.debt .n { color: #ff7a64; }
 .btn-round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-xl, 24px); color: var(--ink-brass, #f3d58e);
   background: var(--umber); box-shadow: var(--umber-sh); }
 
@@ -1503,6 +1543,15 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 #stage[data-port] .top2 .chip2 { height: 64px; }
 #stage[data-port] .top2 .where span { font-size: 16px; }
 #stage[data-port] .scorep .lab { font-size: 16px; }
+/* tri001 (2026-11-30, owner): the top bar's generals and formations chips (app.js ownChips) are the deck chip's own look:
+   an icon and a count; a hand over them on a mouse */
+.chip2.own { cursor: pointer; }
+/* (2026-11-30: the top bar's title and its line under it a few px apart - their glyphs touched at line-height 1.05) */
+.top2 .where { row-gap: 3px; }
+/* (portrait, 820 px: with the generals and formations chips the bar's chips are a little narrower - their padding, not
+   their size or words - so the screen's title keeps its place beside the track) */
+#stage[data-shape="tall"] .top2 .res .chip2 { padding-left: 10px; padding-right: 10px; }
+#stage[data-shape="tall"] .top2 .where b { white-space: normal; line-height: 1.05; }
 </style>
 <style>
 /*
@@ -5795,20 +5844,205 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 /* tri001 rules 13 (2026-11-30, owner: a level unlocked is chosen, not a limit): an owned formation's panel - the level that
    scores, one labelled button a level unlocked (its shape, "Lv k", its ×N; the active one lit); the rail's row says
    "Lv 1 of 2 unlocked: earns no experience" in its bar's place while one is set below its highest */
-.so-lvp { display: flex; flex-direction: column; gap: 5px; }
-.so-lvh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-family: var(--label); font-size: var(--fs-xs, 13px); font-weight: 700; letter-spacing: .3px; color: var(--ink-brass, #f3d58e); }
-.so-lvh i { font-family: var(--body); font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--sub, #b9ab8f); }
-.so-lvbs { display: flex; gap: 6px; }
-.so-lvb { flex: 1 1 0; min-width: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 4px 6px; border: 0; border-radius: 10px; cursor: pointer;
-  font-family: var(--label); font-size: var(--fs-xs, 13px); font-weight: 700; color: var(--ink-hi, #f1dfb2); white-space: nowrap;
-  background: var(--pill-bg, linear-gradient(180deg, #3a3027, #1d1813)); box-shadow: inset 0 0 0 1px var(--edge, rgba(214,177,104,.5)); }
-.so-lvb .g { display: inline-flex; min-height: 18px; align-items: center; }
-.so-lvb .g .l1fex { --fc: 6px; gap: 1px; }
-.so-lvb .pp { color: var(--ink-form, #c8b4ec); }
-.so-lvb.on { color: #2b2219; background: linear-gradient(180deg, #f3d58e, #c99a45); box-shadow: 0 0 0 1px #5a3e14, 0 0 10px rgba(243,213,142,.45); cursor: default; }
-.so-lvb.on .pp { color: #3b2a6e; }
-.so-lvb:not(.on):active { filter: brightness(1.25); }
 .so-r .so-la { display: block; margin: 0 0 0 29px; font-size: var(--fs-xs, 13px); line-height: 1.2; color: var(--ink-brass, #f3d58e); }
+
+/* ---------- tri001 (2026-11-30, owner: the full store "is so much stuff"): two tabs in the one store screen (s-store.js
+   tabsHtml, ownHtml). The tab row over the store: Offers and Generals and formations (a small dot while something there
+   waits: a free formation level, The King's Own without its card); on Offers Restock beside them. Offers takes
+   the whole width the rail had; tab 2 sets your generals beside your formations, a box each with its own buttons. ---------- */
+.qm.sa.one .so-one { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.so-tabs { display: flex; align-items: center; gap: 16px; min-height: 48px; }
+.so-tl { flex: none; display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(214,177,104,.25); }
+.so-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  font-family: var(--label); font-size: var(--fs-md, 17px); font-weight: 700; letter-spacing: .4px; color: var(--ink-mid, #cdbf9f); background: none; }
+.so-tab:not(.on):active { filter: brightness(1.25); }
+.so-tab.on { color: #2b2219; background: linear-gradient(180deg, #f3d58e, #c99a45); box-shadow: 0 0 0 1px #5a3e14; cursor: default; }
+.so-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff9a3c; box-shadow: 0 0 0 2px #2b2219, 0 0 8px rgba(255,154,60,.8); }
+.so-tabs .sa-rs { flex: none; height: 44px; margin-left: auto; }
+.so-tabs .sa-rs .b { width: 34px; height: 34px; }
+/* (Offers: the two rows of stalls, no Restock bar in them) */
+.so-one.t1 .so-offers:not(.so-cur) { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+.so-one.t1 .so-offers.mu:not(.so-cur) { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
+/* tab 2: two columns, each a heading (its count; the next seat or slot to buy at its right) over its boxes */
+.so-own { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+.so-gb > *, .so-fb > * { flex-shrink: 0; }
+.so-oc { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 14px; }
+.so-oh { flex: none; display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.so-oc .so-h { flex: 1 1 auto; margin: 0; font-size: var(--fs-sm, 15px); }
+.so-oc .so-h i { margin-left: 12px; font-size: var(--fs-sm, 15px); }
+.so-oh .so-buy { flex: none; min-height: 0; padding: 0 0 0 10px; border: 0; gap: 10px; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+.so-oh .so-buy .qm-tbtn { height: 38px; }
+.so-gg, .so-fg { flex: 1 1 auto; min-height: 0; display: grid; gap: 10px; grid-auto-rows: minmax(0, 1fr); }
+.so-gg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.so-gg.n1, .so-gg.n2 { grid-template-columns: minmax(0, 1fr); }
+.so-fg { grid-template-columns: minmax(0, 1fr); }
+.so-gb, .so-fb { position: relative; min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; gap: 8px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(0,0,0,.2); box-shadow: inset 0 0 0 1px rgba(214,177,104,.28); }
+.so-own .sa-g.so-pg { align-items: stretch; text-align: left; border: 0; cursor: default; }
+.so-own .so-ph2 { padding-right: 0; min-height: 0; }
+.so-own .so-ph2 .n { overflow-wrap: normal; }
+.so-own .so-t { margin: 0; font-size: var(--fs-sm, 15px); line-height: 1.3; color: var(--ink-hi, #f1dfb2); }
+.so-own .so-t em { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
+.so-own .so-t .now { font-style: normal; color: var(--ink-brass, #f3d58e); }
+/* a general's foot: what his next level gives, then Improve and Sell at the right (under it when the box is narrow) */
+.so-gf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.so-own .gw { flex: 1 1 140px; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; justify-content: flex-start; font-size: var(--fs-xs, 13px); color: var(--sub, #b9ab8f); }
+.so-own .so-pb { flex: none; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.so-own .sa-rb { height: 40px; }
+/* an open seat or slot, an empty column: plain, dashed */
+.so-own .so-seat { align-items: center; text-align: center; gap: 4px; background: none; box-shadow: none; border: 1.5px dashed rgba(214,177,104,.35); }
+.so-own .so-seat b { font-family: var(--label); font-size: var(--fs-md, 17px); color: var(--ink-mid, #cdbf9f); }
+.so-own .so-seat .sub { font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+/* the improvements: a chip each (its glyph, name, level; The King's Own its card) - a tap opens its rule and Dismiss */
+.so-ig { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.so-ic2 { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 8px; border: 0; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  color: var(--ink-hi, #f1dfb2); background: rgba(0,0,0,.25); box-shadow: inset 0 0 0 1px rgba(214,177,104,.4); }
+.so-ic2:active { filter: brightness(1.25); }
+.so-ic2 .gi { display: inline-flex; color: var(--ink-brass, #f3d58e); }
+.so-ic2 b { font-family: var(--label); font-size: var(--fs-sm, 15px); }
+.so-ic2 .lv, .so-ic2 .kc { font-size: var(--fs-xs, 13px); color: var(--ink-brass, #f3d58e); }
+.so-ic2 .kc.none { color: var(--sub, #b9ab8f); }
+.so-own .so-ic2.lg { background: linear-gradient(180deg, rgba(122,29,10,.55), rgba(46,9,4,.7)); box-shadow: inset 0 0 0 1px rgba(255,236,170,.35), 0 0 0 2px #f3c95a; }
+/* (a box short of room, fitOwn: its words a step smaller, then what the next level gives and the experience words dropped) */
+.so-own .dn { gap: 5px; padding-top: 7px; padding-bottom: 7px; }
+.so-own .dn .so-t { font-size: var(--fs-xs, 13px); line-height: 1.2; }
+.so-own .dn2 .gw, .so-own .dn2 .so-xp span { display: none; }
+.so-own .so-gb.lg { background: linear-gradient(180deg, rgba(122,29,10,.45), rgba(46,9,4,.6)); box-shadow: inset 0 0 0 1px rgba(255,236,170,.35), 0 0 0 2px #f3c95a; }
+/* portrait (820 x 1180): your generals over your formations; March On under them */
+#stage[data-shape="tall"] .qm.sa.one .so-one { grid-template-rows: auto minmax(0, 1fr) auto; }
+#stage[data-shape="tall"] .so-own { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
+#stage[data-shape="tall"] .so-tabs { flex-wrap: wrap; row-gap: 6px; }
+#stage[data-shape="tall"] .so-tab { padding: 0 14px; }
+#stage[data-shape="tall"] .so-tabs .sa-rs .t { display: flex; }
+/* (portrait tab 2: your formations as tall as their boxes need, your generals the rest) */
+#stage[data-shape="tall"] .so-own { grid-template-rows: minmax(0, 1fr) auto; }
+#stage[data-shape="tall"] .so-fg { grid-auto-rows: auto; }
+/* (portrait: a general's box keeps his rule and his buttons; what his next level gives is said by his armed Improve) */
+#stage[data-shape="tall"] .so-own .so-gb .gw { display: none; }
+#stage[data-shape="tall"] .so-own .sa-rb { height: 36px; }
+#stage[data-shape="tall"] .so-own .so-gb { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+#stage[data-shape="tall"] .so-own .so-fb { padding-top: 6px; padding-bottom: 6px; gap: 4px; }
+#stage[data-shape="tall"] .so-own .so-fg { gap: 8px; }
+#stage[data-shape="tall"] .so-oc { gap: 6px; padding-top: 8px; padding-bottom: 10px; }
+#stage[data-shape="tall"] .so-own .so-gb.dn { gap: 4px; padding-top: 5px; padding-bottom: 5px; }
+#stage[data-shape="tall"] .so-own .so-gb.dn .so-t { line-height: 1.12; }
+#stage[data-shape="tall"] .so-own .so-gb .sa-rb { height: 34px; }
+#stage[data-shape="tall"] .so-own .so-gg { gap: 8px; }
+/* tri001 (2026-11-30, owner): a formation's box on tab 2 - its head (shape, name, level, ×N, Sell at the right); its whole
+   ladder in one row of tiles (cards.css .flrow: In use / Use / Locked); then the experience toward the next level, or the
+   plain line that experience comes only at the highest unlocked, beside Improve / Take the level */
+.so-own .so-pf { display: flex; flex-direction: column; gap: 8px; }
+.so-own .so-pf > .so-ph2 { flex-wrap: nowrap; }
+.so-own .so-pf > .so-ph2 .so-sp { flex: 1 1 auto; }
+.so-own .so-pf > .so-ph2 .sa-rb { height: 36px; }
+.so-pfx { display: flex; align-items: center; gap: 12px; }
+.so-pfx > .so-xp, .so-pfx > .so-la { flex: 1 1 auto; min-width: 0; }
+.so-own .so-pfx > .so-xp { flex-direction: row; align-items: center; gap: 10px; }
+.so-own .so-pfx > .so-xp .fxpb.so { flex: 1 1 60px; height: 8px; }
+.so-own .so-pfx > .so-xp span { flex: none; }
+.so-own .so-la { font-size: var(--fs-xs, 13px); line-height: 1.25; color: var(--ink-brass, #f3d58e); }
+.so-own .so-pfx .sa-rb { flex: none; }
+.so-own .flt.open:active { filter: brightness(1.25); }
+.so-own .dn .flt { min-height: 42px; padding-top: 2px; padding-bottom: 2px; }
+.so-own .so-pfx .sa-rb { height: 36px; }
+.so-own .so-fb.dn .so-pf { gap: 5px; }
+.so-own .so-fb.dn { padding-top: 5px; padding-bottom: 5px; }
+#stage[data-shape="tall"] .so-own .so-pf { gap: 6px; }
+/* (portrait: a formation's box in two halves - its head over its experience and Improve on the left, its ladder on the
+   right - so your generals keep their room above) */
+#stage[data-shape="tall"] .so-own .so-pf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "h l" "f l"; align-items: center; column-gap: 12px; row-gap: 6px; }
+#stage[data-shape="tall"] .so-own .so-pf > .so-ph2 { grid-area: h; }
+#stage[data-shape="tall"] .so-own .so-pf > .flrow { grid-area: l; }
+#stage[data-shape="tall"] .so-own .so-pf > .so-pfx { grid-area: f; }
+/* (2026-11-30, coordinator: an Improve poked through a formation box's foot) a formation box is never shorter than what it
+   holds: its row is at least its content's height (a lower level in use adds the experience line, which can wrap beside
+   Improve), the spare height shared out as before */
+.so-fg { grid-auto-rows: minmax(min-content, 1fr); }
+
+/* ---------- tri001 (2026-11-30, owner): a general for hire as a compact card (s-store.js offerHtml) - the plaque, his level
+   and tags, his one-line rule with its number, the note and Hire on its foot; a tap elsewhere opens his pop-up (.qm-genpop)
+   with the whole rule. The Royal Muster's three stand side by side; one general lies across his panel. ---------- */
+.so-hire .sa-hire.sa-offs { flex-direction: row; }
+.so-hire .sa-hire .sa-off.hc { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; padding: 10px 12px 12px; text-align: center; }
+.so-hire .sa-hire .sa-off.hc.one { flex-direction: row; justify-content: center; gap: 28px; padding: 12px 24px; text-align: left; }
+.so-hire .sa-off.hc .hc-p { flex: none; display: grid; place-items: center; }
+.so-hire .sa-off.hc .hc-t { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.so-hire .sa-off.hc.one .hc-t { align-items: flex-start; gap: 12px; }
+.so-hire .sa-off.hc .sa-oh { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; }
+.so-hire .sa-off.hc.one .sa-oh { justify-content: flex-start; }
+.so-hire .sa-off.hc .sa-olv { font-size: var(--fs-sm, 15px); color: var(--ink-brass, #f3d58e); white-space: nowrap; }
+.hc-s { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 8px; font-size: var(--fs-md, 17px); color: var(--ink-hi, #f1dfb2); }
+.hc-s .x { font-family: var(--label); color: var(--ink-brass, #f3d58e); }
+.so-hire .sa-off.hc.one .hc-s { justify-content: flex-start; font-size: var(--fs-lg, 20px); }
+.hc-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; }
+.hc-f .sub, .hc-f .qm-rare { font-size: var(--fs-xs, 13px); color: var(--sub, #b9ab8f); white-space: nowrap; }
+.sa-hb { padding: 0; border: 0; background: none; cursor: pointer; }
+.sa-hb.armed { outline: none; }
+.so-hire .sa-off.hc .l1plaque { zoom: 1; }
+.so-hire .sa-off.hc.one .l1plaque { zoom: 1.15; }
+/* the pop-up: plaque beside the words; the whole rule, the next level; Hire and Close */
+.qm-genpop .gp-b { display: flex; gap: 24px; align-items: flex-start; text-align: left; }
+.qm-genpop .gp-p { flex: none; }
+.qm-genpop .gp-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.qm-genpop .qm-mh, .qm-genpop .qm-ms { text-align: left; }
+.qm-genpop .sa-oh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.qm-genpop .sa-olv { font-size: var(--fs-sm, 15px); color: var(--ink-brass, #f3d58e); }
+.qm-genpop .gp-r { margin: 0; font-size: var(--fs-md, 17px); line-height: 1.35; color: var(--ink-hi, #f1dfb2); }
+.qm-genpop .gp-r em { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
+.qm-genpop .gp-r .now { font-style: normal; color: var(--ink-brass, #f3d58e); }
+.qm-genpop .gp-u .gw { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+/* (the Offers tab: the Royal Muster's cards need no more height than one general's - both rows share the height evenly) */
+.so-one.t1 .so-offers.mu:not(.so-cur) { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+/* (tab 2's tab row: Improvements · n at its right, the deck chip's quiet look; its pop-up: a row each - name and level,
+   the whole rule, The King's Own's Choose, Dismiss) */
+.so-imps { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
+  font-family: var(--label); font-size: var(--fs-sm, 15px); font-weight: 700; color: var(--ink-hi, #f1dfb2); background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(214,177,104,.45); }
+.so-imps .ic { color: var(--ink-brass, #f3d58e); }
+.so-imps b { color: var(--ink-brass, #f3d58e); }
+.so-imps:active { filter: brightness(1.25); }
+.qm-impv .im-l { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.im-r { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.2); box-shadow: inset 0 0 0 1px rgba(214,177,104,.25); }
+.im-r.lg { box-shadow: inset 0 0 0 1px rgba(255,236,170,.35), 0 0 0 2px #f3c95a; }
+.im-r > .gi { flex: none; display: inline-flex; color: var(--ink-brass, #f3d58e); }
+.im-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.im-h { display: flex; align-items: baseline; gap: 8px; }
+.im-h b { font-family: var(--label); font-size: var(--fs-sm, 15px); color: var(--ink-hi, #f1dfb2); }
+.im-h .lv { font-size: var(--fs-xs, 13px); color: var(--ink-brass, #f3d58e); }
+.im-t p { margin: 0; font-size: var(--fs-sm, 15px); line-height: 1.25; color: var(--ink-body, #e6d7b6); }
+.im-t p em { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
+.im-t .kc { color: var(--ink-brass, #f3d58e); }
+.im-b { flex: none; display: flex; gap: 8px; }
+.im-b .qm-mb { height: 40px; }
+/* (tab 2's general box: his one-line rule and number under his name - the whole rule a tap away) */
+.so-own .so-gb .hc-s { justify-content: flex-start; font-size: var(--fs-sm, 15px); }
+.so-own .so-gb[data-a="gview"] { cursor: pointer; }
+.so-gg { grid-auto-rows: minmax(min-content, 1fr); }
+/* (more than four improvements: two columns, each row its name over its rule, its buttons at the right) */
+.qm-impv.two .im-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.qm-impv.two .im-t p { font-size: var(--fs-xs, 13px); line-height: 1.2; }
+.qm-impv.two .im-b { flex-direction: column; gap: 4px; }
+.qm-impv.two .im-b .qm-mb { height: 34px; }
+/* (a formation list at its smallest step: its buttons and level tiles a little lower, never its words) */
+.so-own .so-fb.dn2 .sa-rb { height: 32px; }
+.so-own .so-fb.dn2 .flt { min-height: 40px; }
+.so-own .so-gf { justify-content: flex-end; }
+.qm-impv.two { padding-top: 14px; padding-bottom: 14px; }
+.qm-impv.two .im-r { padding: 5px 8px; gap: 10px; }
+.qm-impv.two .im-b .qm-mb { height: 32px; padding: 0 10px; gap: 6px; font-size: var(--fs-sm, 15px); letter-spacing: .3px; }
+.qm-impv.two .im-b .qm-mb .qm-mp { padding-left: 6px; }
+.qm-impv .im-t .sub { font-size: var(--fs-xs, 13px); color: var(--sub, #b9ab8f); }
+.qm-impv.two .qm-mbtns { margin-top: 8px; }
+/* (one general for hire: his card hugs its plaque and words, centred in the panel and a little larger; the Offers tab's
+   top row gives some height to the stalls under it) */
+.so-hire .sa-hire .sa-off.hc.one { flex: 0 1 auto; margin: auto; padding: 16px 28px; }
+.so-hire .sa-off.hc.one .l1plaque { zoom: 1.3; }
+.so-one.t1 .so-offers:not(.so-cur):not(.mu) { grid-template-rows: minmax(0, .9fr) minmax(0, 1.1fr); }
+.so-hire .sa-off.hc.one .hc-f { justify-content: flex-start; }
+/* (portrait: the Royal Muster's three cards in a narrower row - their plaques a little smaller, inside their cards; the row
+   no taller than the stalls under it) */
+#stage[data-shape="tall"] .so-hire .sa-offs.n3 .sa-off.hc, #stage[data-shape="tall"] .so-hire .sa-offs.n2 .sa-off.hc { padding: 8px 6px 10px; }
+#stage[data-shape="tall"] .so-hire .sa-offs.n3 .sa-off.hc .l1plaque { zoom: .8; }
+#stage[data-shape="tall"] .so-one.t1 .so-offers.mu:not(.so-cur) { grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr); }
 </style>
 <style>
 /* tri001/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -36712,6 +36946,28 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     if (!xv || xv.top <= 1 || (xv.max && !o.max)) return '';
     return '<span class="fxpb' + (xv.max ? ' max' : '') + (o.cls ? ' ' + o.cls : '') + '" role="img" aria-label="' + esc(xv.max ? 'Top level' : 'Experience ' + xv.xp + ' of ' + xv.need) + '"><i style="width:' + Math.round(xv.frac * 100) + '%"></i></span>';
   }
+  /**
+   * tri001 (2026-11-30, owner): an owned formation's whole ladder in one row of tiles (the store's second tab, the top bar's
+   * Formations view) - each level its shape, "Lv k" and its ×N, and its state in words: "In use" (the level that scores,
+   * lit), "Locked" (dimmed: past the highest unlocked), or unlocked between them. o.pick (the store): an unlocked tile is a
+   * button, "Use" - a tap makes it the level in use (data-a="flevel": Run.chooseFormLevel, free); without it read-only
+   * ("Unlocked"). o {T, pick}. '' for an unknown formation.
+   */
+  function formLevelRow(run, fid, o) {
+    o = o || {};
+    var f = formDef(fid);
+    if (!f) return '';
+    var T = o.T || tunOf({ run: run }), top = ladderOf(fid), un = run && C.formTopOf ? C.formTopOf(run, fid) : 1, a = run && C.formLevelOf ? C.formLevelOf(run, fid) : un, h = '';
+    for (var k = 1; k <= top; k++) {
+      var st = k > un ? 'locked' : k === a ? 'on' : 'open', x = '×' + fmt(formX(T, fid, k));
+      var word = st === 'on' ? 'In use' : st === 'locked' ? 'Locked' : o.pick ? 'Use' : 'Unlocked';
+      var inner = '<span class="lg">' + formGlyph(fid, k) + '</span><span class="lk">Lv ' + k + ' <b>' + x + '</b></span><span class="ls">' + word + '</span>';
+      var lab = f.name + ', level ' + k + ', ' + x + ': ' + (st === 'on' ? 'in use' : st === 'locked' ? 'locked' : o.pick ? 'unlocked, make it the level in use' : 'unlocked');
+      h += st === 'open' && o.pick ? '<button class="flt open" data-a="flevel" data-k="' + esc(fid) + '" data-l="' + k + '" data-sfx="none" aria-label="' + esc(lab) + '">' + inner + '</button>'
+        : '<span class="flt ' + st + '" role="listitem" aria-label="' + esc(lab) + '">' + inner + '</span>';
+    }
+    return '<div class="flrow n' + top + '" role="list" aria-label="' + esc(f.name + ': its levels') + '">' + h + '</div>';
+  }
   /** "2/4 xp" (or "Top level") for xp view `xv`. */
   var xpWords = function (xv) { return !xv || xv.top <= 1 ? '' : xv.max ? 'Top level' : xv.ready ? 'Level ready' : xv.xp + '/' + xv.need + ' xp'; };
   /**
@@ -37994,6 +38250,76 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     return { el: el, close: shut };
   }
 
+  /**
+   * tri001 (2026-11-30, owner): the top bar's Generals and Formations buttons (every screen with the Deck button): a
+   * read-only view of what the run holds, over the stage, closed with its labelled Close (or Escape, or a tap outside) back
+   * to exactly where the player was. Generals: each with his glyph, name, level and whole rule, the seats in use in the
+   * head. Formations: each learned one's cell (shape at the level that scores, ×N, name, level, rule, experience: formCell;
+   * a tap opens its view), the slots in use in the head. No spending here: that is the store's second tab.
+   * o {kind 'gens' | 'forms', root, T, run}. -> {el, close}.
+   */
+  function ownedHtml(o) {
+    var run = o.run || {}, T = tunOf(o), R = C.Run || {}, kind = o.kind === 'forms' ? 'forms' : 'gens', body, sub;
+    if (kind === 'gens') {
+      var gs = run.generals || [], seats = R.maxGeneralsOf ? R.maxGeneralsOf(run) : gs.length;
+      sub = gs.length + (gs.length > seats ? ' in ' : ' of ') + seats + ' seats';
+      body = gs.map(function (g) {
+        var x = Object.assign({ kind: 'general' }, g, { level: Math.max(1, Math.floor(g.level || 1)) }), d = (C.generalDef && C.generalDef(g.id)) || {}, ln = { glyph: '' }, text = '';
+        try { ln = generalLine(x, T) || ln; } catch (e) { /* words only */ }
+        try { text = sentence(x, T) || ''; } catch (e) { text = ''; }
+        var top = typeof d.maxLevel === 'number' ? d.maxLevel : null;
+        return '<div class="ow-r' + (d.legendary ? ' lg' : '') + '"><span class="ow-g">' + (ln.glyph || I('general')) + '</span><div class="ow-t"><div class="ow-h"><b>' + esc(g.name || d.name || g.id) + '</b><span class="ow-lv">Lv ' + x.level + (top && top > 1 ? ' of ' + top : '') + '</span></div>' +
+          '<p>' + esc(text) + '</p></div></div>';
+      }).join('') || '<p class="ow-none">No generals yet. Hire them in the store.</p>';
+    } else {
+      var sv = run && formSlotsView ? formSlotsView(run, run.formations || []) : null, mine = formsList({ T: T, run: run, learned: run.formations || [] }).filter(function (x) { return x.on; });
+      sub = sv ? (sv.over ? sv.held + ' in ' + sv.slots + ' slots' : sv.held + ' of ' + sv.slots + ' slots') : mine.length + ' learned';
+      // (each: its shape at the level in use, name, level and ×N, its one-line rule, its whole ladder read-only, its experience)
+      body = mine.length ? mine.map(function (it) {
+        var f = formDef(it.id) || {}, xv = it.xv || formXpOf(run, it.id), low = xv.act < xv.level;
+        return '<div class="ow-r ow-f" data-fid="' + esc(it.id) + '"><span class="ow-g">' + formGlyph(it.id, it.level) + '</span><div class="ow-t"><div class="ow-h"><b>' + esc(it.name) + '</b><span class="ow-lv">' +
+          (low ? 'Lv ' + xv.act + ' in use, ' + xv.level + ' unlocked' : 'Lv ' + it.level + (xv.top > 1 ? ' of ' + xv.top : '')) + '</span><span class="ow-mx">×' + fmt(it.x) + '</span></div>' +
+          '<p>' + esc(formShort(f)) + '</p>' + (xv.top > 1 ? formLevelRow(run, it.id, { T: T }) : '') +
+          (xv.top > 1 ? '<p class="ow-xp">' + esc(low ? 'Experience only at Lv ' + xv.level + ', the highest unlocked.' : xpWords(xv)) + '</p>' : '') + '</div></div>';
+      }).join('') : '<p class="ow-none">No formations yet. Learn them at the Military Academy in the store.</p>';
+    }
+    var title = kind === 'gens' ? 'Your generals' : 'Your formations';
+    return '<div class="pnl fdraw ow ow-' + kind + '" role="dialog" aria-label="' + esc(title) + '"><div class="fdh"><span class="fdt">' + title + '</span><span class="fds">' + esc(sub) + '</span>' +
+      '<button type="button" class="ow-x" data-fa="close" data-sfx="none">Close</button></div><div class="ow-b">' + body + '</div></div>';
+  }
+  function openOwned(o) {
+    if (typeof document === 'undefined') return null;
+    var root = o.root || document.getElementById('stage') || document.body;
+    var el = document.createElement('div');
+    el.className = 'fdrawer mid owv';
+    el.innerHTML = '<div class="fscrim" data-fa="close"></div>' + ownedHtml(o);
+    var done = false;
+    FORMS_UP++;
+    var shut = function () {
+      if (done) return;
+      done = true;
+      FORMS_UP--;
+      if (el.parentNode) el.parentNode.removeChild(el);
+      removeEventListener('keydown', key, true);
+      sfx('close');
+    };
+    var key = function (e) { if (e.key === 'Escape' && !isOpen()) { e.stopPropagation(); shut(); } };
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = e.target;
+      if (t.closest('[data-fa="close"]')) { shut(); return; }
+      var c = t.closest('.ow-f[data-fid]');
+      if (!c) return;
+      var id = c.getAttribute('data-fid'), it = formsList({ T: tunOf(o), run: o.run, learned: (o.run && o.run.formations) || [] }).find(function (x) { return x.id === id; });
+      detail({ kind: 'formation', id: id, learned: true, x: it ? it.x : undefined, level: it ? it.level : undefined }, { T: tunOf(o), run: o.run, root: root });
+    });
+    ['pointerdown', 'pointerup'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    root.appendChild(el);
+    addEventListener('keydown', key, true);
+    sfx('open');
+    return { el: el, close: shut };
+  }
+
   // ---- frm001 rules 8: the Improvements as the store and the battle show them ----
   /** Improvement `id` at `tier`: {id, name, tier, top (its tiers), short, desc, glyph}. */
   function impView(T0, id, tier) {
@@ -38026,6 +38352,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     legendFlash: legendFlash, CROWN_SVG: CROWN_SVG, orderRule: orderRuleOf,
     // wmp001 rules 5 (2026-11-18): the general seats and the formations drawer
     seatChip: seatChip, seatsOf: seatsOf, openKinds: openKinds, bringer: bringer, formSlotsView: formSlotsView, formsCol: formsCol, formChip: formChip, formSlotChip: formSlotChip, formSlotsLine: formSlotsLine, formsList: formsList, formsDrawerHtml: formsDrawerHtml, openForms: openForms,
+    // tri001 (2026-11-30): the top bar’s read-only Generals and Formations views
+    ownedHtml: ownedHtml, openOwned: openOwned, formLevelRow: formLevelRow,
     formsOpen: function () { return FORMS_UP > 0; },
     // frm001 formation levels on screen (display): the experience, the level mark and bar, the ladder, the board's groups
     formDetailHtml: formDetailHtml, formXpOf: formXpOf, formLvMark: formLvMark, formXpBar: formXpBar, xpWords: xpWords, formLadder: formLadder, boardForms: boardForms, unitFormLv: unitFormLv, formUpLines: formUpLines, formUpHtml: formUpHtml, scoreForms: scoreForms, formX: formX,
@@ -44822,6 +45150,14 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
  *   the count and the types (the deck view), a refused chest's line, Remove a card, the Quartermaster's wares under his tab.
  *   MILITARY ACADEMY: the formation on offer (its view on a tap), Learn, the formation slot, Your formations. Portrait:
  *   Troops on top, Command left, Deck and Academy right. Taps, pop-ups and the engine calls are the ones above.
+ * tri001 2026-11-30 (owner: the full store "is so much stuff"): the one screen in two tabs (drawOne: tabsHtml, then
+ *   offersHtml or ownHtml; `tab`, 1 on every store entry, kept for the visit while the screen stands). Tab 1, Offers: only
+ *   what this visit sells, and Restock on the tab row (the top bar's generals and formations chips carry the counts). Tab 2, Generals and
+ *   formations: a box each with its own buttons (Improve / Sell; a formation's whole ladder - In use / Use / Locked, a tap on
+ *   an unlocked level uses it - its experience, Improve or Take the level, Sell), the seat and the slot to buy in the column heads, the improvements as chips (openImp: rule, Dismiss,
+ *   The King's Own's picker). Tab 2's tab wears a dot while a free formation level (or The King's Own's card) waits. A
+ *   tab-1 offer that needs an owned thing opens its own pop-up (seats full: openGens; slots full: openFormReplace; a pack's
+ *   who-leaves pick; a Quartermaster pick); The King's Own bought shows tab 2 for its card.
  */
 (function () {
   'use strict';
@@ -44835,21 +45171,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
   const drillAria = (name, lv, p) => (p === 0 ? 'Take the level: ' + name + ' to level ' + (lv + 1) + ', free (its experience earned it)' : 'Improve ' + name + ' to level ' + (lv + 1) + ' for ' + p + ' gold');
   /** tri001 rules 13: a formation set below its level unlocked, in words ("Lv 1 of 2 unlocked: earns no experience"). */
   const actLine = (a, un) => 'Lv ' + a + ' of ' + un + ' unlocked: earns no experience';
-  /** tri001 rules 13 (2026-11-30, owner: "I might want to select level 1 as the active level"): an owned formation's level
-   *  picker in the store - one labelled button a level unlocked (its shape, "Lv k", its ×N; the active one lit, aria-
-   *  pressed), data-a="flevel" data-k=id data-l=k (Run.chooseFormLevel: free, as often as liked). '' with one level. */
-  function levelPickHtml(v, id, T) {
-    const K = Cards(), un = C.formTopOf ? C.formTopOf(v, id) : 1, a = C.formLevelOf ? C.formLevelOf(v, id) : un;
-    if (un <= 1) return '';
-    const fm = (x) => (K.fmt ? K.fmt(x) : x), nm = formName(id);
-    let h = '';
-    for (let k = 1; k <= un; k++) {
-      const x = 1 + (C.formPct ? C.formPct(T, id, k) : 0), on = k === a;
-      h += '<button class="so-lvb' + (on ? ' on' : '') + '" data-a="flevel" data-k="' + esc(id) + '" data-l="' + k + '" data-sfx="none" aria-pressed="' + on + '" aria-label="' + esc(nm + ': level ' + k + ', ×' + fm(x) + (on ? ', the level that scores' : ', make it the level that scores')) + '">' +
-        '<span class="g">' + (K.formGlyph ? K.formGlyph(id, k) : '') + '</span><span class="v">Lv ' + k + '</span><span class="pp">×' + fm(x) + '</span></button>';
-    }
-    return '<div class="so-lvp" role="group" aria-label="' + esc(nm + ': the level that scores') + '"><span class="so-lvh">Level that scores' + (a < un ? '<i>experience only at Lv ' + un + '</i>' : '') + '</span><div class="so-lvbs">' + h + '</div></div>';
-  }
   const Cards = () => globalThis.L1Cards || {};
   // rules 15 (2026-11-10, review D2): the store passes its run ({ T, run }) so deck-reading pieces show their live number
   const card = (c, o) => (Cards().html ? Cards().html(c, o) : '');
@@ -45704,7 +46025,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     { id: 'qmware', what: 'A Quartermaster ware (its pick\'s Confirm buys it)', how: 'picker', sel: '[data-a="qmw"]' },
     { id: 'remove', what: 'Remove a card (its pick\'s Remove confirms)', how: 'picker', sel: '[data-a="svc"][data-s="remove"]' },
     { id: 'improve', what: 'Buy an improvement (each level)', how: 'arm', sel: '[data-a="imp"]' },
-    { id: 'dismiss', what: 'Dismiss an improvement', how: 'arm', sel: '[data-a="impd"]' }
+    // (tri001 2026-11-30: in the improvement's pop-up on tab 2, openImp)
+    { id: 'dismiss', what: 'Dismiss an improvement', how: 'arm', sel: '[data-a="impd"], [data-p="dis"]' }
   ];
   function pressedOn(r, down, slack, now) {
     if (!r || !down || typeof down.x !== 'number' || (now !== undefined && down.at !== undefined && now - down.at > 1500)) return true;
@@ -45876,7 +46198,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // (frm001 rules 9: in another room, the tab that holds them)
     // (2026-11-27: the top bar's View deck, the store's one way to the deck)
     const deckDv = () => layer.querySelector('.top2 [data-act="deck"], .sa-dv, .qm-deck .qm-dv');
-    const gensList = () => layer.querySelector('.so-rail .so-h, .sa-gl, .qm-gens .qm-gl');
+    // (tri001: on the Offers tab, the Generals and formations tab)
+    const gensList = () => layer.querySelector('.so-ogs .so-h, .so-tab[data-t="2"], .sa-gl, .qm-gens .qm-gl');
     /** Your generals: each one's name and level, then the open seats and the one locked seat (wmp001 rules 5: the
      *  battle column's seats, small; more than three rows in two columns). A tap opens their plaques (Sell, Buy a seat).
      *  wmp001 rules 10 (2026-11-19, user: selling made obvious): each held general has his own Sell button and price
@@ -46000,7 +46323,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // 2026-11-27 (owner: selling a formation "needs the button"): Sell on a formation's row, asked twice as Sell on a general
     let fsArm = { id: null, at: 0 };
     // (a row drawn again in place: the room's fit again - its ladders and clamps)
-    const refit = () => { try { fitRooms(); } catch (e) { /* layout only */ } };
+    const refit = () => { try { fitRooms(); fitOwn(); } catch (e) { /* layout only */ } };
     function fsDisarm() {
       const was = fsArm.id;
       fsArm = { id: null, at: 0 };
@@ -46068,7 +46391,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       bump(row && row.querySelector('.flvm'));
       app.toast(f.name + ' is now level ' + (lv + 1) + ': ×' + fm(xOf(lv + 1)), row || undefined);
     }
-    /** tri001 rules 13 (2026-11-30, owner): a level button (levelPickHtml) - formation n.dataset.k scores at level
+    /** tri001 rules 13 (2026-11-30, owner): a level tile on tab 2 (L1Cards.formLevelRow) - formation n.dataset.k scores at level
      *  n.dataset.l from now on (Run.chooseFormLevel: free, undone by picking another); the panel stays open. */
     function flevelTap(n) {
       const id = n.dataset.k, L = +n.dataset.l, f = (C.FORMATIONS || []).find((y) => y.id === id);
@@ -46078,7 +46401,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       sfx('pick');
       set(r, {});
       const un = C.formTopOf ? C.formTopOf(r, id) : L, x = 1 + (C.formPct ? C.formPct(T, id, L) : 0), fm = (y) => (Cards().fmt ? Cards().fmt(y) : y);
-      app.toast(f.name + ' scores at level ' + L + ': ×' + fm(x) + (L < un ? '. Experience only at level ' + un : ''), rowOf(id) || undefined);
+      app.toast(f.name + ': level ' + L + ' in use, ×' + fm(x) + (L < un ? '. Experience only at level ' + un : ''), rowOf(id) || undefined);
     }
     /** Sell held general `id` (Run.sellGeneral; withIds: what leaves with a Chief of Staff or Headmaster), the gold
      *  counted up; with a partner, a toast names both. -> true when sold. */
@@ -46363,9 +46686,15 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       return '<span class="gw"><span class="lv2">Lv ' + (f.level + 1) + '</span>' + (f.next.words ? '<span class="w">' + esc(f.next.words) + '</span>' : '') +
         '<b class="x">' + esc(f.next.now) + '</b><span class="ar">→</span><b class="x nx">' + esc(f.next.next) + '</b></span>';
     }
-    /** A general for hire as a full offer card: his plaque (portrait, name, level, ×N; press and hold: his view), his level,
-     *  tags, full rule, a deck-reading general's number now, what the next level gives, and on the card itself the note
-     *  (joins / seats full / a rare find) and the Hire pill. The card is the ware (data-a="ware"): armed and bought as ever. */
+    /** A general's one-line rule with its number ("Officers +2.25"), as the plaques and the battle's column give it. */
+    const shortRule = (f) => '<span class="hc-s">' + (f.line.words ? '<span class="w">' + esc(f.line.words) + '</span>' : '') + (f.line.chip ? '<b class="x">' + esc(String(f.line.chip).replace(/<[^>]+>/g, '')) + '</b>' : '') + '</span>';
+    /**
+     * tri001 (2026-11-30, owner: the Royal Muster's three rows of whole rules were the store's heaviest block): a general for
+     * hire as a compact card - his plaque (his one-line rule and its number on it), his level and tags, and on the card's foot the
+     * note (seats full, a rare find) and the labelled Hire button (data-a="ware": armed and bought as ever, straight from the
+     * card). A tap anywhere else on the card (data-a="gpop") opens his pop-up with everything else (openGenPop): the whole rule,
+     * what the next level gives, the tags, the same Hire, Close. One pattern for one general and for the Royal Muster's three.
+     */
     function offerHtml(v, x, it, dl) {
       // (frm002 rules 5: the hire panel passes the deal-class function; its class string, as the cells take it)
       if (typeof dl === 'function') dl = dl();
@@ -46373,30 +46702,65 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       const full = R.needsLeave(v, g.id) && (!R.seats || R.seats(g));
       const ok = !x.spent && R.canBuySlot(v, x.i, it.pick);
       const rp = !!(g.reprieve || g.id === 'reprieve');
-      const attrs = x.spent ? '' : ' data-a="ware" data-shelf="hire" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '"';
-      const note = rp ? 'One re-fight, then a Martyr' : full ? 'Your seats are full' : 'Joins your generals';
-      // frm002 rules 5 (owner: the single general for hire "off"): one composition - the plaque alone in its column, the words
-      // one block from the plaque's top (tags, rule, the next level), Hire at the end of the words, bottom right; the panel's
-      // header says "Joins your generals" once (a full seat row or the Reprieve still say theirs by Hire)
-      if ((x.items || []).length === 1) {
-        const nb = rp ? '<span class="qm-rare">' + icon('candle') + 'A rare find</span>' : full ? '<span class="sub">' + note + '</span>' : '';
-        return '<div class="sa-off qm-hrow one' + (x.spent ? ' gone' : ok ? '' : ' no') + (rp ? ' rep' : '') + (x.spent ? '' : dl) + '"' + attrs + ' role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': ' + f.text + (x.spent ? '' : ', ' + it.price + ' gold')) + '">' +
-          '<div class="sa-op">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky }) + '</div>' +
-          '<div class="sa-ot"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + '</div>' +
-            '<div class="sa-orule sa-cl">' + emph(f.text) + '</div>' + (f.live ? '<div class="sa-olive">' + esc(f.live) + '</div>' : '') +
-            '<div class="sa-oup">' + upLine(f) + '</div>' +
-            (x.spent ? '' : '<div class="sa-of">' + nb + pill(wareVerb('hire', full), it.price, ok) + '</div>') +
-          '</div></div>';
-      }
-      return '<div class="sa-off qm-hrow' + (x.spent ? ' gone' : ok ? '' : ' no') + (rp ? ' rep' : '') + (x.spent ? '' : dl) + '"' + attrs + ' role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': ' + f.text + (x.spent ? '' : ', ' + it.price + ' gold')) + '">' +
-        // 2026-11-27 (owner, of the Colonel's rule cut off: "it still feels like it should be able to fit here"): the
-        // plaque, the note and the price stacked in the left column; the right column is all words, the whole rule
-        '<div class="sa-op">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky }) +
-          (x.spent ? '' : '<div class="sa-of">' + (rp ? '<span class="qm-rare">' + icon('candle') + 'A rare find</span>' : '<span class="sub">' + note + '</span>') + pill(wareVerb('hire', full), it.price, ok) + '</div>') + '</div>' +
-        '<div class="sa-ot"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + '</div>' +
-          '<div class="sa-orule sa-cl">' + emph(f.text) + '</div>' + (f.live ? '<div class="sa-olive">' + esc(f.live) + '</div>' : '') +
-          '<div class="sa-oup">' + upLine(f) + '</div>' +
-        '</div></div>';
+      const note = rp ? '<span class="qm-rare">' + icon('candle') + 'A rare find</span>' : full ? '<span class="sub">Your seats are full</span>' : '';
+      const hire = x.spent ? '' : '<button class="sa-hb" data-a="ware" data-shelf="hire" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '" data-sfx="none" aria-label="' + esc('Hire ' + f.name + ' for ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold' + (full ? ': your seats are full' : '')) + '">' + pill(wareVerb('hire', full) || 'Hire', it.price, ok) + '</button>';
+      return '<div class="sa-off qm-hrow hc' + ((x.items || []).length === 1 ? ' one' : '') + (x.spent ? ' gone' : ok ? '' : ' no') + (rp ? ' rep' : '') + (x.spent ? '' : dl) + '" data-a="gpop" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' +
+        '<div class="hc-p">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky }) + '</div>' +
+        '<div class="hc-t"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + '</div>' +
+          (note || hire ? '<div class="hc-f">' + note + hire + '</div>' : '') + '</div></div>';
+    }
+    /** A general's pop-up (the hire card's tap, a general's box on tab 2): his plaque, level, tags, whole rule, a deck-reading
+     *  general's number now, what the next level gives; `foot` its buttons (Hire, or none) before a labelled Close. */
+    function genPopHtml(g, f, foot, lede) {
+      return '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full qm-genpop' + (f.legend ? ' lg' : '') + '" ' + mstyle(760) + '>' +
+        '<div class="gp-b"><div class="gp-p">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky }) + '</div><div class="gp-t">' +
+        '<div class="qm-mh">' + esc(f.name) + '</div>' + (lede ? '<div class="qm-ms">' + esc(lede) + '</div>' : '') +
+        '<div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + '</span>' + genTags(f) + '</div>' +
+        '<p class="gp-r">' + emph(f.text) + (f.live ? ' <i class="now">' + esc(f.live) + '</i>' : '') + '</p><div class="gp-u">' + upLine(f) + '</div></div></div>' +
+        '<div class="qm-mbtns">' + (foot || '') + '<button class="qm-mb ' + (foot ? 'cancel' : 'ok') + '" data-p="cancel" data-sfx="none">Close</button></div></div>';
+    }
+    /** A general for hire, tapped (not his Hire): his pop-up; its Hire hires him (every seat filled: the seats-full pick, as
+     *  from the card), Close / Escape / a tap outside leave the tab as it was. */
+    function openGenPop(slot, pick) {
+      const g = itemAt(slot, pick), s = slotOf(slot);
+      if (!g || dead || !s || s.spent) return;
+      closePop(true);
+      hideTip();
+      disarm();
+      const f = genFacts(run, g, T), price = R.slotPrice(run, slot, pick), ok = R.canBuySlot(run, slot, pick);
+      const full = R.needsLeave(run, g.id) && (!R.seats || R.seats(g));
+      const el = document.createElement('div');
+      el.className = 'qm-pop' + (calm() ? '' : ' anim');
+      el.innerHTML = genPopHtml(g, f, '<button class="qm-mb ok' + (ok ? '' : ' off') + '" data-p="hire" data-sfx="none" aria-label="' + esc('Hire ' + f.name + ' for ' + price + ' gold') + '"><span class="v">Hire</span><span class="qm-mp">' + icon('gold') + price + '</span></button>',
+        (s.muster ? 'The Royal Muster' : 'General for hire') + (full ? ' · your seats are full: hiring asks who makes room' : ''));
+      root.appendChild(el);
+      sfx('open');
+      pop = {
+        el, busy: false, hireOf: { slot, pick },
+        tap(n) {
+          if (n.dataset.p !== 'hire') return false;
+          if (!R.canBuySlot(run, slot, pick)) { refuse('Not enough gold', n.querySelector('.qm-mp') || n); return true; }
+          closePop(true);
+          if (R.needsLeave(run, g.id) && (!R.seats || R.seats(g))) { openGens(false, { slot, pick }); return true; }
+          hireGeneral(slot, pick, null);
+          return true;
+        }
+      };
+      return pop;
+    }
+    /** tri001 (2026-11-30): one of your generals, tapped on tab 2 (not his buttons): the same pop-up, read-only. */
+    function openOwnGen(id) {
+      const g = (run.generals || []).find((x) => x.id === id);
+      if (!g || dead) return;
+      closePop(true);
+      hideTip();
+      const el = document.createElement('div');
+      el.className = 'qm-pop' + (calm() ? '' : ' anim');
+      el.innerHTML = genPopHtml(g, genFacts(run, g, T), '', 'Your general');
+      root.appendChild(el);
+      sfx('open');
+      pop = { el, busy: false };
+      return pop;
     }
     /** The Generals room's hire panel: one offer card per general for hire (two on a visit, three in the Royal Muster). */
     function hireRoom(v, x, dl) {
@@ -46407,8 +46771,9 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     // ---- frm002 (2026-11-28, docs/FRM002.md; mock tasks/frm001-mocks/store2-A-*): the one-screen store. The offers on the
     // left (the recruit and the general(s) for hire on top, the drawn stalls under them), your army in a rail on the right
     // (a row each; a tapped row opens as a panel floating over the rail with its full text and buttons). No rooms. ----
-    /** The tapped rail row floating open ("g:<general>", "f:<formation>", "i:<improvement>"), or null. */
-    let flo = null;
+    /** tri001 (2026-11-30): the store's tab on show (1 Offers, 2 Generals and formations); every store entry opens on 1. */
+    let tab = 1;
+    const TAB_LABEL = { 1: 'Offers', 2: 'Generals and formations' };
     /**
      * The offers: each stall kind's panel (one table: a new kind is one line here). `cell`: a card stall drawn as a Troops
      * cell (cellA: its cards sized by fitOne); the rest their own panels. Pseudo-stalls until the engine's drawn-stall
@@ -46431,7 +46796,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     const headBelow = (k, s) => '<div class="sa-ph so-ph below"><span class="lab">' + esc(k) + '</span>' + (s ? '<span class="so-sub">' + esc(s) + '</span>' : '') + '</div>';
     function hirePanel(v, x, dl) {
       const n = (x.items || []).length, mu = !!(x.muster && n > 1);
-      return '<div class="pnl so-p so-hire n' + n + '">' + head(mu ? 'The Royal Muster' : n > 1 ? 'Generals for hire' : 'General for hire', mu ? 'After the boss: one rarity up · take 1' : n > 1 ? 'Take 1' : 'Joins your generals') +
+      return '<div class="pnl so-p so-hire n' + n + '">' + head(mu ? 'The Royal Muster' : n > 1 ? 'Generals for hire' : 'General for hire', (mu ? 'After the boss: one rarity up · take 1' : n > 1 ? 'Take 1' : 'Joins your generals') + (x.spent ? '' : ' · tap a general for the full rule')) +
         hireRoom(v, x, x.spent ? '' : dl) + '</div>';
     }
     /** The Military Academy as a stall: the formation's plaque at level 1 (a tap: its view), how far it grows, its whole
@@ -46538,9 +46903,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       return '<div class="so-offers' + (mu ? ' mu' : '') + (d4 ? ' d4' : '') + (bar ? ' rsb' : '') + '">' + (bar || '') + '<div class="so-row r1" style="grid-template-columns:' + (O.top.length > 1 ? 'minmax(0, ' + c1 + 'fr) minmax(0, 3.2fr)' : 'minmax(0, 1fr)') + '">' + O.top.map((e) => one(e, 1)).join('') + '</div>' +
         '<div class="so-row r2 n' + O.drawn.length + '" style="grid-template-columns:' + (cols(O.drawn) || '1fr') + '">' + O.drawn.map((e) => one(e, 2)).join('') + ch + '</div></div>';
     }
-    /** Your army: a row each (glyph, name, level, ×N; the rule under the name while the army is small), the open seats and
-     *  the next seat to buy; your formations (level, ×N, experience bar), the open slots and the next slot; the
-     *  Improvements as chips. A row's tap floats it open (floHtml). */
     // ---- frm002 rules 3 (2026-11-28, owner): The King's Own - its chosen card's name, its words, its picker ----
     const koCard = (v) => (R.kingsOwnCard ? R.kingsOwnCard(v) : null);
     const koName = (v) => { const c = koCard(v); return c ? (Cards().info ? Cards().info(c, tunOf(v)).name : C.cardName(c)) : ''; };
@@ -46603,93 +46965,125 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       paint();
       return pop;
     }
-    function railHtml(v, gi) {
-      const K = Cards(), gs = v.generals || [], fs = v.formations || [], mine = impRows(v, T);
-      const st = K.seatsOf ? K.seatsOf(v) : { open: 0, his: 0 }, seats = R.maxGeneralsOf(v);
-      const roomy = gs.length + fs.length <= 4;
-      const plain = (h) => String(h || '').replace(/<[^>]+>/g, '');
-      const sel = (k) => (flo === k ? ' sel' : '');
-      // frm002 rules 3 (2026-11-28, owner: nothing said a row must be tapped to Improve or Sell): each row ends in a labelled
-      // control - "Improve" and its price while it can go a level up, else "Sell" and what it pays - that opens the row's
-      // floating panel (the spending there keeps its two taps)
-      const rowBtn = (k, verb, price, plus, ok, label) => '<button class="so-rb' + (ok ? '' : ' no') + '" data-a="row" data-k="' + esc(k) + '" data-sfx="none" aria-label="' + esc(label) + '">' +
-        '<span class="v">' + verb + '</span>' + (typeof price === 'number' ? '<span class="p">' + (plus ? '+' : '') + icon('gold') + price + '</span>' : '') + '</button>';
-      const cur = !!(v.store && v.store.curated);
-      const gRow = (g) => {
-        const f = genFacts(v, g, T), gr = genRows(v).find((x) => x.id === g.id) || {};
-        const btn = gr.promote ? rowBtn('g:' + g.id, 'Improve', gr.promote.price, false, gr.promote.ok, 'Improve or sell ' + f.name + ': open')
-          : typeof gr.sell === 'number' && !cur ? rowBtn('g:' + g.id, 'Sell', gr.sell, true, true, 'Sell ' + f.name + ': open') : rowBtn('g:' + g.id, 'Open', null, false, true, 'Open ' + f.name);
-        return '<div class="so-r g' + sel('g:' + g.id) + (roomy ? ' roomy' : '') + '" data-a="row" data-k="g:' + esc(g.id) + '" role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': ' + f.text) + '">' +
-          '<span class="rw"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">Lv ' + f.level + '</span><span class="sp"></span>' +
-          (f.line.chip ? '<span class="c">' + esc(plain(f.line.chip)) + '</span>' : '') + btn + '</span>' + (roomy ? '<span class="so-w">' + emph(f.text) + '</span>' : '') + '</div>';
-      };
-      const lvOf = (id) => (C.formLevelOf ? C.formLevelOf(v, id) : 1), fx = (id) => 1 + (C.formPct ? C.formPct(T, id, lvOf(id)) : 0);
-      const fRow = (id) => {
-        const f = (C.FORMATIONS || []).find((y) => y.id === id) || { name: id }, top = C.formMaxLevel ? C.formMaxLevel(id) : 1, xv = K.formXpOf ? K.formXpOf(v, id) : null;
-        const dp = R.drillPrice ? R.drillPrice(v, id) : null;
-        let fsp = null;
-        try { fsp = R.formSellPrice(v, id); } catch (e) { fsp = null; }
-        // tri001 rules 10: a level ready (Run.drillPrice 0) reads "Take the level", free
-        const fbtn = dp === 0 ? rowBtn('f:' + id, 'Take the level', null, false, true, 'Take the level or sell ' + f.name + ': open')
-          : typeof dp === 'number' ? rowBtn('f:' + id, 'Improve', dp, false, (v.gold || 0) >= dp, 'Improve or sell ' + f.name + ': open')
-          : typeof fsp === 'number' ? rowBtn('f:' + id, 'Sell', fsp, true, true, 'Sell ' + f.name + ': open') : rowBtn('f:' + id, 'Open', null, false, true, 'Open ' + f.name);
-        // tri001 rules 13: set below its level unlocked, the row says so in its bar's place (the bar stands still there)
-        const un = xv ? xv.level : lvOf(id), low = un > lvOf(id);
-        return '<div class="so-r f' + sel('f:' + id) + '" data-a="row" data-k="f:' + esc(id) + '" role="button" aria-label="' + esc(f.name + ', level ' + lvOf(id) + (low ? ' of ' + un + ' unlocked' : top > 1 ? ' of ' + top : '')) + '">' +
-          '<span class="rw"><span class="fg">' + (K.formGlyph ? K.formGlyph(id, lvOf(id)) : '') + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">Lv ' + lvOf(id) + (low ? '' : top > 1 ? ' of ' + top : '') + '</span><span class="sp"></span>' +
-          '<span class="x">×' + (K.fmt ? K.fmt(fx(id)) : fx(id)) + '</span>' + fbtn + '</span>' +
-          (low ? '<span class="so-la">' + esc(actLine(lvOf(id), un)) + '</span>' : xv && xv.top > 1 && K.formXpBar ? K.formXpBar(xv, { cls: 'so' }) : '') + (roomy ? '<span class="so-w">' + esc(f.short || '') + '</span>' : '') + '</div>';
-      };
+    // ---- tri001 (2026-11-30, owner: the full store "is so much stuff"): two tabs in the one store screen. Tab 1, Offers, opens
+    // on every store entry: only what this visit sells (the recruit, the general for hire, the drawn stalls, Restock) and a
+    // slim line of counts. Tab 2, Generals and formations: everything you own and every spend on it, each general and
+    // formation in its own box with its buttons (no rows to open: what the old rail's floating panel held is on the box).
+    // The pop-ups a tab-1 offer opens (seats full, slots full, a pack, a Quartermaster pick) show their own targets. ----
+    /** Is something on tab 2 waiting (its tab marked): a free formation level to take, The King's Own without its card? */
+    function ownWaiting(v) {
+      const fs = v.formations || [];
+      try { if (R.drillPrice && fs.some((id) => R.drillPrice(v, id) === 0)) return true; } catch (e) { /* no mark */ }
+      return impRows(v, T).some((x) => x.id === 'kings_own') && !koCard(v);
+    }
+    /** "3 of 4" for the seats, "2 of 3" for the formation slots ("4 in 3" past them). */
+    function countsOf(v) {
+      const K = Cards(), g = (v.generals || []).length, seats = R.maxGeneralsOf(v), sv = K.formSlotsView ? K.formSlotsView(v) : null, f = (v.formations || []).length;
+      return { g: g + (g > seats ? ' in ' : ' of ') + seats, f: sv ? f + (sv.over ? ' in ' : ' of ') + sv.slots : String(f) };
+    }
+    /** Tab 2's tab row: Improvements · n, its pop-up (openImp); '' with none. */
+    function impsBtn(v) {
+      const n = impRows(v, T).length, wait = impRows(v, T).some((x) => x.id === 'kings_own') && !koCard(v);
+      return n ? '<button class="so-imps" data-a="impv" data-sfx="none" aria-label="' + esc('Your improvements: ' + n + (wait ? ', The King’s Own waits for its card' : '')) + '">' + icon('star') + '<span class="v">Improvements</span><b>' + n + '</b>' + (wait ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>' : '';
+    }
+    /** The tab row: the two tabs (tab 2 marked while something there waits); on tab 1 Restock (the top bar's chips carry the
+     *  counts). */
+    function tabsHtml(v, rsHtml) {
+      const dot = ownWaiting(v);
+      const b = (k) => '<button class="so-tab' + (tab === k ? ' on' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-a="tab" data-t="' + k + '" data-sfx="none"' +
+        (k === 2 && dot ? ' aria-label="' + esc(TAB_LABEL[2] + ': something is waiting there') + '"' : '') + '><span class="v">' + TAB_LABEL[k] + '</span>' + (k === 2 && dot ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>';
+      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + '</div>' +
+        (tab === 1 ? rsHtml || '' : impsBtn(v)) + '</div>';
+    }
+    /** One of your generals as a box: his glyph, name and level; his one-line rule and number (the whole rule and what the next level gives: a tap; an armed Improve says it too); what
+     *  his next level gives (class gw: an armed Improve lights it, gproTap); Improve at his price and Sell. */
+    function genBox(v, g) {
+      const f = genFacts(v, g, T), r = genRows(v).find((x) => x.id === g.id) || {}, id = g.id;
+      const pro = r.promote ? '<button class="sa-rb pro' + (r.promote.ok ? '' : ' no') + '" data-a="gpro" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Improve ' + r.name + ' to level ' + (r.level + 1) + ' for ' + r.promote.price + ' gold') + '">' +
+        '<span class="v">Improve</span><span class="pp">' + icon('gold') + '<span class="n">' + r.promote.price + '</span></span></button>' : '';
+      const sell = r.sell === null || r.sell === undefined ? '' : '<button class="sa-rb sell" data-a="gsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + r.name + ' for ' + r.sell + ' gold') + '"><span class="v">Sell</span><span class="pp">+' + icon('gold') + '<span class="n">' + r.sell + '</span></span></button>';
+      // (tri001 2026-11-30, owner: seven generals must fit) his one-line rule with its number; a tap on the box (not its
+      // buttons) opens his pop-up with the whole rule (openOwnGen)
+      return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">' + esc(lvWords(f)) + '</span></div>' +
+        shortRule(f) + '<div class="so-gf">' + (pro || sell ? '<div class="so-pb">' + pro + sell + '</div>' : '') + '</div></div>';
+    }
+    /** Tab 2: Your generals (a box each, the open seats as dashed boxes; the next seat to buy in the head) beside Your
+     *  formations (a box each: its whole ladder, experience, Improve or Take the level, Sell; the open slots; the
+     *  next slot in the head) and your Improvements under them as chips (a tap: its rule and Dismiss, openImp).
+     *  Nearly empty (the first stores): what fills it, and where. */
+    function ownHtml(v, gi) {
+      const K = Cards(), gs = v.generals || [], fs = v.formations || [], cur = !!(v.store && v.store.curated);
+      const st = K.seatsOf ? K.seatsOf(v) : { open: 0, his: 0 }, seats = R.maxGeneralsOf(v), c = countsOf(v);
       const sp = R.genSlotPrice(v), sv = K.formSlotsView ? K.formSlotsView(v) : null, fsp = R.formSlotPrice ? R.formSlotPrice(v) : null;
-      const buyRow = (what, btn) => '<div class="so-buy"><span>One more ' + what + '</span>' + btn + '</div>';
-      // tri001 rules 4: the curated first store sells no seat
-      const seatBtn = cur ? '' : typeof sp === 'number' ? buyRow('seat', tileBtn('seat', gi, 'Buy seat', sp, R.canBuyGenSlot(v), 'Buy general seat ' + (seats + 1) + ' for ' + sp + ' gold')) : '';
-      const slotBtn = typeof fsp === 'number' && !cur ? buyRow('slot', '<button class="qm-mb ok qm-tbtn' + (R.canBuyFormSlot(v) ? '' : ' no') + '" data-a="fslot" data-sfx="none" aria-label="' + esc('Buy a formation slot for ' + fsp + ' gold') + '"><span class="v">Buy slot</span><span class="qm-mp">' + icon('gold') + fsp + '</span></button>') : '';
-      const open = cur ? '<p class="so-e">More generals for hire from the next store.</p>' : st.open ? '<p class="so-e">' + st.open + ' open seat' + (st.open > 1 ? 's' : '') + (st.his ? ' (one the Chief of Staff\'s)' : '') + ': hire a general to fill ' + (st.open > 1 ? 'them' : 'it') + '</p>' : '';
-      const fopen = sv && sv.open ? '<p class="so-e">' + sv.open + ' open slot' + (sv.open > 1 ? 's' : '') + ': learn a formation at the Academy</p>' : '';
-      // (tri001 rules 4: the curated store's formation slot line says when a third is sold)
-      const fmore = cur && typeof fsp === 'number' ? '<p class="so-e">A third slot is sold from the next store.</p>' : '';
-      const slots = sv ? (sv.over ? fs.length + ' in ' + sv.slots : fs.length + ' of ' + sv.slots) : String(fs.length);
-      return '<aside class="pnl so-rail' + (roomy ? ' roomy' : '') + '"><h4 class="so-h">Your generals<i>' + gs.length + ' of ' + seats + ' seats</i></h4>' + gs.map(gRow).join('') + open + seatBtn +
-        '<h4 class="so-h f">Your formations<i>' + slots + ' slots</i></h4>' + fs.map(fRow).join('') + fopen + fmore + slotBtn +
-        (mine.length ? '<h4 class="so-h">Improvements<i>' + mine.length + ' owned · tap one to dismiss</i></h4><div class="so-ims">' + mine.map((x) => '<span class="so-ic' + sel('i:' + x.id) + (x.id === 'kings_own' ? ' ko lg' : '') + '" data-a="row" data-k="i:' + esc(x.id) + '" role="button" aria-label="' + esc(x.name + ': ' + x.desc + (x.id === 'kings_own' ? ' ' + koWords(v) : '') + '. Open to dismiss') + '">' + x.glyph + '<b>' + esc(x.name) + '</b>' + (x.top > 1 ? '<span class="lv">Lv ' + x.tier + '</span>' : '') +
-          (x.id === 'kings_own' ? '<span class="kc">' + esc(koName(v) || 'No card chosen') + '</span>' : '') + '<span class="dm">' + icon('march') + '</span></span>').join('') + '</div>' : '') +
-        (flo ? floHtml(v, flo) : '') + '</aside>';
+      const buyRow = (what, btn) => '<div class="so-buy">' + btn + '</div>';
+      const head = (cls, title, count, buy) => '<div class="so-oh"><h4 class="so-h' + cls + '">' + title + '<i>' + count + '</i></h4>' + (buy || '') + '</div>';
+      const seatCell = (his) => '<div class="so-gb so-seat"><b>Open seat' + (his ? ' (the Chief of Staff\u2019s)' : '') + '</b><span class="sub">' + (cur ? 'More generals for hire from the next store' : 'Hire a general on the Offers tab') + '</span></div>';
+      const gcells = gs.map((g) => genBox(v, g)).concat(Array.from({ length: st.open || 0 }, (x, k) => seatCell(st.his && k === st.open - 1)));
+      if (!gcells.length) gcells.push('<div class="so-gb so-seat"><b>No generals yet</b><span class="sub">' + (cur ? 'Generals are for hire from the next store' : 'Hire one on the Offers tab') + '</span></div>');
+      // tri001 rules 4: the curated first store sells no seat and no slot
+      const seatBuy = !cur && typeof sp === 'number' ? buyRow('seat', tileBtn('seat', gi, 'Buy seat', sp, R.canBuyGenSlot(v), 'Buy general seat ' + (seats + 1) + ' for ' + sp + ' gold')) : '';
+      const fBox = (id) => '<div class="so-fb">' + floForm(v, id, { arm: drArm.id === id && Date.now() - drArm.at <= 5000, sellArm: fsArm.id === id }) + '</div>';
+      const slotCell = () => '<div class="so-fb so-seat"><b>Open slot</b><span class="sub">Learn a formation at the Military Academy on the Offers tab</span></div>';
+      const fcells = fs.map(fBox).concat(Array.from({ length: (sv && sv.open) || 0 }, slotCell));
+      if (cur && typeof fsp === 'number') fcells.push('<div class="so-fb so-seat"><b>A third slot</b><span class="sub">Sold from the next store</span></div>');
+      if (!fcells.length) fcells.push('<div class="so-fb so-seat"><b>No formations yet</b><span class="sub">Learn one at the Military Academy on the Offers tab</span></div>');
+      const slotBuy = typeof fsp === 'number' && !cur ? buyRow('slot', '<button class="qm-mb ok qm-tbtn' + (R.canBuyFormSlot(v) ? '' : ' no') + '" data-a="fslot" data-sfx="none" aria-label="' + esc('Buy a formation slot for ' + fsp + ' gold') + '"><span class="v">Buy slot</span><span class="qm-mp">' + icon('gold') + fsp + '</span></button>') : '';
+      return '<div class="so-own">' +
+        '<section class="pnl so-oc so-ogs">' + head('', 'Your generals', c.g + ' seats', seatBuy) + '<div class="so-gg n' + gcells.length + '">' + gcells.join('') + '</div></section>' +
+        '<section class="pnl so-oc so-ofs">' + head(' f', 'Your formations', c.f + ' slots', slotBuy) + '<div class="so-fg n' + fcells.length + '">' + fcells.join('') + '</div></section></div>';
     }
-    /** The floating opened row: a general (level, tags, his whole rule, what the next level gives, Improve and Sell), a
-     *  formation (its row with level, experience, ×N, Improve and Sell; its whole recipe) or an Improvement (its rule,
-     *  Dismiss); Close. '' when it is no longer yours. */
-    function floHtml(v, k) {
-      const [kind, id] = String(k).split(/:(.*)/);
-      const close = '<button class="so-x" data-a="flclose" data-sfx="none" aria-label="Close">' + icon('cross') + '<span>Close</span></button>';
-      let body = '';
-      if (kind === 'g') {
-        const g = (v.generals || []).find((x) => x.id === id), r = genRows(v).find((x) => x.id === id);
-        if (!g || !r) return '';
-        const f = genFacts(v, g, T);
-        const pro = r.promote ? '<button class="sa-rb pro' + (r.promote.ok ? '' : ' no') + '" data-a="gpro" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Improve ' + r.name + ' to level ' + (r.level + 1) + ' for ' + r.promote.price + ' gold') + '">' +
-          '<span class="v">Improve</span><span class="pp">' + icon('gold') + '<span class="n">' + r.promote.price + '</span></span></button>' : '';
-        const sell = r.sell === null ? '' : '<button class="sa-rb sell" data-a="gsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + r.name + ' for ' + r.sell + ' gold') + '"><span class="v">Sell</span><span class="pp">+' + icon('gold') + '<span class="n">' + r.sell + '</span></span></button>';
-        body = '<div class="sa-g so-pg" data-k="' + esc(id) + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || '') + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">' + esc(lvWords(f)) + '</span></div>' + genTags(f) +
-          '<p class="so-t">' + emph(f.text) + (f.live ? ' <i class="now">' + esc(f.live) + '</i>' : '') + '</p>' + upLine(f) + '<div class="so-pb">' + pro + sell + '</div></div>';
-      } else if (kind === 'f') {
-        if ((v.formations || []).indexOf(id) < 0) return '';
-        const f = (C.FORMATIONS || []).find((y) => y.id === id) || {}, top = C.formMaxLevel ? C.formMaxLevel(id) : 1;
-        const desc = String(C.fillDesc ? C.fillDesc(f.desc || '', T) : f.desc || '').split(' At level 1 its points count')[0].split(' Their points count')[0].trim() +
-          (top > 1 ? ' Each level asks for one unit more and multiplies more; only the version of your level scores.' : '');
-        body = floForm(v, id, { arm: drArm.id === id && Date.now() - drArm.at <= 5000, sellArm: fsArm.id === id }) + '<p class="so-t">' + emph(desc) + '</p>';
-      } else if (kind === 'i') {
-        const x = impRows(v, T).find((y) => y.id === id);
-        if (!x) return '';
-        // frm002 rules 3: The King's Own names its card and opens its picker (Choose a card; Change card once one is chosen)
-        const ko = id === 'kings_own' ? '<p class="so-t ko' + (koCard(v) ? '' : ' none') + '">' + esc(koWords(v)) + '</p>' : '';
-        const kob = id === 'kings_own' ? '<button class="sa-rb ko" data-a="kopick" data-sfx="none" aria-label="' + esc(koCard(v) ? 'Change the card of The King\u2019s Own' : 'Choose the card of The King\u2019s Own') + '"><span class="v">' + (koCard(v) ? 'Change card' : 'Choose a card') + '</span><span class="pp">Free</span></button>' : '';
-        body = '<div class="so-ph2"><span class="gi">' + x.glyph + '</span><b class="n">' + esc(x.name) + '</b>' + (x.top > 1 ? '<span class="lv">Lv ' + x.tier + ' of ' + x.top + '</span>' : '') + (id === 'kings_own' ? '<span class="sa-tag r-legendary">Legendary</span>' : '') + '</div>' +
-          '<p class="so-t">' + emph(x.desc) + '</p>' + ko + '<div class="so-pb">' + kob + impDismissHtml(v, x) + '</div>';
-      }
-      return body ? '<div class="so-pop k-' + kind + (k === 'i:kings_own' ? ' lg' : '') + '" data-k="' + esc(k) + '" role="dialog" aria-label="' + esc(kind === 'g' ? 'Your general' : kind === 'f' ? 'Your formation' : 'Your improvement') + '">' + close + body + '</div>' : '';
+    /** tri001 (2026-11-30, owner: seven generals and four formations must fit): your improvements in one pop-up, opened from
+     *  tab 2's tab row ("Improvements · n"): each its glyph, name and level, its whole rule, The King's Own's card and its
+     *  picker, Dismiss (asked twice, as everywhere: Run.dismissImprovement); Close. */
+    function openImp() {
+      if (dead || !impRows(run, T).length) return;
+      closePop(true);
+      hideTip();
+      const el = document.createElement('div');
+      el.className = 'qm-pop' + (calm() ? '' : ' anim');
+      let armId = null, armAt = 0;
+      const can = (id) => { try { return typeof R.canDismissImprovement === 'function' ? R.canDismissImprovement(run, id) || { ok: true } : { ok: true }; } catch (e) { return { ok: false }; } };
+      const paint = () => {
+        const rows = impRows(run, T).map((x) => {
+          let pay = 0;
+          try { pay = R.improvementRefund(run, x.id) || 0; } catch (e) { pay = 0; }
+          const cd = can(x.id), ko = x.id === 'kings_own', arm = armId === x.id;
+          const dis = canDismiss() ? '<button class="qm-mb cancel qm-sell' + (cd.ok ? '' : ' off') + (arm ? ' arm' : '') + '" data-p="dis" data-k="' + esc(x.id) + '" data-sfx="none" aria-label="' + esc('Dismiss ' + x.name + ' for ' + pay + ' gold') + '"><span class="v">' + (arm ? 'Confirm' : 'Dismiss') + '</span><span class="qm-mp">' + icon('gold') + '+' + pay + '</span></button>' : '';
+          const kob = ko ? '<button class="qm-mb cancel" data-p="ko" data-sfx="none">' + (koCard(run) ? 'Change card' : 'Choose a card') + '</button>' : '';
+          return '<div class="im-r' + (ko ? ' lg' : '') + '" data-k="' + esc(x.id) + '"><span class="gi">' + x.glyph + '</span><div class="im-t"><div class="im-h"><b>' + esc(x.name) + '</b>' + (x.top > 1 ? '<span class="lv">Lv ' + x.tier + ' of ' + x.top + '</span>' : '') + '</div>' +
+            '<p>' + emph(x.desc) + (ko ? ' <span class="kc">' + esc(koWords(run)) + '</span>' : '') + (cd.ok ? '' : ' <span class="sub">' + esc(cd.why || 'It cannot be dismissed now') + '</span>') + '</p></div><div class="im-b">' + kob + dis + '</div></div>';
+        });
+        el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full qm-impv' + (rows.length > 4 ? ' two' : '') + '" ' + mstyle(rows.length > 4 ? 1120 : 820) + '>' +
+          '<div class="qm-mh">Your improvements</div><div class="qm-ms">They need no seat. Dismiss one for part of its price back.</div><div class="im-l">' + rows.join('') + '</div>' +
+          '<div class="qm-mbtns"><button class="qm-mb ok" data-p="cancel" data-sfx="none">Close</button></div></div>';
+      };
+      paint();
+      root.appendChild(el);
+      sfx('open');
+      pop = {
+        el, busy: false,
+        tap(n) {
+          if (n.dataset.p === 'ko') { openKoPick(); return true; }
+          if (n.dataset.p !== 'dis') return false;
+          const id = n.dataset.k, x = impRows(run, T).find((y) => y.id === id), cd = can(id);
+          if (!x) return true;
+          if (!cd.ok) { refuse(cd.why || 'It cannot be dismissed now', n); return true; }
+          const now = Date.now();
+          if (armId !== id || now - armAt > 5000) { armId = id; armAt = now; sfx('pick'); el.classList.remove('anim'); paint(); return true; }
+          if (now - armAt < 250) return true;
+          const g0 = run.gold || 0;
+          let r;
+          try { r = R.dismissImprovement(run, id); } catch (err) { sfx('refuse'); app.toast('It cannot be dismissed now'); return true; }
+          sfx('coin', { n: 3 });
+          closePop(true);
+          set(r, { goldFrom: g0 });
+          app.toast(x.name + ' dismissed: +' + Math.max(0, (r.gold || 0) - g0) + ' gold');
+          return true;
+        }
+      };
+      return pop;
     }
-    /** A formation in the floating panel (the part Improve and Sell redraw: .sa-fr, rowHtml): its shape, name, level and
+    /** A formation in its box on tab 2 (the part Improve and Sell redraw: .sa-fr, rowHtml): its shape, name, level and
      *  ×N; its experience bar and words; Improve at its price (armed: the next level's ×) and Sell. (rowOf finds it) */
     function floForm(v, id, o) {
       const K = Cards(), f = (C.FORMATIONS || []).find((y) => y.id === id) || { name: id }, top = C.formMaxLevel ? C.formMaxLevel(id) : 1;
@@ -46701,53 +47095,44 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       try { sp = R.formSellPrice(v, id); } catch (e) { sp = null; }
       const ok = typeof price === 'number' && (v.gold || 0) >= price && !(v.store && v.store.open);
       const imp = typeof price === 'number' ? '<button class="sa-rb drill' + (ok ? '' : ' no') + (o.arm ? ' arm' : '') + (price === 0 ? ' take' : '') + '" data-a="fdrill" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc(drillAria(f.name, un, price)) + '">' +
-        '<span class="v">' + (o.arm ? (price === 0 ? 'Take it?' : 'Improve?') : drillWord(price)) + '</span><span class="pp">' + drillCost(price) + '</span></button>' : '<span class="sa-tl">Top level</span>';
+        '<span class="v">' + (o.arm ? (price === 0 ? 'Take it?' : 'Improve?') : drillWord(price)) + '</span><span class="pp">' + drillCost(price) + '</span></button>' : xv && xv.top > 1 && !low ? '' : '<span class="sa-tl">Top level</span>'; // (at the top, its bar's words say it)
       const sell = typeof sp === 'number' ? '<button class="sa-rb sell' + (o.sellArm ? ' arm' : '') + '" data-a="fsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + f.name + ' for ' + sp + ' gold') + '"><span class="v">' + (o.sellArm ? 'Sell?' : 'Sell') + '</span><span class="pp">+' + icon('gold') + '<span class="n">' + sp + '</span></span></button>' : '';
       const x = o.arm && un < top ? '<span class="x up">Lv ' + (un + 1) + ': ×' + fm(xOf(un)) + ' → ×' + fm(xOf(un + 1)) + '</span>' : '<span class="x">×' + fm(xOf(lv)) + '</span>';
-      return '<div class="so-pf" data-k="' + esc(id) + '"><div class="so-ph2"><span class="fg">' + (K.formGlyph ? K.formGlyph(id, lv) : '') + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">' + (low ? 'Lv ' + lv + ' of ' + un + ' unlocked' : 'Lv ' + lv + (top > 1 ? ' of ' + top : '')) + '</span>' + x + '</div>' +
-        (xv && xv.top > 1 && K.formXpBar ? '<div class="so-xp">' + K.formXpBar(xv, { cls: 'so' }) + '<span>' + esc(K.xpWords ? K.xpWords(xv) : '') + '</span></div>' : '') +
-        levelPickHtml(v, id, T) + '<div class="so-pb">' + imp + sell + '</div></div>';
+      // tri001 (2026-11-30, owner): the head (shape, name, ×N, Sell: the ladder says the level), the whole ladder (L1Cards.formLevelRow: a tap on
+      // an unlocked level makes it the level in use), then the experience toward the next level - or, with a lower level in
+      // use, the plain line that experience comes only at the highest unlocked - and Improve / Take the level
+      const ladder = top > 1 && K.formLevelRow ? K.formLevelRow(v, id, { T, pick: true }) : '';
+      const xpOrLine = low ? '<span class="so-la">Experience only at Lv ' + un + ', the highest unlocked.</span>'
+        : xv && xv.top > 1 && K.formXpBar ? '<div class="so-xp">' + K.formXpBar(xv, { cls: 'so', max: true }) + '<span>' + esc(K.xpWords ? K.xpWords(xv) : '') + '</span></div>' : '<span class="so-la"></span>';
+      return '<div class="so-pf" data-k="' + esc(id) + '"><div class="so-ph2"><span class="fg">' + (K.formGlyph ? K.formGlyph(id, lv) : '') + '</span><b class="n">' + esc(f.name) + '</b>' + (top > 1 ? '' : '<span class="lv">One level</span>') + x + (sell ? '<span class="so-sp"></span>' + sell : '') + '</div>' +
+        ladder + '<div class="so-pfx">' + xpOrLine + imp + '</div></div>';
     }
     /** A formation's row redrawn in place (Improve or Sell armed or back to rest): the floating panel's own, else the
      *  room's row. */
     const rowHtml = (id, o) => (layer.querySelector('.so-pf[data-k="' + (globalThis.CSS && CSS.escape ? CSS.escape(id) : id) + '"]') ? floForm(shown(), id, o) : formRow(run, id, Object.assign({ T, wide: true }, o)));
-    /** The floating panel beside its row, its edges on the rail's row edges (never half a line covered), kept in the rail. */
-    function placeFlo() {
-      const rail = layer.querySelector('.so-rail'), pop = rail && rail.querySelector('.so-pop');
-      if (!pop) return;
-      const row = rail.querySelector('[data-k="' + (globalThis.CSS && CSS.escape ? CSS.escape(flo) : flo) + '"]');
-      const edges = [6].concat(Array.from(rail.children).filter((c) => c !== pop && c.offsetHeight).flatMap((c) => [c.offsetTop - 2, c.offsetTop + c.offsetHeight + 1])).sort((a, b) => a - b);
-      const H = rail.clientHeight, h = pop.offsetHeight;
-      // (the portrait stage's rail in two columns: the panel over the whole rail)
-      // (the rail grows to hold it when its rows are fewer than its words: the offers give up that room)
-      if (tall()) {
-        pop.style.minHeight = '';
-        const need = pop.offsetHeight + 12;
-        if (rail.clientHeight < need) { rail.style.minHeight = need + 'px'; try { fitOne(); } catch (e) { /* layout only */ } }
-        pop.style.top = '6px'; pop.style.minHeight = (rail.clientHeight - 12) + 'px'; return;
-      }
-      let top = Math.min(row ? row.offsetTop - 2 : 6, H - h - 6);
-      top = Math.max(6, edges.filter((e) => e <= top).pop() || 6);
-      const bot = edges.find((e) => e >= top + h) || H - 6;
-      pop.style.top = top + 'px';
-      pop.style.minHeight = Math.min(H - 6 - top, bot - top) + 'px';
-    }
-    function floOpen(k) {
+    /** tri001 (2026-11-30): show tab k (1 Offers, 2 Generals and formations): everything armed back to rest, the screen
+     *  drawn again (no deal). */
+    function setTab(k) {
+      k = k === 2 ? 2 : 1;
+      if (dead || k === tab) return;
       disarmEverything();
-      flo = flo === k ? null : k;
-      sfx(flo ? 'open' : 'pick');
       hideTip();
-      drawRail();
+      tab = k;
+      sfx('pick');
+      draw({});
     }
-    /** Your army redrawn alone (a row opened or closed): the offers keep their state. */
-    function drawRail() {
-      const rail = layer.querySelector('.so-rail');
-      if (!rail) { draw({}); return; }
-      const v = shown(), gi = (run.store && run.store.slots || []).findIndex((x) => x && x.kind === 'genSlot');
-      rail.outerHTML = railHtml(v, gi);
-      if (flo && !layer.querySelector('.so-pop')) { flo = null; rail.outerHTML = railHtml(v, gi); }
-      // (portrait: the rail's height follows its panel, so the offers fit again)
-      if (tall()) fitA(); else placeFlo();
+    /** Tab 2's boxes: a box whose words do not fit takes the small step (13 px), then drops what its next level gives (the
+     *  armed Improve and its toast still say it); never a word cut. */
+    function fitOwn() {
+      // (2026-11-30: a box's row is at least its content - store.css .so-gg, .so-fg - so a box never clips what it holds; the
+      // steps follow each list instead: every box of it a step down while the list runs past its room)
+      layer.querySelectorAll('.so-own .so-gg, .so-own .so-fg').forEach((g) => {
+        const bs = Array.from(g.querySelectorAll('.so-gb, .so-fb'));
+        bs.forEach((b) => b.classList.remove('dn', 'dn2'));
+        const over = () => g.scrollHeight > g.clientHeight;
+        if (over()) bs.forEach((b) => b.classList.add('dn'));
+        if (over()) bs.forEach((b) => b.classList.add('dn2'));
+      });
     }
     /** tri001: the one screen (a fixed store). */
     function drawOne(o, v, stalls) {
@@ -46762,21 +47147,20 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       const go = '<button class="btn-go qm-go sa-go so-go' + (nb ? ' has-next red' : '') + '" data-a="march" data-sfx="none">' +
         (nb ? '<span class="qm-next ' + nb.kind + '"><span class="k">' + icon('boss') + 'Battle ' + nb.battle + '</span><span class="t">' + (nb.twist && globalThis.L1Icons && L1Icons.twist ? L1Icons.twist(nb.twist, 'tw') : '') + esc(nb.title) + '</span></span>' : '') +
         '<span class="qm-gol">March on ' + icon('march') + '</span></button>';
-      if (flo && !floHtml(v, flo)) flo = null;
       layer.classList.remove('fx', 'rooms');
       layer.classList.add('sa', 'one');
       // frm002 rules 3 (2026-11-28, owner: Restock "should be in the store itself, not above with the rest of the run info"): the
       // top bar holds the run (title, track, deck, gold, debt, help, menu, March On); Restock heads the offers it re-rolls
       layer.innerHTML = app.topbar({ title: 'Store', sub: 'Then march to Battle ' + next, battle: next, deckTitle: 'View deck: ' + (v.deck || []).length + ' cards' }) +
-        '<div class="so-one">' + offersHtml(v, stalls, dealCls, rsHtml ? '<div class="so-rsb"><span class="so-rsw"><b>This visit’s offers</b><span>' + esc(rw.mid) + '</span></span>' + rsHtml + '</div>' : '') + railHtml(v, gi) + '</div>';
+        // tri001 (2026-11-30): the tab row (the two tabs; on Offers Restock), then the tab on show
+        '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : offersHtml(v, stalls, dealCls, '')) + '</div>';
       // (March On at the top bar's end, as the owner's mock; on the portrait stage, under your army)
       const res = layer.querySelector('.top2 .res'), one = layer.querySelector('.so-one');
       if (tall() && one) one.insertAdjacentHTML('beforeend', go); else if (res) res.insertAdjacentHTML('beforeend', go);
       app.bindTop(layer, { deck: () => { disarm(); sfx('open'); openDeck(); } });
       layer.classList.toggle('enter', enter);
-      if (enter) layer.querySelectorAll('.so-offers .so-row > *, .so-rail').forEach((p, k) => p.style.setProperty('--qd', ((k + 1) * ENTER_STEP) + 'ms'));
+      if (enter) layer.querySelectorAll('.so-offers .so-row > *, .so-own > *').forEach((p, k) => p.style.setProperty('--qd', ((k + 1) * ENTER_STEP) + 'ms'));
       fitA();
-      placeFlo();
     }
     /** frm001 rules 8: an improvement offer's tap: the first arms it (its pill "Buy · N", a toast says what it does), a
      *  second (not a double tap, within 5 s) buys it (Run.buyImprovement); short of gold it refuses. */
@@ -46988,7 +47372,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       if (dead || !layer.classList.contains('sa')) return;
       // (frm002 rules 3: the first-visit tip's ring stands round the recruit card as fitted: placed again if the card moved)
       const cd0 = tipUp === 's-arm' ? layer.querySelector('.sa-cell .l1card') : null, b0 = cd0 ? cd0.getBoundingClientRect() : null;
-      try { fitOne(); fitRooms(); placeFlo(); } catch (e) { /* layout only */ }
+      try { fitOne(); fitRooms(); fitOwn(); } catch (e) { /* layout only */ }
       const b1 = cd0 && cd0.isConnected ? cd0.getBoundingClientRect() : null;
       if (b0 && b1 && (Math.abs(b0.top - b1.top) > 1 || Math.abs(b0.height - b1.height) > 1) && Coach() && Coach().hide) { try { Coach().hide(); } catch (e) { /* tips only */ } tipUp = null; armTip(); }
     }
@@ -47210,7 +47594,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       let r;
       try { r = R.buySlot(run, slot, p ? leave : undefined, buyPick(slot, pick)); } catch (err) { if (p) closePop(); sfx('refuse'); app.toast('That card cannot be bought now'); return; }
       // frm002 rules 3: The King's Own joins your Improvements (no card flies to the deck); its card is chosen in its panel
-      if ((itemAt(slot, pick) || {}).kind === 'improvement') { sfx('buy'); set(r, { goldFrom: g0 }); flo = 'i:' + itemAt(slot, pick).id; drawRail(); app.toast("The King's Own is yours: choose its card"); return; }
+      if ((itemAt(slot, pick) || {}).kind === 'improvement') { sfx('buy'); tab = 2; set(r, { goldFrom: g0 }); app.toast("The King's Own is yours: choose its card", layer.querySelector('.so-ib.ko [data-a="kopick"]') || undefined); return; }
       // (layout A: a Recruit bought from the stack's front: the next one unbought comes forward)
       if (slot === stackAt) stackAt = null;
       sfx('buy');
@@ -47300,7 +47684,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
      *  ware is armed, so a tap more hires him. */
     function seatFreed(want) {
       closePop(true);
-      const n = layer.querySelector('.qm-hrow[data-a="ware"][data-slot="' + want.slot + '"][data-pick="' + want.pick + '"]');
+      const n = layer.querySelector('[data-a="ware"][data-shelf="hire"][data-slot="' + want.slot + '"][data-pick="' + want.pick + '"]');
       if (!n || R.needsLeave(run, (itemAt(want.slot, want.pick) || {}).id)) return;
       if (!R.canBuySlot(run, want.slot, want.pick)) { app.toast('A seat is free. Not enough gold to hire him now.'); return; }
       disarm();
@@ -47510,7 +47894,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     }
     /** A plaque slides toward Your generals with a brass flash. */
     function slideToGens(html, from) {
-      const to = layer.querySelector('.qm-gens, .sa-gl');
+      const to = layer.querySelector('.qm-gens, .sa-gl, .so-ogs, .so-tab[data-t="2"]');
       if (!from || !to || calm() || typeof Element === 'undefined' || !Element.prototype.animate) return;
       const g = document.createElement('div');
       g.className = 'qm-ghost qm-join';
@@ -48373,15 +48757,16 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       // (the gated buttons: Restock, Learn, a seat, a formation slot)
       const gk = a === 'academy' ? 'learn:' + n.dataset.slot : a === 'seat' ? 'seat' : a === 'fslot' ? 'fslot:tile' : null;
       if (gate.key && gate.key !== gk) gateDisarm();
-      // tri001: a rail row floats open (a second tap on it, Close, or a tap anywhere else closes it)
-      if (flo && a !== 'row' && a !== 'flclose' && !t.closest('.so-pop')) { flo = null; const p = layer.querySelector('.so-pop'); if (p) p.remove(); layer.querySelectorAll('.so-rail .sel').forEach((x) => x.classList.remove('sel')); }
-      if (a === 'row') floOpen(n.dataset.k);
-      else if (a === 'flclose') floOpen(flo);
+      // tri001 (2026-11-30): a tab
+      if (a === 'tab') setTab(+n.dataset.t);
+      // (a general for hire's card, a general's box on tab 2: his pop-up with the full rule)
+      else if (a === 'gpop') openGenPop(+n.dataset.slot, +n.dataset.pick);
+      else if (a === 'gview') openOwnGen(n.dataset.k);
       else if (a === 'imp' && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now())) { /* a finger moved onto it */ }
       else if (a === 'imp') impTap(n);
       else if (a === 'impd' && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now())) idDisarm();
       else if (a === 'impd') impdTap(n);
-      else if (a === 'impv') impShow(n);
+      else if (a === 'impv') openImp();
       else if (a === 'kopick') openKoPick();
       else if (a === 'ware') tapWare(n);
       // 2026-11-24: only a press on the Sell button itself (not a finger's tap moved onto it) arms a sale
@@ -48441,9 +48826,9 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     autoChest(450);
     wait(calm() ? 0 : 700, armTip);
     return {
-      /** tri001: the rail row floating open (tests), and opening one ("g:<id>", "f:<id>", "i:<id>"; null closes). */
-      open: () => flo,
-      setOpen(k) { flo = k || null; if (!dead) drawRail(); },
+      /** tri001 (2026-11-30): the tab on show (1 Offers, 2 Generals and formations), and showing one (tests). */
+      tab: () => tab,
+      setTab,
       destroy() {
         hideTip();
         tipDone('s-arm');
@@ -48615,7 +49000,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       long: 'New wares on offer: the recruit, the generals for hire, the stalls’ wares' + (q ? ' and the Quartermaster’s' : '') + '. The Academy, the improvements and a legendary on show stay.' };
   }
 
-  globalThis.L1Store = { levelPickHtml, actLine, recruitType, setRecruitType, gateStep, TWO_TAP, ARM_MS, DOUBLE_MS, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, formRow, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { actLine, recruitType, setRecruitType, gateStep, TWO_TAP, ARM_MS, DOUBLE_MS, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, formRow, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
@@ -53817,6 +54202,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       // html before the gold (the store's Restock), o.goldCls a class on the gold chip (the store's: larger); 2026-11-27:
       // o.deckWord a word on the deck chip after its count (the store's "View deck")
       '<div class="res">' + (o.noDeck ? '' : '<button class="chip2" data-act="deck" data-sfx="open" aria-label="' + (o.deckTitle || 'Deck') + '">' + icon('deck') + '<span class="n">' + (o.deck !== undefined ? o.deck : (run.deck || []).length) + '</span>' + (o.deckWord ? '<span class="dkw">' + o.deckWord + '</span>' : '') + '</button>') +
+      // tri001 (2026-11-30, owner): beside the deck, Generals and Formations - read-only views of what the run holds
+      (o.noDeck ? '' : A.ownChips(run)) +
       (o.pre || '') +
       '<span class="chip2' + (o.goldCls ? ' ' + o.goldCls : '') + '" data-act="gold" data-sfx="none" aria-label="Your gold">' + icon('gold') + '<span class="n">' + (o.gold !== undefined ? o.gold : run.gold || 0) + '</span></span>' +
       // ptl001 rules 3: a run in debt (a company hired on credit) shows it beside the gold, red
@@ -53825,8 +54212,19 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
       '<button class="btn-round" data-act="menu" data-sfx="open" aria-label="Menu">' + icon('menu') + '</button></div></div>';
     return h;
   };
-  /** ptl001 rules 3: the red "Debt N" chip beside the gold ('' with no debt). */
-  A.debtChip = (n) => (n > 0 ? '<span class="chip2 debt" data-act="debt" aria-label="' + 'Debt ' + n + ': every gold piece earned goes to it' + '"><span class="dl">Debt</span><span class="n">' + n + '</span></span>' : '');
+  /** tri001 (2026-11-30, owner): beside the deck chip, two chips like it - a general's icon and how many generals the run
+   *  holds, a formation's icon and how many formations - each opening its read-only view; '' for a run that holds neither list
+   *  (the title screen). */
+  A.ownChips = (run) => {
+    if (!run || !Array.isArray(run.generals)) return '';
+    const b = (act, ic, n, say) => '<button class="chip2 own" data-act="' + act + '" data-sfx="open" aria-label="' + say + ': ' + n + '" title="' + say + ': ' + n + '">' + icon(ic) + '<span class="n">' + n + '</span></button>';
+    return b('gens', 'general', run.generals.length, 'Your generals') + b('forms', 'towers', (run.formations || []).length, 'Your formations');
+  };
+  /** Open the read-only view of the run's generals or formations over the stage (L1Cards.openOwned). */
+  A.openOwned = (kind) => (globalThis.L1Cards && L1Cards.openOwned ? L1Cards.openOwned({ kind, root: stage, T: ctx().T, run: A.run }) : null);
+  /** ptl001 rules 3: the debt chip beside the gold ('' with no debt). tri001 (2026-11-30, owner): drawn as the gold chip
+   *  is, in red - a dark red coin with a lighter red glow and the amount owed in red, no word. */
+  A.debtChip = (n) => (n > 0 ? '<span class="chip2 debt" data-act="debt" aria-label="' + 'Debt ' + n + ': every gold piece earned goes to it' + '" title="Debt: ' + n + '">' + icon('gold') + '<span class="n">' + n + '</span></span>' : '');
   /** ptl001 rules 3: set the top bar's debt chip in `root` to n (added after the gold chip, or removed at 0). */
   A.setDebt = (root, n) => {
     const top = root && root.querySelector('.top2 .res');
@@ -53842,6 +54240,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
     const h = handlers || {};
     const on = (act, fn) => { const b = root.querySelector('.top2 [data-act="' + act + '"]'); if (b) b.addEventListener('click', (e) => { e.stopPropagation(); fn(); }); };
     on('deck', () => (h.deck ? h.deck() : L1Screens.deck(stage, ctx())));
+    on('gens', () => A.openOwned('gens'));
+    on('forms', () => A.openOwned('forms'));
     on('help', () => L1Screens.help(stage, ctx(), { page: A.helpPage(stage.dataset.screen) }));
     on('menu', () => L1Screens.menu(stage, ctx()));
     try { march(root); } catch (e) { /* motion only */ }
