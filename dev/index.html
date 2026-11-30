@@ -122,6 +122,19 @@ h1 { margin: 14px 0 0; font-family: var(--label); font-weight: 700; font-size: c
 .exp { padding: 3px 10px 2px; border-radius: 999px; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; color: #f3eaff;
   background: linear-gradient(180deg, #8a5ad6, #4d2a94); box-shadow: 0 0 0 1px #0c0a08, 0 0 10px rgba(160,100,255,.6); text-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .opt.ex .exaura { animation: none; } }
+/* 2026-12-01 (user): Broken Ground (gnd001), its own fork: "a cool glowing green treatment" and an Experimental tag */
+.opt.gr { background: linear-gradient(180deg, #17382a, #0a1a13);
+  box-shadow: inset 0 0 0 1px rgba(170,255,205,.22), 0 0 0 1px #0c0a08, 0 0 0 3px #3fcf86, 0 0 0 4px #06170f, 0 0 34px 6px rgba(60,230,140,.55), 0 16px 30px -10px rgba(0,0,0,.95); }
+.opt.gr::before { border-color: rgba(150,255,200,.32); }
+.opt.gr .nm { color: #d9ffe9; text-shadow: 0 0 12px rgba(70,240,150,.6), 0 2px 3px rgba(0,0,0,.8); flex-wrap: wrap; row-gap: 6px; }
+.opt.gr .ln { color: #b4dcc6; }
+.opt.gr .ver { color: rgba(180,220,198,.6); }
+.opt.gr .txt, .opt.gr .go { position: relative; z-index: 2; }
+.opt.gr .graura { position: absolute; inset: 0; border-radius: 12px; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse 60% 80% at 30% 120%, rgba(70,240,150,.32), rgba(30,170,100,.12) 55%, transparent 76%); box-shadow: inset 0 0 26px rgba(20,120,70,.6);
+  animation: expulse 3.2s ease-in-out infinite; }
+.opt.gr .exp { color: #eafff3; background: linear-gradient(180deg, #2fae6e, #14653c); box-shadow: 0 0 0 1px #0c0a08, 0 0 10px rgba(70,240,150,.65); }
+@media (prefers-reduced-motion: reduce) { .opt.gr .graura { animation: none; } }
 </style>
 </head>
 <body>
@@ -136,16 +149,15 @@ h1 { margin: 14px 0 0; font-family: var(--label); font-weight: 700; font-size: c
   <div class="kick">Development</div>
   <h1>Take the Field</h1>
   <p class="invite">Pick a version to test.</p>
-  <a class="opt lg" href="frm002.html">
-    <span class="lgaura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="lgcrown" aria-hidden="true"><svg viewBox="0 0 40 28" focusable="false"><path d="M3 24 L1 7 L11 15 L20 2 L29 15 L39 7 L37 24Z" fill="#f3c95a" stroke="#5a3608" stroke-width="2" stroke-linejoin="round"/><path d="M5 20 L35 20" stroke="#b97c1c" stroke-width="2"/><path d="M6 12 L11 16.5 L20 4.5" stroke="#fff3c0" stroke-width="1.4" fill="none" opacity=".75"/><circle cx="20" cy="15" r="3" fill="#c8321e" stroke="#5a1408" stroke-width="1"/><circle cx="11" cy="19" r="1.9" fill="#3f74c2"/><circle cx="29" cy="19" r="1.9" fill="#3f74c2"/><circle cx="1.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="20" cy="2" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="38.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/></svg></span>
-    <div class="txt"><div class="nm">Formations that Grow <span class="new">New</span></div><div class="ln">Formations that level up, a one-screen store of few offers drawn by luck, Improvements and Artillery</div>
-      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="frm002"></span></div></div>
-    <span class="go">Play</span></a>
   <a class="opt ex" href="tri001.html">
     <span class="exaura" aria-hidden="true"></span>
-    <div class="txt"><div class="nm">Four Companies <span class="exp">Experimental</span></div><div class="ln">Start with four basic units and take a new company after every battle: formations that commit to their level, larger boards late</div>
+    <div class="txt"><div class="nm">Four Companies</div><div class="ln">Start with four basic units and take a new company after every battle: formations that level up and let you choose the level in use, larger boards late</div>
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="tri001"></span></div></div>
+    <span class="go">Play</span></a>
+  <a class="opt gr" href="gnd001.html">
+    <span class="graura" aria-hidden="true"></span>
+    <div class="txt"><div class="nm">Broken Ground <span class="exp">Experimental</span></div><div class="ln">Four Companies with rivers, ridges, marsh and ruins on the board: tiles you cannot play on, shown on the map before you march</div>
+      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="gnd001"></span></div></div>
     <span class="go">Play</span></a>
   <div class="foot">Each version keeps its own saved run in this browser.</div>
 </main>
