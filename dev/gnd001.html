@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="b669cf99b6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="beb8134309";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38035,7 +38035,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     muster_captain: ['p', function (T, c, k) { var n = '+' + r2(HV(T, 'muster_captain', k)); return [n + ' to the total per archers card', n + ' total per archers card']; }],
     corps_captain: ['x', function (T, c, k) { return ['×' + r2(OV(T, 'corps_captain', k)) + ' per officer card']; }],
     horse_marshal: ['x', function (T, c, k) { var n = '+' + r2(OV(T, 'horse_marshal', k)); return [n + ' per cavalry card', n + ' a cavalry card']; }],
-    mercenary_cpt: ['x', function (T, c, k) { var n = '+' + r2(C.heroNum(T, 'mercenary_cpt', 'per') || 0.2), m = fmt(HV(T, 'mercenary_cpt', k)); return [n + ' per gold held, up to ×' + m, n + ' a gold held, up to ×' + m, n + ' a gold, up to ×' + m]; }],
+    mercenary_cpt: ['x', function (T, c, k) { var per = C.heroNum(T, 'mercenary_cpt', 'per') || 0.2, g = 1 / per, m = fmt(HV(T, 'mercenary_cpt', k));
+      // (2026-12-01, owner read "+0.2 per gold held, up to ×4" as 4 gold for ×4: the rate as whole gold, "+1 per 5 gold held")
+      if (Math.abs(g - Math.round(g)) > 0.001) { var n = '+' + r2(per); return [n + ' per gold held, up to ×' + m, n + ' a gold held, up to ×' + m, n + ' a gold, up to ×' + m]; }
+      var w = '+1 per ' + Math.round(g) + ' gold'; return [w + ' held, up to ×' + m, w + ', up to ×' + m, w + ', to ×' + m]; }],
     drover: ['x', function (T, c, k) { var n = '+' + r2(HV(T, 'drover', k)); return [n + ' per card in your pile', n + ' a card in your pile', n + ' a card in the pile']; }]
   };
   /** A RATE piece's caption: its first form that fits the card's 30 characters (else its last). */
@@ -41310,6 +41313,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const R = C.Run, rn = run || null;
     const c = st.offer[i], legalS = C.legalSlots(st, c), home = [], gens = {}, slots = {};
     for (const s of legalS) {
+      // (2026-12-01, owner: "the play hints show on fog levels even though I can't see what's there"): a tile the fog
+      // hides gives no hint - no home mark, no star, no part in which card or tile is best (its ground is not known)
+      if (C.isHidden && C.isHidden(st, s)) continue;
       let pv = null;
       try { pv = C.predict(st, i, s); } catch (e) { pv = null; }
       if (!pv) continue;
