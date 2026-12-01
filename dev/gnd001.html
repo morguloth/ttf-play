@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="4">
-<script>(function(){var B="f66f933d32";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="fc981762b7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1290,6 +1290,12 @@ button.flt { cursor: pointer; }
 .flt.locked { opacity: .5; background: none; box-shadow: inset 0 0 0 1px rgba(214,177,104,.35); border: 1px dashed rgba(214,177,104,.45); }
 .flt.locked .ls { color: var(--sub, #b9ab8f); }
 
+/* 2026-12-01 (owner): the deck's +/- badge on the corner of an officer's area (Roll-Call Officer, Lean Captain), as the
+   heroes' pictograms carry it (picBadge) */
+.l1cells:has(> .l1cbg) { position: relative; }
+.l1cells > .l1cbg { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; display: block; pointer-events: none; }
+.l1cells > .l1cbg svg { display: block; }
+.l1cells:not(.r1) > .l1cbg { right: -2px; bottom: -2px; }   /* a cross: in its empty corner, clear of the caption */
 /* ======================================================================= after rules 15: the parchment look
    (After rules 16: not in the store's scope, so each selector ends in :where(:not(:is(.qm-scr, ...) *)); tokens.css.)
    (docs/HLP001.md): the formations drawer on paper - the learned cells a pale violet wash with a violet edge, the
@@ -17768,6 +17774,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // so nothing in the battle changes it. Was one step stronger per officer touching him, those officers ×1.25.
   /** tri001 rules 16: the Mercenary Captain's factor on state context x at cap N. */
   const mercF = (x, me) => Math.min(me.N, 1 + me.num('per') * Math.max(0, Math.floor((x.st && x.st.gold0) || 0)));
+  /** 2026-12-01 (display only, owner: "the chip shows the result, not the rate"): the Mercenary Captain's factor at `rank`
+   *  for `gold` held, as mercF scores it (his N the cap, `per` a gold) - the card's chip reads it. */
+  C.mercenaryFactor = (T, rank, gold) => Math.min(C.heroValue(T, 'mercenary_cpt', rank), 1 + (C.heroNum(T, 'mercenary_cpt', 'per') || 0) * Math.max(0, Math.floor(gold || 0)));
   LIB.hero({ id: 'mercenary_cpt', name: 'Mercenary Captain', type: 'arc', rarity: 'uncommon', step: 'mult',
     short: '×(1 + {heroes.mercenary_cpt.per} a gold held)', desc: 'An Archers hero: ×(1 + {heroes.mercenary_cpt.per} for each gold you hold when the battle begins), at most ×{heroes.mercenary_cpt.N}.' },
   // rules 17 (2026-12-01, the tuning pass): 0.2 a gold (was 0.1: ×3 asked for 20 gold carried into the battle; now 10)
@@ -18260,6 +18269,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // then (pileAt: rules.js newPiece keeps p.pile on his piece; undo, save and load carry it; a preview stands him on the state
   // as it is, so it shows the number he gets if played now). N 0.03, +0.01 a step (two decimals: the chip and the text agree); his side clause kept. A Drover with no
   // p.pile (placed before rules 16) scores ×1 on his own. Was +0.25 (+0.05) power a card in your deck.
+  /** 2026-12-01 (display only): the Drover's factor at `rank` with `pile` cards left in the draw pile (×(1 + N a card), ×1
+   *  with none) - his rule and the card's chip both read it (N given: his own number as the rules hold it). */
+  C.droverFactor = (T, rank, pile, N) => { const n = Math.max(0, Math.floor(pile || 0)); return n ? 1 + (N != null ? N : C.heroValue(T, 'drover', rank)) * n : 1; };
   LIB.hero({ id: 'drover', pileAt: true, name: 'Drover', type: 'cav', rarity: 'common', step: 'mult',
     area: 'cross',
     short: '×(1 + {heroes.drover.N} a card in your pile)', desc: 'A Cavalry hero: ×(1 + {heroes.drover.N} for each card left in your draw pile when he is played), fixed then, and ' + sideText('drover') + '.' },
@@ -18267,7 +18279,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     mult: (L, me, i) => {
       if (i !== me.slot) return sideMult(L, me, i);
       const p = L.piece(me.slot), n = p && p.pile > 0 ? p.pile : 0;
-      return n ? 1 + me.N * n : null;
+      return n ? C.droverFactor(null, null, n, me.N) : null;
     }
   });
 
@@ -37707,7 +37719,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     harrier: ['if', 'x', function (t) { return pg(3, 3, [['inf', 1, 0], ['cav', 1, 2], ['xu', 0, 1, 'arc'], ['me', 1, 1]], t); }, 'touching infantry and cavalry'],
     scout: [null, null, function () { return picIcon('eye', INK, 28); }, 'see the next hand'],
     // tri001 rules 16 (2026-11-30): ×(1 + per a gold held at the battle's start), at most ×N
-    mercenary_cpt: ['per', function (T) { return ['×+' + fmt(C.heroNum(T, 'mercenary_cpt', 'per') || 0.1), false]; }, function () { return picIcon('gold', '#8a6226', 26); }, function (T, c, N) { return 'per gold held, up to ×' + fmt(N); }],
+    // (2026-12-01: a RATE piece - rule() draws his chip and caption from RATE; these stay for the pictogram)
+    mercenary_cpt: ['per', 'x', function () { return picIcon('gold', '#8a6226', 26); }, function (T, c, N) { return 'per gold held, up to ×' + fmt(N); }],
     raider: ['if', 'x', function (t) { return pg(3, 3, [['tint', 1, 1, '#9db35a'], ['tint', 1, 0, '#d8b45e'], ['tint', 0, 1, '#d8b45e'], ['tint', 1, 2, '#4f7a3a'], ['any', 1, 0], ['any', 0, 1], ['me', 1, 1]], t); }, 'alone on his terrain'],
     knight_errant: ['if', 'x', function (t) { return pg(3, 3, [['inf', 0, 0], ['arc', 2, 2], ['xu', 0, 2, 'cav'], ['me', 1, 1]], t); }, 'the only cavalry on the board'],
     banner_rider: ['per', 'x', function () { return picGen(true); }, 'per general'],
@@ -37788,10 +37801,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     levy_bowman: ['if', 'x', function () { return picCard('deck', NEU2, '+'); }, function (T) { return fmt(hNum(T, 'levy_bowman', 'need', 85)) + ' or more cards in your deck'; }],
     // tri001 rules 16 (2026-11-30): the draw pile when he is played, fixed then
     drover: ['per', 'xp', function () { return picCard('deck', NEU2, '+'); }, 'per card left in your pile'],
-    hunting_party: [null, 'x', function (t) { return pg(3, 3, [['lane', 'row', 1], ['lane', 'col', 1]].concat(CROSS4('any'), [['me', 1, 1]]), t) + picBadge('+'); }, 'units; big deck: wider'],
+    hunting_party: [null, 'x', function (t) { return pg(3, 3, [['lane', 'row', 1], ['lane', 'col', 1]].concat(CROSS4('any'), [['me', 1, 1]]), t) + picBadge('+'); }, function (T) { return '+lines at ' + fmt(hNum(T, 'hunting_party', 'wide', 80)) + ' cards, all at ' + fmt(hNum(T, 'hunting_party', 'all', 100)); }],   // 2026-12-01 (owner: "big deck: wider" said nothing): the numbers
     picked_man: ['if', 'x', function () { return picCard('deck', NEU2, '-'); }, function (T) { return fmt(hNum(T, 'picked_man', 'need', 30)) + ' or fewer cards in your deck'; }],
     poacher: ['per', 'xp', function () { return picCard('deck', NEU2, '-'); }, function (T) { return 'per card below ' + fmt(hNum(T, 'poacher', 'from', 50)) + ' (' + fmt(hNum(T, 'poacher', 'cap', 20)) + ' max)'; }],
-    gaunt_rider: [null, 'x', function (t) { return pg(3, 3, [['lane', 'row', 1], ['lane', 'col', 1]].concat(CROSS4('any'), [['me', 1, 1]]), t) + picBadge('-'); }, 'units; small deck: wider'],
+    gaunt_rider: [null, 'x', function (t) { return pg(3, 3, [['lane', 'row', 1], ['lane', 'col', 1]].concat(CROSS4('any'), [['me', 1, 1]]), t) + picBadge('-'); }, function (T) { return '+lines at ≤' + fmt(hNum(T, 'gaunt_rider', 'wide', 30)) + ' cards, all ≤' + fmt(hNum(T, 'gaunt_rider', 'all', 25)); }],
     stalkers: ['per', 'p', function () { return picCard('deck', NEU2, '-'); }, function (T) { return 'per card short of ' + fmt(hNum(T, 'stalkers', 'short', 60)) + ' (' + fmt(hNum(T, 'stalkers', 'cap', 25)) + ' max)'; }],
     // retired (never offered; a saved deck may still hold one)
     hill_warden: ['if', 'x', function (t) { return picTerrain('hills', '#8a9a4a', t); }, 'standing on hills'],
@@ -37809,8 +37822,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // ---- officers: [area, cell kind, mark, chip, caption] ---------------------------------------
   // area: an area name (areaSlots; 'none': no cells); cell kind: 'own' (his type), 'any', 'off' (officers), 'hero',
   // 'wild' (any type), 'formm' (his type, in a formation: violet ring); mark: an icon (or 1-2
-  // characters) on the reached tiles; chip: 'x' ×N, 'p' +N, 'f' violet ×N, 'fp' violet ×+N,
-  // 'xp' ×+N, or fn(T, card, N) -> [text, form]; null: none; then the caption, the cell options
+  // characters) on the reached tiles; chip: 'x' ×N, 'p' +N, 'f' violet ×N, 'fp' violet +N (an add to a formation's ×),
+  // 'xp' +N (an add to a ×), or fn(T, card, N) -> [text, form]; null: none; then the caption, the cell options
   // ({self, selfIcon}: how his own tile is drawn) and a token (an icon in a round badge, for a rule
   // with no number).
   var OFFICER = {
@@ -37819,7 +37832,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     wildcard_officer: ['self', 'own', null, null, 'any type in formations', { self: 'wild', selfIcon: 'any' }],
     turncoat_cpt: ['cross', 'own', null, null, 'neighbours count as infantry', null, 'swap'],
     courier: ['cross', 'any', null, null, 'his neighbours all touch', null, 'link'],
-    drill_corporal: ['self', 'own', null, 'fp', 'his formations count more', { self: 'me form' }],
+    drill_corporal: ['self', 'own', null, 'fp', 'to his formations\' ×', { self: 'me form' }],
     conductor: ['cross', 'own', null, 'f', 'touching archers in formations'],
     marshals_aide: ['ring', 'any', null, null, 'moves a piece around him', null, 'move'],
     tactical_officer: ['ring', 'any', null, null, 'swaps two pieces around him', null, 'swap'],
@@ -37829,10 +37842,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // hlp001 rules 3 (Wave 2, note 9): the deck-size officers, a deck token each (the reach ones drawn at their first
     // step; the caption names the wider ones). The live chip and count: musterNow (deckSize)
     camp_sgt: ['cross', 'own', null, 'p', 'per card in your deck', null, 'deck'],
-    roll_call: ['row', 'own', null, 'x', 'row archers, big deck: wider', null, 'deck'],
+    roll_call: ['row', 'own', null, 'x', function (T) { return 'row, +column at ' + fmt(oNum(T, 'roll_call', 'wide', 80)) + ', all at ' + fmt(oNum(T, 'roll_call', 'all', 100)); }, null, 'deck'],
     stable_cpt: ['cross', 'own', null, 'x', function (T) { return 'cavalry touching, ' + fmt(oNum(T, 'stable_cpt', 'need', 85)) + '+ cards'; }, null, 'deck'],
     provisioner: ['ring', 'own', null, 'xp', function (T) { return 'per card above ' + fmt(oNum(T, 'provisioner', 'from', 40)) + ' in your deck'; }, null, 'deck'],
-    lean_cpt: ['cross', 'own', null, 'x', 'infantry, small deck: wider', null, 'deck'],
+    lean_cpt: ['cross', 'own', null, 'x', function (T) { return 'ring at ≤' + fmt(oNum(T, 'lean_cpt', 'wide', 30)) + ' cards, wider ≤' + fmt(oNum(T, 'lean_cpt', 'all', 25)); }, null, 'deck'],
     frugal_sgt: ['cross', 'own', null, 'p', function (T) { return 'per card short of ' + fmt(oNum(T, 'frugal_sgt', 'short', 60)) + ' (' + fmt(oNum(T, 'frugal_sgt', 'cap', 25)) + ' max)'; }, null, 'deck'],
     trail_cpt: ['cross', 'own', null, 'xp', function (T) { return 'per card below ' + fmt(oNum(T, 'trail_cpt', 'from', 55)) + ' (' + fmt(oNum(T, 'trail_cpt', 'cap', 20)) + ' max)'; }, null, 'deck'],
     trapper_cpt: ['ring', 'own', null, 'x', function (T) { return 'around him, ' + fmt(oNum(T, 'trapper_cpt', 'need', 30)) + ' cards or fewer'; }, null, 'deck'],
@@ -37899,7 +37912,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     grand_bombardier: [drawnArea(0, { 1: ['any'], 2: ['any'], 3: ['own b', '2'], 4: ['any'], 8: ['own b', '1'] }), 'own', null, 'x', 'machines, per piece between'],
     // tri001 rules 16 (2026-11-30): ×N per other War Machines unit in his ring
     chief_artificer: ['ring', 'own', null, 'x', 'per other machine around'],
-    master_engines: ['self', 'own', null, 'fp', 'formations, per machine', { self: 'me form' }],
+    master_engines: ['self', 'own', null, 'fp', 'to formations\' × per machine', { self: 'me form' }],
     // str001 rules 7 (2026-11-13): the legendary officers
     leg_lord_protector: ['all', 'own', null, 'x', 'every infantry on the field'],
     bowmaster_royal: ['rowcol', 'own', null, 'x', 'archers in his row and column'],
@@ -37911,6 +37924,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     cavalry_cpt: ['row', 'own', null, 'x', 'cavalry in his row'],
     reserve_liaison: ['cross', 'own', null, 'x', 'per reserve boost general']
   };
+  /** 2026-12-01 (owner): the officers whose area widens with the deck: its +/- badge on the area's corner (rule()). */
+  var AREA_BADGE = { roll_call: '+', lean_cpt: '-' };
   // a Sergeant's caption by his shape
   var SGT_CAP = { cross: '{t} touching him', corners: '{t} on his corners', row: '{t} in his row', column: '{t} in his column',
     left: '{t} to his left', right: '{t} to his right', above: '{t} above him', below: '{t} below him',
@@ -37919,12 +37934,67 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // two-line caption overran the rule area into the name ribbon and the pips)
     ring: '{t} around him', rowcol: '{t} in his lines' };
 
+  // ---- 2026-12-01 (display only; owner: "go for it"): a per-card / per-gold piece's chip shows the RESULT ---------------
+  /*
+   * The pieces whose number grows a bit with every card in the deck (or gold held, or card left in the pile): with a run
+   * known the chip is what the piece gets now (musterNow: the engine's own muster; the Mercenary Captain's gold and the
+   * Drover's pile: rateNow), and the caption says the rate in words ("+0.03 per card above 10"). With no run to read (the
+   * help, a reference sheet) the chip is the bare sign of what grows - "×" for a factor, "+" for an add - beside the same
+   * caption: never "×+0.03" again. RATE[id]: [sign ('x' a factor, 'p' an add), the caption's forms (the first that fits
+   * the card's 30 characters is used): fn(T, card, rank) -> [text, ...]].
+   */
+  var r2 = function (n) { return fmt(Math.round(n * 1000) / 1000); };
+  var HV = function (T, id, rank) { return C.heroValue(T, id, rank); }, OV = function (T, id, rank) { return C.officerValue(T, id, rank); };
+  var RATE = {
+    baggage_master: ['x', function (T, c, k) { var n = '+' + r2(HV(T, 'baggage_master', k)), f = fmt(hNum(T, 'baggage_master', 'from', 10)); return [n + ' per card above ' + f, n + ' a card above ' + f]; }],
+    provisioner: ['x', function (T, c, k) { var n = '+' + r2(OV(T, 'provisioner', k)), f = fmt(oNum(T, 'provisioner', 'from', 10)); return [n + ' per card above ' + f, n + ' a card above ' + f]; }],
+    poacher: ['x', function (T, c, k) { var n = '+' + r2(HV(T, 'poacher', k)), f = fmt(hNum(T, 'poacher', 'from', 50)), m = fmt(hNum(T, 'poacher', 'cap', 20)); return [n + ' per card below ' + f + ' (' + m + ' max)', n + ' a card below ' + f + ' (' + m + ' max)', n + ' a card below ' + f + ', ' + m + ' max']; }],
+    trail_cpt: ['x', function (T, c, k) { var n = '+' + r2(OV(T, 'trail_cpt', k)), f = fmt(oNum(T, 'trail_cpt', 'from', 55)), m = fmt(oNum(T, 'trail_cpt', 'cap', 20)); return [n + ' per card below ' + f + ' (' + m + ' max)', n + ' a card below ' + f + ' (' + m + ' max)', n + ' a card below ' + f + ', ' + m + ' max']; }],
+    stalkers: ['p', function (T, c, k) { var n = '+' + r2(HV(T, 'stalkers', k)), f = fmt(hNum(T, 'stalkers', 'short', 60)), m = fmt(hNum(T, 'stalkers', 'cap', 15)); return [n + ' per card short of ' + f + ' (' + m + ' max)', n + ' a card short of ' + f + ' (' + m + ' max)', n + ' a card under ' + f + ' (' + m + ' max)', n + ' a card under ' + f + ', ' + m + ' max']; }],
+    frugal_sgt: ['p', function (T, c, k) { var n = '+' + r2(OV(T, 'frugal_sgt', k)), f = fmt(oNum(T, 'frugal_sgt', 'short', 60)), m = fmt(oNum(T, 'frugal_sgt', 'cap', 15)); return [n + ' per card short of ' + f + ' (' + m + ' max)', n + ' a card short of ' + f + ' (' + m + ' max)', n + ' a card under ' + f + ' (' + m + ' max)', n + ' a card under ' + f + ', ' + m + ' max']; }],
+    camp_sgt: ['p', function (T, c, k) { var n = '+' + r2(OV(T, 'camp_sgt', k)); return [n + ' per card in your deck', n + ' a card in your deck']; }],
+    company_archer: ['p', function (T, c, k) { var n = '+' + r2(HV(T, 'company_archer', k)); return [n + ' per archers card', n + ' an archers card']; }],
+    muster_captain: ['p', function (T, c, k) { var n = '+' + r2(HV(T, 'muster_captain', k)); return [n + ' to the total per archers card', n + ' total per archers card']; }],
+    corps_captain: ['x', function (T, c, k) { return ['×' + r2(OV(T, 'corps_captain', k)) + ' per officer card']; }],
+    horse_marshal: ['x', function (T, c, k) { var n = '+' + r2(OV(T, 'horse_marshal', k)); return [n + ' per cavalry card', n + ' a cavalry card']; }],
+    mercenary_cpt: ['x', function (T, c, k) { var n = '+' + r2(C.heroNum(T, 'mercenary_cpt', 'per') || 0.2), m = fmt(HV(T, 'mercenary_cpt', k)); return [n + ' per gold held, up to ×' + m, n + ' a gold held, up to ×' + m, n + ' a gold, up to ×' + m]; }],
+    drover: ['x', function (T, c, k) { var n = '+' + r2(HV(T, 'drover', k)); return [n + ' per card in your pile', n + ' a card in your pile', n + ' a card in the pile']; }]
+  };
+  /** A RATE piece's caption: its first form that fits the card's 30 characters (else its last). */
+  function rateCap(card, T, rank) {
+    var R = RATE[card && card.id], fs = R ? R[1](T, card, rank) : [];
+    for (var k = 0; k < fs.length; k++) if (fs[k].length <= 30) return fs[k];
+    return fs[fs.length - 1] || '';
+  }
+  /** The live chip of the two RATE pieces the muster does not read (the Mercenary Captain's gold, the Drover's pile), or
+   *  null: {text}. The gold: the battle's (st.gold0, read as it began), else the run's now. The Drover: on the board his
+   *  pile fixed (a piece's p.pile); in a battle's hand the pile as it stands (what he would get if played now); elsewhere
+   *  "up to" the run's deck less one opening hand (the card itself counted when it would join). */
+  function rateNow(x, o, T) {
+    if (!x || x.kind !== 'hero' || !o) return null;
+    var rank = x.rank != null && x.placed != null ? x.rank : info(x, T).rank;
+    if (x.id === 'mercenary_cpt') {
+      var gold = o.st ? (o.st.gold0 || 0) : o.run && typeof o.run.gold === 'number' ? o.run.gold : null;
+      return gold == null || !C.mercenaryFactor ? null : { text: '×' + fmt(C.mercenaryFactor(T, rank, gold)) };
+    }
+    if (x.id === 'drover' && C.droverFactor) {
+      if (typeof x.pile === 'number') return { text: '×' + fmt(C.droverFactor(T, rank, x.pile)) };
+      if (o.st) return { text: '×' + fmt(C.droverFactor(T, rank, (o.st.deck || []).length)) };
+      var deck = o.run && Array.isArray(o.run.deck) ? o.run.deck : null;
+      if (!deck) return null;
+      var joins = deck.indexOf(x) < 0 && !(x.uid != null && deck.some(function (d) { return d && d.uid === x.uid; }));
+      return { text: 'up to ×' + fmt(C.droverFactor(T, rank, Math.max(0, deck.length + (joins ? 1 : 0) - (T.offerSize || 3)))), upTo: true };
+    }
+    return null;
+  }
+  // (2026-12-01: an add to another × - the Colour Corporal's, the Master of Engines' - is a flat add, "+0.9", its caption
+  // saying what it adds to; 'xp' / 'fp' never draw "×+N" any more)
   function chipOf(spec, T, card, N, rank) {
     if (!spec) return '';
     var r;
     if (typeof spec === 'function') r = spec(T, card, N, rank);
     else r = spec === 'x' ? ['×' + fmt(N), false] : spec === 'p' ? ['+' + fmt(N), false] : spec === 'f' ? ['×' + fmt(N), true]
-      : spec === 'fp' ? ['×+' + fmt(N), true] : spec === 'xp' ? ['×+' + fmt(N), false] : null;
+      : spec === 'fp' ? ['+' + fmt(N), true] : spec === 'xp' ? ['+' + fmt(N), false] : null;
     return r ? chip(r[0], r[1]) : '';
   }
   var capOf = function (cap, T, card, N) { return typeof cap === 'function' ? cap(T, card, N) : cap; };
@@ -37938,10 +38008,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // frm001 rules 7: a category card - its work's icon and its number (×N, ×+N for the standard, +N xp for the yard)
     if (card.kind === 'engineer' && card.id && C.worksDef && C.worksDef(card.id)) {
       var wd = C.worksDef(card.id), WK = (T.works || {})[card.id] || {};
-      var wchip = card.id === 'banner_raiser' ? chip('×+' + fmt(WK.pct), true) : card.id === 'training_yard' ? chip('+' + fmt(WK.xp) + ' xp', true)
+      var wchip = card.id === 'banner_raiser' ? chip('+' + fmt(WK.pct), true) : card.id === 'training_yard' ? chip('+' + fmt(WK.xp) + ' xp', true)
         : card.id === 'gun_pit' ? chip('×' + fmt(WK.times), true) : card.id === 'carpenter' ? chip('×' + fmt(WK.mult) + '/' + fmt(WK.arc), false) : chip('×' + fmt(WK.mult), false);
       var wcap = { mason: 'castle on a fort', palisade: 'every piece touching', trench: 'infantry touching', stakes: 'archers touching', horse_lines: 'cavalry touching',
-        workshop: 'war machines touching', carpenter: 'on it; archers ×' + fmt(WK.arc), gun_pit: 'artillery bonus on it', banner_raiser: 'formations touching', training_yard: 'formations touching', earthworks: 'home for all on it' }[card.id] || wd.work.toLowerCase();
+        workshop: 'war machines touching', carpenter: 'on it; archers ×' + fmt(WK.arc), gun_pit: 'artillery bonus on it', banner_raiser: 'to touching formations\' ×', training_yard: 'formations touching', earthworks: 'home for all on it' }[card.id] || wd.work.toLowerCase();
       if (card.id === 'carpenter') wchip = chip('×' + fmt(WK.mult), false);
       return { kind: 'fort', glyph: '<span class="l1cells one"><i class="fort wkc">' + I('w-' + card.id) + '<span class="u"></span></i></span>', chip: wchip, conn: '', cap: wcap };
     }
@@ -37960,22 +38030,30 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         return { kind: 'area', glyph: cellsHtml(a.s, a.me, t, null), chip: chip('×' + fmt(N0), false), conn: '', cap: cap0 };
       }
       var N = C.officerValue(T, card.id, nf.rank), ar = d[0] === 'none' ? null : typeof d[0] === 'object' ? d[0] : areaSlots(wide(card, d[0]));
-      var tok = d[6] ? '<span class="l1tok' + (d[6] === 'boss' ? ' boss' : '') + '">' + I(d[6]) + '</span>' : '';
+      // 2026-12-01 (owner): Roll-Call Officer and Lean Captain - the deck's +/- badge on the area's corner, as The Massed Engines
+      // and Gaunt Rider have it, no deck token beside it (it read "deck ×2")
+      var abg = AREA_BADGE[card.id];
+      var tok = d[6] && !abg ? '<span class="l1tok' + (d[6] === 'boss' ? ' boss' : '') + '">' + I(d[6]) + '</span>' : '';
       // war001 rules 1 (2026-11-11): a drawn area's kinds as cell classes ('own' his type, ' b' boosted)
       var copt = ar && ar.cells ? Object.assign({}, d[5] || {}, { cells: Object.keys(ar.cells).reduce(function (o, k) {
         var v = ar.cells[k], ks = v[0].split(' ');
         o[k] = [bk(ks[0]) + (ks[1] ? ' ' + ks[1] : ''), v[1]];
         return o;
       }, {}) }) : d[5];
-      return { kind: 'area', glyph: (ar ? cellsHtml(ar.s, ar.me, bk(d[1]), d[2], copt) : '') + tok, chip: chipOf(d[3], T, card, N, nf.rank), conn: '', cap: capOf(d[4], T, card, N) };
+      var cells = ar ? cellsHtml(ar.s, ar.me, bk(d[1]), d[2], copt) : '';
+      if (abg && cells) cells = cells.replace(/<\/span>$/, '<span class="l1cbg" aria-hidden="true"><svg viewBox="27 27 12 12" width="14" height="14">' + picBadge(abg) + '</svg></span></span>');
+      if (RATE[card.id]) return { kind: 'area', glyph: cells + tok, chip: chip(RATE[card.id][0] === 'x' ? '×' : '+', /^f/.test(d[3] || '')), conn: '', cap: rateCap(card, T, nf.rank), rate: true };
+      return { kind: 'area', glyph: cells + tok, chip: chipOf(d[3], T, card, N, nf.rank), conn: '', cap: capOf(d[4], T, card, N) };
     }
     if (card.kind === 'hero') {
       var h = HERO[card.id], NH = C.heroValue(T, card.id, nf.rank);
       if (!h) {
         var s = C.heroShort(T, card.id, nf.rank) || '';
         var m = s.match(/[×+]\+?\d+(?:\.\d+)?/);
-        return { kind: 'cond', glyph: cond(picIcon('hero', '#b8862c', 24)), chip: m ? chip(m[0], false) : '', conn: '', cap: s.replace(/:?\s*[×+]\+?\d+(?:\.\d+)?/, '').trim().toLowerCase() };
+        return { kind: 'cond', glyph: cond(picIcon('hero', '#b8862c', 24)), chip: m ? chip(m[0].replace(/^×\+/, '+'), false) : '', conn: '', cap: s.replace(/:?\s*[×+]\+?\d+(?:\.\d+)?/, '').trim().toLowerCase() };
       }
+      // 2026-12-01: a per-card / per-gold hero (RATE): the bare sign and the rate in words (ruleHtml puts the result in)
+      if (RATE[card.id]) return { kind: 'cond', glyph: cond(h[2](t)), chip: chip(RATE[card.id][0] === 'x' ? '×' : '+', false), conn: '', cap: rateCap(card, T, nf.rank), rate: true };
       var capH = capOf(h[3], T, card, NH);
       // the PER connector already says "per": the caption does not repeat it ("×1.5 PER [glyph] / empty tile touching him")
       if (h[0] === 'per') capH = capH.replace(/^per /, '');
@@ -38037,7 +38115,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // wmp001 rules 7 (2026-11-18, Wave 5): the home-ground generals' words (Steward, Grand Marshal, Ensign General,
     // Cartographer, the Levy Marshal and his siblings)
     steward: [function () { return gi('home'); }, 'per unit at home'],
-    drillmaster: [function () { return fany(['any', 'any', 'any']); }, 'formations'],
+    drillmaster: [function () { return fany(['any', 'any', 'any']); }, "to formations' ×"],
     marshal_centre: [function () { return fboard([5, 6, 9, 10]); }, 'centre'],
     warden_flanks: [function () { return fboard([0, 4, 8, 12, 3, 7, 11, 15]); }, 'flanks'],
     lord_hills: [function () { return gi('hills'); }, 'on hills'],
@@ -38327,7 +38405,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // a label: sentence case ("Home ground", "On hills"); a formation's name keeps its own Title Case
     words = cap1(words);
     var nx = null;
-    var pickN = function (ms) { return ms ? (e && e[2] === 'first' ? ms[0] : ms[ms.length - 1]) : null; };
+    // (2026-12-01: an add to another × - the Drillmaster's to his formations' - is a flat add, "+0.5", never "×+0.5")
+    var pickN = function (ms) { var v = ms ? (e && e[2] === 'first' ? ms[0] : ms[ms.length - 1]) : null; return v ? String(v).replace(/^×\+/, '+') : v; };
     if (nextL > L) { var mn = cf ? [cf(T, nextL)] : C.generalShort(T, g.id, nextL).match(NUM_RE); nx = pickN(mn); }
     // task E (review): the six around the board carry no number chip (a "+1" read as a power boost)
     if (around(d)) return { glyph: e ? e[0]() : gi('general'), words: words, chip: '', form: false, next: null };
@@ -38445,8 +38524,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (none) r = Object.assign({}, r, { chip: '', cap: NO_COPY });
     // rules 15 (2026-11-10, review D2): a deck-reading piece shows its number for the deck in ctx
     // (×N now, not ×N per card) and its caption the count ("14 cavalry cards in your deck")
-    var now = none ? null : musterNow(card, o, T);
-    if (now && r.chip) {
+    var now = none ? null : musterNow(card, o, T) || rateNow(card, o, T);
+    // 2026-12-01 (owner): a RATE piece - the chip the result now, the caption its rate (unchanged)
+    if (now && r.rate) r = Object.assign({}, r, { chip: chip(now.text, / form/.test(r.chip)) });
+    else if (now && r.chip) {
       var per = /class="l1if">per</.test(r.conn), cw = liveCap(per ? 'per ' + r.cap : r.cap, now.n);
       r = Object.assign({}, r, { chip: chip(now.text, / form/.test(r.chip)), conn: '', cap: cw || r.cap });
     }
