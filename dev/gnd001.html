@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="6a2c5f1dae";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="d93c89296a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6114,8 +6114,9 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .l1-modal.bnote .bnm-b > svg, .l1-modal.bnote .bnm-b .mo-spmap { height: 190px; width: auto; display: block; }
 .l1-modal.bnote .bnm-b .mo-sgb, .l1-modal.bnote .bnm-b .mo-sgb svg { height: 190px; width: auto; display: block; }
 .l1-modal.bnote .bnm-s { font-size: var(--fs-sm, 15px); color: #d8c59c; }
-.l1-modal.bnote .bnm-r, .l1-modal.bnote .bnm-t { align-self: stretch; display: flex; align-items: center; gap: 10px; }
+.l1-modal.bnote .bnm-r, .l1-modal.bnote .bnm-p, .l1-modal.bnote .bnm-t { align-self: stretch; display: flex; align-items: center; gap: 10px; }
 .l1-modal.bnote .bnm-r .ic { color: var(--wax, #7a1d12); font-size: 19px; flex: none; }
+.l1-modal.bnote .bnm-p .ic { color: var(--ink2, #5a4024); font-size: 19px; flex: none; }
 .l1-modal.bnote .bnm-t { color: var(--ink2, #5a4024); }
 .l1-modal.bnote .bnm-t .ic { color: #3f6a2a; font-size: 19px; flex: none; }
 #stage[data-shape="tall"] .so-bnote { order: 3; }
@@ -46444,13 +46445,17 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       let rf = null;
       try { rf = R.roadFit ? R.roadFit(run, id) : null; } catch (e) { rf = null; }
       if (rf && rf.fit.length) {
-        const lower = rf.fit.filter((x) => !x.ok && x.best).length;
-        out.fit = { lines: R.roadFitLines(rf), bad: rf.bad, none: rf.none,
+        // 2026-12-02 (owner, the bosses: point at the tool, never give the answer): on a boss's road each miss says only that
+        // it does not fit at its level in use (fitLines), and the pointer to the store comes with any miss, not only when a
+        // lower level would fit (that would tell); elsewhere the level that fits is named, as before
+        const boss = u.type === 'boss', lower = rf.fit.filter((x) => !x.ok && (boss || x.best)).length;
+        out.fit = { lines: fitLines(rf, boss), bad: rf.bad, none: rf.none,
           back: lower ? (R.canBackToStore && R.canBackToStore(run) ? 'Back to the store to change ' + (lower > 1 ? 'their levels' : 'its level') : 'Change the level in use at the next store') : null };
       }
     } else if (out.ground && out.ground.fit && out.ground.fit.length) out.fit = { lines: [], bad: out.ground.fit.filter((t) => / does not fit /.test(t)).length, none: false, back: null };
     // tri001 rules 10: a closed road says why, in one line (Run.nodeRoom: none of the army's formations fits its board)
-    if (st === 'closed') out.warn = 'Your army is too large for this road.';
+    // 2026-12-02 (owner approved): its true reason (closedWhy), no longer "Your army is too large for this road."
+    if (st === 'closed') out.warn = closedWhy(run, id);
     // the engine's map advice (C.Advice.mapNode) for a choice: the advised road, the units at home there
     if (out.open && C.Advice && C.Advice.mapNode) {
       let a = null, best = false;
@@ -46519,9 +46524,40 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    * null), road (another road open where a formation fits / the others no better / the only road), others, better} or null
    * (some formation fits, no formation yet, not a road the army can march on now, no map). Pure (tests).
    * On a boss's road (the owner's rule for the bosses: point at the tool, never give the answer) no level that would fit is
-   * named: each formation "does not fit here at Lv N" (its level in use) and the fix says only that the level in use is set
+   * named: each formation "Shield Wall Lv 3 does not fit here" (its level in use: fitLines) and the fix says only that the level in use is set
    * in the store's formations.
    */
+  /** 2026-12-02: a road's fit lines (Run.roadFit) for its card and the no-fit question: on a boss's road (boss true) each
+   *  miss alone, "Shield Wall Lv 3 does not fit here" (never the level that would); elsewhere Run.roadFitLines ("...; Lv 2
+   *  does" / "; no level fits", "Your formations fit"). */
+  function fitLines(rf, boss) {
+    if (!boss) return R.roadFitLines(rf);
+    if (!rf || !rf.fit.length) return [];
+    const miss = rf.fit.filter((x) => !x.ok);
+    return miss.length ? miss.map((x) => x.name + ' Lv ' + x.level + ' does not fit here') : ['Your formations fit'];
+  }
+  /**
+   * 2026-12-02 (owner approved: "Your army is too large for this road." was wrong): why road `id` is closed (tri001 rules 10:
+   * Run.nodeRoom, the one reason a road of the battle is closed - none of the army's formations can be formed there at the
+   * level in use), in its true words by what stops each formation (nodeRoom's forms: need, the pieces it takes with any
+   * extra a tile asks; plays, the plays the battle gives): no room for any shape on the ground, "None of your formations fits
+   * this ground at the level in use."; room but more pieces than the plays, "None of your formations can be completed in
+   * this battle's N plays at the level in use."; some of each, "None of your formations can be formed here at the level in
+   * use: too little room or too few plays." Pure (tests).
+   */
+  function closedWhy(run, id) {
+    let rm = null;
+    try { rm = R.nodeRoom ? R.nodeRoom(run, id) : null; } catch (e) { rm = null; }
+    const fs = (rm && rm.forms) || [];
+    const room = fs.filter((f) => !f.ok && !isFinite(f.need)).length, plays = fs.filter((f) => !f.ok && isFinite(f.need)).length;
+    if (plays && !room) {
+      const n = fs.find((f) => !f.ok && isFinite(f.need)).plays;
+      return n > 0 ? 'None of your formations can be completed in this battle\'s ' + n + ' play' + (n === 1 ? '' : 's') + ' at the level in use.'
+        : 'None of your formations can be completed in the plays this battle gives at the level in use.';
+    }
+    if (plays && room) return 'None of your formations can be formed here at the level in use: too little room or too few plays.';
+    return 'None of your formations fits this ground at the level in use.';
+  }
   function noFitAsk(run, id) {
     if (!run || !R.roadFit || !R.mapChoices) return null;
     const open = R.mapChoices(run);
@@ -46549,7 +46585,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const road = !others.length ? 'This is the only road open to your army.'
       : better ? (better > 1 ? 'Other roads are' : 'Another road is') + ' open where a formation fits: go back and choose ' + (better > 1 ? 'one' : 'it') + '.'
         : (others.length > 1 ? 'The other roads open to you are' : 'The other road open to you is') + ' no better: no formation fits there either.';
-    const lines = boss ? rf.fit.map((x) => x.name + ' does not fit here at Lv ' + x.level) : R.roadFitLines(rf);
+    const lines = fitLines(rf, boss);
     return { title: 'No formation fits this ground', line, lines, fix, road, others: others.length, better, boss };
   }
   /** 2026-12-02: noFitAsk's question in the game's modal (L1Screens.modal, as the store's and the last play's) over `stage`:
@@ -46982,7 +47018,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     return { w: Math.ceil(Gm.W * s), h: Math.ceil(Gm.H * s) };
   }
 
-  G.L1Map = { homeFit, GEO, REG, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), geom, viewX, clampX, ease, states, cardInfo, cardHtml, noFitAsk, askNoFit, twistRows, rewardRow, groundCard, groundBadge, RW_MARK, bossFacts, dockSide, panPlan, artHtml, defsHtml, mount: mapScreen, debugWhole, ARMY_AT, CARD_W, DOCK, TIP_MAP, MAP_TIPS };
+  G.L1Map = { homeFit, GEO, REG, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), geom, viewX, clampX, ease, states, cardInfo, cardHtml, noFitAsk, askNoFit, fitLines, closedWhy, twistRows, rewardRow, groundCard, groundBadge, RW_MARK, bossFacts, dockSide, panPlan, artHtml, defsHtml, mount: mapScreen, debugWhole, ARMY_AT, CARD_W, DOCK, TIP_MAP, MAP_TIPS };
   if (G.L1Screens) G.L1Screens.map = mapScreen;
   else G.L1Screens = { map: mapScreen };
 })();
@@ -47433,6 +47469,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   }
   /** The next battle when it is a campaign boss, as March On notes it: {battle, kind, title, line,
    *  twist?, siege?} or null. */
+  // 2026-12-02 (owner: "it should also say maybe you can fit your formations better for the challenge ahead ... Don't give the
+  // answer, but the path"; then "I would keep it no matter what for the bosses"): the scouts' note's two lines under the board,
+  // before every boss, every run, whatever the player has done - the path, and the tool (where levels are set)
+  const NOTE_PATH = 'Study the field above: your formations may fit this battle better at a different level.';
+  const NOTE_TOOL = 'Levels are set on the Generals and formations tab.';
   function nextBoss(run) {
     const k = run.battle + 1;
     if (k > (run.battles || 70) || !R.isBoss(run, k)) return null;
@@ -47462,11 +47503,6 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    * tiles, any other the flat map with a twist's closed tiles)} or null (no boss next, not in a store). Pure; never reads
    * or judges the army's formations.
    */
-  /** The scouts' note's pointer at the levels (shown until this browser's player has changed a level in use once:
-   *  app.levelSet). */
-  const NOTE_TOOL = 'Formations can be set to a lower level on the Generals and formations tab.';
-  /** The pointer at the levels for app (L1App): NOTE_TOOL until app.levelSet() says a level in use was changed, then ''. */
-  const noteTool = (app) => (app && app.levelSet && app.levelSet() ? '' : NOTE_TOOL);
   function bossNote(run, T0) {
     if (!run || run.phase !== 'store' || !R.isBoss) return null;
     const k = run.battle + 1;
@@ -48629,8 +48665,6 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       let r;
       try { r = R.chooseFormLevel(run, id, L); } catch (err) { sfx('refuse'); app.toast('That level cannot be chosen now'); return; }
       sfx('pick');
-      // 2026-12-02: this browser's player has changed a level in use (the scouts' note's pointer at the levels goes for good)
-      if (app0.levelSet && !(C.formLevelOf && C.formLevelOf(run, id) === L)) app0.levelSet(true);
       set(r, {});
       const un = C.formTopOf ? C.formTopOf(r, id) : L, x = 1 + (C.formPct ? C.formPct(T, id, L) : 0), fm = (y) => (Cards().fmt ? Cards().fmt(y) : y);
       const same = C.formLevelOf && C.formLevelOf(run, id) === L;
@@ -49309,8 +49343,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
      *  room's row. */
     const rowHtml = (id, o) => (layer.querySelector('.so-pf[data-k="' + (globalThis.CSS && CSS.escape ? CSS.escape(id) : id) + '"]') ? floForm(shown(), id, o) : formRow(run, id, Object.assign({ T, wide: true }, o)));
     // ---- 2026-12-02: the scouts' note before a boss (bossNote): a strip in the tab row on every tab (the board small, the
-    // boss named), a tap opens the note (the board, the rule, while this browser's player has never changed a level in use the
-    // pointer at the levels, and Your formations: tab 2); it opens by itself once a visit while that pointer shows ----
+    // boss named), a tap opens the note (the board, the rule, the path and the tool lines, and Your formations: tab 2); it
+    // opens by itself the first time each boss is met in this browser (app.bossMet) ----
     let note = null, noteRun = null, noteM = null;
     const noteOf = () => { if (noteRun !== run) { noteRun = run; try { note = bossNote(run, T); } catch (e) { note = null; } } return note; };
     function noteStrip() {
@@ -49322,16 +49356,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     function openNote() {
       const n = noteOf(), S = globalThis.L1Screens;
       if (!n || !S || !S.modal || dead || (noteM && noteM.isConnected)) return null;
-      const tool = noteTool(app0);
       const btns = tab !== 2 ? [{ a: 'bnforms', label: 'Your formations', cls: '' }, { a: 'cancel', label: 'Close', cls: 'ghost' }] : [{ a: 'cancel', label: 'Close', cls: '' }];
       const stage = app0.stage || root;
       const key = (e) => { if (!noteM || !noteM.isConnected) { off(); return; } if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); noteM.remove(); off(); } };
       const off = () => removeEventListener('keydown', key, true);
       noteM = S.modal(stage, {
-        w: 560, top: 110, title: n.name, line: 'Scouts’ note · Battle ' + n.battle,
+        w: 640, top: 104, title: n.name, line: 'Scouts’ note · Battle ' + n.battle,
         body: '<div class="so-bnm' + (n.kind ? ' ' + n.kind : '') + '"><div class="bnm-b">' + n.svg + (n.sub ? '<span class="bnm-s">' + esc(n.sub) + '</span>' : '') + '</div>' +
           '<div class="bnm-r">' + icon('boss') + '<span>' + esc(n.rule) + '</span></div>' +
-          (tool ? '<div class="bnm-t">' + icon('up') + '<span>' + esc(tool) + '</span></div>' : '') + '</div>',
+          '<div class="bnm-p">' + icon('eye') + '<span>' + esc(NOTE_PATH) + '</span></div>' +
+          '<div class="bnm-t">' + icon('up') + '<span>' + esc(NOTE_TOOL) + '</span></div></div>',
         buttons: btns,
         on: {
           cancel: () => { noteM.remove(); off(); },
@@ -49345,14 +49379,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (f0 && f0.focus) { try { f0.focus({ preventScroll: true }); } catch (e) { /* focus only */ } }
       return noteM;
     }
-    /** Once a visit (app.uiSeen 'bnote<battle>': this run), while the pointer at the levels shows: the note opens by itself,
-     *  when nothing else is over the store (a chest, a pack, a pop-up, a level moment); else it waits and tries again. */
+    /** The first time boss battle N is met in this browser (app.bossMet(N) not yet set): the note opens by itself, when
+     *  nothing else is over the store (a chest, a pack, a pop-up, a level moment); else it waits and tries again. */
     function autoNote(tries) {
       const n = noteOf();
-      if (!n || dead || !noteTool(app0) || !app0.uiSeen || app0.uiSeen('bnote' + n.battle)) return;
+      if (!n || dead || !app0.bossMet || app0.bossMet(n.battle)) return;
       const busy = (run.store && run.store.open) || pop || pk || moment || (app0.stage || root).querySelector('.l1-modal');
       if (busy) { if ((tries || 0) < 8) setTimeout(() => autoNote((tries || 0) + 1), 1500); return; }
-      app0.uiSeen('bnote' + n.battle, 1);
+      app0.bossMet(n.battle, true);
       openNote();
     }
     /** tri001 (2026-11-30): show tab k (1 Offers, 2 Generals and formations): everything armed back to rest, the screen
@@ -51251,7 +51285,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       long: 'New wares on offer: the recruit, the generals for hire, the stalls’ wares' + (q ? ' and the Quartermaster’s' : '') + '. The Academy, the improvements and a legendary on show stay.' };
   }
 
-  globalThis.L1Store = { bossNote, NOTE_TOOL, noteTool, actLine, recruitType, setRecruitType, gateStep, TWO_TAP, ARM_MS, DOUBLE_MS, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, formRow, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { bossNote, NOTE_PATH, NOTE_TOOL, actLine, recruitType, setRecruitType, gateStep, TWO_TAP, ARM_MS, DOUBLE_MS, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, formRow, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
@@ -56588,9 +56622,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       { duration: 420, delay: 220, easing: 'ease-out', fill: 'backwards' });
     }
   }
-  /** 2026-12-02: has this browser's player ever changed a formation's level in use (the store's scouts' note before a boss
-   *  points at the levels until he has)? Its own key (P + 'levelSet'); set once (v true), never cleared by a new run. */
-  A.levelSet = (v) => { if (v) store.set(P + 'levelSet', true); return !!store.get(P + 'levelSet'); };
+  /** 2026-12-02 (owner: the note "no matter what for the bosses"): has the store's scouts' note before boss battle k opened by
+   *  itself in this browser (it does the first time each boss is met)? One key per boss, a name no earlier build wrote
+   *  (P + 'bossNoteSeen2:' + k), so everyone sees each note open once after this publish; A.bossMet(k, true) marks k, never
+   *  cleared by a new run. The keys build 6a2c5f1dae wrote (the run's ui 'bnote<N>', P + 'levelSet') are no longer read or
+   *  written, and left as they are. */
+  A.bossMet = (k, v) => {
+    const key = P + 'bossNoteSeen2:' + k;
+    if (v && !store.get(key)) store.set(key, 1);
+    return !!store.get(key);
+  };
   A.uiSeen = (k, v) => {
     const u = dailyMode ? dailyUi : ui;
     if (v === undefined) return u[k];
