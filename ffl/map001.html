@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="4">
-<script>(function(){var B="4c215561f7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-map001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("map001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="d3ae538632";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-map001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("map001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6123,6 +6123,26 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .l1-modal.bnote .bnm-t { color: var(--ink2, #5a4024); }
 .l1-modal.bnote .bnm-t .ic { color: #3f6a2a; font-size: 19px; flex: none; }
 #stage[data-shape="tall"] .so-bnote { order: 3; }
+/* 2026-12-02 (owner: "fix the store note too then"): the scouts' note in the chart's hand - a scrap of the chart's parchment
+   (L1Map.paper), its heading in the chart's lettering, the board an inked field sketch, the lines in the serif hand, Your
+   formations a red wax order and Close a paper tab (the strip keeps its flat thumbnail: a sketch at 42 px is a blur) */
+.l1-modal.bnote.chart .modal { background: none; box-shadow: none; border: 0; isolation: isolate; padding: 26px 34px 24px; color: #2e1c0c; }
+.l1-modal.bnote.chart .modal::before, .l1-modal.bnote.chart .modal::after { display: none; }
+.l1-modal.bnote.chart .modal > .sr-paper { left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 10px); filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .55)); }
+.l1-modal.bnote.chart .mh { font-family: var(--label); color: #2e1c0c; text-shadow: none; -webkit-text-fill-color: currentColor; background: none; }
+.l1-modal.bnote.chart .ms { font-family: var(--label); font-size: var(--fs-xs); letter-spacing: 2.4px; text-transform: uppercase; color: #7a2216; }
+.l1-modal.bnote.chart .bnm-b { background: none; padding: 0; border-radius: 0; }
+.l1-modal.bnote.chart .bnm-b > svg.scmap { height: 210px; width: auto; display: block; filter: drop-shadow(0 1px 0 rgba(255, 240, 210, .5)); box-shadow: 0 0 0 1.6px #3b2513, 0 0 0 5px #e9d7ae, 0 0 0 6.2px #3b2513; }
+.l1-modal.bnote.chart .bnm-s { color: #4a2e14; font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.l1-modal.bnote.chart .so-bnm { color: #2e1c0c; }
+.l1-modal.bnote.chart .bnm-r { font-family: var(--label); font-weight: 700; color: #7a1d12; }
+.l1-modal.bnote.chart .bnm-p, .l1-modal.bnote.chart .bnm-t { font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: #3a2410; }
+.l1-modal.bnote.chart .bnm-t .ic { color: #3f6a2a; }
+#stage .l1-modal.bnote.chart .mbtns .btn { border: 0; border-radius: 0; text-shadow: none; }
+#stage .l1-modal.bnote.chart .mbtns .btn:not(.ghost) { color: #f8e6c2; background: radial-gradient(ellipse 60% 120% at 30% 30%, rgba(255, 140, 110, .16), transparent 60%), #8b2318;
+  box-shadow: inset 0 0 0 1.5px rgba(60, 8, 4, .7), inset 0 0 14px rgba(40, 4, 0, .45); clip-path: polygon(0 6%, 4% 0, 30% 4%, 55% 0, 80% 5%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 42% 95%, 15% 100%, 1% 96%, 0 50%); }
+#stage .l1-modal.bnote.chart .mbtns .btn.ghost { color: #2a1606; background: radial-gradient(ellipse 80% 90% at 35% 30%, #efdcb2, #d3b582 85%);
+  box-shadow: inset 0 0 0 1.2px rgba(60, 34, 12, .7), inset 0 0 10px rgba(110, 62, 18, .3); clip-path: polygon(0 4%, 6% 0, 40% 5%, 70% 0, 100% 4%, 99% 50%, 100% 97%, 60% 100%, 25% 95%, 0 100%, 1% 50%); }
 </style>
 <style>
 /* map001/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -7380,6 +7400,10 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 /* (2026-12-02, a short window: under data-small, app.js, the stage shrinks past .87, so the end screens' small words
    grow until they read 13px on screen; the generals' scraps keep their sizes, set to fit one row) */
 #stage[data-small] .mo-table :is(.ch-rec, .mo-disp, .mo-score), #stage[data-small] .dy-end :is(.dy-disp, .dy-board) { --fs-xs: 14px; --fs-sm: 17px; }
+/* (2026-12-02, owner: "improve the early defeat screen"): the note at the X on one line, "Battle 8 · 8 short"; the X's probe */
+.ch-fnote.at { flex-direction: row; align-items: baseline; gap: .35em; width: max-content; white-space: nowrap; }
+.ch-fnote.at span::before { content: '· '; }
+.ch-xat { position: absolute; width: 0; height: 0; pointer-events: none; }
 </style>
 <style>
 /*
@@ -8917,6 +8941,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    second, balanced line) */
 .ch-note { padding: 6px 16px; box-sizing: border-box; }
 .ch-note .ch-cs { text-wrap: balance; }
+/* (2026-12-02: a defeat's measure of the stretch not walked, under the landmark not reached) */
+.ch-sheet .ch-short { text-anchor: middle; fill: #3a2410; font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -46185,6 +46211,57 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     return out;
   }
 
+  /** 2026-12-02 (owner: "improve the early defeat screen"): a defeat's view framed on the march - the muster, every battle
+   *  fought, the landmark of the campaign it fell in (the boss not reached) with its measure under it, padded - plus a band
+   *  of the sheet above or below it (where the sheet has room) for the cartouche and the key map, so neither ever covers the
+   *  route or the X; at the sheet's own proportions (the chart keeps its place on the table), never under about a
+   *  campaign's width; when that is most of the sheet, the whole sheet -> {x, y, w, h, whole, band: {x, y, w, h}}. */
+  function marchView(M, lay, rec) {
+    const W = lay.W, H = lay.H, le = rec[rec.length - 1], c = cellOf(lay, le.battle), bp = M.base[c.last];
+    const pts = [M.muster].concat(rec.map((e) => M.pos[e.battle]).filter(Boolean));
+    let x0 = Math.min.apply(null, pts.map((q) => q.x)), x1 = Math.max.apply(null, pts.map((q) => q.x));
+    let y0 = Math.min.apply(null, pts.map((q) => q.y)), y1 = Math.max.apply(null, pts.map((q) => q.y));
+    // (the landmark, its haze and the measure under it, about 34 characters at about 30 units)
+    if (bp) { x0 = Math.min(x0, bp.x - 280); x1 = Math.max(x1, bp.x + 280); y0 = Math.min(y0, bp.y - 170); y1 = Math.max(y1, bp.y + 110); }
+    x0 -= 150; x1 += 150; y0 -= 130; y1 += 230;
+    const a = W / H, bw = x1 - x0, bh = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const fit = (w) => { w = Math.max(w, 1050); return { w, h: w / a }; };
+    const opts = [];
+    // a band across the top or the foot (30 % of the view's height), or down a side (38 % of its width): the smaller view wins
+    { const v = fit(Math.max(bh / 0.7 * a, bw)), band = v.h - bh;
+      if (y0 - band >= 0) opts.push({ v, y: Math.min(H - v.h, y0 - band), x: cx - v.w / 2, band: (o) => ({ x: o.x, y: o.y, w: v.w, h: band }) });
+      else if (y1 + band <= H) opts.push({ v, y: Math.max(0, y1 + band - v.h), x: cx - v.w / 2, band: (o) => ({ x: o.x, y: o.y + v.h - band, w: v.w, h: band }) }); }
+    { const v = fit(Math.max(bw / 0.62, bh * a)), band = v.w - bw;
+      if (x1 + band <= W) opts.push({ v, x: Math.max(0, x1 + band - v.w), y: cy - v.h / 2, band: (o) => ({ x: o.x + v.w - band, y: o.y, w: band, h: v.h }) });
+      else if (x0 - band >= 0) opts.push({ v, x: Math.min(W - v.w, x0 - band), y: cy - v.h / 2, band: (o) => ({ x: o.x, y: o.y, w: band, h: v.h }) }); }
+    const best = opts.filter((q) => q.v.w < W * 0.82 && q.v.h < H * 0.82).sort((p, q) => p.v.w - q.v.w)[0];
+    if (!best) return { x: 0, y: 0, w: W, h: H, whole: true };
+    const o = { x: Math.max(0, Math.min(W - best.v.w, best.x)), y: Math.max(0, Math.min(H - best.v.h, best.y)), w: best.v.w, h: best.v.h, whole: false };
+    o.band = best.band(o);
+    return o;
+  }
+  /** The key map in a zoomed defeat's corner (box {x, y, w, h} in sheet units): the whole war small, in the chart's hand -
+   *  its paper and border, each campaign's cell outlined with its numeral, the stretch travelled in red to an X, the
+   *  throne's crown, the view's frame dashed. -> svg (a group). */
+  function keyMap(bx, M, lay, rec, MV, seed) {
+    const s = bx.w / lay.W, u = (v) => r1(v / s), Rr = rng(seed, 'key');
+    let g = '<g class="ch-inset" transform="translate(' + P(bx.x, bx.y) + ') scale(' + s.toFixed(5) + ')">';
+    g += '<rect x="0" y="0" width="' + lay.W + '" height="' + lay.H + '" fill="#ead6aa" stroke="' + INK + '" stroke-width="' + u(MV.w * 0.0026) + '"/>' +
+      '<rect x="' + u(MV.w * 0.006) + '" y="' + u(MV.w * 0.006) + '" width="' + r1(lay.W - 2 * MV.w * 0.006 / s) + '" height="' + r1(lay.H - 2 * MV.w * 0.006 / s) + '" fill="none" stroke="' + INK + '" stroke-opacity=".6" stroke-width="' + u(MV.w * 0.0012) + '"/>';
+    for (const c of lay.cells) {
+      g += '<rect x="' + r1(c.x0 + 30) + '" y="' + r1(c.y0 + 30) + '" width="' + r1(c.w - 60) + '" height="' + r1(c.h - 60) + '" rx="40" fill="#d9bd88" fill-opacity=".5" stroke="' + INK + '" stroke-opacity=".55" stroke-width="' + u(MV.w * 0.0014) + '"/>' +
+        '<text x="' + r1(c.x0 + c.w / 2) + '" y="' + r1(c.y0 + c.h / 2 + 50) + '" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="150" fill="' + INK + '" fill-opacity=".45">' + (ROMAN[c.n - 1] || c.n) + '</text>';
+    }
+    const pts = [M.muster].concat(rec.map((e) => M.pos[e.battle]).filter(Boolean)), le = pts[pts.length - 1];
+    g += '<path d="' + line(pts) + '" fill="none" stroke="' + RED + '" stroke-width="' + u(MV.w * 0.0045) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    const xs = MV.w * 0.012 / s;
+    g += '<path d="M' + P(le.x - xs, le.y - xs) + 'L' + P(le.x + xs, le.y + xs) + 'M' + P(le.x + xs, le.y - xs) + 'L' + P(le.x - xs, le.y + xs) + '" stroke="' + RED + '" stroke-width="' + u(MV.w * 0.004) + '" stroke-linecap="round"/>';
+    const lc = lay.cells[lay.cells.length - 1], tp = M.base[lc.last];
+    if (tp) { const k = MV.w * 0.02 / s / 30; g += '<path d="' + crownD(tp.x, tp.y, k) + '" fill="#c9962e" stroke="' + INK + '" stroke-width="' + u(MV.w * 0.0016) + '"/>'; }
+    g += '<rect x="' + r1(MV.x) + '" y="' + r1(MV.y) + '" width="' + r1(MV.w) + '" height="' + r1(MV.h) + '" fill="none" stroke="' + INK + '" stroke-opacity=".7" stroke-width="' + u(MV.w * 0.0016) + '" stroke-dasharray="' + u(MV.w * 0.006) + ' ' + u(MV.w * 0.004) + '"/>';
+    void Rr;
+    return g + '</g>';
+  }
   /** The march laid on the sheet: the layout, every battle's place, the fought ones by battle, the muster, the army. */
   function model(run, rec0, mode) {
     const R = Run(), rec = rec0 || (R.marchRecord ? R.marchRecord(run) : []);
@@ -46467,7 +46544,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   function svg(run, rec0, o0) {
     const o = Object.assign({ mode: 'map', id: 'ch' }, o0 || {});
     const R = Run(), rec = rec0 || (R.marchRecord ? R.marchRecord(run) : []);
-    let key = (run && run.seed) + '|' + (run && run.battles) + '|' + (run && run.battle) + '|' + (run && run.phase) + '|' + o.mode + '|' + o.id + '|' + (o.inkIn || 0) + '|' + !!o.grain + '|' + JSON.stringify(o.rumours || null) + JSON.stringify(o.hard || null) + '|' + (o.fellNote || 0) + '|' + (o.fellLines || 0);
+    let key = (run && run.seed) + '|' + (run && run.battles) + '|' + (run && run.battle) + '|' + (run && run.phase) + '|' + o.mode + '|' + o.id + '|' + (o.inkIn || 0) + '|' + !!o.grain + '|' + JSON.stringify(o.rumours || null) + JSON.stringify(o.hard || null) + '|' + (o.fellNote || 0) + '|' + (o.fellLines || 0) + '|' + !!o.march;
     for (const e of rec) key += ';' + e.battle + e.node + (e.won ? 1 : 0) + (e.reprieved ? 1 : 0) + (e.board ? e.board.t : '');
     if (CACHE.key === key) return CACHE.out;
     const out = draw(run, rec, o);
@@ -46477,9 +46554,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   }
   function draw(run, rec, o) {
     const M = model(run, rec, o.mode), lay = M.lay, W = lay.W, H = lay.H, ID = o.id, seed = M.seed;
-    const mapMode = o.mode !== 'record', numbers = o.numbers !== undefined ? o.numbers : mapMode, hits = o.hits !== undefined ? o.hits : mapMode;
+    const mapMode = o.mode !== 'record';
     const runBattle = (run && run.battle) || 1, ended = run && (run.phase === 'won' || run.phase === 'lost');
     const won = run && run.phase === 'won', lost = run && run.phase === 'lost', recLost = !mapMode && lost;
+    // 2026-12-02 (owner: "improve the early defeat screen": "the screen has to be about the march that happened"): a defeat's
+    // record with o.march is framed on the march (marchView: the country crossed and the landmark not reached, zoomed as the
+    // map's default view is; out to the whole sheet for a long march), its battles numbered, the X and its words sized to
+    // the view
+    const MV = recLost && o.march && rec.length ? marchView(M, lay, rec) : null, zoom = !!(MV && !MV.whole), vw = MV ? MV.w : W;
+    const XS = Math.max(17, vw * 0.024), XF = Math.max(32, vw * 0.024);
+    const numbers = o.numbers !== undefined ? o.numbers : mapMode || zoom, hits = o.hits !== undefined ? o.hits : mapMode;
     const lk = seed + '|' + W + 'x' + H + '|' + lay.cells.length;
     if (LAND.k !== lk) { const F0 = landField(M); LAND.k = lk; LAND.F = F0; LAND.lines = coastLines(F0); }
     const F = LAND.F;
@@ -46541,7 +46625,12 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (e.kind !== 'ordinary' && e.kind !== 'boss') taken.add(p.x - t.nx * 22 * s, p.y - t.ny * 22 * s, 13);
       // (the X where the army fell: its words under it, no glyph under them; the note's place is chosen once the ribbons
       // and the cartouche are placed: fellNote)
-      if (recLost && e === rec[rec.length - 1] && !e.won) { taken.rect(p.x - 200, p.y + 14, 400, 62); solid.rect(p.x - 200, p.y + 14, 400, 62); solid.add(p.x, p.y, 40); fellAt = { x: p.x, y: p.y }; }
+      if (recLost && e === rec[rec.length - 1] && !e.won) {
+        const lw = 18 * XF * 0.56 + XF, ly = p.y + XS * 2.2 + XF * 0.95;
+        taken.rect(p.x - lw / 2, ly - XF * 1.05, lw, XF * 1.45); solid.rect(p.x - lw / 2, ly - XF * 1.05, lw, XF * 1.45);
+        taken.add(p.x, p.y, XS * 2.3); solid.add(p.x, p.y, XS * 2.3);
+        fellAt = { x: p.x, y: p.y, lw, ly };
+      }
     }
     // the boss sites: those fought, and (on the map) the campaign's ahead
     const curCell = cellOf(lay, runBattle), sites = [];
@@ -46551,7 +46640,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const p = M.base[c.last];
       if (!p) continue;
       const fought = !!M.fought[c.last], ahead = mapMode && !ended && c === curCell && !fought;
-      const far = (mapMode && !ended || recLost) && !fought && !ahead && c.first > runBattle;
+      // (a defeat: the sites beyond the X faint, its own campaign's too - the landmark it never reached)
+      const far = (mapMode && !ended || recLost) && !fought && !ahead && (c.first > runBattle || (recLost && c.last >= runBattle));
       if (fought || ahead || far) sites.push({ n: c.n, b: c.last, x: p.x, y: p.y - 8, ahead, far, end: c === lay.cells[lay.cells.length - 1] });
     }
     for (const s of sites) { taken.rect(s.x - 62, s.y - 96, 124, 98); solid.rect(s.x - 62, s.y - 96, 124, 98); }
@@ -46578,21 +46668,95 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     taken.rect(frame.x - 20, frame.y - 20, frame.w + 40, frame.h + 40);
     solid.add(rose.x, rose.y, rose.r + 10);
     solid.rect(frame.x - 10, frame.y - 10, frame.w + 20, frame.h + 20);
-    // the inked note at the X where the army fell, on ground kept clear: under the X's words, else over the X, else beside
-    // it, else at a corner of it - the first place inside the sheet that covers no mark, number, site, ribbon, the cartouche or the compass (solid);
-    // none clear: no note (the score's dispatch beside the chart says the same)
+    // the stretch ahead of the X, faint, to the landmark not reached, measured: "2 battles short of The Border Tower"
+    let aheadSvg = '';
+    if (recLost && fellAt) {
+      const le = rec[rec.length - 1], c = cellOf(lay, le.battle), bp = M.base[c.last], AF = Math.max(30, vw * 0.02);
+      const Lm = G.L1Map && G.L1Map.LANDMARKS ? G.L1Map.LANDMARKS.find((x) => x.n === c.n) : null, name = (Lm && Lm.name) || c.name;
+      const left = c.last - le.battle, pts = [M.pos[le.battle]];
+      for (let k = le.battle + 1; k <= c.last; k++) if (M.base[k]) pts.push(M.base[k]);
+      if (pts.length > 1) {
+        const sp = spline(pts, 4);
+        aheadSvg += '<path class="ch-ahead" d="' + line(sp) + '" fill="none" stroke="' + INK + '" stroke-opacity=".42" stroke-width="' + r1(Math.max(2.4, vw * 0.0022)) + '" stroke-dasharray="' + r1(vw * 0.004) + ' ' + r1(vw * 0.008) + '" stroke-linecap="round"/>';
+        for (let i = 1; i < pts.length - 1; i++) aheadSvg += '<circle cx="' + r1(pts[i].x) + '" cy="' + r1(pts[i].y) + '" r="' + r1(Math.max(5, vw * 0.004)) + '" fill="none" stroke="' + INK + '" stroke-opacity=".4" stroke-width="2"/>';
+        for (let i = 0; i < sp.length; i += 3) taken.add(sp[i].x, sp[i].y, 8);
+      }
+      if (bp) {
+        const text = left > 0 ? left + ' battle' + (left === 1 ? '' : 's') + ' short of ' + name : name + ' held', tw = text.length * AF * 0.56 + AF * 1.2;
+        // (under the landmark, else over it; inside the view; never on the X or its words)
+        const Vx = MV ? MV.x : 0, Vw = MV ? MV.w : W, cx = (x) => Math.max(Vx + vw * 0.05 + tw / 2, Math.min(Vx + Vw - vw * 0.05 - tw / 2, x));
+        // (never under the cartouche: the sheet's own here - a zoomed view's is placed after, in its band)
+        const inR = (x, y, r) => r && x + tw / 2 > r.x - 20 && x - tw / 2 < r.x + r.w + 20 && y + AF * 0.5 > r.y - 20 && y - AF * 1.1 < r.y + r.h + 20;
+        const onCart = (x, y) => inR(x, y, frame) || (zoom && inR(x, y, MV.band));
+        const fx = fellAt.x, fy = fellAt.y, onX = (x, y) => Math.abs(x - fx) < tw / 2 + XS * 2.4 && Math.abs(y - fy) < XS * 2.4 + AF;
+        const hitsAt = (x, y) => { let n = 0; for (let u = x - tw / 2; u <= x + tw / 2; u += 20) for (const yy of [y - AF * 0.8, y, y + AF * 0.3]) if (solid.hit(u, yy, 0)) n++; return n + (onX(x, y) ? 1000 : 0) + (onCart(x, y) ? 1000 : 0); };
+        let best = null;
+        for (const dy of [34 + AF, -205, 34 + AF * 2.5, -205 - AF * 1.5, 34 + AF * 4]) for (const dx of [0, -tw * 0.35, tw * 0.35]) {
+          const x = cx(bp.x + dx), y = bp.y + dy, n = hitsAt(x, y);
+          if (!best || n < best.n) best = { x, y, n };
+          if (!n) break;
+        }
+        const mx = best.x, ty = best.y;
+        aheadSvg += '<rect x="' + r1(mx - tw / 2) + '" y="' + r1(ty - AF * 1.02) + '" width="' + r1(tw) + '" height="' + r1(AF * 1.4) + '" rx="' + r1(AF * 0.4) + '" fill="#efe0bd" fill-opacity=".82"/>' +
+          handText(mx, ty, text, AF, 'ch-short', rng(seed, 'short'));
+        taken.rect(mx - tw / 2, ty - AF * 1.05, tw, AF * 1.5); solid.rect(mx - tw / 2, ty - AF * 1.05, tw, AF * 1.5);
+        fellAt.short = { text, x: mx, y: ty };
+      }
+    }
+    // the cartouche and the key map (a zoomed defeat): side by side in the view's band (marchView), clear of the march - the
+    // key map at the band's left, the cartouche at its right; the sheet's own cartouche is not drawn in a zoomed view
+    const reserve = (bx) => { taken.rect(bx.x, bx.y, bx.w, bx.h); solid.rect(bx.x, bx.y, bx.w, bx.h); };
+    let cartBox = frame, inset = null;
+    if (zoom) {
+      const B = MV.band, m = vw * 0.03;
+      if (B.w > B.h) {
+        // (across: the key map at the left, the cartouche at the right)
+        const iw = vw * 0.22, ih = iw * H / W, cw = vw * 0.5, ch = B.h - m * 1.2;
+        inset = { x: B.x + m, y: B.y + (B.h - ih) / 2, w: iw, h: ih };
+        cartBox = { x: B.x + B.w - m - cw, y: B.y + (B.h - ch) / 2, w: cw, h: ch };
+      } else {
+        // (down a side: the cartouche above, the key map under it)
+        const cw = B.w - 2 * m, ch = MV.h * 0.3, iw = Math.min(cw, vw * 0.26), ih = iw * H / W;
+        cartBox = { x: B.x + m, y: B.y + m * 1.6, w: cw, h: ch };
+        inset = { x: B.x + (B.w - iw) / 2, y: B.y + B.h - m * 1.6 - ih, w: iw, h: ih };
+      }
+      reserve(inset);
+      reserve({ x: cartBox.x - 30, y: cartBox.y - 30, w: cartBox.w + 60, h: cartBox.h + 60 });
+    }
+    // the inked note at the X where the army fell, always: under the X's words, over the X, beside it or at a corner of it -
+    // the first place inside the view that covers no mark, number, site, ribbon, cartouche, compass or key map (solid); none:
+    // the nearest clear place about it, a thin inked leader to the X; never dropped
     if (fellAt) {
-      const N = { w: (Math.max(10, o.fellNote || 18) * 0.52 + 2.6) * FELL_NOTE.f, h: ((o.fellLines || 3) * 1.25 + 1.8) * FELL_NOTE.f, dy: FELL_NOTE.dy }, hw = N.w / 2, p = fellAt, clampX = (x) => Math.max(MG + hw, Math.min(W - MG - hw, x));
-      const inSheet = (b) => b.x >= MG - 10 && b.x + b.w <= W - MG + 10 && b.y >= MG - 10 && b.y + b.h <= H - MG + 10;
-      const clear = (b) => { for (let y = b.y + 10; y <= b.y + b.h - 10; y += 30) for (let x = b.x + 10; x <= b.x + b.w - 10; x += 30) if (solid.hit(x, y, 0)) return false; return true; };
-      const cand = [{ at: 'below', x: clampX(p.x), y: p.y + N.dy }, { at: 'above', x: clampX(p.x), y: p.y - 30 - N.h },
-        // (beside it: clear of the X's words, which run 200 units either side of it)
-        { at: 'right', x: p.x + 210 + hw, y: p.y - N.h / 2 }, { at: 'left', x: p.x - 210 - hw, y: p.y - N.h / 2 },
-        { at: 'below-right', x: p.x + hw, y: p.y + N.dy }, { at: 'below-left', x: p.x - hw, y: p.y + N.dy },
-        { at: 'above-right', x: p.x + 30 + hw, y: p.y - 30 - N.h }, { at: 'above-left', x: p.x - 30 - hw, y: p.y - 30 - N.h }]
-        .map((c) => Object.assign(c, { box: { x: c.x - hw, y: c.y, w: N.w, h: N.h } }));
-      const pick = cand.find((c) => inSheet(c.box) && clear(c.box));
-      if (pick) { Object.assign(fellAt, { nx: pick.x, ny: pick.y + N.h / 2, at: pick.at }); taken.rect(pick.box.x, pick.box.y, N.w, N.h); }
+      const V = MV || { x: 0, y: 0, w: W, h: H }, f = Math.max(FELL_NOTE.f * (MV ? 0 : 1), vw * 0.024);
+      const N = { w: (Math.max(8, o.fellNote || 18) * 0.44 + 2.6) * f, h: ((o.fellLines || 1) * 1.25 + 1.8) * f }, hw = N.w / 2, p = fellAt;
+      const mg = MV && !MV.whole ? vw * 0.03 : MG;
+      const clampX = (x) => Math.max(V.x + mg + hw, Math.min(V.x + V.w - mg - hw, x));
+      const inView = (bx) => bx.x >= V.x + mg - 10 && bx.x + bx.w <= V.x + V.w - mg + 10 && bx.y >= V.y + mg - 10 && bx.y + bx.h <= V.y + V.h - mg + 10;
+      const st = Math.max(20, f * 0.6);
+      const nHit = (bx) => { let n = 0; for (let y = bx.y + st / 2; y <= bx.y + bx.h; y += st) for (let x = bx.x + st / 2; x <= bx.x + bx.w; x += st) if (solid.hit(x, y, 0)) n++; return n; };
+      const below = p.ly + XF * 0.6, side = p.lw / 2 + 24;
+      const cand = [{ at: 'below', x: clampX(p.x), y: below }, { at: 'above', x: clampX(p.x), y: p.y - XS * 2.4 - N.h },
+        { at: 'right', x: p.x + side + hw, y: p.y - N.h / 2 }, { at: 'left', x: p.x - side - hw, y: p.y - N.h / 2 },
+        { at: 'below-right', x: p.x + hw * 0.6, y: below }, { at: 'below-left', x: p.x - hw * 0.6, y: below },
+        { at: 'above-right', x: p.x + XS * 2 + hw, y: p.y - XS * 2 - N.h }, { at: 'above-left', x: p.x - XS * 2 - hw, y: p.y - XS * 2 - N.h }];
+      // (the nearest clear place farther out, ring by ring, with a leader)
+      for (let r = 1; r <= 10; r++) for (let k = 0; k < 16; k++) {
+        const a = k / 16 * 6.2832, d = (XS * 3 + hw * 0.6) + r * vw * 0.05;
+        cand.push({ at: 'lead', x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d * 0.7 - N.h / 2, lead: true });
+      }
+      for (const c of cand) c.box = { x: c.x - hw, y: c.y, w: N.w, h: N.h };
+      const ok = cand.filter((c) => inView(c.box));
+      // (a leader never crosses words or marks: from the X's ring to the note's nearest edge, on clear ground)
+      const leadOk = (c) => {
+        if (!c.lead) return true;
+        const bx = c.box, qx = Math.max(bx.x, Math.min(bx.x + bx.w, p.x)), qy = Math.max(bx.y, Math.min(bx.y + bx.h, p.y)), dl = hyp(qx - p.x, qy - p.y) || 1;
+        for (let d = XS * 2.6; d < dl - 6; d += 16) if (solid.hit(p.x + (qx - p.x) / dl * d, p.y + (qy - p.y) / dl * d, 0)) return false;
+        return true;
+      };
+      let pick = ok.find((c) => !nHit(c.box) && leadOk(c));
+      if (!pick) { pick = ok.reduce((bst, c) => { const n = nHit(c.box) + (leadOk(c) ? 0 : 3); return !bst || n < bst.n ? Object.assign(c, { n, lead: true }) : bst; }, null) || cand[0]; }
+      Object.assign(fellAt, { nx: pick.x, ny: pick.y + N.h / 2, at: pick.at, lead: !!pick.lead, box: pick.box });
+      taken.rect(pick.box.x, pick.box.y, N.w, N.h); solid.rect(pick.box.x, pick.box.y, N.w, N.h);
     }
 
     // ---- the sheet: shadow, paper, mottling (stains and grain go on top, over the ink) ----
@@ -46787,7 +46951,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       siteSvg += '<g class="ch-site' + (s.ahead ? ' ahead' : '') + (s.far ? ' far' : '') + '" transform="translate(' + P(s.x, s.y) + ') scale(' + k + ')"' + (s.far ? ' opacity=".6"' : '') + '>' + ink + '</g>';
     }
     let ribSvg = '';
-    for (const rb of ribbons) ribSvg += rb.faint ? '<g opacity=".55">' + ribbon(rb, ID) + '</g>' : ribbon(rb, ID);
+    // (a defeat: a campaign not reached keeps its faint ribbon unless it would lie under the X's words, its note or the measure)
+    const ribHit = (rb) => {
+      if (!fellAt) return false;
+      const rr = { x: rb.cx - rb.tw / 2 - 20, y: rb.cy - rb.fs, w: rb.tw + 40, h: rb.fs * 1.6 }, ov = (b) => b && rr.x < b.x + b.w && rr.x + rr.w > b.x && rr.y < b.y + b.h && rr.y + rr.h > b.y;
+      return ov({ x: fellAt.x - fellAt.lw / 2, y: fellAt.ly - XF * 1.05, w: fellAt.lw, h: XF * 1.45 }) || ov(fellAt.box) || ov({ x: fellAt.x - XS * 2.3, y: fellAt.y - XS * 2.3, w: XS * 4.6, h: XS * 4.6 });
+    };
+    for (const rb of ribbons) { if (rb.faint && recLost && ribHit(rb)) continue; ribSvg += rb.faint ? '<g opacity=".55">' + ribbon(rb, ID) + '</g>' : ribbon(rb, ID); }
     tents(fx, M.muster.x, M.muster.y + 6);
 
     // ---- the route: red dashes, the newest leg apart ----
@@ -46810,7 +46980,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         mk.add('ink2', circleD(p.x, p.y, 6.5, Rr, 0.6));
         mk.add('ink3', circleD(p.x, p.y, 2.2, Rr, 0.3));
       } else if (fell) {
-        xMark(mk, 'redB', p.x, p.y, 17, Rr);
+        xMark(mk, 'redB', p.x, p.y, XS, Rr);
+        // (its stamp ring)
+        mk.add('red', circleD(p.x, p.y, XS * 1.85, Rr, XS * 0.06) + circleD(p.x + 1, p.y - 1, XS * 2.0, Rr, XS * 0.06));
       } else {
         xMark(mk, e.won ? 'redX' : 'redB', p.x, p.y, e.kind === 'boss' ? 9 : 7.5, Rr);
         if (e.reprieved) mk.add('red', circleD(p.x, p.y, 13, Rr, 1.2) + circleD(p.x + 0.8, p.y - 0.6, 14.2, Rr, 1.2));
@@ -46828,7 +47000,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         const say = 'Battle ' + e.battle + (e.skipped ? ', skipped' : ', ' + (e.won ? 'won' : 'lost') + (e.x !== null && e.x !== undefined ? ' at ' + xWord(e.x) : '')) + (e.reprieved ? ', lost then fought again' : '');
         hitSvg += '<g class="ch-hit" data-a="past" data-b="' + e.battle + '" role="button" aria-label="' + esc(say) + '"><circle cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="25" fill="#000" fill-opacity="0"/></g>';
       }
-      if (fell) words += handText(p.x, p.y + 52, 'Here the army fell', 32, 'ch-fell', Rr);
+      if (fell && fellAt) {
+        words += '<rect x="' + r1(p.x - fellAt.lw / 2) + '" y="' + r1(fellAt.ly - XF * 1.02) + '" width="' + r1(fellAt.lw) + '" height="' + r1(XF * 1.4) + '" rx="' + r1(XF * 0.4) + '" fill="#efe0bd" fill-opacity=".86"/>' +
+          handText(p.x, fellAt.ly, 'Here the army fell', XF, 'ch-fell', Rr);
+        // (a note set farther out: a thin inked leader from the X to it)
+        if (fellAt.lead && fellAt.box) {
+          const bx = fellAt.box, qx = Math.max(bx.x, Math.min(bx.x + bx.w, p.x)), qy = Math.max(bx.y, Math.min(bx.y + bx.h, p.y)), dl = hyp(qx - p.x, qy - p.y) || 1;
+          const sx = p.x + (qx - p.x) / dl * XS * 2.2, sy = p.y + (qy - p.y) / dl * XS * 2.2;
+          words += '<path class="ch-lead" d="M' + P(sx, sy) + 'L' + P(qx, qy) + '" stroke="' + INK + '" stroke-opacity=".75" stroke-width="' + r1(Math.max(2, vw * 0.0018)) + '" fill="none" stroke-linecap="round"/>';
+        }
+      }
       // a boss taken: our banner planted on its site, its score beside
       if (e.kind === 'boss' && e.won && !(won && e === lastE)) {
         const k = SITE_K[(cellOf(lay, e.battle) || {}).n] || 0.4, top = p.y - 8 - 150 * k * 1.6;
@@ -46867,7 +47048,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       words += '<text x="' + r1(rose.x) + '" y="' + r1(sy + 30) + '" class="ch-lbl" font-size="20">Five battles&#39; march</text>';
     }
     let corner = cr.out(['fill', 'ink3', 'ink2', 'ink', 'inkB', 'dot']) + '<text x="' + r1(rose.x) + '" y="' + r1(rose.y - rose.r - 14) + '" class="ch-rn" font-size="34">N</text>';
-    corner += cartouche(frame, M);
+    corner += cartouche(cartBox, M);
+    if (inset) corner += keyMap(inset, M, lay, rec, MV, seed);
     {
       // a ship on the open sea: the first deep water by the seed under the rose or in a spare cell
       const RrP = rng(seed, 'ship'), spots = [];
@@ -46907,7 +47089,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       '<path d="' + edge + '" fill="none" stroke="#1d0c02" stroke-opacity=".75" stroke-width="2.6"/></g>';
 
     // ---- together ----
-    const vb = o.viewBox || [0, 0, W, H];
+    const vb = zoom ? [MV.x, MV.y, MV.w, MV.h] : o.viewBox || [0, 0, W, H];
     const grainDef = o.grain ? '<defs><pattern id="' + ID + '-grain" width="256" height="256" patternUnits="userSpaceOnUse"><image href="' + o.grain + '" width="256" height="256"/></pattern></defs>' : '';
     let body = o1 + grainDef + '<g clip-path="url(#' + ID + '-sheet)">' + rh.out(['rhumb']) + fr.out(['ink2', 'ink', 'dot']) + bnum + sea.out(['seaband', 'ripple3', 'ripple2', 'ripple', 'wave', 'shore', 'coastF', 'coast']) + pen0.out(['pencil', 'sketch', 'track']) +
       unexplored.map((u) => cloud(u.x, u.y - 8, u.quiet ? 150 : 110, u.quiet ? 60 : 46, ID, rng(seed, 'cl' + u.x)) + (u.quiet ? '' : handText(u.x, u.y, 'Unexplored', 30, 'ch-unx', rng(seed, 'unx' + u.x)))).join('');
@@ -46918,18 +47100,26 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     body += hardSvg;
     body += '<g opacity=".5" class="ch-rum">' + rum.out(['fill', 'treeF', 'inkF', 'ink3', 'ink2', 'ink', 'inkB', 'dot']) + rumQ + '</g>';
     body += siteSvg + ribSvg + fx.out(['fill', 'ink3', 'ink2', 'ink']) + (numbers && rec.length < 3 ? handText(M.muster.x - 6, M.muster.y + 48, 'The muster', 22, 'ch-lbl', rng(seed, 'muster')) : '');
-    body += rt.out(['red', 'red2']);
+    body += '<g class="ch-route">' + aheadSvg + rt.out(['red', 'red2']);
     if (o.inkIn && rec.length) {
       const prev = marks[marks.length - 2] || M.muster, cur = marks[marks.length - 1], R0 = hyp(cur.x - prev.x, cur.y - prev.y) + 130;
       body = body.replace('<defs>', '<defs><clipPath id="' + ID + '-reveal"><circle cx="' + r1(prev.x) + '" cy="' + r1(prev.y) + '" r="' + r1(R0) + '">' +
         '<animate attributeName="r" from="0" to="' + r1(R0) + '" dur="1.8s" begin="0.35s" fill="freeze" calcMode="spline" keySplines=".3 .1 .3 1" keyTimes="0;1"/></circle></clipPath>');
       body += '<g class="ch-new" clip-path="url(#' + ID + '-reveal)">' + rtNew.out(['red', 'red2']) + '</g>';
     } else body += rtNew.out(['red', 'red2']);
+    body += '</g>';
     body += em.out(['fill', 'ink2', 'ink', 'inkB', 'dot']) + mk.out(['red', 'redX', 'redB', 'ink3', 'ink2']) + (flags ? '<path d="' + flags + '" fill="' + RED + '" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>' : '') + numSvg + words + corner + army + '</g>' + top + hitSvg;
+    if (zoom) {
+      // (the view is a sheet of its own: torn to its edge, burnt along it, at the sheet's scale of tearing)
+      const sc = MV.w / W, ve = tornEdge(W, H, rng(seed, 'view')), tf = 'translate(' + P(MV.x, MV.y) + ') scale(' + sc.toFixed(5) + ')';
+      body = '<defs><clipPath id="' + ID + '-view"><path d="' + ve + '" transform="' + tf + '"/></clipPath></defs><g clip-path="url(#' + ID + '-view)">' + body + '</g>' +
+        '<g transform="' + tf + '" clip-path="url(#' + ID + '-view)"><path d="' + ve + '" fill="none" stroke="#4a2a0c" stroke-opacity=".14" stroke-width="70"/><path d="' + ve + '" fill="none" stroke="#2e1606" stroke-opacity=".45" stroke-width="10"/></g>' +
+        '<g transform="' + tf + '"><path d="' + ve + '" fill="none" stroke="#1d0c02" stroke-opacity=".75" stroke-width="2.6"/></g>';
+    }
     const html = '<svg class="ch-sheet" xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.map(r1).join(' ') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="' + (hits ? 'false' : 'true') + '">' + body + '</svg>';
     const boss = sites.find((s) => s.ahead) || null;
     const far = sites.find((s) => s.far && s.end) || null;
-    return { svg: html, W, H, lay, pos: M.pos, army: M.army, muster: M.muster, boss, far, frame, fell: fellAt, cart: { x: cart.x, y: cart.y, w: cart.w, h: cart.h }, rose, unexplored, sites };
+    return { svg: html, W, H, lay, pos: M.pos, army: M.army, muster: M.muster, boss, far, frame, fell: fellAt, view: MV, cartBox, inset, cart: { x: cart.x, y: cart.y, w: cart.w, h: cart.h }, rose, unexplored, sites };
   }
   // the boss sites' scale on the chart
   const SITE_K = { 1: 0.68, 2: 0.6, 3: 0.54, 4: 0.52, 5: 0.54, 6: 0.52, 7: 0.42 };
@@ -47221,9 +47411,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   const WASH = { forest: '#4b7234', hills: '#9a8148', plains: '#cbd98f', fields: '#e2ad3e', marsh: '#55653a', river: '#5f8fa3', sea: '#4c7590', ridge: '#7d7468', ruins: '#80705c',
     bridge: '#5f8fa3', ford: '#5f8fa3', town: '#b49c74', wall: '#9a948a', gate: '#aaa498', beach: '#d6bf86', road: '#a68a5e', crossroads: '#a68a5e', throne: '#a3443a', standard: '#b04a3c', shut: '#9a9488' };
   const SK = 30, SG = 3;
-  /** Battle-like st ({board, geo?, fog?, scenario?}) as a field sketch: -> '<svg class="scmap" data-sketch="1" ...>'. */
-  function boardSketch(st) {
-    const C0 = Core();
+  /** Battle-like st ({board, geo?, fog?, scenario?}) as a field sketch: -> '<svg class="scmap" data-sketch="1" ...>'.
+   *  2026-12-02 (owner: "fix the store note too then"): o (the store's scouts' note before a boss) marks what makes a boss's
+   *  board different as its flat drawing does - o.siege {inside, wall, gate} the city inside the wall washed as a town under
+   *  a padlock; o.tiers {list: [{slots}], open} the Citadel's curtain walls between its tiers and each tier not yet open
+   *  veiled under a padlock; o.fronts the Field of Kings' three fronts parted by inked double rules (tiles a twist closes
+   *  come in as shut tiles, the fog as st.fog). */
+  function boardSketch(st, o) {
+    const C0 = Core(), ox = o || {};
     if (!st || !Array.isArray(st.board) || !C0.geoOf) return '';
     const Gm = C0.geoOf(st), cols = Gm.cols, rows = Gm.rows;
     const key = st.board.map((c) => (c ? (c.void ? (c.water || (c.shut ? 'x' : '.')) : (c.ground || c.tile || c.terrain || '?')) : '.')).join(',');
@@ -47282,15 +47477,52 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // the hand-ruled grid: the tile's edges, a little crooked
       pen.add('grid', 'M' + P(x + J(Rr, 0.6), y + J(Rr, 0.6)) + 'L' + P(x + SK + J(Rr, 0.6), y + J(Rr, 0.6)) + 'L' + P(x + SK + J(Rr, 0.6), y + SK + J(Rr, 0.6)) + 'L' + P(x + J(Rr, 0.6), y + SK + J(Rr, 0.6)) + 'Z');
     }
+    // (the set pieces' marks: the city inside the Siege's wall, the Citadel's tiers, the Field of Kings' fronts)
+    const padlock = (x, y, k) => '<g transform="translate(' + P(x, y) + ') scale(' + k + ')"><circle r="15" fill="#efe0bd" fill-opacity=".92" stroke="' + INK + '" stroke-width="1.6"/>' +
+      '<path d="M-5.5 -1.5V-5a5.5 5.5 0 0 1 11 0v3.5" fill="none" stroke="' + INK + '" stroke-width="2.4"/><rect x="-8" y="-2" width="16" height="11" rx="2" fill="' + INK + '"/></g>';
+    let marks = '';
+    if (ox.siege && Array.isArray(ox.siege.inside)) {
+      const xs = [], ys = [];
+      for (const i of ox.siege.inside) {
+        if (i < 0 || i >= Gm.S) continue;
+        const x = Gm.colOf(i) * (SK + SG), y = Gm.rowOf(i) * (SK + SG);
+        wash += tileWash(x, y, WASH.town, 0.55);
+        if (i % 2 === 0) town(pen, Rr, x + SK / 2, y + SK / 2 + 7);
+        xs.push(x + SK / 2); ys.push(y + SK / 2);
+      }
+      if (xs.length) marks += padlock((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, 1);
+    }
+    if (ox.tiers && Array.isArray(ox.tiers.list)) {
+      const open = ox.tiers.open || 1, tierRow = (r) => ox.tiers.list.findIndex((z) => (z.slots || []).some((q) => Gm.rowOf(q) === r));
+      for (let r = 1; r < rows; r++) if (tierRow(r) !== tierRow(r - 1)) {
+        const y = r * (SK + SG) - SG / 2;
+        let m = 'M' + P(-2, y + 3) + 'H' + r1(W + 2);
+        for (let x = 0; x < W; x += 8) m += 'M' + P(x, y + 3) + 'V' + r1(y - 2) + 'h4V' + r1(y + 3);
+        pen.add('inkF', m);
+      }
+      ox.tiers.list.forEach((z, k) => {
+        if (k < open || !(z.slots || []).length) return;
+        const rs = z.slots.map((q) => Gm.rowOf(q)), y0 = Math.min(...rs) * (SK + SG), y1 = (Math.max(...rs) + 1) * (SK + SG) - SG;
+        marks += '<rect x="-2" y="' + r1(y0) + '" width="' + r1(W + 4) + '" height="' + r1(y1 - y0) + '" fill="#3a2a1a" fill-opacity=".38"/>';
+        marks += padlock(W / 2, (y0 + y1) / 2, Math.min(1, (y1 - y0) / 34));
+      });
+    }
+    if (ox.fronts && cols >= 4) {
+      for (let c = 2; c < cols; c += 2) {
+        const x = c * (SK + SG) - SG / 2;
+        pen.add('ink', 'M' + P(x - 1.6, -3) + 'V' + r1(H + 3) + 'M' + P(x + 1.6, -3) + 'V' + r1(H + 3));
+      }
+    }
     let fog = '';
     if (st.fog) {
       fog = '<rect x="-3" y="-3" width="' + (W + 6) + '" height="' + (H + 6) + '" fill="#e9e2d0" fill-opacity=".8"/>' + cloud(W / 2, H / 2 + 4, W * 0.34, H * 0.2, 'sk', Rr).replace('url(#sk-fog)', '#f1ead8');
     }
-    return '<svg class="scmap" data-sketch="1" viewBox="' + [-4, -4, W + 8, H + 8].join(' ') + '" aria-hidden="true">' +
+    const dm = (ox.siege ? ' data-siege="1"' : '') + (ox.tiers ? ' data-tiers="1"' : '') + (ox.fronts ? ' data-fronts="1"' : '');
+    return '<svg class="scmap" data-sketch="1"' + dm + ' viewBox="' + [-4, -4, W + 8, H + 8].join(' ') + '" aria-hidden="true">' +
       '<rect x="-4" y="-4" width="' + (W + 8) + '" height="' + (H + 8) + '" fill="#e6d3a8"/>' + wash +
       (hatch ? '<path d="' + hatch + '" stroke="' + INK + '" stroke-width="1.5" stroke-opacity=".75" fill="none" stroke-linecap="round"/>' : '') +
       pen.out(['fill', 'treeF', 'inkF', 'ink3', 'ink2', 'ink', 'inkB', 'dot', 'redX', 'grid']) +
-      (rim ? '<path d="' + rim + '" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linejoin="round"/>' : '') + fog + '</svg>';
+      (rim ? '<path d="' + rim + '" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linejoin="round"/>' : '') + marks + fog + '</svg>';
   }
   /** One of the chart's small glyphs as an inline picture (the terrain counts on a report): hills, forest, plains, fields. */
   function glyphIcon(kind) {
@@ -48193,19 +48425,23 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (!rec.length || !CH) return '';
     const x = o || {}, lastE = rec[rec.length - 1], settle = !!x.settle;
     // (o.settle: the last leg inks itself in and the end is stamped - the crown, or the X where the army fell)
-    // (the note at the X: its longest line's length, so the chart keeps ground clear for it at the size it is drawn: fellNote)
-    const noteLines = x.note ? String(x.note).split(/<\/b>|<\/span>/).map((t) => t.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, 'x')).filter((t) => t.trim()) : [];
-    const noteChars = noteLines.length ? Math.max.apply(null, noteLines.map((t) => t.length)) : 0;
-    const ch = CH.svg(run, rec, { mode: 'record', id: 'chr', grain: paintGrain(), inkIn: settle ? lastE.battle : 0, fellNote: noteChars, fellLines: noteLines.length }), f = ch.frame, pc = (v, of) => (Math.round(v / of * 10000) / 100) + '%';
+    // (the note at the X, one line - "Battle 8 · 8 short" - its length, so the chart keeps ground clear for it at the size it is
+    // drawn: fellNote)
+    const noteChars = x.note ? String(x.note).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, 'x').replace(/\s+/g, ' ').trim().length : 0;
+    // (2026-12-02, owner: "improve the early defeat screen": a defeat framed on the march, o.march: chart.js marchView)
+    const ch = CH.svg(run, rec, { mode: 'record', id: 'chr', grain: paintGrain(), inkIn: settle ? lastE.battle : 0, fellNote: noteChars, fellLines: 1, march: !!x.march });
+    const V = ch.view && !ch.view.whole ? ch.view : { x: 0, y: 0, w: ch.W, h: ch.H }, zoom = V.w < ch.W;
+    const f = ch.cartBox || ch.frame, pc = (v, of) => (Math.round(v / of * 10000) / 100) + '%';
     const lost = run && run.phase === 'lost' && rec.length && !lastE.won, won = run && run.phase === 'won';
-    const lp = ch.pos[lastE.battle] || ch.army, at = (px, py) => 'left:' + pc(px, ch.W) + ';top:' + pc(py, ch.H);
-    return '<div class="ch-rec' + (lost ? ' fell' : '') + (settle ? ' settling' : '') + '" data-r="record" data-n="' + rec.length + '" style="aspect-ratio:' + ch.W + ' / ' + ch.H + '">' + ch.svg +
-      (x.cart ? '<div class="ch-slot" style="left:' + pc(f.x, ch.W) + ';top:' + pc(f.y, ch.H) + ';width:' + pc(f.w, ch.W) + ';height:' + pc(f.h, ch.H) + '">' + x.cart + '</div>' : '') +
-      // an inked note beside the X: the battle and its score
-      // (2026-12-02, owner: "Address the rough spots": the note centred on the clear ground chart.js found for it - under the
-      // X's words, over the X or beside it, inside the sheet, touching nothing drawn; none clear, no note: the dispatch beside
-      // the chart says the same)
-      (x.note && lost && ch.fell && ch.fell.at ? '<div class="ch-fnote at" style="' + at(ch.fell.nx, ch.fell.ny) + '">' + x.note + '</div>' : '') +
+    const lp = ch.pos[lastE.battle] || ch.army, at = (px, py) => 'left:' + pc(px - V.x, V.w) + ';top:' + pc(py - V.y, V.h);
+    return '<div class="ch-rec' + (lost ? ' fell' : '') + (zoom ? ' zoom' : '') + (settle ? ' settling' : '') + '" data-r="record" data-n="' + rec.length + '" style="aspect-ratio:' + ch.W + ' / ' + ch.H + '">' + ch.svg +
+      (x.cart ? '<div class="ch-slot" style="left:' + pc(f.x - V.x, V.w) + ';top:' + pc(f.y - V.y, V.h) + ';width:' + pc(f.w, V.w) + ';height:' + pc(f.h, V.h) + '">' + x.cart + '</div>' : '') +
+      // the inked note at the X: the battle and how short it fell, on the ground chart.js keeps for it (2026-12-02, owner:
+      // "Address the rough spots"; "improve the early defeat screen": always there - farther out with a leader when no
+      // ground by the X is clear)
+      (x.note && lost && ch.fell && ch.fell.at ? '<div class="ch-fnote at' + (ch.fell.lead ? ' lead' : '') + '" style="' + at(ch.fell.nx, ch.fell.ny) + '">' + x.note + '</div>' : '') +
+      // (where the X stands: the layout check's probe)
+      (lost ? '<span class="ch-xat" aria-hidden="true" style="' + at(lp.x, lp.y) + '"></span>' : '') +
       (settle && (lost || won) ? '<span class="ch-stamp ' + (lost ? 'x' : 'crown') + '" aria-hidden="true" style="' + at(lp.x, won ? lp.y - 40 : lp.y) + '"></span>' : '') + '</div>';
   }
   /** A past battle's card (a trail marker tapped): its kind, its result, its board, what it held. -> html. */
@@ -49391,18 +49627,39 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const rule = kind === 'twist' && nb.twist ? nb.title + ': ' + nb.line : kind === 'siege' ? nb.line || info.short || '' : info.short || '';
     const sub = kind === 'twoPart' ? 'Part 1\'s board' : kind === 'threeFields' ? 'The first of three fields' : '';
     let svg = '';
+    // 2026-12-02 (owner: "fix the store note too then"): the board as the map's summons draws it - a field sketch in the
+    // chart's hand (L1Chart.boardSketch), marked as the flat drawing was: the Siege's wall and gate and the city inside, the
+    // Citadel's tiers, the Field of Kings' fronts, the tiles a twist closes, the fog hiding the terrain (the flat drawing
+    // stays the fallback)
     try {
-      if (kind === 'siege' && b.siege && Mo && Mo.siegeBoard) svg = Mo.siegeBoard(b.siege, { cols: (b.geo && b.geo.cols) || C.geoOf(st).cols });
-      else if ((kind === 'citadel' || kind === 'kings') && Mo && Mo.setPieceBoard) svg = Mo.setPieceBoard(st, { cell: 16 });
-      if (!svg && A && A.mapSvg) {
+      const Ch = globalThis.L1Chart, tw = C.bossesOf ? C.bossesOf(st) : [], shut = [];
+      for (const t of tw) if (t.id === 'blocked_tile' || t.id === 'row_closed') for (const q of t.slots || []) shut.push(q);
+      const sc = st.scenario || {};
+      if (Ch && Ch.boardSketch) {
+        const board = st.board.map((c, i) => (shut.indexOf(i) >= 0 && c && !c.void ? { void: true, shut: true } : c));
+        // (a set piece's fronts keep their own fog for the battle's plate, as the flat drawing did: only a whole-board boss is fogged)
+        svg = Ch.boardSketch(Object.assign({}, st, { board, fog: kind !== 'kings' && kind !== 'citadel' && tw.some((t) => t.id === 'fog') }), {
+          siege: kind === 'siege' && b.siege ? b.siege : null,
+          tiers: kind === 'citadel' && sc.tiers ? { list: sc.tiers, open: sc.open || 1 } : null,
+          fronts: kind === 'kings' && !!sc.fronts
+        });
+      }
+    } catch (e) { svg = ''; }
+    // (the strip's thumbnail stays the flat drawing: at 42 px an inked sketch reads as a pale blur)
+    let thumb = '';
+    try {
+      if (kind === 'siege' && b.siege && Mo && Mo.siegeBoard) thumb = Mo.siegeBoard(b.siege, { cols: (b.geo && b.geo.cols) || C.geoOf(st).cols });
+      else if ((kind === 'citadel' || kind === 'kings') && Mo && Mo.setPieceBoard) thumb = Mo.setPieceBoard(st, { cell: 16 });
+      if (!thumb && A && A.mapSvg) {
         // a twist that closes tiles (Rubble, a Closed Road) shows them closed, as the battle will
         // (the Fog of War: the terrain hidden, as the battle hides it)
         const closed = [], tw = C.bossesOf ? C.bossesOf(st) : [];
         for (const t of tw) if (t.id === 'blocked_tile' || t.id === 'row_closed') for (const q of t.slots || []) closed.push(q);
-        svg = A.mapSvg(st, { cell: 22, closed, fog: tw.some((t) => t.id === 'fog') });
+        thumb = A.mapSvg(st, { cell: 22, closed, fog: tw.some((t) => t.id === 'fog') });
       }
-    } catch (e) { svg = ''; }
-    return { battle: k, kind, name, rule, sub, st, svg };
+    } catch (e) { thumb = ''; }
+    if (!svg) svg = thumb;
+    return { battle: k, kind, name, rule, sub, st, svg, thumb: thumb || svg };
   }
   /** The word on an armed ware's pill: a recruit "Buy", a pack "Open", a general "Hire" (none when he
    *  replaces one: the tap opens the replace pick instead). */
@@ -51224,7 +51481,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const n = noteOf();
       if (!n) return '';
       return '<button class="so-bnote" data-a="bnote" data-sfx="open" aria-label="' + esc('Scouts’ note: Battle ' + n.battle + ', ' + n.name + '. ' + n.rule) + '">' +
-        '<span class="bn-b">' + n.svg + '</span><span class="bn-t"><span class="bn-k">' + icon('boss') + 'Scouts’ note · Battle ' + n.battle + '</span><span class="bn-n">' + esc(n.name) + '</span></span></button>';
+        '<span class="bn-b">' + n.thumb + '</span><span class="bn-t"><span class="bn-k">' + icon('boss') + 'Scouts’ note · Battle ' + n.battle + '</span><span class="bn-n">' + esc(n.name) + '</span></span></button>';
     }
     function openNote() {
       const n = noteOf(), S = globalThis.L1Screens;
@@ -51247,6 +51504,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       });
       if (!noteM) return null;
       noteM.classList.add('bnote');
+      // (a scout's sheet handed in at the store: the chart's parchment, its lettering - ui/s-map.js L1Map.paper)
+      const pm = noteM.querySelector('.modal'), Mp = globalThis.L1Map;
+      if (pm && Mp && Mp.paper) { noteM.classList.add('chart'); pm.insertAdjacentHTML('afterbegin', Mp.paper('bnote' + n.battle, 'slip')); }
       addEventListener('keydown', key, true);
       const f0 = noteM.querySelector('.mbtns .btn');
       if (f0 && f0.focus) { try { f0.focus({ preventScroll: true }); } catch (e) { /* focus only */ } }
@@ -55970,7 +56230,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const rec = recordOf(run, '<div class="mo-kick red mo-rise">Defeat</div><div class="mo-title ch-tt">The campaign ends at Battle ' + b + '</div><div class="mo-sub">' + esc(camp.name || '') + '</div>',
       // the inked note at the X: the battle and how short it fell (2026-12-02: the score and the target are on the dispatch
       // beside the chart, said once; the note small enough to find clear ground on the sheet)
-      { settle: !reduced(ctx), note: '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
+      { settle: !reduced(ctx), march: true, note: '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
     const why = dl ? '<div class="mo-dline">' + esc(dl) + '</div>' : '';
     if (rec) {
       // (2026-12-02, owner: "Address the rough spots": the whole sheet at any battle, the generals with the dispatch, as won)
