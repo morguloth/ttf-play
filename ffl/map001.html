@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="4">
-<script>(function(){var B="53b9d01850";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-map001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("map001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="71a099d86a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-map001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("map001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6147,7 +6147,9 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
    (L1Map.siteSvg), sepia on a parchment chip with a firm outline */
 .so-bnote .bn-b.chip { height: 42px; width: 56px; flex: none; display: grid; place-items: center; border-radius: 6px;
   background: radial-gradient(ellipse 80% 90% at 40% 35%, #f2e2bc, #d6b97f 90%); box-shadow: inset 0 0 0 1.6px #3b2513, inset 0 0 6px rgba(90, 50, 16, .35); }
-.so-bnote .bn-b.chip svg.bn-emb { height: 38px; width: 52px; display: block; filter: sepia(1) saturate(.75) contrast(1.5) brightness(.78); }
+.so-bnote .bn-b.chip { position: relative; }
+.so-bnote .bn-b.chip svg.bn-emb { height: 40px; width: 54px; display: block; filter: sepia(1) saturate(1.15) contrast(2.3) brightness(.6); }
+.so-bnote .bn-b.chip .bn-crown { position: absolute; right: 3px; top: 2px; width: 14px; height: 10px; }
 </style>
 <style>
 /* map001/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -7410,7 +7412,9 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .ch-fnote.at span::before { content: '· '; }
 .ch-xat { position: absolute; width: 0; height: 0; pointer-events: none; }
 /* (a short window: the note at the X reads 13 px on the screen there too) */
-#stage[data-small] .ch-fnote.at { font-size: clamp(17px, 2.2cqw, 24px); }
+#stage[data-small] .ch-fnote.at { font-size: clamp(16.5px, 2.2cqw, 24px); }
+/* (2026-12-02: a general's line shortened to its number alone on a narrow scrap: the chip, under the name) */
+.mo-gcard .l1plaque .ge.mo-chiponly > :not(.l1fx):not(.gtie), .mo-gcard .l1plaque .ge.mo-chiponly .gtie > .gw { display: none; }
 </style>
 <style>
 /*
@@ -8486,6 +8490,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .dy-end .pnl.dy-board::before, .dy-end .pnl.dy-board::after { display: none; }
 /* (2026-12-02, readability: the dispatch's words clear of its edges) */
 .dy-disp { padding: 24px 24px 16px; }
+/* 2026-12-02 (owner: "Go improving the weak spots"): the finished Daily on the same table as a run's end - the chart large at the
+   left (750 stage px), the dispatch (the result, the day's modifiers) under it; Practice and the deck over the leaderboard on
+   torn paper in the right column; the note at the X fits the room the chart keeps for it at this size */
+.dy.dy-end .dy-col { left: 24px; top: 10px; bottom: 12px; width: 756px; gap: 8px; }
+.dy-end .dy-march { width: 756px; }
+.dy-end .dy-disp { width: 756px; padding: 16px 26px 12px; }
+.dy-end .dy-disp .dy-mod { grid-template-columns: 200px minmax(0, 1fr); }
+.dy-end .dy-side { position: absolute; right: 22px; top: 18px; bottom: 16px; width: 360px; display: flex; flex-direction: column; gap: 14px; z-index: 1; }
+.dy-end .dy-side .dy-act { margin: 0; justify-content: space-between; }
+.dy-end .dy-side .pnl.dy-board { position: relative; left: auto; top: auto; width: auto; height: auto; flex: 1; min-height: 0; }
+.dy-end .dy-side .dy-act { flex-wrap: wrap; gap: 10px; }
+.dy-end .dy-side .dy-act > .dy-go { flex: 1 1 100%; justify-content: center; }
 </style>
 <style>
 /*
@@ -8963,6 +8979,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .wm-bmark .bm-t { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: var(--fs-md); color: #2a1606; white-space: nowrap; }
 .wm-bmark .bm-t b { font-family: var(--label); font-style: normal; font-weight: 700; letter-spacing: .6px; }
 .wm.unrolled .wm-bmark, .wm-bmark[hidden] { display: none; }
+/* (a site its edge marker stands for: faded) */
+.ch-world .ch-faded { opacity: .22; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -46128,7 +46146,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // ---- the inks ----------------------------------------------------------------------------------------------------
   const INK = '#3b2513', RED = '#a1261c', PAPER = '#d9bd88';
   const STY = {
-    pencil: 'fill="none" stroke="#5a4028" stroke-width="1.1" stroke-opacity=".38" stroke-dasharray="3 6" stroke-linecap="round"',
+    // (2026-12-02, owner: "Go improving the weak spots": a step stronger, so the country ahead reads as something out there;
+    // still well under the explored ink)
+    pencil: 'fill="none" stroke="#5a4028" stroke-width="1.5" stroke-opacity=".58" stroke-dasharray="4 5" stroke-linecap="round"',
     hardT: 'fill="none" stroke="#2e1a0a" stroke-width="2.8" stroke-opacity=".8" stroke-linecap="round" stroke-linejoin="round"',
     track: 'fill="none" stroke="#5a3a1a" stroke-width="1.6" stroke-opacity=".34" stroke-linecap="round"',
     sketch: 'fill="none" stroke="#4a3220" stroke-width="1" stroke-opacity=".42" stroke-linecap="round" stroke-linejoin="round"',
@@ -46273,13 +46293,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   function keyMap(bx, M, lay, rec, MV) {
     const s = bx.w / lay.W, u = (v) => r1(v / s);
     let g = '<g class="ch-inset">';
-    g += '<text class="ch-key" x="' + r1(bx.x + bx.w / 2) + '" y="' + r1(bx.y - MV.w * 0.012) + '" font-size="' + r1(MV.w * 0.019) + '">The war so far</text>';
+    g += '<text class="ch-key" x="' + r1(bx.x + bx.w / 2) + '" y="' + r1(bx.y - MV.w * 0.012) + '" font-size="' + r1(MV.w * 0.022) + '">The war so far</text>';
     g += '<g transform="translate(' + P(bx.x, bx.y) + ') scale(' + s.toFixed(5) + ')">';
     g += '<rect x="0" y="0" width="' + lay.W + '" height="' + lay.H + '" fill="#ecdab0" stroke="' + INK + '" stroke-width="' + u(MV.w * 0.003) + '"/>' +
       '<rect x="' + u(MV.w * 0.006) + '" y="' + u(MV.w * 0.006) + '" width="' + r1(lay.W - 2 * MV.w * 0.006 / s) + '" height="' + r1(lay.H - 2 * MV.w * 0.006 / s) + '" fill="none" stroke="' + INK + '" stroke-opacity=".6" stroke-width="' + u(MV.w * 0.0012) + '"/>';
     for (const c of lay.cells) {
       g += '<rect x="' + r1(c.x0 + 30) + '" y="' + r1(c.y0 + 30) + '" width="' + r1(c.w - 60) + '" height="' + r1(c.h - 60) + '" rx="40" fill="#d9bd88" fill-opacity=".45" stroke="' + INK + '" stroke-opacity=".6" stroke-width="' + u(MV.w * 0.0015) + '"/>' +
-        '<text x="' + r1(c.x0 + c.w / 2) + '" y="' + r1(c.y0 + c.h / 2 + 78) + '" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="225" fill="' + INK + '" fill-opacity=".62">' + (ROMAN[c.n - 1] || c.n) + '</text>';
+        '<text x="' + r1(c.x0 + c.w / 2) + '" y="' + r1(c.y0 + c.h / 2 + 104) + '" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="300" fill="' + INK + '" fill-opacity=".62">' + (ROMAN[c.n - 1] || c.n) + '</text>';
     }
     const pts = [M.muster].concat(rec.map((e) => M.pos[e.battle]).filter(Boolean)), le = pts[pts.length - 1];
     g += '<path d="' + line(pts) + '" fill="none" stroke="' + RED + '" stroke-width="' + u(MV.w * 0.0075) + '" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -46655,11 +46675,25 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // and the cartouche are placed: fellNote)
       if (recLost && e === rec[rec.length - 1] && !e.won) {
         // (its words under it, kept inside the view: an X by the sheet's edge has them set inward)
-        const lw = 18 * XF * 0.56 + XF, ly = p.y + XS * 2.2 + XF * 0.95, Vl = MV ? MV.x : MG, Vr = MV ? MV.x + MV.w : W - MG;
-        const lx = Math.max(Vl + vw * 0.035 + lw / 2, Math.min(Vr - vw * 0.035 - lw / 2, p.x));
+        const lw = 18 * XF * 0.56 + XF, Vl = MV ? MV.x : MG, Vr = MV ? MV.x + MV.w : W - MG;
+        let ly = p.y + XS * 2.2 + XF * 0.95, lx = Math.max(Vl + vw * 0.035 + lw / 2, Math.min(Vr - vw * 0.035 - lw / 2, p.x));
+        // (2026-12-02, owner: "Go improving the weak spots"): an X at or right by its landmark - at the boss, or one battle
+        // short - lays the three texts as one group: the measure under the landmark, "Here the army fell" beside the X on the
+        // side away from the landmark, the note under those words
+        const cL = cellOf(lay, e.battle), bpL = M.base[cL.last];
+        let group = null;
+        if (bpL && (cL.last - e.battle <= 1 || hyp(p.x - bpL.x, p.y - bpL.y) < vw * 0.12)) {
+          const mid = MV ? MV.x + MV.w / 2 : W / 2;
+          const sd = Math.abs(p.x - bpL.x) > 8 ? Math.sign(p.x - bpL.x) : (bpL.x < mid ? 1 : -1);
+          lx = p.x + sd * (XS * 2.7 + lw / 2);
+          if (lx - lw / 2 < Vl + vw * 0.035 || lx + lw / 2 > Vr - vw * 0.035) { lx = p.x - sd * (XS * 2.7 + lw / 2); }
+          lx = Math.max(Vl + vw * 0.035 + lw / 2, Math.min(Vr - vw * 0.035 - lw / 2, lx));
+          ly = p.y + XF * 0.35;
+          group = { sd, my: bpL.y + Math.max(34, XS * 2.7) + Math.max(30, vw * 0.021) };
+        }
         taken.rect(lx - lw / 2, ly - XF * 1.05, lw, XF * 1.45); solid.rect(lx - lw / 2, ly - XF * 1.05, lw, XF * 1.45);
         taken.add(p.x, p.y, XS * 2.3); solid.add(p.x, p.y, XS * 2.3);
-        fellAt = { x: p.x, y: p.y, lw, ly, lx };
+        fellAt = { x: p.x, y: p.y, lw, ly, lx, group };
       }
     }
     // the boss sites: those fought, and (on the map) the campaign's ahead
@@ -46712,8 +46746,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const B = MV.band, m = vw * 0.028;
       if (B.w > B.h) {
         // (across: the key map at the left, the cartouche at the right, the free stretch between)
-        const capH = vw * 0.04, iw = Math.min(vw * 0.27, (B.h - m * 1.8 - capH) * W / H), ih = iw * H / W, cw = vw * 0.36, ch = B.h - m * 1.2;
-        inset = { x: B.x + m, y: B.y + (B.h - ih + capH) / 2, w: iw, h: ih };
+        const capH = vw * 0.045, iw = Math.min(vw * 0.27, (B.h - m * 2.2 - capH) * W / H), ih = iw * H / W, cw = vw * 0.36, ch = B.h - m * 1.2;
+        inset = { x: B.x + m, y: Math.max(B.y + m * 1.2 + capH, B.y + (B.h - ih + capH) / 2), w: iw, h: ih };
         cartBox = { x: B.x + B.w - m - cw, y: B.y + (B.h - ch) / 2, w: cw, h: ch };
         freeBox = { x: inset.x + iw + m, y: B.y + m * 0.6, w: cartBox.x - m - (inset.x + iw + m), h: B.h - m * 1.2 };
       } else {
@@ -46768,8 +46802,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
           anchor = { x: ex - ux * al * 0.5, y: ey - uy * al * 0.5 };
           taken.add(ex, ey, al); solid.add(ex - ux * al / 2, ey - uy * al / 2, al * 0.6);
         }
-        // (beside its landmark: under it, to either side of it, or along the dotted way just before it)
-        const cands = [[anchor.x, anchor.y + 34 + AF], [anchor.x - 90 - tw / 2, anchor.y - 30], [anchor.x + 90 + tw / 2, anchor.y - 30], [anchor.x, anchor.y - 135], [anchor.x, anchor.y + 34 + AF * 2.4]];
+        // (beside its landmark: under it, to either side of it, or along the dotted way just before it; in a group (the X at or
+        // right by it) under the landmark, clear of the X's ring, first)
+        const cands = (fellAt.group && anchor === bp ? [[bp.x, fellAt.group.my], [bp.x - fellAt.group.sd * tw * 0.3, fellAt.group.my]] : []).concat([[anchor.x, anchor.y + 34 + AF], [anchor.x - 90 - tw / 2, anchor.y - 30], [anchor.x + 90 + tw / 2, anchor.y - 30], [anchor.x, anchor.y - 135], [anchor.x, anchor.y + 34 + AF * 2.4]]);
         if (sp.length > 6 && anchor === bp) { const q = sp[Math.max(0, sp.length - 1 - Math.round(sp.length * 0.22))]; cands.push([q.x, q.y + 30 + AF], [q.x, q.y - 34]); }
         if (anchor !== bp) cands.push([anchor.x, anchor.y - 40], [anchor.x - tw / 2 - 30, anchor.y], [anchor.x + tw / 2 + 30, anchor.y]);
         // (no clear place beside it: the nearest clear one about it, ring by ring, never far)
@@ -46794,7 +46829,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // inked leader - straight or with one elbow - that crosses no word, mark, number, label, the X or its ring (solid)
     if (fellAt) {
       const V = MV || { x: 0, y: 0, w: W, h: H }, f = Math.max(FELL_NOTE.f * (MV ? 0 : 1), vw * 0.024);
-      const N = { w: (Math.max(8, o.fellNote || 18) * 0.44 + 2.6) * f, h: ((o.fellLines || 1) * 1.25 + 1.8) * f }, hw = N.w / 2, p = fellAt;
+      const N = { w: (Math.max(8, o.fellNote || 18) * 0.56 + 2.6) * f, h: ((o.fellLines || 1) * 1.25 + 1.8) * f }, hw = N.w / 2, p = fellAt;
       const mg = zoom ? vw * 0.03 : MG;
       const clampX = (x) => Math.max(V.x + mg + hw, Math.min(V.x + V.w - mg - hw, x));
       const inView = (bx) => bx.x >= V.x + mg - 10 && bx.x + bx.w <= V.x + V.w - mg + 10 && bx.y >= V.y + mg - 10 && bx.y + bx.h <= V.y + V.h - mg + 10;
@@ -46825,12 +46860,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         return n;
       };
       const below = p.ly + XF * 0.6, side = Math.abs(p.lx - p.x) + p.lw / 2 + 24;
-      const near = [{ at: 'below', x: clampX(p.x), y: below }, { at: 'above', x: clampX(p.x), y: p.y - XS * 2.4 - N.h },
+      // (in a group: under or over "Here the army fell", on its side of the X, clear of the X's ring)
+      const gx = p.group ? clampX(p.group.sd > 0 ? Math.max(p.lx, p.x + XS * 2.6 + hw) : Math.min(p.lx, p.x - XS * 2.6 - hw)) : 0;
+      const near = (p.group ? [{ at: 'group', x: gx, y: p.ly + XF * 0.55 }, { at: 'group2', x: gx, y: p.ly - XF * 1.1 - N.h }] : []).concat([{ at: 'below', x: clampX(p.x), y: below }, { at: 'above', x: clampX(p.x), y: p.y - XS * 2.4 - N.h },
         { at: 'right', x: p.x + side + hw, y: p.y - N.h / 2 }, { at: 'left', x: p.x - side - hw, y: p.y - N.h / 2 },
         { at: 'below-right', x: p.x + hw * 0.6, y: below }, { at: 'below-left', x: p.x - hw * 0.6, y: below },
-        { at: 'above-right', x: p.x + XS * 2 + hw, y: p.y - XS * 2 - N.h }, { at: 'above-left', x: p.x - XS * 2 - hw, y: p.y - XS * 2 - N.h }];
+        { at: 'above-right', x: p.x + XS * 2 + hw, y: p.y - XS * 2 - N.h }, { at: 'above-left', x: p.x - XS * 2 - hw, y: p.y - XS * 2 - N.h }]);
       for (const c of near) c.box = { x: c.x - hw, y: c.y, w: N.w, h: N.h };
-      let pick = near.find((c) => inView(c.box) && !nHit(c.box));
+      // (a group's own places: the X's words, its ring and its landmark's site are the group's, not in the way)
+      const own = (x, y) => (x > p.lx - p.lw / 2 - 12 && x < p.lx + p.lw / 2 + 12 && y > p.ly - XF * 1.2 && y < p.ly + XF * 0.6) || hyp(x - p.x, y - p.y) < XS * 2.4;
+      const nHitG = (bx) => { let n = 0; for (let y = bx.y + st / 2; y <= bx.y + bx.h; y += st) for (let x = bx.x + st / 2; x <= bx.x + bx.w; x += st) if (solid.hit(x, y, 0) && !own(x, y)) n++; return n; };
+      const ringOk = (bx) => { const qx = Math.max(bx.x, Math.min(bx.x + bx.w, p.x)), qy = Math.max(bx.y, Math.min(bx.y + bx.h, p.y)); return hyp(qx - p.x, qy - p.y) >= XS * 2.4; };
+      let pick = near.find((c) => inView(c.box) && (c.at.indexOf('group') === 0 ? !nHitG(c.box) && ringOk(c.box) : !nHit(c.box)));
       // (the places farther out: every place of the view on a grid, nearest first - those near the X, then the band's free
       // stretch, then the rest: the first whose note and leader are clean wins)
       const gs = vw * 0.035, grid = [], dOf = (q) => hyp(q.x - p.x, q.y + N.h / 2 - p.y);
@@ -46858,7 +46899,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       }
       if (!pick) pick = near[0];
       let route = null;
-      if (pick.route) {
+      // (a note that stands right by the X's ring needs no leader)
+      const nearRing = pick.box && hyp(Math.max(pick.box.x, Math.min(pick.box.x + pick.box.w, p.x)) - p.x, Math.max(pick.box.y, Math.min(pick.box.y + pick.box.h, p.y)) - p.y) < ring + XS * 1.2;
+      if (pick.route && !nearRing) {
         // (the leader starts at the X's ring)
         const r = pick.route.map((q) => ({ x: q.x, y: q.y })), a = r[0], b = r[1], L = hyp(b.x - a.x, b.y - a.y) || 1;
         r[0] = { x: a.x + (b.x - a.x) / L * ring, y: a.y + (b.y - a.y) / L * ring };
@@ -48567,7 +48610,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // the inked note at the X: the battle and how short it fell, on the ground chart.js keeps for it (2026-12-02, owner:
       // "Address the rough spots"; "improve the early defeat screen": always there - farther out with a leader when no
       // ground by the X is clear)
-      (x.note && lost && ch.fell && ch.fell.at ? '<div class="ch-fnote at' + (ch.fell.lead ? ' lead' : '') + '" style="' + at(ch.fell.nx, ch.fell.ny) + '">' + x.note + '</div>' : '') +
+      (x.note && lost && ch.fell && ch.fell.at ? '<div class="ch-fnote at' + (ch.fell.lead ? ' lead' : '') + '" style="' + at(ch.fell.nx, ch.fell.ny) + '"' +
+        (ch.fell.box ? ' data-room="' + [ch.fell.box.x - V.x, ch.fell.box.y - V.y].map((v, i) => (Math.round(v / (i ? V.h : V.w) * 10000) / 100)).concat([Math.round(ch.fell.box.w / V.w * 10000) / 100, Math.round(ch.fell.box.h / V.h * 10000) / 100]).join(',') + '"' : '') + '>' + x.note + '</div>' : '') +
       // (where the X stands: the layout check's probe)
       (lost ? '<span class="ch-xat" aria-hidden="true" style="' + at(lp.x, lp.y) + '"></span>' : '') +
       (settle && (lost || won) ? '<span class="ch-stamp ' + (lost ? 'x' : 'crown') + '" aria-hidden="true" style="' + at(lp.x, won ? lp.y - 40 : lp.y) + '"></span>' : '') + '</div>';
@@ -48814,44 +48858,63 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const p = splitAct(html);
     return '<div class="' + cls + '" data-id="' + esc(id) + '">' + paperSvg(id + (kind || ''), kind || 'slip') + '<span class="sr-pin" aria-hidden="true"></span><div class="sr-in">' + p.body + '</div>' + (extra || '') + (p.act ? '<div class="sr-act">' + p.act + '</div>' : '') + '</div>';
   }
-  /** The default view of chart ch for battle b on a vw x vh map, slips slipsH high -> {s, tx, ty, box: the world's rect in
-   *  view}. 2026-12-02 (owner: "The map should just be zoomed into the starting area at the start, no pan ... not as is which
-   *  is too zoomed out"; his attachment: campaign I filling the screen, the Border Tower near the left edge, the muster right
-   *  of centre, the rose at the right edge): the campaign in play fills the view's width at about the attachment's scale
-   *  (CLOSE: about 1280 sheet units across, never under .88 nor over 1.35 stage px a unit), centred on its cell and a little
-   *  towards the side the army comes from; held so the army stands in the open part (under the head's tabs, over the slips)
-   *  and inside the view's width. The boss's site is in view when it fits at that scale; else an edge marker points at it
-   *  (bossMark). Pure (tests). The 6th parameter (a scale) is no longer read. */
-  const CLOSE = { units: 1280, min: 0.88, max: 1.35, tallUnits: 900 };
-  function homeView(ch, b, vw, vh, slipsH) {
-    const top = 60, bot = Math.max(top + 160, vh - (slipsH || 0) - 8), tall = vh > vw;
+  /** The default view of chart ch for battle b on a vw x vh map, slips slipsH high, k screen px a stage px -> {s, tx, ty,
+   *  box: the world's rect in view}. 2026-12-02 (owner: "The map should just be zoomed into the starting area at the start,
+   *  no pan"; then "Go improving the weak spots": the framing he asked for is the content, not a scale): the campaign's
+   *  stretch - from where it starts (the muster in the first, else its first battle's place) to its landmark (the boss's
+   *  site), with the army, and at battle 1 the compass rose - fitted across the view's width and into the open part (under
+   *  the head's tabs, over the slips), never closer than CLOSE.max (a wide window keeps it close) nor farther than the
+   *  chart's smallest lettering (a battle's number, 19 units) reading 13 px on the screen; then the campaign's ribbon
+   *  brought under the tabs where the content allows, and the army held in the open part. Pure (tests). */
+  const CLOSE = { max: 1.35, floor: 0.55 };
+  function homeView(ch, b, vw, vh, slipsH, k) {
+    const top = 60, bot = Math.max(top + 160, vh - (slipsH || 0) - 8);
     const cell = ch.lay.cells.find((c) => b >= c.first && b <= c.last) || ch.lay.cells[0];
-    const s = Math.max(CLOSE.min, Math.min(CLOSE.max, vw / (tall ? CLOSE.tallUnits : CLOSE.units)));
-    const cx = cell.x0 + cell.w / 2 - cell.dir * 140, cy = cell.y0 + cell.h / 2;
-    let tx = vw / 2 - cx * s, ty = (top + bot) / 2 - cy * s;
-    // (the army inside the width, a margin from either side)
-    const ax = () => ch.army.x * s + tx, ay = () => ch.army.y * s + ty;
-    if (ax() < vw * 0.12) tx += vw * 0.12 - ax(); else if (ax() > vw * 0.88) tx -= ax() - vw * 0.88;
-    // (the army in the open part)
+    const lm = (ch.pos && ch.pos[cell.last]) || ch.boss || ch.army, st0 = cell.first === 1 ? ch.muster : (ch.pos && ch.pos[cell.first]) || ch.army, a = ch.army;
+    let x0 = Math.min(lm.x, st0.x, a.x) - 170, x1 = Math.max(lm.x, st0.x, a.x) + 170;
+    let y0 = Math.min(lm.y - 150, st0.y - 60, a.y - 70), y1 = Math.max(lm.y + 75, st0.y + 50, a.y + 50);
+    // (battle 1: the rose at the right edge - its foot may lie under the slips)
+    if (b === 1 && ch.rose) { x1 = Math.max(x1, ch.rose.x + ch.rose.r + 40); y0 = Math.min(y0, ch.rose.y - ch.rose.r - 50); }
+    const floor = Math.max(CLOSE.floor, 13 / (19 * (k || 1)));
+    const s = Math.max(floor, Math.min(CLOSE.max, vw / (x1 - x0), (bot - top) / (y1 - y0)));
+    let tx = vw / 2 - (x0 + x1) / 2 * s, ty = (top + bot) / 2 - (y0 + y1) / 2 * s;
+    // (the campaign's ribbon under the tabs where the content allows)
+    const rib = (cell.y0 + 4) * s + ty;
+    if (rib < top + 30) ty += Math.max(0, Math.min(top + 30 - rib, (bot - 4) - (y1 * s + ty)));
+    // (the army inside the width and in the open part)
+    const ax = () => a.x * s + tx, ay = () => a.y * s + ty;
+    if (ax() < vw * 0.1) tx += vw * 0.1 - ax(); else if (ax() > vw * 0.9) tx -= ax() - vw * 0.9;
     if (ay() > bot - 60) ty -= ay() - (bot - 60);
     if (ay() < top + 44) ty += top + 44 - ay();
+    // (the cartouche's words never under the head's tabs: eased down below them while the army stays in the open part, else
+    // up out of the view)
+    if (ch.frame) {
+      const f = ch.frame, t0 = (f.y + f.h * 0.22) * s + ty, t1 = (f.y + f.h * 0.6) * s + ty, inX = (f.x + f.w) * s + tx > 0 && f.x * s + tx < vw;
+      if (inX && t1 > 0 && t0 < top + 8) {
+        const down = top + 8 - t0, up = t1;
+        if (ay() + down <= bot - 60) ty += down; else if (ay() - up >= top + 44) ty -= up + 2;
+      }
+    }
     return { s, tx, ty, box: { x0: -tx / s, y0: -ty / s, x1: (vw - tx) / s, y1: (vh - ty) / s } };
   }
   /** The boss's edge marker (2026-12-02, owner: "the campaign's boss in view when it fits at that scale and otherwise shown by an
-   *  edge marker with its distance"): where the boss's site (ch.boss) lies relative to the open part of a view {s, tx, ty} on
-   *  a vw x vh map with slips slipsH high -> null (its site stands in the open part) or {x, y, ang} (the marker's point on
-   *  the open part's edge, in view px, and the arrow's angle, degrees). Pure (tests). */
+   *  edge marker with its distance"; then: at the screen's edge, never floating mid-map): where the boss's site (ch.boss)
+   *  lies relative to the open part of a view {s, tx, ty} on a vw x vh map with slips slipsH high -> null (its site's foot in
+   *  the open part) or {x, y, ang} - the marker's point at the view's edge in the boss's direction (a site below, under the
+   *  slips: at the side edge it lies towards, just over the slips), in view px, and the arrow's angle, degrees. Pure. */
   function bossMark(ch, q, vw, vh, slipsH) {
     if (!ch || !ch.boss) return null;
-    const top = 60, bot = Math.max(top + 160, vh - (slipsH || 0) - 8), m = 26;
-    // (the site's foot, where its name is lettered, inside the open part: no marker)
+    const top = 60, bot = Math.max(top + 160, vh - (slipsH || 0) - 8), m = 20, hw = 160;
     const px = ch.boss.x * q.s + q.tx, py = ch.boss.y * q.s + q.ty;
     if (px > m && px < vw - m && py > top + 20 && py < bot - 20) return null;
-    const cx = vw / 2, cy = (top + bot) / 2, dx = px - cx, dy = py - cy;
+    const cx = vw / 2, cy = (top + bot) / 2, dx = px - cx, dy = py - cy, ang = Math.atan2(dy, dx) * 180 / Math.PI;
     let t = 1e9;
-    if (dx > 0) t = Math.min(t, (vw - m - 150 - cx) / dx); if (dx < 0) t = Math.min(t, (m + 150 - cx) / dx);
-    if (dy > 0) t = Math.min(t, (bot - m - 20 - cy) / dy); if (dy < 0) t = Math.min(t, (top + m + 20 - cy) / dy);
-    return { x: cx + dx * t, y: cy + dy * t, ang: Math.atan2(dy, dx) * 180 / Math.PI };
+    if (dx > 0) t = Math.min(t, (vw - m - hw - cx) / dx); if (dx < 0) t = Math.min(t, (m + hw - cx) / dx);
+    if (dy < 0) t = Math.min(t, (top + m + 24 - cy) / dy);
+    let x = cx + dx * (t < 1e8 ? t : 0), y = cy + dy * (t < 1e8 ? t : 0);
+    // (below: at the side edge it lies towards, just over the slips)
+    if (dy > 0 && (y > bot - 30 || t >= 1e8)) { x = dx >= 0 ? vw - m - hw : m + hw; y = bot - 30; }
+    return { x, y, ang };
   }
   const ease = (t) => { const x = t < 0 ? 0 : t > 1 ? 1 : t; return 0.5 - Math.cos(Math.PI * x) / 2; };
   // the newest battle inked in once a session (the chart's draw-in on arrival)
@@ -48966,6 +49029,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (!markEl || !ch) return;
       const q = wm && wm.classList.contains('unrolled') ? null : bossMark(ch, v, vw, vh, (wr && wr.offsetHeight) || 250);
       markEl.hidden = !q;
+      // (a site the marker stands for is faded where it shows in part: never a half site and a marker both)
+      for (const el of world ? world.querySelectorAll('.wa, svg .ch-site.ahead') : []) el.classList.toggle('ch-faded', !!q);
       if (!q) return;
       markEl.style.left = Math.round(q.x) + 'px';
       markEl.style.top = Math.round(q.y) + 'px';
@@ -48978,7 +49043,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
      *  view ahead (L1Map.homeView). */
     const home = () => {
       if (!ch) return;
-      const hv = homeView(ch, b, vw, vh, (wr && wr.offsetHeight) || 250);
+      const kk = view && view.getBoundingClientRect && view.offsetWidth ? view.getBoundingClientRect().width / view.offsetWidth : 1;
+      const hv = homeView(ch, b, vw, vh, (wr && wr.offsetHeight) || 250, kk || 1);
       v.s = hv.s; v.tx = hv.tx; v.ty = hv.ty;
       place();
       clamp();
@@ -49745,6 +49811,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // emblem as the chart inks its site, on a parchment chip in sepia; the flat board stays the fallback)
     let emblem = '';
     try { emblem = Mp && Mp.siteSvg ? Mp.siteSvg(C.campaignOf ? C.campaignOf(k) : Math.ceil(k / 10), 'bn-emb') : ''; } catch (e) { emblem = ''; }
+    // (the war's last boss, the throne, carries a small inked crown: its palace reads apart from the capital's walls)
+    if (emblem && k >= (run.battles || 70)) emblem += '<svg class="bn-crown" viewBox="-17 -15 34 24" aria-hidden="true"><path d="M-14 8L-16 -8L-8 0L0 -14L8 0L16 -8L14 8Z" fill="#c9962e" stroke="#3b2513" stroke-width="2.2" stroke-linejoin="round"/></svg>';
     return { battle: k, kind, name, rule, sub, st, svg, thumb: thumb || svg, emblem };
   }
   /** The word on an armed ware's pill: a recruit "Buy", a pack "Open", a general "Hire" (none when he
@@ -56168,11 +56236,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** An effect line that will not sit whole on one line of its scrap is dropped there (the plaque's own detail opens on a
    *  tap or a long press): never a caption broken over two lines. */
   function fitGens(root) {
-    for (const ge of root.querySelectorAll ? root.querySelectorAll('.mo-gcard .l1plaque .ge') : []) {
-      ge.classList.remove('mo-drop');
+    // (2026-12-02, owner: "Go improving the weak spots": a line that will not sit whole first shortens to its number alone -
+    // the chip, "×1.6" - and only if that will not fit either is it dropped; never wrapped)
+    const overs = (ge) => {
       const r = ge.getBoundingClientRect ? ge.getBoundingClientRect() : null;
       const over = r && Array.from(ge.querySelectorAll('*')).some((k) => { const q = k.getBoundingClientRect(); return q.width && (q.right > r.right + 0.5 || q.left < r.left - 0.5); });
-      if (over || ge.scrollWidth > ge.clientWidth + 1) ge.classList.add('mo-drop');
+      return over || ge.scrollWidth > ge.clientWidth + 1;
+    };
+    for (const ge of root.querySelectorAll ? root.querySelectorAll('.mo-gcard .l1plaque .ge') : []) {
+      ge.classList.remove('mo-drop', 'mo-chiponly');
+      if (!overs(ge)) continue;
+      if (ge.querySelector('.l1fx')) { ge.classList.add('mo-chiponly'); if (!overs(ge)) continue; ge.classList.remove('mo-chiponly'); }
+      ge.classList.add('mo-drop');
     }
   }
   // the table's measures (stage px): its side margins, top and foot, the gap between pieces, the dispatch's column, the
@@ -58428,9 +58503,12 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
           '<div class="mo-march dy-march">' + chart + '</div>' +
           '<div class="dy-disp">' + paper('dyres' + shown.date) + '<span class="sr-pin" aria-hidden="true"></span>' + resultHtml(res) + modsHtml(shown) +
             (st.earlier ? '<div class="dy-rule">Daily #' + st.earlier.n + ' first: it counts for its own day</div>' : '') + '</div>' +
-          '<div class="dy-act">' + btn + '<button class="btn ghost dy-deck" data-a="deck" data-sfx="open">' + icon('deck') + 'Deck<span>' + shown.deck.length + '</span></button></div>' +
         '</div>' +
-        '<div class="pnl dy-board">' + paper('dyboard' + shown.date) + '<div class="lab">Leaderboard · Daily #' + d.n + '</div><div class="dy-bd" data-r="board" aria-live="polite">' + boardHtml(o.board, o.me) + '</div></div>' +
+        // (2026-12-02, owner: "Go improving the weak spots": the same table as a run's end - the chart as large as the
+        // arrangement allows at the left, the dispatch under it; Practice and the deck over the leaderboard, on torn paper,
+        // in the right column)
+        '<div class="dy-side"><div class="dy-act">' + btn + '<button class="btn ghost dy-deck" data-a="deck" data-sfx="open">' + icon('deck') + 'Deck<span>' + shown.deck.length + '</span></button></div>' +
+        '<div class="pnl dy-board">' + paper('dyboard' + shown.date) + '<div class="lab">Leaderboard · Daily #' + d.n + '</div><div class="dy-bd" data-r="board" aria-live="polite">' + boardHtml(o.board, o.me) + '</div></div></div>' +
         '</div>';
     }
     return '<div class="mo hm dy' + (o.still ? ' still' : '') + '"><div class="mo-glow"></div>' +
