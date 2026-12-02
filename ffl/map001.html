@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="4">
-<script>(function(){var B="c3768473bc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-map001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("map001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="4c215561f7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=4;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-map001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("map001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -657,6 +657,9 @@
 .l1plaque:not(.s-chip) > .gn { flex-shrink: 0; }
 /* an effect line wider than its plaque at full size is drawn a step smaller, whole (cards.js geFit sets --gez) */
 .l1plaque > .ge { zoom: var(--gez, 1); }
+/* map001 (display, 2026-12-02): a caption ending on the × its chip completes and the chip, one unbreakable phrase (cards.js geTie) */
+.l1plaque .ge .gtie { display: inline-flex; align-items: center; gap: inherit; flex: none; white-space: nowrap; }
+.l1plaque .ge .gtie .gw { white-space: nowrap; }
 /* The Rival Marshal's check on a formation chip: on its roundel's top right, a small disc */
 .l1plaque.fchip .gp.gform { position: relative; }
 .l1plaque.fchip .gp.gform > .fck.on-gp { position: absolute; right: -5px; top: -5px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-xs, 13px);
@@ -6095,6 +6098,31 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 #stage[data-shape="tall"] .so-hire .sa-offs.n3 .sa-off.hc, #stage[data-shape="tall"] .so-hire .sa-offs.n2 .sa-off.hc { padding: 8px 6px 10px; }
 #stage[data-shape="tall"] .so-hire .sa-offs.n3 .sa-off.hc .l1plaque { zoom: .8; }
 #stage[data-shape="tall"] .so-one.t1 .so-offers.mu:not(.so-cur) { grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr); }
+/* 2026-12-02 (UI only): the scouts' note before a boss - a strip in the tab row (between the tabs and Restock: the boss's
+   board small, "Scouts' note · Battle N" and the boss's name; a tap opens the note) and the note itself (the game's modal:
+   the board drawn large, its rule, the pointer at the levels while it shows) */
+.so-bnote { flex: 0 1 auto; min-width: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 3px 14px 3px 4px; border: 0; border-radius: 12px; cursor: pointer;
+  color: var(--ink-mid, #cdbf9f); background: rgba(122,29,18,.22); box-shadow: inset 0 0 0 1px rgba(214,177,104,.35); text-align: left; }
+.so-bnote:active { filter: brightness(1.2); }
+.so-bnote .bn-b { flex: none; height: 42px; display: flex; align-items: center; }
+.so-bnote .bn-b svg { height: 42px; width: auto; display: block; }
+.so-bnote .bn-b .mo-sgb, .so-bnote .bn-b .mo-sgb svg { height: 42px; width: auto; display: block; }
+.so-bnote .bn-t { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; line-height: 1.1; }
+.so-bnote .bn-k { display: inline-flex; align-items: center; gap: 5px; font-family: var(--label); font-size: var(--fs-xs, 13px); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #e0625a; white-space: nowrap; }
+.so-bnote .bn-k .ic { font-size: 14px; }
+.so-bnote .bn-n { display: block; font-family: var(--label); font-size: var(--fs-md, 17px); line-height: 1.1; font-weight: 700; color: #f1e4c4; white-space: nowrap; }
+.so-tabs .so-bnote + .sa-rs { margin-left: auto; }
+.l1-modal.bnote .so-bnm { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: var(--fs-md, 17px); color: var(--ink, #3a2410); }
+.l1-modal.bnote .bnm-b { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 14px; border-radius: 12px; background: #2b2219; }
+.l1-modal.bnote .bnm-b > svg, .l1-modal.bnote .bnm-b .mo-spmap { height: 190px; width: auto; display: block; }
+.l1-modal.bnote .bnm-b .mo-sgb, .l1-modal.bnote .bnm-b .mo-sgb svg { height: 190px; width: auto; display: block; }
+.l1-modal.bnote .bnm-s { font-size: var(--fs-sm, 15px); color: #d8c59c; }
+.l1-modal.bnote .bnm-r, .l1-modal.bnote .bnm-p, .l1-modal.bnote .bnm-t { align-self: stretch; display: flex; align-items: center; gap: 10px; }
+.l1-modal.bnote .bnm-r .ic { color: var(--wax, #7a1d12); font-size: 19px; flex: none; }
+.l1-modal.bnote .bnm-p .ic { color: var(--ink2, #5a4024); font-size: 19px; flex: none; }
+.l1-modal.bnote .bnm-t { color: var(--ink2, #5a4024); }
+.l1-modal.bnote .bnm-t .ic { color: #3f6a2a; font-size: 19px; flex: none; }
+#stage[data-shape="tall"] .so-bnote { order: 3; }
 </style>
 <style>
 /* map001/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -7172,7 +7200,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
    L1Map.recordHtml): the chart the centrepiece, the headline and numbers lettered in its cartouche, the buttons beside it,
    the generals under it on the Victory */
 .mo.mo-chart { justify-content: flex-start; padding-top: 10px; }
-.mo-chart .mo-crow { position: relative; display: flex; align-items: center; gap: 20px; }
 .mo-chart .mo-march { width: 790px; margin: 0; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55)); }
 .mo-chart .mo-side { width: 256px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
 .mo-chart .mo-side .mo-go, .mo-chart .mo-side .mo-alt { width: 100%; justify-content: center; }
@@ -7261,18 +7288,10 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .ch-rec.settling .ch-stamp { animation: ch-stamp 1.2s 1.9s ease-out forwards; }
 @keyframes ch-stamp { 0% { opacity: 0; transform: scale(2.4); } 30% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06); } }
 .mo.still .ch-stamp, .ch-rec.settled .ch-stamp { display: none; }
-/* (the end screens' room: the generals' cards whole at every size; seven in two rows under a smaller chart) */
-.mo-table.mo-won .mo-march { width: 730px; }
-.mo-table.mo-won.g2 .mo-march { width: 560px; }
-.mo-table.mo-won .mo-crow { margin-top: 4px; }
-.mo-table.mo-won .mo-sec { margin-top: 8px; }
-.mo-table.mo-won .mo-gens { margin-top: 4px; }
-.mo-table.mo-won.g2 .mo-gens { gap: 6px 10px; }
 .ch-fnote { transform: translate(16px, -115%); }
 .ch-fnote.left { transform: translate(calc(-100% - 16px), -115%); }
 .mo-table.mo-lost .mo-side { width: 300px; }
 .mo-table.mo-lost .mo-sv b { font-size: 32px; }
-.mo-table.mo-lost .mo-march { width: 830px; }
 .dy-end .ch-slot .mo-kick { font-size: var(--fs-xs); color: #7a2216; }
 .dy-end .ch-slot .mo-kick::before, .dy-end .ch-slot .mo-kick::after { display: none; }
 .dy-end .ch-slot .mo-title { font-size: var(--fs-xl); color: #2e1c0c; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
@@ -7289,7 +7308,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .mo-table .mo-disp .mo-stat b { font-size: var(--fs-xl); color: #2e1c0c; line-height: 1.1; }
 .mo-table .mo-disp .mo-stat b small { font-size: var(--fs-md); }
 .mo-table .mo-disp .mo-stat .s { font-size: var(--fs-xs); color: #4a2e14; }
-.mo-table.mo-won.g2 .mo-side { width: 300px; }
 
 /* ==== 2026-12-02 (owner: "that's not the best layout, and in general, hard to read text on the edges of things"): the
    cartouche, the dispatches and the note relaid with room - their words clear of every edge, frame and pin, in full ink ==== */
@@ -7318,30 +7336,47 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .dy-disp { padding-top: 24px; }
 .mo-disp .mo-stat .s, .mo-score .mo-short, .mo-score .mo-dline, .dy-disp .dy-mod span { text-wrap: pretty; }
 
-/* ==== 2026-12-02 (owner: "just build a fixed victory screen"): one layout from one to seven generals (.gc1-.gc7): the chart
-   and the side column (the dispatch, Continue, Your deck) on top; the generals ONE row along the bottom, each scrap sized to
-   the count; the cartouche always "VICTORY / The war is won"; nothing outside the stage, nothing cut ==== */
-.mo-table.mo-won { justify-content: flex-start; padding-top: 6px; }
-.mo-table.mo-won .mo-crow { height: 498px; align-items: center; gap: 22px; margin: 0; }
-.mo-table.mo-won .mo-march, .mo-table.mo-won.g2 .mo-march { width: 752px; }
-.mo-table.mo-won .mo-side { width: 300px; gap: 12px; }
-.mo-table.mo-won .ch-slot .mo-title { font-size: var(--fs-xl); }
-.mo-table.mo-won .mo-sec { margin-top: 4px; }
-.mo-table.mo-won .mo-gens, .mo-table.mo-won.g2 .mo-gens { flex-wrap: nowrap; zoom: 1; gap: 10px; max-width: none; margin-top: 6px; justify-content: center; }
-/* the scraps by the count */
-.mo-table.mo-won .mo-gcard .l1plaque.s-m { height: auto; min-height: 0; width: 196px; }
-.mo-table.mo-won.gc6 .mo-gcard .l1plaque.s-m { width: 152px; }
-.mo-table.mo-won.gc7 .mo-gcard .l1plaque.s-m { width: 128px; }
-.mo-table.mo-won.gc6 .mo-gens, .mo-table.mo-won.gc7 .mo-gens { gap: 6px; }
-.mo-table.mo-won.gc7 .mo-gcard { padding: 12px 6px 8px; }
+/* ==== 2026-12-02 (owner: "just build a fixed victory screen"; "Address the rough spots"): the end screens' table composed
+   for the window and the count of generals (s-moments.js placeTable sets each piece's place and the chart's width): the
+   chart, the side column (the dispatch, the orders), the generals - beside the dispatch on wide scraps (one to three), in
+   one row under chart and dispatch, or in a grid between them on a wide window; the cartouche always holds the headline ==== */
+.mo.mo-table.tl { display: block; padding: 0; }
+.mo.mo-table.tl > .mo-march, .mo.mo-table.tl > .mo-side, .mo.mo-table.tl > .mo-gwrap { position: absolute; left: 24px; top: 14px; margin: 0; }
+.mo-table.tl .mo-side { width: 300px; gap: 12px; }
+.mo-table.tl .ch-slot .mo-title { font-size: var(--fs-xl); }
+.mo-table.tl .mo-score { width: auto; margin: 0; }
+.mo-table.tl .mo-gwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mo-table.tl .mo-sec { margin: 0; }
+.mo-table.tl .mo-gens { display: flex; flex-wrap: nowrap; gap: 10px; margin: 0; zoom: 1; max-width: none; justify-content: center; }
+.mo-table.tl .mo-gcard { width: var(--sw, 196px); box-sizing: border-box; }
+.mo-table.tl .mo-gcard .l1plaque.s-m { width: 100%; height: auto; min-height: 0; }
+.mo-table.tl .g-grid .mo-gens { flex-wrap: wrap; gap: 12px; }
+/* one to three beside the dispatch: wide scraps - the portrait, the name, the level, the whole effect line */
+.mo-table.tl .g-col { align-items: stretch; }
+.mo-table.tl .g-col .mo-gens { flex-direction: column; gap: 10px; }
+.mo-table.tl .g-col .mo-gcard { width: 100%; padding: 12px 14px 10px; }
+.mo-table.tl .g-col .mo-gcard .l1plaque.s-m { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 4px;
+  align-items: center; justify-items: start; text-align: left; padding: 4px 32px 4px 4px; }
+.mo-table.tl .g-col .l1plaque .gp { grid-row: 1 / span 2; grid-column: 1; width: 76px; height: 76px; }
+.mo-table.tl .g-col .l1plaque .gn { grid-column: 2; grid-row: 1; align-self: end; margin: 0; text-align: left; }
+.mo-table.tl .g-col .l1plaque .ge { grid-column: 2; grid-row: 2; align-self: start; justify-content: flex-start; margin: 0; }
+.mo-table.tl .g-col .l1plaque .gfan { grid-column: 2; }
+.mo-table.tl .g-col .l1plaque .lvl { top: 6px; right: 6px; }
+.mo-table.tl .g-col .mo-gcard:nth-child(2n) { transform: rotate(.4deg); }
+.mo-table.tl .g-col .mo-gcard:nth-child(2n + 1) { transform: rotate(-.35deg); }
 /* a name: the size it reads at on the screen, two balanced lines at most, never cut */
 .mo-gcard .l1plaque .gn, .mo-gcard .l1plaque .gn.n3, .mo-gcard .l1plaque .gn.n4 { font-size: var(--fs-sm); line-height: 1.15; white-space: normal; text-wrap: balance; overflow: visible; letter-spacing: .2px; }
-/* an effect line: whole on one line, else (six or seven) dropped; at five or fewer it may set its chip on a line of its own */
-.mo-gcard .l1plaque .ge { flex-wrap: wrap; justify-content: center; row-gap: 3px; }
+/* an effect line: whole on one line, else dropped (the general's full view on a tap) */
+.mo-gcard .l1plaque .ge { flex-wrap: nowrap; justify-content: center; }
 .mo-gcard .l1plaque .ge .gw { white-space: nowrap; }
-.mo-table.mo-won:is(.gc6, .gc7) .mo-gcard .l1plaque .ge { flex-wrap: nowrap; }
 .mo-gcard .l1plaque .ge.mo-drop { display: none; }
-.mo-table.mo-won:not(.gc6):not(.gc7) .mo-gcard .l1plaque .ge.mo-drop { display: flex; }
+/* the defeat's cartouche on a chart sized to the screen; the note at the X on its kept ground, centred under or over it */
+.mo-table.tl.mo-lost .ch-slot .mo-title { font-size: var(--fs-lg); }
+.ch-fnote.at { transform: translate(-50%, -50%); text-align: center; align-items: center; font-size: clamp(15px, 2cqw, 22px); padding: .9em 1.3em; }
+.ch-fnote.at b { font-size: 1.12em; }
+/* (the note sized with the chart - container units - so it fills the ground the chart kept for it: chart.js FELL_NOTE) */
+.mo-table .ch-rec { container-type: inline-size; }
+.mo-gcard .l1plaque .ge > * { flex: none; }
 /* (2026-12-02, a short window: under data-small, app.js, the stage shrinks past .87, so the end screens' small words
    grow until they read 13px on screen; the generals' scraps keep their sizes, set to fit one row) */
 #stage[data-small] .mo-table :is(.ch-rec, .mo-disp, .mo-score), #stage[data-small] .dy-end :is(.dy-disp, .dy-board) { --fs-xs: 14px; --fs-sm: 17px; }
@@ -8862,6 +8897,26 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 /* the scout's notes wrap without an orphaned last word */
 .sr .wm-cl, .sr .wm-tw, .sr .wm-adv, .sr .bs-rule, .hr-facts > div, .ch-fnote span, .wa > * { text-wrap: pretty; }
 .ch-world .wa.ch-under { opacity: .12; transition: opacity .2s; }
+/* 2026-12-02 (ported from gnd001): the no-fit question's way out (a lower level that fits, the other reports): quieter than
+   the misses */
+.l1-modal.fitq .wm-fitq > .fq-fix, .l1-modal.fitq .wm-fitq > .fq-road { color: var(--ink2, #5a4024); }
+.l1-modal.fitq .wm-fitq > .fq-fix .ic { color: #3f6a2a; }
+.l1-modal.fitq .wm-fitq > .fq-road .ic { color: var(--ink2, #5a4024); }
+.l1-modal.fitq .wm-fitq > .fq-fix { margin-top: 4px; }
+/* 2026-12-02: the summons' pointer at the levels (bossTool), in the chart's hand, and the way back to the store as a paper tab */
+.sr.bs .wm-cl.bs-tool { margin-top: 4px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: #3a2410; }
+.sr.bs .wm-cl.bs-tool .wm-ci { color: #3f6a2a; }
+.sr.bs .wm-cl.bs-path { margin-top: 4px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: #3a2410; }
+.sr.bs .wm-cl.bs-path + .bs-tool { margin-top: 0; }
+.sr.bs .bs-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 2px; padding: 6px 14px; border: 0; cursor: pointer;
+  font-family: var(--label); font-size: var(--fs-sm); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2a1606;
+  background: radial-gradient(ellipse 80% 90% at 35% 30%, #efdcb2, #d3b582 85%); box-shadow: inset 0 0 0 1.2px rgba(60, 34, 12, .7), inset 0 0 10px rgba(110, 62, 18, .3);
+  clip-path: polygon(0 4%, 6% 0, 40% 5%, 70% 0, 100% 4%, 99% 50%, 100% 97%, 60% 100%, 25% 95%, 0 100%, 1% 50%); }
+.sr.bs .bs-back .ic { color: #5a3210; }
+/* (2026-12-02: the cartouche's words clear of its frame on the Daily's smaller sheet: "30 battles · 3 campaigns" may take a
+   second, balanced line) */
+.ch-note { padding: 6px 16px; box-sizing: border-box; }
+.ch-note .ch-cs { text-wrap: balance; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -36306,7 +36361,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   const MAP_TILE = { bridge: '#8a5a34', town: '#9a8662', wall: '#8e887d', gate: '#a9a396', marsh: '#4f5c33', beach: '#cdb27a', road: '#8f7651', crossroads: '#8f7651', ford: '#3c6a7c', throne: '#8e2420', standard: '#a3302a' };
   /** The battle st's board as a flat map (an SVG string): one square per real tile in its terrain's
    *  or its tile's colour, the river and the sea in blue, a glyph for each tile kind, the objective
-   *  tiles ringed in gold. The map is the board as the rules read it, never turned. o: {cell} */
+   *  tiles ringed in gold. The map is the board as the rules read it, never turned. o: {cell, closed (2026-12-02: tiles a
+   *  twist closes - Rubble, a Closed Road - drawn dark and crossed, as the store's scouts' note shows a boss; fog: the Fog of
+   *  War's board, every tile's terrain hidden as the battle hides it)} */
   function mapSvg(st, o) {
     const C = G.TTFCore4;
     if (!C || !st) return '';
@@ -36318,8 +36375,19 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const ss = ob.kind === 'connect' ? [ob.a, ob.b] : ob.kind === 'presence' && (ob.n || 1) > 1 ? [] : ob.slots || [];
       for (const s of ss) ring[s] = 1;
     }
+    const shut = {};
+    for (const s of (o && o.closed) || []) shut[s] = 1;
     for (let i = 0; i < Gm.S; i++) {
       const c = (st.board || [])[i] || {}, [x, y] = at(i);
+      if (o && o.fog && !c.void && !shut[i]) {
+        out.push('<rect x="' + x + '" y="' + y + '" width="' + cs + '" height="' + cs + '" rx="2.5" fill="#7d8285"/><rect x="' + (x + 2) + '" y="' + (y + cs * 0.42) + '" width="' + (cs - 4) + '" height="' + (cs * 0.16) + '" rx="' + (cs * 0.08) + '" fill="#a9adaf" opacity=".7"/>');
+        continue;
+      }
+      if (shut[i] && !c.void) {
+        out.push('<rect x="' + x + '" y="' + y + '" width="' + cs + '" height="' + cs + '" rx="2.5" fill="#3a332c"/>' +
+          '<path d="M' + (x + cs * 0.25) + ' ' + (y + cs * 0.25) + 'L' + (x + cs * 0.75) + ' ' + (y + cs * 0.75) + 'M' + (x + cs * 0.75) + ' ' + (y + cs * 0.25) + 'L' + (x + cs * 0.25) + ' ' + (y + cs * 0.75) + '" stroke="#e0625a" stroke-width="2.2" stroke-linecap="round"/>');
+        continue;
+      }
       if (c.void) {
         if (c.water) out.push('<rect x="' + (x - gp / 2) + '" y="' + (y - gp / 2) + '" width="' + (cs + gp) + '" height="' + (cs + gp) + '" fill="' + (c.water === 'sea' ? '#2b5370' : '#3c6a7c') + '"/>');
         continue;
@@ -39655,13 +39723,19 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // (a board's or a shape's tiles are <i>; the spans in it are its own)
       re.lastIndex = g.indexOf('</span>', m.index) + 7;
     }
-    if (ln.words) parts.push(Math.max.apply(null, String(ln.words).split(' ').map(function (w) { return textW(w, S.fs, 0, 'body'); })));
+    // (a caption that ends on the symbol its chip completes - the Drillmaster's "To formations' ×" - is held whole, on one
+    // line with its chip: geTie)
+    if (ln.words) parts.push(geTie(ln) ? textW(String(ln.words), S.fs, 0, 'body') : Math.max.apply(null, String(ln.words).split(' ').map(function (w) { return textW(w, S.fs, 0, 'body'); })));
     var bw = function (t) { return textW(t, S.fx, 0, 'label') + 2 * S.pad; };
     if (ln.chip) parts.push(bw(ln.chip));
     if (nx && ln.next) parts.push(S.fs, bw(ln.next));
     var w = parts.reduce(function (a, b) { return a + b; }, 0) + Math.max(0, parts.length - 1) * S.gap, room = up2 ? S.w2 : S.w;
     return w > room ? Math.floor(room / w * 100) / 100 : 1;
   }
+  /** map001 (display, 2026-12-02, owner: "Address the rough spots"): a caption ending on the × its chip completes ("To
+   *  formations' ×" +0.65) reads as one phrase: caption and chip are set as one unbreakable piece (.gtie) wherever the
+   *  plaque shows it (the end screens' scraps, the store, the draft, the level-ups), never "×" or the chip alone on a line. */
+  var geTie = function (ln) { return !!(ln && ln.words && ln.chip && /×\s*$/.test(String(ln.words))); };
   function plaque(g, o) {
     o = o || {};
     var T = tunOf(o), d = genDef(g.id), L = Math.max(1, Math.floor(g.level || 1)), size = o.size === 'big' || o.size === 'm' ? o.size : 'col';
@@ -39687,8 +39761,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // frm001 fit pass (2026-11-27): an effect line wider than the plaque (its glyph, its longest word, ×a → ×b: a Promote's
     // Drillmaster in the store's m plaque) is drawn a step smaller, whole (--gez), rather than its words under its badge
     var gez = geFit(ln, size, !!(o.next && ln.next), (ln.next && o.next) || false);
-    h += '<div class="ge"' + (gez < 1 ? ' style="--gez:' + gez + '"' : '') + '>' + ln.glyph + (ln.words ? '<span class="gw">' + escRange(ln.words) + '</span>' : '') +
-      (ln.chip ? chip(ln.chip, ln.form) : '') + (o.next && ln.next ? '<span class="arr">→</span>' + chip(ln.next, ln.form) : '') + '</div>';
+    var tie = geTie(ln), cap = (ln.words ? '<span class="gw">' + escRange(ln.words) + '</span>' : '') + (ln.chip ? chip(ln.chip, ln.form) : '');
+    h += '<div class="ge"' + (gez < 1 ? ' style="--gez:' + gez + '"' : '') + '>' + ln.glyph + (tie ? '<span class="gtie">' + cap + '</span>' : cap) +
+      (o.next && ln.next ? '<span class="arr">→</span>' + chip(ln.next, ln.form) : '') + '</div>';
     if (fan) h += '<div class="gfan">Any touching group</div>';
     // str001 rules 7: a luck-rolled general for hire
     if (g.lucky || o.lucky) h += LUCKY();
@@ -46062,6 +46137,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 
   // ---- the sheet's layout ------------------------------------------------------------------------------------------
   const CW = 800, CH = 500, MG = 120, FOOT = 190, HARD_DY = 74;
+  // the room kept clear for the inked note at the X where a run was lost (draw: fell; s-map.js recordHtml centres the note
+  // on it)
+  // (the note is drawn at 2% of the chart's width - 53 units - and never under 15 px: about 58 units on the smallest chart; a
+  // character about half that wide; o.fellNote: its longest line's characters, o.fellLines its lines)
+  const FELL_NOTE = { f: 58, dy: 88 };
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   function campaignsOf(N) {
     const list = Core().CAMPAIGNS || [], out = [];
@@ -46072,10 +46152,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** The sheet for a run of N battles: campaign I in the top left cell, marching right to left from the muster beside
    *  the cartouche; the others a cell each, row by row below (left to right, then right to left); the top row's other
    *  cells the chart's corner (the compass and the cartouche). */
-  function layout(N, foot, upTo) {
-    const camps = campaignsOf(N || 70), nC = camps.length, cols = nC <= 3 ? 2 : 3, rows0 = 1 + Math.ceil(Math.max(1, nC - 1) / cols);
-    // (a record of a march that ended early: the sheet down to the last row it reached)
-    const rows = upTo ? Math.min(rows0, upTo) : rows0;
+  function layout(N, foot) {
+    const camps = campaignsOf(N || 70), nC = camps.length, cols = nC <= 3 ? 2 : 3, rows = 1 + Math.ceil(Math.max(1, nC - 1) / cols);
     const cells = camps.map((c, i) => {
       if (!i) return Object.assign({}, c, { row: 0, col: 0, dir: -1, x0: MG, y0: MG, w: CW, h: CH });
       const j = i - 1, row = 1 + Math.floor(j / cols), k = j % cols, odd = (row - 1) % 2 === 1, col = odd ? cols - 1 - k : k;
@@ -46111,8 +46189,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   function model(run, rec0, mode) {
     const R = Run(), rec = rec0 || (R.marchRecord ? R.marchRecord(run) : []);
     const N = (run && run.battles) || 70, seed = (run && run.seed) || 1, lay0 = layout(N, mode !== 'record'), base = basePlaces(lay0, seed);
-    const lastB = rec.length ? rec[rec.length - 1].battle : 1, lastRow = cellOf(lay0, lastB).row;
-    const lay = mode === 'record' && run && run.phase === 'lost' ? layout(N, false, lastRow + 1) : lay0;
+    // (2026-12-02, owner: "Address the rough spots": a run lost early shows the whole sheet, the country beyond the X faint -
+    // how far there was to go - rather than a sheet cropped to the rows reached)
+    const lay = lay0;
     const pos = {}, fought = {};
     for (const k of Object.keys(base)) pos[k] = { x: base[k].x, y: base[k].y };
     const nodes = run && run.map && run.map.nodes;
@@ -46388,7 +46467,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   function svg(run, rec0, o0) {
     const o = Object.assign({ mode: 'map', id: 'ch' }, o0 || {});
     const R = Run(), rec = rec0 || (R.marchRecord ? R.marchRecord(run) : []);
-    let key = (run && run.seed) + '|' + (run && run.battles) + '|' + (run && run.battle) + '|' + (run && run.phase) + '|' + o.mode + '|' + o.id + '|' + (o.inkIn || 0) + '|' + !!o.grain + '|' + JSON.stringify(o.rumours || null) + JSON.stringify(o.hard || null);
+    let key = (run && run.seed) + '|' + (run && run.battles) + '|' + (run && run.battle) + '|' + (run && run.phase) + '|' + o.mode + '|' + o.id + '|' + (o.inkIn || 0) + '|' + !!o.grain + '|' + JSON.stringify(o.rumours || null) + JSON.stringify(o.hard || null) + '|' + (o.fellNote || 0) + '|' + (o.fellLines || 0);
     for (const e of rec) key += ';' + e.battle + e.node + (e.won ? 1 : 0) + (e.reprieved ? 1 : 0) + (e.board ? e.board.t : '');
     if (CACHE.key === key) return CACHE.out;
     const out = draw(run, rec, o);
@@ -46400,7 +46479,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const M = model(run, rec, o.mode), lay = M.lay, W = lay.W, H = lay.H, ID = o.id, seed = M.seed;
     const mapMode = o.mode !== 'record', numbers = o.numbers !== undefined ? o.numbers : mapMode, hits = o.hits !== undefined ? o.hits : mapMode;
     const runBattle = (run && run.battle) || 1, ended = run && (run.phase === 'won' || run.phase === 'lost');
-    const won = run && run.phase === 'won', lost = run && run.phase === 'lost';
+    const won = run && run.phase === 'won', lost = run && run.phase === 'lost', recLost = !mapMode && lost;
     const lk = seed + '|' + W + 'x' + H + '|' + lay.cells.length;
     if (LAND.k !== lk) { const F0 = landField(M); LAND.k = lk; LAND.F = F0; LAND.lines = coastLines(F0); }
     const F = LAND.F;
@@ -46446,6 +46525,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       return { tx: tx / l, ty: ty / l, nx: -ty / l, ny: tx / l };
     };
     const side = {};
+    // (what the note at the X must never cover: the marks and their numbers, the sites, the ribbons, the cartouche and the
+    // compass - the route between the marks may pass under its pale wash)
+    const solid = new Taken(40);
+    let fellAt = null;
     for (const e of rec) {
       const p = M.pos[e.battle];
       if (!p) continue;
@@ -46453,9 +46536,12 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // the number on the outer side of the bend
       const cross = (p.x - a.x) * (c.y - p.y) - (p.y - a.y) * (c.x - p.x), s = cross > 0 ? -1 : 1;
       side[e.battle] = s;
-      taken.add(p.x, p.y, 15);
-      taken.add(p.x + t.nx * 21 * s, p.y + t.ny * 21 * s - 4, 12);
+      taken.add(p.x, p.y, 15); solid.add(p.x, p.y, 24);
+      taken.add(p.x + t.nx * 21 * s, p.y + t.ny * 21 * s - 4, 12); solid.add(p.x + t.nx * 21 * s, p.y + t.ny * 21 * s - 4, 16);
       if (e.kind !== 'ordinary' && e.kind !== 'boss') taken.add(p.x - t.nx * 22 * s, p.y - t.ny * 22 * s, 13);
+      // (the X where the army fell: its words under it, no glyph under them; the note's place is chosen once the ribbons
+      // and the cartouche are placed: fellNote)
+      if (recLost && e === rec[rec.length - 1] && !e.won) { taken.rect(p.x - 200, p.y + 14, 400, 62); solid.rect(p.x - 200, p.y + 14, 400, 62); solid.add(p.x, p.y, 40); fellAt = { x: p.x, y: p.y }; }
     }
     // the boss sites: those fought, and (on the map) the campaign's ahead
     const curCell = cellOf(lay, runBattle), sites = [];
@@ -46465,16 +46551,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const p = M.base[c.last];
       if (!p) continue;
       const fought = !!M.fought[c.last], ahead = mapMode && !ended && c === curCell && !fought;
-      const far = mapMode && !ended && !fought && !ahead && c.first > runBattle;
+      const far = (mapMode && !ended || recLost) && !fought && !ahead && c.first > runBattle;
       if (fought || ahead || far) sites.push({ n: c.n, b: c.last, x: p.x, y: p.y - 8, ahead, far, end: c === lay.cells[lay.cells.length - 1] });
     }
-    for (const s of sites) { taken.rect(s.x - 62, s.y - 96, 124, 98); }
+    for (const s of sites) { taken.rect(s.x - 62, s.y - 96, 124, 98); solid.rect(s.x - 62, s.y - 96, 124, 98); }
     // the campaigns' ribbons (their names) where the army has been
     const ribbons = [];
     for (const c of lay.cells) {
       const seen = rec.some((e) => e.battle >= c.first && e.battle <= c.last);
       // (on the map every campaign's name is lettered from the start: faint where the army has not been)
-      if (!seen && (!mapMode || ended)) continue;
+      if (!seen && !recLost && (!mapMode || ended)) continue;
       const ys = [];
       for (let b = c.first; b <= c.last; b++) if (M.pos[b]) ys.push(M.pos[b].y);
       const top = Math.min.apply(null, ys) - (c.y0), bot = c.y0 + c.h - Math.max.apply(null, ys);
@@ -46482,6 +46568,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const up = top >= 90 || top >= bot, cy = up ? c.y0 + 30 : c.y0 + c.h - 22, cx = c.x0 + c.w / 2 + (c.dir > 0 ? -40 : 40);
       ribbons.push({ cx, cy, tw, fs, text, n: c.n, faint: !seen });
       taken.rect(cx - tw / 2 - 46, cy - fs, tw + 92, fs * 1.9);
+      solid.rect(cx - tw / 2 - 20, cy - fs, tw + 40, fs * 1.6);
     }
     // the corner: the compass rose and the cartouche
     const cart = lay.cart;
@@ -46489,6 +46576,24 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const frame = { x: cart.x + 370, y: cart.y + 46, w: cart.w - 430, h: cart.h - 92 };
     taken.add(rose.x, rose.y, rose.r + 14);
     taken.rect(frame.x - 20, frame.y - 20, frame.w + 40, frame.h + 40);
+    solid.add(rose.x, rose.y, rose.r + 10);
+    solid.rect(frame.x - 10, frame.y - 10, frame.w + 20, frame.h + 20);
+    // the inked note at the X where the army fell, on ground kept clear: under the X's words, else over the X, else beside
+    // it, else at a corner of it - the first place inside the sheet that covers no mark, number, site, ribbon, the cartouche or the compass (solid);
+    // none clear: no note (the score's dispatch beside the chart says the same)
+    if (fellAt) {
+      const N = { w: (Math.max(10, o.fellNote || 18) * 0.52 + 2.6) * FELL_NOTE.f, h: ((o.fellLines || 3) * 1.25 + 1.8) * FELL_NOTE.f, dy: FELL_NOTE.dy }, hw = N.w / 2, p = fellAt, clampX = (x) => Math.max(MG + hw, Math.min(W - MG - hw, x));
+      const inSheet = (b) => b.x >= MG - 10 && b.x + b.w <= W - MG + 10 && b.y >= MG - 10 && b.y + b.h <= H - MG + 10;
+      const clear = (b) => { for (let y = b.y + 10; y <= b.y + b.h - 10; y += 30) for (let x = b.x + 10; x <= b.x + b.w - 10; x += 30) if (solid.hit(x, y, 0)) return false; return true; };
+      const cand = [{ at: 'below', x: clampX(p.x), y: p.y + N.dy }, { at: 'above', x: clampX(p.x), y: p.y - 30 - N.h },
+        // (beside it: clear of the X's words, which run 200 units either side of it)
+        { at: 'right', x: p.x + 210 + hw, y: p.y - N.h / 2 }, { at: 'left', x: p.x - 210 - hw, y: p.y - N.h / 2 },
+        { at: 'below-right', x: p.x + hw, y: p.y + N.dy }, { at: 'below-left', x: p.x - hw, y: p.y + N.dy },
+        { at: 'above-right', x: p.x + 30 + hw, y: p.y - 30 - N.h }, { at: 'above-left', x: p.x - 30 - hw, y: p.y - 30 - N.h }]
+        .map((c) => Object.assign(c, { box: { x: c.x - hw, y: c.y, w: N.w, h: N.h } }));
+      const pick = cand.find((c) => inSheet(c.box) && clear(c.box));
+      if (pick) { Object.assign(fellAt, { nx: pick.x, ny: pick.y + N.h / 2, at: pick.at }); taken.rect(pick.box.x, pick.box.y, N.w, N.h); }
+    }
 
     // ---- the sheet: shadow, paper, mottling (stains and grain go on top, over the ink) ----
     const RrS = rng(seed, 'sheet');
@@ -46824,7 +46929,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const html = '<svg class="ch-sheet" xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.map(r1).join(' ') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="' + (hits ? 'false' : 'true') + '">' + body + '</svg>';
     const boss = sites.find((s) => s.ahead) || null;
     const far = sites.find((s) => s.far && s.end) || null;
-    return { svg: html, W, H, lay, pos: M.pos, army: M.army, muster: M.muster, boss, far, frame, cart: { x: cart.x, y: cart.y, w: cart.w, h: cart.h }, rose, unexplored, sites };
+    return { svg: html, W, H, lay, pos: M.pos, army: M.army, muster: M.muster, boss, far, frame, fell: fellAt, cart: { x: cart.x, y: cart.y, w: cart.w, h: cart.h }, rose, unexplored, sites };
   }
   // the boss sites' scale on the chart
   const SITE_K = { 1: 0.68, 2: 0.6, 3: 0.54, 4: 0.52, 5: 0.54, 6: 0.52, 7: 0.42 };
@@ -47804,13 +47909,17 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       let rf = null;
       try { rf = R.roadFit ? R.roadFit(run, id) : null; } catch (e) { rf = null; }
       if (rf && rf.fit.length) {
-        const lower = rf.fit.filter((x) => !x.ok && x.best).length;
-        out.fit = { lines: R.roadFitLines(rf), bad: rf.bad, none: rf.none,
+        // 2026-12-02 (owner, the bosses: point at the tool, never give the answer; as gnd001): on a boss each miss says only
+        // that it does not fit at its level in use (fitLines), and the pointer to the store comes with any miss, not only
+        // when a lower level would fit (that would tell); elsewhere the level that fits is named, as before
+        const boss = u.type === 'boss', lower = rf.fit.filter((x) => !x.ok && (boss || x.best)).length;
+        out.fit = { lines: fitLines(rf, boss), bad: rf.bad, none: rf.none,
           back: lower ? (R.canBackToStore && R.canBackToStore(run) ? 'Back to the store to change ' + (lower > 1 ? 'their levels' : 'its level') : 'Change the level in use at the next store') : null };
       }
     } else if (out.ground && out.ground.fit && out.ground.fit.length) out.fit = { lines: [], bad: out.ground.fit.filter((t) => / does not fit /.test(t)).length, none: false, back: null };
     // tri001 rules 10: a closed road says why, in one line (Run.nodeRoom: none of the army's formations fits its board)
-    if (st === 'closed') out.warn = 'Your army is too large for this road.';
+    // 2026-12-02 (owner approved; as gnd001): its true reason (closedWhy), no longer "Your army is too large for this road."
+    if (st === 'closed') out.warn = closedWhy(run, id);
     // the engine's map advice (C.Advice.mapNode) for a choice: the advised road, the units at home there
     if (out.open && C.Advice && C.Advice.mapNode) {
       let a = null, best = false;
@@ -47875,6 +47984,111 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const fit = !gp.fit.length ? [] : !miss.length ? ['Your formations fit'] : miss.map((f) => f.name + ' Lv ' + f.level + ' does not fit here' + (f.best ? '; Lv ' + f.best + ' does' : ''));
     const back = miss.some((f) => f.best) ? (gp.back ? 'Back to the store to change ' + (miss.filter((f) => f.best).length > 1 ? 'their levels' : 'its level') : 'Change the level in use at the next store') : null;
     return { name: gp.name, kinds: gp.kinds, blocked: gp.blocked, pay: gp.pay, svg, fit, ok: !miss.length, back };
+  }
+  /** 2026-12-02: a boss's fit lines (Run.roadFit's misses), no level named: "Shield Wall does not fit here at its current
+   *  level"; [] when every formation fits. */
+  /** 2026-12-02 (as gnd001): a report's fit lines (Run.roadFit) for its slip, the summons and the no-fit question: on a boss
+   *  (boss true) each miss alone, "Shield Wall Lv 3 does not fit here" (never the level that would); elsewhere
+   *  Run.roadFitLines ("...; Lv 2 does" / "; no level fits", "Your formations fit"). */
+  function fitLines(rf, boss) {
+    if (!boss) return R.roadFitLines(rf);
+    if (!rf || !rf.fit.length) return [];
+    const miss = rf.fit.filter((x) => !x.ok);
+    return miss.length ? miss.map((x) => x.name + ' Lv ' + x.level + ' does not fit here') : ['Your formations fit'];
+  }
+  /**
+   * 2026-12-02 (owner approved: "Your army is too large for this road." was wrong; as gnd001): why report `id` is closed
+   * (tri001 rules 10: Run.nodeRoom, the one reason a report of the battle is closed - none of the army's formations can be
+   * formed there at the level in use), in its true words by what stops each formation (nodeRoom's forms: need, the pieces it
+   * takes with any extra a tile asks; plays, the plays the battle gives): no room for any shape on the ground, "None of your
+   * formations fits this ground at the level in use."; room but more pieces than the plays, "None of your formations can be
+   * completed in this battle's N plays at the level in use."; some of each, "None of your formations can be formed here at
+   * the level in use: too little room or too few plays." Pure (tests).
+   */
+  function closedWhy(run, id) {
+    let rm = null;
+    try { rm = R.nodeRoom ? R.nodeRoom(run, id) : null; } catch (e) { rm = null; }
+    const fs = (rm && rm.forms) || [];
+    const room = fs.filter((f) => !f.ok && !isFinite(f.need)).length, plays = fs.filter((f) => !f.ok && isFinite(f.need)).length;
+    if (plays && !room) {
+      const n = fs.find((f) => !f.ok && isFinite(f.need)).plays;
+      return n > 0 ? 'None of your formations can be completed in this battle\'s ' + n + ' play' + (n === 1 ? '' : 's') + ' at the level in use.'
+        : 'None of your formations can be completed in the plays this battle gives at the level in use.';
+    }
+    if (plays && room) return 'None of your formations can be formed here at the level in use: too little room or too few plays.';
+    return 'None of your formations fits this ground at the level in use.';
+  }
+  /**
+   * 2026-12-02 (UI only, ported from gnd001; the owner: "a pop-up window that shows up when someone tries to play a battle
+   * that they don't have any formations that fit. Like are you sure you want to do this?"): the question before marching on
+   * report `id` (its March, a boss's assault, Take the Hard Road) when the army owns formations and not one fits its board
+   * at the level in use (Run.roadFit none) -> {title, line, lines (each formation: "Shield Wall Lv 3 does not fit here; Lv 2
+   * does"), fix (a lower level that fits and where it is set, or null), road (another report open where a formation fits /
+   * the others no better / the only one), others, better, boss} or null (some formation fits, no formation yet, not a report
+   * the army can march on now, no map). Pure (tests).
+   * On a boss (the bosses' rule: point at the tool, never give the answer) no level that would fit is named: each formation
+   * "Shield Wall Lv 3 does not fit here" (its level in use: fitLines) and the fix says only that levels are set in the
+   * store's formations.
+   */
+  function noFitAsk(run, id) {
+    if (!run || !run.map || !R.roadFit || !R.mapChoices) return null;
+    const open = R.mapChoices(run);
+    if (!open.some((u) => u.id === id)) return null;
+    let rf = null;
+    try { rf = R.roadFit(run, id); } catch (e) { rf = null; }
+    if (!rf || !rf.none || !rf.fit.length) return null;
+    const one = rf.fit.length === 1;
+    const line = one ? 'Your formation cannot be formed on this board at the level you have it set to, so it will not score here.'
+      : 'None of your formations can be formed on this board at the levels you have them set to, so none of them will score here.';
+    const u = C.Map.nodeOf(run.map, id) || {}, boss = u.type === 'boss';
+    const back = !!(R.canBackToStore && R.canBackToStore(run));
+    const low = rf.fit.filter((x) => x.best);
+    let fix = null;
+    if (boss) {
+      fix = back ? 'Levels can be changed in the store: go back and use Back to the store, then your formations.' : 'Levels can be changed in the store\'s formations, at your next store.';
+    } else if (low.length) {
+      const what = low.map((x) => x.name + ' at Lv ' + x.best).join(', ');
+      fix = what + ' would fit. ' + (back
+        ? 'Go back and use Back to the store to set ' + (low.length > 1 ? 'those levels' : 'that level') + ' in your formations.'
+        : 'The level in use is set in the store\'s formations, so it can change at your next store.');
+    }
+    const others = open.filter((x) => x.id !== id);
+    const better = others.filter((x) => { let f = null; try { f = R.roadFit(run, x.id); } catch (e) { f = null; } return !f || !f.none; }).length;
+    const road = !others.length ? 'This is the only report open to your army.'
+      : better ? (better > 1 ? 'Other reports are' : 'Another report is') + ' open where a formation fits: go back and choose ' + (better > 1 ? 'one' : 'it') + '.'
+        : (others.length > 1 ? 'The other reports open to you are' : 'The other report open to you is') + ' no better: no formation fits there either.';
+    const lines = fitLines(rf, boss);
+    return { title: 'No formation fits this ground', line, lines, fix, road, others: others.length, better, boss };
+  }
+  /** 2026-12-02: noFitAsk's question in the game's modal (L1Screens.modal) over `stage`: Go back (data-a cancel, the default:
+   *  focused, Enter, Escape, a tap on the scrim) closes it and changes nothing; March anyway closes it and calls go(id).
+   *  -> the modal, or null when there is nothing to ask (the caller marches). */
+  function askNoFit(stage, run, id, go) {
+    const q = noFitAsk(run, id), S = G.L1Screens;
+    if (!q || !S || !S.modal || !stage) return null;
+    let m = null;
+    const D = G.document;
+    const key = (e) => {
+      if (!m || !m.isConnected) { off(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); m.remove(); off(); }
+    };
+    const off = () => { if (D && D.removeEventListener) D.removeEventListener('keydown', key, true); };
+    const row = (ic, t, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '>' + icon(ic) + '<span>' + esc(t) + '</span></div>';
+    m = S.modal(stage, {
+      w: 620, top: 150, title: q.title, line: q.line,
+      body: '<div class="wm-fitq">' + q.lines.map((t) => row('towers', t)).join('') + (q.fix ? row('check', q.fix, 'fq-fix') : '') + row('march', q.road, 'fq-road') + '</div>',
+      buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'fgo', label: 'March anyway', cls: 'ghost' }],
+      on: {
+        cancel: () => { m.remove(); off(); },
+        fgo: () => { m.remove(); off(); go(id); }
+      }
+    });
+    if (!m) return null;
+    m.classList.add('fitq');
+    if (D && D.addEventListener) D.addEventListener('keydown', key, true);
+    const gb = m.querySelector && m.querySelector('[data-a="cancel"].btn');
+    if (gb && gb.focus) { try { gb.focus({ preventScroll: true }); } catch (e) { /* focus only */ } }
+    return m;
   }
   const TW_GLYPH = { caught: 'ambush', scattered: 'road' };
   const TERR_ORDER = ['hills', 'forest', 'plains', 'fields'];
@@ -47979,13 +48193,19 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (!rec.length || !CH) return '';
     const x = o || {}, lastE = rec[rec.length - 1], settle = !!x.settle;
     // (o.settle: the last leg inks itself in and the end is stamped - the crown, or the X where the army fell)
-    const ch = CH.svg(run, rec, { mode: 'record', id: 'chr', grain: paintGrain(), inkIn: settle ? lastE.battle : 0 }), f = ch.frame, pc = (v, of) => (Math.round(v / of * 10000) / 100) + '%';
+    // (the note at the X: its longest line's length, so the chart keeps ground clear for it at the size it is drawn: fellNote)
+    const noteLines = x.note ? String(x.note).split(/<\/b>|<\/span>/).map((t) => t.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, 'x')).filter((t) => t.trim()) : [];
+    const noteChars = noteLines.length ? Math.max.apply(null, noteLines.map((t) => t.length)) : 0;
+    const ch = CH.svg(run, rec, { mode: 'record', id: 'chr', grain: paintGrain(), inkIn: settle ? lastE.battle : 0, fellNote: noteChars, fellLines: noteLines.length }), f = ch.frame, pc = (v, of) => (Math.round(v / of * 10000) / 100) + '%';
     const lost = run && run.phase === 'lost' && rec.length && !lastE.won, won = run && run.phase === 'won';
     const lp = ch.pos[lastE.battle] || ch.army, at = (px, py) => 'left:' + pc(px, ch.W) + ';top:' + pc(py, ch.H);
     return '<div class="ch-rec' + (lost ? ' fell' : '') + (settle ? ' settling' : '') + '" data-r="record" data-n="' + rec.length + '" style="aspect-ratio:' + ch.W + ' / ' + ch.H + '">' + ch.svg +
       (x.cart ? '<div class="ch-slot" style="left:' + pc(f.x, ch.W) + ';top:' + pc(f.y, ch.H) + ';width:' + pc(f.w, ch.W) + ';height:' + pc(f.h, ch.H) + '">' + x.cart + '</div>' : '') +
       // an inked note beside the X: the battle and its score
-      (x.note && lost ? '<div class="ch-fnote' + (lp.x > ch.W * 0.62 ? ' left' : '') + '" style="' + at(lp.x, lp.y) + '">' + x.note + '</div>' : '') +
+      // (2026-12-02, owner: "Address the rough spots": the note centred on the clear ground chart.js found for it - under the
+      // X's words, over the X or beside it, inside the sheet, touching nothing drawn; none clear, no note: the dispatch beside
+      // the chart says the same)
+      (x.note && lost && ch.fell && ch.fell.at ? '<div class="ch-fnote at" style="' + at(ch.fell.nx, ch.fell.ny) + '">' + x.note + '</div>' : '') +
       (settle && (lost || won) ? '<span class="ch-stamp ' + (lost ? 'x' : 'crown') + '" aria-hidden="true" style="' + at(lp.x, won ? lp.y - 40 : lp.y) + '"></span>' : '') + '</div>';
   }
   /** A past battle's card (a trail marker tapped): its kind, its result, its board, what it held. -> html. */
@@ -48036,7 +48256,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     try { st = R.nodeBattle ? R.nodeBattle(run, id) : null; } catch (e) { st = null; }
     if (!st) return '';
     const tw = (st.twists || (st.boss ? [st.boss] : [])).map((t) => t && t.id);
-    return boardSvg(Object.assign({}, st, { fog: tw.indexOf('fog') >= 0 }), (C.geoOf(st).cols || 4) > 4 ? 15 : 18);
+    // (2026-12-02: the tiles a boss's twist closes - Rubble, a Closed Road - drawn shut, as the battle will have them)
+    const shut = [];
+    for (const t of C.bossesOf ? C.bossesOf(st) : []) if (t && (t.id === 'blocked_tile' || t.id === 'row_closed')) for (const q of t.slots || []) shut.push(q);
+    const board = shut.length ? st.board.map((c, i) => (shut.indexOf(i) >= 0 && c && !c.void ? { void: true, shut: true } : c)) : st.board;
+    return boardSvg(Object.assign({}, st, { board, fog: tw.indexOf('fog') >= 0 }), (C.geoOf(st).cols || 4) > 4 ? 15 : 18);
   }
 
   // 2026-12-02 (owner: "the boss can't just look like any other battle!"): the boss's report is a summons, one layout fed by
@@ -48048,6 +48272,20 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   function siteSvg(n, cls) {
     const L = LANDMARKS.find((x) => x.n === n) || LANDMARKS[0], s = SITE[n] || SITE[1], w = s[0] * 2.3, h = s[1] + 24;
     return '<svg class="' + (cls || 'bs-site') + '" viewBox="' + r1(-w / 2) + ' ' + r1(-s[1] - 6) + ' ' + r1(w) + ' ' + r1(h) + '" aria-hidden="true"><defs>' + chartDefs() + '</defs>' + aged(L.draw()) + '</svg>';
+  }
+  /** 2026-12-02 (ported from gnd001's scouts' note before a boss; the owner: point at the tool and the board, never the
+   *  answer; "Don't give the answer, but the path"; "I would keep it no matter what for the bosses"): the summons' two
+   *  lines, on every boss, every run, whatever the player has done - the path, worded for the board drawn on the summons
+   *  itself (BOSS_PATH; the store's note says "the field above", L1Store.NOTE_PATH), and where levels are set with the way
+   *  back to the store (BOSS_TOOL; Back to the store while the visit is kept). Never names a formation or a level, never
+   *  reads the army's fit. */
+  const BOSS_PATH = 'Study this field: your formations may fit this battle better at a different level.';
+  const BOSS_TOOL = 'Levels are set on the store\'s Generals and formations tab.';
+  function bossTool(run) {
+    const back = !!(run && R.canBackToStore && R.canBackToStore(run));
+    return '<div class="wm-cl bs-path"><span class="wm-ci">' + icon('eye') + '</span><span>' + esc(BOSS_PATH) + '</span></div>' +
+      '<div class="wm-cl bs-tool"><span class="wm-ci">' + icon('up') + '</span><span>' + esc(BOSS_TOOL) + '</span></div>' +
+      (back ? '<button class="bs-back" data-a="store" data-sfx="open">' + icon('march') + '<span>Back to the store</span></button>' : '');
   }
   /** The boss's summons (a report of its own kind): -> html (the .sr's inside). */
   function bossHtml(ci, run) {
@@ -48070,6 +48308,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
           (ci.fit && ci.fit.bad && ci.fit.lines.length ? ci.fit.lines.map((t) => line('towers', t, 'fmiss')).join('') : '') +
           (ci.warn ? line('xmark', ci.warn, 'warn') : '') +
           (ci.rumour ? line('eye', ci.rumour, 'rum') : '') +
+          bossTool(run) +
         '</div></div>' +
       (ci.open ? '<button class="btn wm-go assault' + (ci.fit && ci.fit.bad ? ' fbad' : '') + '" data-a="march" data-id="' + esc(ci.id) + '">' + esc(ASSAULT[n] || 'March') + ' ' + icon('march') + '</button>' : '');
   }
@@ -48489,27 +48728,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       pop.style.top = Math.round(Math.max(60, Math.min(vh - h - 8, y - h / 2))) + 'px';
     }
     const noneOk = {};
-    /** 2026-12-01: the question before a road where none of the army's formations fits (true: asked, the march waits). */
+    /** 2026-12-01: the question before a road where none of the army's formations fits (true: asked, the march waits).
+     *  2026-12-02 (ported from gnd001; the owner: "Like are you sure you want to do this?"): askNoFit's words and two answers -
+     *  Go back (the default: focused, Enter, Escape, a tap on the scrim; the run and the map as they were) and March anyway. */
     function askNone(id) {
-      let rf = null;
-      try { rf = R.roadFit ? R.roadFit(run, id) : null; } catch (e) { rf = null; }
-      if (!rf || !rf.none || !G.L1Screens || !G.L1Screens.modal) return false;
-      const back = !!(R.canBackToStore && R.canBackToStore(run)), other = cs.length > 1;
-      const btns = [];
-      if (back) btns.push({ a: 'fback', label: 'Back to the store', cls: '' });
-      if (other) btns.push({ a: 'fother', label: 'Choose another road', cls: back ? 'ghost' : '' });
-      btns.push({ a: 'fgo', label: 'March anyway', cls: 'ghost' });
-      const m = G.L1Screens.modal(app.stage || root, {
-        w: 620, top: 170, title: 'None of your formations fits this battlefield at the level in use',
-        body: '<div class="wm-fitq">' + R.roadFitLines(rf).map((t) => '<div>' + icon('towers') + '<span>' + esc(t) + '</span></div>').join('') + '</div>',
-        buttons: btns,
-        on: {
-          fback: () => { m.remove(); if (app.mapBack) app.mapBack(); },
-          fother: () => { m.remove(); },
-          fgo: () => { m.remove(); noneOk[id] = 1; march(id); }
-        }
-      });
-      if (m) m.classList.add('fitq');
+      const m = askNoFit(app.stage || root, run, id, () => { noneOk[id] = 1; march(id); });
       return !!m;
     }
     function march(id) {
@@ -48666,7 +48889,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       '<path class="wm-flag" d="M1.5 -78H37L30 -68.5L37 -59H1.5Z"/><use href="#' + ID + 'g-general" x="10" y="-76.5" width="16" height="16" style="color:#f3d58e"/>';
   }
 
-  G.L1Map = { paper: paperSvg, homeView, panPlan, bossHtml, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
+  G.L1Map = { noFitAsk, askNoFit, fitLines, closedWhy, bossTool, BOSS_PATH, BOSS_TOOL, paper: paperSvg, homeView, panPlan, bossHtml, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
     trailHtml, recordHtml, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, chartDefs, mount: mapScreen, TIP_MAP, MAP_TIPS };
   if (G.L1Screens) G.L1Screens.map = mapScreen;
   else G.L1Screens = { map: mapScreen };
@@ -49135,6 +49358,51 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const d = (C.BOSSES || []).find((x) => x.id === t.id) || {}, M = globalThis.L1Moments, T = run.tun || C.TUN_DEFAULT;
     const line = M && M.twistLine ? M.twistLine(t, T, t.id === 'short' ? turnsAt(run, k) : 0) : C.fillDesc(d.short || '', T);
     return { battle: k, kind: b.kind, title: d.name || 'Campaign boss', line, twist: t.id };
+  }
+  /**
+   * 2026-12-02 (UI only, the owner: "some sort of hint pre-boss reminding players to think about their formations and how to
+   * adapt them to the challenge ahead"; the principle: point at the tool and the board, never give the answer): the scouts'
+   * note in the store visit right before a campaign boss (the next battle is a boss: Run.isBoss; 10, 20 ... 70, the Daily's
+   * 10, 20, 30) -> {battle, kind, name (the boss as the map names it: L1Map.bossFacts), rule (one line: a twist boss its
+   * twist and what it does, the Siege its gate, the rest their kind's short rule), sub (what the board is when the boss has
+   * more than one: "Part 1's board", "The first of three fields") , st (the battle as it will be dealt: Run.battleFor),
+   * svg (that board drawn: the Siege's walled board, the Citadel's tiers, the Field of Kings' fronts with their closed
+   * tiles, any other the flat map with a twist's closed tiles)} or null (no boss next, not in a store). Pure; never reads
+   * or judges the army's formations.
+   */
+  // 2026-12-02 (owner: "it should also say maybe you can fit your formations better for the challenge ahead ... Don't give the
+  // answer, but the path"; then "I would keep it no matter what for the bosses"): the scouts' note's two lines under the board,
+  // before every boss, every run, whatever the player has done - the path, and the tool (where levels are set); gnd001's
+  // words
+  const NOTE_PATH = 'Study the field above: your formations may fit this battle better at a different level.';
+  const NOTE_TOOL = 'Levels are set on the Generals and formations tab.';
+  function bossNote(run, T0) {
+    if (!run || run.phase !== 'store' || !R.isBoss) return null;
+    const k = run.battle + 1;
+    if (k > (run.battles || 70) || !R.isBoss(run, k)) return null;
+    const T = T0 || run.tun || C.TUN_DEFAULT, kind = R.bossKind(run, k), b = R.bossFor(run, k) || {}, info = (C.BOSS_KINDS || {})[kind] || {};
+    let st = null;
+    try { st = R.battleFor(Object.assign({}, run, { phase: 'battle', battle: k, part: undefined, part1: null })); } catch (e) { st = null; }
+    if (!st) return null;
+    const Mp = globalThis.L1Map, Mo = globalThis.L1Moments, A = globalThis.L1ScenArt;
+    let name = info.name || 'Campaign boss';
+    try { if (Mp && Mp.bossFacts) name = Mp.bossFacts(run, k, T).name || name; } catch (e) { /* the kind's own name */ }
+    const nb = nextBoss(run) || {};
+    const rule = kind === 'twist' && nb.twist ? nb.title + ': ' + nb.line : kind === 'siege' ? nb.line || info.short || '' : info.short || '';
+    const sub = kind === 'twoPart' ? 'Part 1\'s board' : kind === 'threeFields' ? 'The first of three fields' : '';
+    let svg = '';
+    try {
+      if (kind === 'siege' && b.siege && Mo && Mo.siegeBoard) svg = Mo.siegeBoard(b.siege, { cols: (b.geo && b.geo.cols) || C.geoOf(st).cols });
+      else if ((kind === 'citadel' || kind === 'kings') && Mo && Mo.setPieceBoard) svg = Mo.setPieceBoard(st, { cell: 16 });
+      if (!svg && A && A.mapSvg) {
+        // a twist that closes tiles (Rubble, a Closed Road) shows them closed, as the battle will
+        // (the Fog of War: the terrain hidden, as the battle hides it)
+        const closed = [], tw = C.bossesOf ? C.bossesOf(st) : [];
+        for (const t of tw) if (t.id === 'blocked_tile' || t.id === 'row_closed') for (const q of t.slots || []) closed.push(q);
+        svg = A.mapSvg(st, { cell: 22, closed, fog: tw.some((t) => t.id === 'fog') });
+      }
+    } catch (e) { svg = ''; }
+    return { battle: k, kind, name, rule, sub, st, svg };
   }
   /** The word on an armed ware's pill: a recruit "Buy", a pack "Open", a general "Hire" (none when he
    *  replaces one: the tap opens the replace pick instead). */
@@ -50863,7 +51131,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       const b = (k) => { const dot = tabWaiting(v, k);
         return '<button class="so-tab' + (tab === k ? ' on' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-a="tab" data-t="' + k + '" data-sfx="none"' +
           (dot ? ' aria-label="' + esc(TAB_LABEL[k] + ': something is waiting there') + '"' : '') + '><span class="v">' + TAB_LABEL[k] + '</span>' + (dot ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>'; };
-      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + b(3) + '</div>' + (tab === 1 ? rsHtml || '' : '') + '</div>';
+      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + b(3) + '</div>' + noteStrip() + (tab === 1 ? rsHtml || '' : '') + '</div>';
     }
     /** Tab 3, Improvements (2026-11-30, owner): each improvement you hold in a row - its glyph, name and level, its whole
      *  rule, The King's Own's card and its picker, Dismiss (asked twice: impdTap); two columns past five. None yet: where
@@ -50947,6 +51215,54 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     /** A formation's row redrawn in place (Improve or Sell armed or back to rest): the floating panel's own, else the
      *  room's row. */
     const rowHtml = (id, o) => (layer.querySelector('.so-pf[data-k="' + (globalThis.CSS && CSS.escape ? CSS.escape(id) : id) + '"]') ? floForm(shown(), id, o) : formRow(run, id, Object.assign({ T, wide: true }, o)));
+    // ---- 2026-12-02: the scouts' note before a boss (bossNote): a strip in the tab row on every tab (the board small, the
+    // boss named), a tap opens the note (the board, the rule, while this browser's player has never changed a level in use the
+    // pointer at the levels, and Your formations: tab 2); it opens by itself once a visit while that pointer shows ----
+    let note = null, noteRun = null, noteM = null;
+    const noteOf = () => { if (noteRun !== run) { noteRun = run; try { note = bossNote(run, T); } catch (e) { note = null; } } return note; };
+    function noteStrip() {
+      const n = noteOf();
+      if (!n) return '';
+      return '<button class="so-bnote" data-a="bnote" data-sfx="open" aria-label="' + esc('Scouts’ note: Battle ' + n.battle + ', ' + n.name + '. ' + n.rule) + '">' +
+        '<span class="bn-b">' + n.svg + '</span><span class="bn-t"><span class="bn-k">' + icon('boss') + 'Scouts’ note · Battle ' + n.battle + '</span><span class="bn-n">' + esc(n.name) + '</span></span></button>';
+    }
+    function openNote() {
+      const n = noteOf(), S = globalThis.L1Screens;
+      if (!n || !S || !S.modal || dead || (noteM && noteM.isConnected)) return null;
+      const btns = tab !== 2 ? [{ a: 'bnforms', label: 'Your formations', cls: '' }, { a: 'cancel', label: 'Close', cls: 'ghost' }] : [{ a: 'cancel', label: 'Close', cls: '' }];
+      const stage = app0.stage || root;
+      const key = (e) => { if (!noteM || !noteM.isConnected) { off(); return; } if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); noteM.remove(); off(); } };
+      const off = () => removeEventListener('keydown', key, true);
+      noteM = S.modal(stage, {
+        w: 640, top: 104, title: n.name, line: 'Scouts’ note · Battle ' + n.battle,
+        body: '<div class="so-bnm' + (n.kind ? ' ' + n.kind : '') + '"><div class="bnm-b">' + n.svg + (n.sub ? '<span class="bnm-s">' + esc(n.sub) + '</span>' : '') + '</div>' +
+          '<div class="bnm-r">' + icon('boss') + '<span>' + esc(n.rule) + '</span></div>' +
+          '<div class="bnm-p">' + icon('eye') + '<span>' + esc(NOTE_PATH) + '</span></div>' +
+          '<div class="bnm-t">' + icon('up') + '<span>' + esc(NOTE_TOOL) + '</span></div></div>',
+        buttons: btns,
+        on: {
+          cancel: () => { noteM.remove(); off(); },
+          bnforms: () => { noteM.remove(); off(); setTab(2); }
+        }
+      });
+      if (!noteM) return null;
+      noteM.classList.add('bnote');
+      addEventListener('keydown', key, true);
+      const f0 = noteM.querySelector('.mbtns .btn');
+      if (f0 && f0.focus) { try { f0.focus({ preventScroll: true }); } catch (e) { /* focus only */ } }
+      return noteM;
+    }
+    /** The first time boss battle N is met in this browser (app.bossMet(N) not yet set): the note opens by itself, when
+     *  nothing else is over the store (a chest, a pack, a pop-up, a level moment); else it waits and tries again. After that
+     *  the strip stands before that boss and a tap opens it. */
+    function autoNote(tries) {
+      const n = noteOf();
+      if (!n || dead || !app0.bossMet || app0.bossMet(n.battle)) return;
+      const busy = (run.store && run.store.open) || pop || pk || moment || (app0.stage || root).querySelector('.l1-modal');
+      if (busy) { if ((tries || 0) < 8) setTimeout(() => autoNote((tries || 0) + 1), 1500); return; }
+      app0.bossMet(n.battle, true);
+      openNote();
+    }
     /** tri001 (2026-11-30): show tab k (1 Offers, 2 Generals and formations): everything armed back to rest, the screen
      *  drawn again (no deal). */
     function setTab(k) {
@@ -52616,6 +52932,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // frm001 formation levels on screen: Drill on a formation's row (the press starts on the button, as Promote's)
       // tri001 rules 13: a level button in a formation's panel makes that level the one that scores (free, one tap)
       else if (a === 'flevel') flevelTap(n);
+      else if (a === 'bnote') openNote();
       else if (a === 'fdrill' && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now())) drDisarm();
       else if (a === 'fdrill') drillTap(n);
       else if (a === 'fsell' && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now())) fsDisarm();
@@ -52663,10 +52980,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // chest (a scenario's or boss's reward, an objective's pack), one after the other (syncPack calls the next)
     autoChest(450);
     wait(calm() ? 0 : 700, armTip);
+    // 2026-12-02: the scouts' note before a boss opens by itself once a visit while its pointer at the levels shows
+    wait(calm() ? 200 : 1100, () => autoNote(0));
     return {
       /** tri001 (2026-11-30): the tab on show (1 Offers, 2 Generals and formations), and showing one (tests). */
       tab: () => tab,
       setTab,
+      /** 2026-12-02: the scouts' note (tests): open it; is it open. */
+      openNote, noteUp: () => !!(noteM && noteM.isConnected),
       destroy() {
         hideTip();
         tipDone('s-arm');
@@ -52838,7 +53159,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       long: 'New wares on offer: the recruit, the generals for hire, the stalls’ wares' + (q ? ' and the Quartermaster’s' : '') + '. The Academy, the improvements and a legendary on show stay.' };
   }
 
-  globalThis.L1Store = { actLine, recruitType, setRecruitType, gateStep, TWO_TAP, ARM_MS, DOUBLE_MS, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, formRow, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { bossNote, NOTE_PATH, NOTE_TOOL, actLine, recruitType, setRecruitType, gateStep, TWO_TAP, ARM_MS, DOUBLE_MS, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, formRow, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
@@ -55491,42 +55812,134 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     return { destroy: () => clearAll(timers) };
   }
-  /** The run won on its chart: the finished chart (the headline and numbers in its cartouche), Continue and the deck beside
-   *  it, the generals under it. */
-  function wonChart(root, ctx, rec, n, disp) {
-    const app = ctx.app, run = ctx.run, T = ctx.T, plaque = Cards().plaque || (() => '');
-    const g = run.generals.length;
-    // 2026-12-02 (owner: "Restyle the victory and defeat screens to match"): the finished chart on the campaign table, the
-    // headline and numbers in its cartouche; Continue a red wax order and the deck a paper tab beside it; the generals pinned
-    // under it, each on a scrap of the chart's paper
-    root.innerHTML = app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }) +
-      '<div class="mo mo-won mo-chart mo-table gc' + Math.min(7, Math.max(1, g)) + (reduced(ctx) ? ' still' : '') + '">' +
-      '<div class="mo-crow"><div class="mo-march mo-rise">' + rec + '</div>' +
-        '<div class="mo-side mo-rise" style="--d:120ms">' + (disp ? '<div class="mo-disp">' + paperOf('won-disp') + '<span class="sr-pin" aria-hidden="true"></span>' + disp + '</div>' : '') + goBtn('Continue', 'home') +
-        '<button class="btn ghost mo-alt mo-deckb" data-a="deck" data-sfx="open">' + icon('deck') + 'Your deck · ' + n + ' cards</button></div></div>' +
-      '<div class="mo-sec mo-rise" style="--d:200ms"><span>Your generals</span></div>' +
-      '<div class="mo-gens mo-rise" style="--d:240ms" data-r="gens">' + run.generals.map((x, i) => '<div class="mo-gcard">' + paperOf('gen' + i + x.id) + '<span class="sr-pin" aria-hidden="true"></span>' + plaque(x, { T, size: 'm', run }) + '</div>').join('') + '</div></div>';
+  /** The generals as scraps of the chart's paper, pinned (the end screens): their label and one scrap a general; '' with none. */
+  function gensTable(run, T) {
+    const plaque = Cards().plaque || (() => '');
+    if (!run.generals.length) return '';
+    return '<div class="mo-gwrap mo-rise" style="--d:200ms"><div class="mo-sec"><span>Your generals</span></div>' +
+      '<div class="mo-gens" data-r="gens">' + run.generals.map((x, i) => '<div class="mo-gcard">' + paperOf('gen' + i + x.id) + '<span class="sr-pin" aria-hidden="true"></span>' + plaque(x, { T, size: 'm', run }) + '</div>').join('') + '</div></div>';
+  }
+  /** An effect line that will not sit whole on one line of its scrap is dropped there (the plaque's own detail opens on a
+   *  tap or a long press): never a caption broken over two lines. */
+  function fitGens(root) {
+    for (const ge of root.querySelectorAll ? root.querySelectorAll('.mo-gcard .l1plaque .ge') : []) {
+      ge.classList.remove('mo-drop');
+      const r = ge.getBoundingClientRect ? ge.getBoundingClientRect() : null;
+      const over = r && Array.from(ge.querySelectorAll('*')).some((k) => { const q = k.getBoundingClientRect(); return q.width && (q.right > r.right + 0.5 || q.left < r.left - 0.5); });
+      if (over || ge.scrollWidth > ge.clientWidth + 1) ge.classList.add('mo-drop');
+    }
+  }
+  // the table's measures (stage px): its side margins, top and foot, the gap between pieces, the dispatch's column, the
+  // column that also holds the generals (one to three)
+  const TL = { pad: 24, top: 14, foot: 16, gap: 22, side: 300, col: 330 };
+  /**
+   * 2026-12-02 (owner: "Address the rough spots"): the end screens' table composed for the window and the count of
+   * generals - the chart as large as the arrangement allows, every piece in one arrangement, no bare band of table:
+   *   'col'  (one to three generals) the dispatch, the orders and the generals in one column beside the chart, the
+   *          generals on wide scraps (portrait, name, level, the whole effect line);
+   *   'row'  the chart and the dispatch above, the generals in one row of scraps under both;
+   *   'grid' (a wide window) chart | the generals in one to three columns of scraps | the dispatch;
+   *   none   the chart and the dispatch alone, centred.
+   * Each arrangement is measured as laid; the one that gives the chart the most width wins. Re-laid on a window's turn.
+   */
+  function placeTable(root, app) {
+    const mo = root.querySelector && root.querySelector('.mo-table.tl');
+    if (!mo || !mo.style || typeof mo.offsetHeight !== 'number' || !mo.offsetHeight) return null;
+    const st = app && app.stageSize ? app.stageSize() : { w: 1180, h: 820 };
+    const Wc = st.w - 2 * TL.pad, Hc = mo.offsetHeight - TL.top - TL.foot, G0 = TL.gap;
+    const march = mo.querySelector('.mo-march'), side = mo.querySelector('.mo-side'), gw = mo.querySelector('.mo-gwrap'), gens = gw && gw.querySelector('.mo-gens');
+    const rec = march && march.querySelector('.ch-rec');
+    if (!march || !side) return null;
+    const am = /aspect-ratio:\s*([0-9.]+)\s*\/\s*([0-9.]+)/.exec((rec && rec.getAttribute('style')) || ''), a = am ? +am[1] / +am[2] : 1.5;
+    const g = gens ? gens.children.length : 0;
+    const px = (v) => Math.round(v) + 'px';
+    const put = (el, x, y, w) => { el.style.left = px(x); el.style.top = px(y); if (w !== undefined) el.style.width = px(w); };
+    const sideOf = (w) => { side.style.width = px(w); return side.offsetHeight; };
+    const lay = (kind, sw, cols) => {
+      gw.classList.remove('g-row', 'g-col', 'g-grid');
+      gw.classList.add('g-' + kind);
+      gens.style.setProperty('--sw', px(sw));
+      gens.style.width = kind === 'grid' ? px(cols * sw + (cols - 1) * 12) : '';
+      gw.style.width = kind === 'col' ? px(TL.col) : '';
+      fitGens(root);
+      return { w: gw.offsetWidth, h: gw.offsetHeight };
+    };
+    const chartW = (wMax, hMax) => Math.max(0, Math.min(wMax, hMax * a));
+    const opts = [];
+    if (!g) opts.push({ kind: 'none', cw: chartW(Wc - G0 - TL.side, Hc) });
+    else {
+      // (one to three: the column beside the chart, if the dispatch, the orders and the scraps stand in it)
+      if (g <= 3) { const sh = sideOf(TL.col), c = lay('col', TL.col); if (sh + G0 + c.h <= Hc) opts.push({ kind: 'col', sw: TL.col, cw: chartW(Wc - G0 - TL.col, Hc) }); }
+      const swR = Math.max(120, Math.min(g <= 3 ? 230 : 200, Math.floor((Wc - (g - 1) * 10) / g))), r = lay('row', swR);
+      opts.push({ kind: 'row', sw: swR, cw: chartW(Wc - G0 - TL.side, Hc - r.h - G0) });
+      for (const cols of g <= 3 ? [1] : [2, 3]) {
+        const swG = [0, 230, 180, 150][cols], q = lay('grid', swG, cols);
+        if (q.h <= Hc) opts.push({ kind: 'grid', sw: swG, cols, cw: chartW(Wc - q.w - TL.side - 2 * G0, Hc) });
+      }
+    }
+    const best = opts.reduce((p, o) => (o.cw > p.cw + 1 ? o : p), opts[0]);
+    const cw = best.cw, ch = cw / a, Y = TL.top;
+    march.style.width = px(cw);
+    mo.dataset.lay = best.kind;
+    if (best.kind === 'none') {
+      const sh = sideOf(TL.side), x0 = TL.pad + (Wc - (cw + G0 + TL.side)) / 2;
+      put(march, x0, Y + (Hc - ch) / 2);
+      put(side, x0 + cw + G0, Y + (Hc - sh) / 2);
+    } else if (best.kind === 'col') {
+      const sh = sideOf(TL.col), c = lay('col', TL.col), x0 = TL.pad + (Wc - (cw + G0 + TL.col)) / 2, colH = sh + G0 + c.h, y0 = Y + (Hc - colH) / 2;
+      put(march, x0, Y + (Hc - ch) / 2);
+      put(side, x0 + cw + G0, y0);
+      put(gw, x0 + cw + G0, y0 + sh + G0);
+    } else if (best.kind === 'row') {
+      const sh = sideOf(TL.side), r = lay('row', best.sw), topH = Math.max(ch, sh), y0 = Y + (Hc - (topH + G0 + r.h)) / 2, x0 = TL.pad + (Wc - (cw + G0 + TL.side)) / 2;
+      put(march, x0, y0 + (topH - ch) / 2);
+      put(side, x0 + cw + G0, y0 + (topH - sh) / 2);
+      put(gw, TL.pad + (Wc - r.w) / 2, y0 + topH + G0);
+    } else {
+      const sh = sideOf(TL.side), q = lay('grid', best.sw, best.cols), x0 = TL.pad + (Wc - (cw + q.w + TL.side + 2 * G0)) / 2;
+      put(march, x0, Y + (Hc - ch) / 2);
+      put(gw, x0 + cw + G0, Y + (Hc - q.h) / 2);
+      put(side, x0 + cw + G0 + q.w + G0, Y + (Hc - sh) / 2);
+    }
+    return best.kind;
+  }
+  /** An end screen on the campaign table: the chart (its headline in the cartouche), the side (`sideHtml`: a dispatch and
+   *  the orders), the generals; laid out by placeTable and again on a window's turn. -> {destroy}. */
+  function tableScreen(root, ctx, o) {
+    const app = ctx.app, run = ctx.run, T = ctx.T;
+    root.innerHTML = o.top + '<div class="mo ' + o.cls + ' mo-chart mo-table tl gc' + Math.min(7, run.generals.length) + (reduced(ctx) ? ' still' : '') + '">' +
+      '<div class="mo-march mo-rise">' + o.rec + '</div><div class="mo-side mo-rise" style="--d:120ms">' + o.side + '</div>' + gensTable(run, T) + '</div>';
     app.bindTop(root);
-    if (Cards().bindLongPress) Cards().bindLongPress(root.querySelector('[data-r="gens"]'), { ctx: () => ({ T, run }), tap: true });
-    on(root, {
-      home: () => (app.toHome ? app.toHome() : app.newRun()),
-      deck: () => { if (G.L1Screens.deck) G.L1Screens.deck(app.stage || root, { run, T, app }); }
+    const gEl = root.querySelector('[data-r="gens"]');
+    if (gEl && Cards().bindLongPress) Cards().bindLongPress(gEl, { ctx: () => ({ T, run }), tap: true });
+    on(root, o.acts);
+    settleSkip(root);
+    let gone = false;
+    const relay = () => { if (!gone) placeTable(root, app); };
+    relay();
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
+    const stage = app.stage;
+    if (stage && stage.addEventListener) stage.addEventListener('l1:shape', relay);
+    return () => { gone = true; if (stage && stage.removeEventListener) stage.removeEventListener('l1:shape', relay); };
+  }
+  /** The run won on its chart: the finished chart (the headline in its cartouche), the numbers on a pinned dispatch,
+   *  Continue and the deck under it, the generals with them (placeTable). */
+  function wonChart(root, ctx, rec, n, disp) {
+    const app = ctx.app, run = ctx.run, T = ctx.T;
+    // 2026-12-02 (owner: "Restyle the victory and defeat screens to match"; "just build a fixed victory screen"; "Address the
+    // rough spots"): the finished chart on the campaign table, the headline in its cartouche; the numbers on a dispatch,
+    // Continue a red wax order and the deck a paper tab under it; the generals pinned on scraps of the chart's paper
+    const off = tableScreen(root, ctx, {
+      top: app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }), cls: 'mo-won', rec,
+      side: (disp ? '<div class="mo-disp">' + paperOf('won-disp') + '<span class="sr-pin" aria-hidden="true"></span>' + disp + '</div>' : '') + goBtn('Continue', 'home') +
+        '<button class="btn ghost mo-alt mo-deckb" data-a="deck" data-sfx="open">' + icon('deck') + 'Your deck · ' + n + ' cards</button>',
+      acts: {
+        home: () => (app.toHome ? app.toHome() : app.newRun()),
+        deck: () => { if (G.L1Screens.deck) G.L1Screens.deck(app.stage || root, { run, T, app }); }
+      }
     });
     sfx('victory');
-    settleSkip(root);
-    // (a general's effect line that would break over two lines on its scrap is dropped there; the plaque's own detail opens
-    // on a tap or a long press)
-    const fitGens = () => {
-      for (const ge of root.querySelectorAll ? root.querySelectorAll('.mo-gcard .l1plaque .ge') : []) {
-        ge.classList.remove('mo-drop');
-        const kids = Array.from(ge.children).filter((c) => c.offsetWidth);
-        const tops = new Set(kids.map((c) => Math.round(c.offsetTop / 6)));
-        if (tops.size > 1 || ge.scrollWidth > ge.clientWidth + 1) ge.classList.add('mo-drop');
-      }
-    };
-    fitGens();
-    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(fitGens);
-    return { destroy: () => {} };
+    return { destroy: off };
   }
   /** The chart's arrival (the last leg inking in, the end stamped) cut short by any tap or key. */
   function settleSkip(root) {
@@ -55555,24 +55968,25 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // rules 15 (2026-11-10, review, D1): one line from the lost battle's record (defeatLine)
     const dl = defeatLine(last.stats);
     const rec = recordOf(run, '<div class="mo-kick red mo-rise">Defeat</div><div class="mo-title ch-tt">The campaign ends at Battle ' + b + '</div><div class="mo-sub">' + esc(camp.name || '') + '</div>',
-      // the inked note beside the X: the battle and its score
-      { settle: !reduced(ctx), note: '<b>Battle ' + b + '</b><span>' + esc(ls.k) + ' ' + total + ' of ' + target + '</span><span>' + esc(ls.short) + '</span>' });
+      // the inked note at the X: the battle and how short it fell (2026-12-02: the score and the target are on the dispatch
+      // beside the chart, said once; the note small enough to find clear ground on the sheet)
+      { settle: !reduced(ctx), note: '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
     const why = dl ? '<div class="mo-dline">' + esc(dl) + '</div>' : '';
     if (rec) {
-      root.innerHTML = app.topbar({ title: 'Defeat', battle: b }) +
-        '<div class="mo mo-lost mo-chart mo-table' + (reduced(ctx) ? ' still' : '') + '"><div class="mo-crow"><div class="mo-march mo-rise">' + rec + '</div>' +
-        '<div class="mo-side"><div class="pnl mo-score mo-rise" style="--d:200ms">' + paperOf('score' + b, 'slip') + '<span class="sr-pin" aria-hidden="true"></span><div class="mo-sv"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + total + '</b></div>' +
+      // (2026-12-02, owner: "Address the rough spots": the whole sheet at any battle, the generals with the dispatch, as won)
+      const off = tableScreen(root, ctx, {
+        top: app.topbar({ title: 'Defeat', battle: b }), cls: 'mo-lost', rec,
+        side: '<div class="pnl mo-score">' + paperOf('score' + b, 'slip') + '<span class="sr-pin" aria-hidden="true"></span><div class="mo-sv"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + total + '</b></div>' +
           '<div class="c"><span class="k">Target</span><b>' + icon('target') + target + '</b></div></div>' +
           '<div class="mo-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
           '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div></div>' +
-          goBtn('New run', 'again') + '<button class="btn ghost mo-alt" data-a="home">Title screen</button></div></div></div>';
-      app.bindTop(root);
-      on(root, { again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) });
+          goBtn('New run', 'again') + '<button class="btn ghost mo-alt" data-a="home">Title screen</button>',
+        acts: { again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }
+      });
       sfx('page');
       const timers0 = [];
       if (canCount(ctx)) countUp(root.querySelector('[data-r="you"]'), total, LOST_COUNT_DL, 600, timers0);
-      settleSkip(root);
-      return { destroy: () => clearAll(timers0) };
+      return { destroy: () => { off(); clearAll(timers0); } };
     }
     root.innerHTML = app.topbar({ title: 'Defeat', battle: b }) +
       '<div class="mo mo-lost' + (reduced(ctx) ? ' still' : '') + '"><div class="mo-glow dim"></div><div class="mo-center">' +
@@ -57427,7 +57841,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const main = live ? cont : fresh;
     // tri001 rules 2 (owner: battle 1 without a formation is tedious to repeat): "Skip the first battle", remembered on this
     // device (setting skipFirst, off at first); it applies only to a new run (app.newRun)
-    const canSkip = !!(C.Run && C.Run.plainOpening && C.Run.plainOpening(T));
+    // 2026-12-02 (owner: "much like the daily, the skip the first battle checkbox shouldn't show up until after a player has
+    // played a run ... It's for repeat plays"; as gnd001): offered once the records count a run played (canDaily: runs > 0)
+    const canSkip = !!(C.Run && C.Run.plainOpening && C.Run.plainOpening(T)) && canDaily(app.records ? app.records() : null);
     const skipOn = !!(app.setting && app.setting('skipFirst') === true);
     const skip = canSkip ? '<label class="hm-skip' + (skipOn ? ' on' : '') + '" data-a="skip" data-sfx="none"><input type="checkbox"' + (skipOn ? ' checked' : '') + ' aria-label="Skip the first battle"><span class="bx" aria-hidden="true">' + icon('check') + '</span>' +
       '<span class="tx"><b>Skip the first battle</b><small>Start at the formation pick, then battle 2</small></span></label>' : '';
@@ -58327,6 +58743,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       { duration: 420, delay: 220, easing: 'ease-out', fill: 'backwards' });
     }
   }
+  /** 2026-12-02 (owner: the note "no matter what for the bosses"; as gnd001): has the store's scouts' note before boss
+   *  battle k opened by itself in this browser (it does the first time each boss is met)? One key per boss, a name no
+   *  published map001 build wrote (P + 'bossNoteSeen2:' + k), so every existing player sees each note open once after this
+   *  publish; A.bossMet(k, true) marks k, never cleared by a new run. No older flag is read; nothing is deleted, reset or
+   *  migrated. */
+  A.bossMet = (k, v) => {
+    const key = P + 'bossNoteSeen2:' + k;
+    if (v && !store.get(key)) store.set(key, 1);
+    return !!store.get(key);
+  };
   A.uiSeen = (k, v) => {
     const u = dailyMode ? dailyUi : ui;
     if (v === undefined) return u[k];
@@ -58486,7 +58912,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // tri001 rules 2 (owner): "Skip the first battle" (the title screen's box, this device's setting skipFirst): the new
     // run opens as a won battle 1 leaves it (Run.skipFirstBattle: its pay, the formation pick, the store after battle 1)
     A.setRun(R.startRun(startOpts(seed)));
-    if (settings.skipFirst === true && R.skipFirstBattle && R.plainOpening && R.plainOpening(A.run.tun || C.TUN_DEFAULT)) { try { A.setRun(R.skipFirstBattle(A.run)); } catch (e) { /* the run as started */ } }
+    // 2026-12-02 (owner): only once a run has been played (the box is not shown before; L1Records.canDaily)
+    if (settings.skipFirst === true && Rec() && Rec().canDaily(records) && R.skipFirstBattle && R.plainOpening && R.plainOpening(A.run.tun || C.TUN_DEFAULT)) { try { A.setRun(R.skipFirstBattle(A.run)); } catch (e) { /* the run as started */ } }
     A.route();
   };
   // frm001 (2026-11-27, plan G): the battle's final board, kept for the chests that open over it after the Victory plate

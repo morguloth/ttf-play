@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="d93c89296a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="ac6bd511e9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-gnd001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("gnd001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -55784,7 +55784,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const main = live ? cont : fresh;
     // tri001 rules 2 (owner: battle 1 without a formation is tedious to repeat): "Skip the first battle", remembered on this
     // device (setting skipFirst, off at first); it applies only to a new run (app.newRun)
-    const canSkip = !!(C.Run && C.Run.plainOpening && C.Run.plainOpening(T));
+    // 2026-12-02 (owner: "much like the daily, the skip the first battle checkbox shouldn't show up until after a player has played a run
+    // ... It's for repeat plays"): offered once the records count a run played (canDaily: runs > 0)
+    const canSkip = !!(C.Run && C.Run.plainOpening && C.Run.plainOpening(T)) && canDaily(app.records ? app.records() : null);
     const skipOn = !!(app.setting && app.setting('skipFirst') === true);
     const skip = canSkip ? '<label class="hm-skip' + (skipOn ? ' on' : '') + '" data-a="skip" data-sfx="none"><input type="checkbox"' + (skipOn ? ' checked' : '') + ' aria-label="Skip the first battle"><span class="bx" aria-hidden="true">' + icon('check') + '</span>' +
       '<span class="tx"><b>Skip the first battle</b><small>Start at the formation pick, then battle 2</small></span></label>' : '';
@@ -56791,7 +56793,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // tri001 rules 2 (owner): "Skip the first battle" (the title screen's box, this device's setting skipFirst): the new
     // run opens as a won battle 1 leaves it (Run.skipFirstBattle: its pay, the formation pick, the store after battle 1)
     A.setRun(R.startRun(startOpts(seed)));
-    if (settings.skipFirst === true && R.skipFirstBattle && R.plainOpening && R.plainOpening(A.run.tun || C.TUN_DEFAULT)) { try { A.setRun(R.skipFirstBattle(A.run)); } catch (e) { /* the run as started */ } }
+    // 2026-12-02 (owner): only once a run has been played (the box is not shown before; L1Records.canDaily)
+    if (settings.skipFirst === true && Rec() && Rec().canDaily(records) && R.skipFirstBattle && R.plainOpening && R.plainOpening(A.run.tun || C.TUN_DEFAULT)) { try { A.setRun(R.skipFirstBattle(A.run)); } catch (e) { /* the run as started */ } }
     A.route();
   };
   // frm001 (2026-11-27, plan G): the battle's final board, kept for the chests that open over it after the Victory plate
