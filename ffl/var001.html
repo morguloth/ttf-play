@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="14">
-<script>(function(){var B="424c503f16";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=14;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="2c73f10e03";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=14;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3097,6 +3097,21 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .gf-bans .gb.on { color: #2a1606; background: rgba(217,178,92,.38); box-shadow: inset 0 0 0 1.5px #6a3a06; }
 .gf-bans .gb.on .gbi { color: #2a1606; background: linear-gradient(180deg, #f6dc98, #c99a45); box-shadow: 0 0 0 1px #6a3a06; }
 .gf-bans .gb.now > b { color: #7a1d12; }
+/* var001 (display, 2026-12-03, the owner's screenshot: "some layout issues there"): the battle's formation chips at their
+   full size (a name over the shape tiles). 1) The level badge sat on the chip's bottom edge, away from the roundel it
+   belongs to and half out of the chip: it sits on the roundel's lower rim (the chip's own middle, the roundel 50px).
+   2) A shape of three tiles a side, with its free line drawn, spilled out of the roundel: the more tiles, the smaller. */
+.fcol:not(.tight):not(.tighter):not(.tightest) .l1plaque.fchip > .flvm.chip { bottom: auto; top: calc(50% + 18px); }
+.fcol .l1plaque.form .gp.gform .l1fex:has(> i:nth-child(7)) { --fc: 6.5px; gap: 1px; }
+.fcol .l1plaque.form .gp.gform .l1fex:has(> i:nth-child(10)) { --fc: 5.5px; gap: 1px; }
+.fcol:is(.tight, .tighter) .l1plaque.form .gp.gform .l1fex:has(> i:nth-child(7)) { --fc: 5.2px; }
+.fcol:is(.tight, .tighter) .l1plaque.form .gp.gform .l1fex:has(> i:nth-child(10)) { --fc: 4.5px; }
+.fcol.tightest .l1plaque.form .gp.gform .l1fex:has(> i:nth-child(7)) { --fc: 4px; }
+.fcol.tightest .l1plaque.form .gp.gform .l1fex:has(> i:nth-child(10)) { --fc: 3.4px; }
+/* 3) At full size the roundel's ring lay over the chip's left edge: it stands inside it (the badge and the bar follow). */
+.fcol:not(.tight):not(.tighter):not(.tightest) .l1plaque.fchip .gp.gform { margin-left: 4px; }
+.fcol:not(.tight):not(.tighter):not(.tightest) .l1plaque.fchip > .flvm.chip { left: 31px; }
+.fcol:not(.tight):not(.tighter):not(.tightest) .l1plaque.fchip > .fxpb.chip { left: 62px; }
 </style>
 <style>
 /*
