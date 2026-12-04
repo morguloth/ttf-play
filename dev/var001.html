@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="20">
-<script>(function(){var B="76c3a120f4";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=20;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="a184181eb2";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=20;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7652,6 +7652,25 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 /* the formations strip (s-moments.js vpForms): every formation held, its name and level over its scoring shapes (the battle
    chips' tiles, cards.js formTiles), the one growing ringed; one row for four */
 .vp-below { display: flex; flex-direction: column; align-items: center; }
+/* 2026-12-04: one of Your formations tapped - its reference card (battle.css .fref) large over the pick, a tap beside it closes */
+.vp-fm { cursor: pointer; }
+.vp-fm { transition: box-shadow .12s ease; }
+/* (the owner: "beside please") the card at the right of the options; the story, the head, the options and the lines under
+   them move left to make its room (the options a little smaller when there are three); the buttons and the deck stay */
+.vp-refw { position: absolute; right: 14px; top: 84px; z-index: 30; pointer-events: none; }
+.vp-refw[hidden] { display: none; }
+.vp-refw .vp-refs { display: none; }
+.vp-refw .pnl.fref { position: relative; left: auto; top: auto; width: 250px; max-height: 356px; zoom: 1.2; pointer-events: auto; }
+.mo.refon > .pk-story, .mo.refon > .vp-head, .mo.refon > .mo-steps, .mo.refon > .vp-opts, .mo.refon > .vp-below { margin-right: 324px; }
+.mo.refon > .vp-opts.n3 { zoom: .9; }
+.mo.refon > .vp-below .vp-forms { max-width: 830px; flex-wrap: wrap; }
+/* the tall stage has no room beside: the card over the pick, a tap beside it closes it */
+#stage[data-shape="tall"] .vp-refw { inset: 0; right: 0; top: 0; display: grid; place-items: center; pointer-events: auto; }
+#stage[data-shape="tall"] .vp-refw[hidden] { display: none; }
+#stage[data-shape="tall"] .vp-refw .vp-refs { display: block; position: absolute; inset: 0; background: rgba(10,7,4,.62); }
+#stage[data-shape="tall"] .vp-refw .pnl.fref { width: 300px; max-height: 92%; zoom: 1.35; }
+#stage[data-shape="tall"] .mo.refon > .pk-story, #stage[data-shape="tall"] .mo.refon > .vp-head, #stage[data-shape="tall"] .mo.refon > .mo-steps, #stage[data-shape="tall"] .mo.refon > .vp-opts, #stage[data-shape="tall"] .mo.refon > .vp-below { margin-right: 0; zoom: 1; }
+.vp-refw .fref .frb { display: none; }
 .vp-forms { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; max-width: 1116px; }
 .vp-forms > .vp-kt { font-size: var(--fs-sm, 15px); color: #d8c6a2; white-space: nowrap; }
 .vp-fm { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 4px 10px 5px; border-radius: 8px; background: rgba(255,240,205,.07);
@@ -57024,6 +57043,48 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     on(root, handlers);
     // var001 polish pass: a single shape stands chosen; Confirm still takes it
     if (isVar && opts.length === 1) { const one = optsEl.querySelector('.mo-opt'); if (one) handlers.pick(one); }
+    // 2026-12-04 (the owner: "click on the small icons of other formations to see larger version here to help pick shapes"):
+    // a tap on one of Your formations opens its reference card (L1Cards.formRefHtml, the battle's: every level to step
+    // through, the formations held as tabs) beside the options (over them on the tall stage); Close or the same formation again closes it
+    const formsEl = isVar ? root.querySelector('[data-r="forms"]') : null, host = root.querySelector('.mo');
+    if (formsEl && host && K.formRefView && K.formRefHtml && formsEl.addEventListener) {
+      const wrap = document.createElement('div');
+      wrap.className = 'vp-refw';
+      wrap.hidden = true;
+      host.appendChild(wrap);
+      let ref = null;
+      const tabs = (run.formations || []).map((id) => { const lv = C.formTopOf ? C.formTopOf(run, id) : 1; return { id, name: optName(id), level: lv, vid: C.formVerId ? C.formVerId(run, id, lv) : id }; });
+      const drawRef = () => {
+        const v = ref ? K.formRefView(run, ref.id, ref.lv, { T }) : null;
+        if (!v) { ref = null; wrap.hidden = true; wrap.innerHTML = ''; host.classList.remove('refon'); return; }
+        ref.lv = v.level;
+        wrap.innerHTML = '<div class="vp-refs" data-fr="close"></div>' + K.formRefHtml(v, { tabs });
+        wrap.hidden = false;
+        // (the owner: "beside please"): the card stands at the right, the options and the lines under them move over (moments.css)
+        host.classList.add('refon');
+      };
+      formsEl.addEventListener('click', (e) => {
+        const fm = e.target && e.target.closest ? e.target.closest('.vp-fm[data-fid]') : null;
+        if (!fm) return;
+        e.stopPropagation();
+        sfx('pick');
+        // (the same formation again closes it)
+        ref = ref && ref.id === fm.dataset.fid ? null : { id: fm.dataset.fid, lv: 0 };
+        drawRef();
+      });
+      wrap.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const b = e.target && e.target.closest ? e.target.closest('[data-fr]') : null;
+        if (!b || !ref || b.disabled) return;
+        const a = b.dataset.fr;
+        if (a === 'close') ref = null;
+        else if (a === 'prev') ref.lv = Math.max(1, ref.lv - 1);
+        else if (a === 'next') ref.lv = ref.lv + 1;
+        else if (a === 'lv') ref.lv = +b.dataset.lv || ref.lv;
+        else if (a === 'form') ref = { id: b.dataset.fid, lv: 0 };
+        drawRef();
+      });
+    }
     return { destroy: () => clearAll(timers) };
   }
 
