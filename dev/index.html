@@ -58,6 +58,8 @@ h1 { margin: 14px 0 0; font-family: var(--label); font-weight: 700; font-size: c
 .nm { display: flex; align-items: center; gap: 12px; font-family: var(--label); font-weight: 700; font-size: 30px; letter-spacing: 1px; line-height: 1.1; color: #f6e6c0; }
 .new { padding: 3px 10px 2px; border-radius: 999px; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #fff1dc;
   background: linear-gradient(180deg, #c04b3e, #7e2a22); box-shadow: 0 0 0 1px #0c0a08; }
+.old { padding: 3px 10px 2px; border-radius: 999px; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #cfc4ad;
+  background: linear-gradient(180deg, #5a5346, #3a352c); box-shadow: 0 0 0 1px #0c0a08; }
 .ln { margin-top: 6px; font-size: 20px; line-height: 1.2; color: var(--sub); }
 .meta { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .pips { display: flex; gap: 6px; }
@@ -148,11 +150,15 @@ h1 { margin: 14px 0 0; font-family: var(--label); font-weight: 700; font-size: c
 <main>
   <div class="kick">Development</div>
   <h1>Take the Field</h1>
-  <p class="invite">The version to test.</p>
-  <a class="opt lg" href="map001.html">
+  <p class="invite">Pick a version to test.</p>
+  <a class="opt lg" href="var001.html">
     <span class="lgaura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="lgcrown" aria-hidden="true"><svg viewBox="0 0 40 28" focusable="false"><path d="M3 24 L1 7 L11 15 L20 2 L29 15 L39 7 L37 24Z" fill="#f3c95a" stroke="#5a3608" stroke-width="2" stroke-linejoin="round"/><path d="M5 20 L35 20" stroke="#b97c1c" stroke-width="2"/><path d="M6 12 L11 16.5 L20 4.5" stroke="#fff3c0" stroke-width="1.4" fill="none" opacity=".75"/><circle cx="20" cy="15" r="3" fill="#c8321e" stroke="#5a1408" stroke-width="1"/><circle cx="11" cy="19" r="1.9" fill="#3f74c2"/><circle cx="29" cy="19" r="1.9" fill="#3f74c2"/><circle cx="1.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="20" cy="2" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="38.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/></svg></span>
-    <div class="txt"><div class="nm">Line of March <span class="new">New</span></div><div class="ln">Four companies and nothing else to start, on ground that fights back, played on a hand-drawn campaign chart: the scouts report only the next battle, each road with its own ground, and the road you took is inked behind you as the record of your march. Seventy battles</div>
+    <div class="txt"><div class="nm">Variant Formations <span class="new">New</span></div><div class="ln">Twelve units to start and no orders. Fifteen formations, one for every mix of troop types. Each grows one unit a level, and at every level you pick its next shape: the pick is permanent, and every shape you picked keeps scoring. Seventy battles</div>
+      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="var001"></span></div></div>
+    <span class="go">Play</span></a>
+  <a class="opt" href="map001.html">
+    <div class="txt"><div class="nm">Line of March <span class="old">Old</span></div><div class="ln">Four companies and nothing else to start, on ground that fights back, played on a hand-drawn campaign chart: the scouts report only the next battle, each road with its own ground, and the road you took is inked behind you as the record of your march. Seventy battles</div>
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="map001"></span></div></div>
     <span class="go">Play</span></a>
   <div class="foot">Each version keeps its own saved run in this browser.</div>
