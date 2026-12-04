@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="21">
-<script>(function(){var B="6795868766";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=21;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="acd531bc3a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=21;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14939,7 +14939,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         10400, 12000, 13700, 15800, 18000, 20700, 23700, 27100, 31100, 94500,
         // var001 rules 21 (2026-12-04, two partners' runs: battle 51 a wall, 143,000 -> 4,950,000): campaign V x3 (was 55500
         // ... 143000), campaign VI /3 (was 4950000 ... 11600000); the bosses 50 and 60 and campaign VII unchanged
-        166500, 187200, 211500, 237600, 267300, 303000, 339000, 381000, 429000, 30300,
+        167000, 187000, 212000, 238000, 267000, 303000, 339000, 381000, 429000, 30300,
         1650000, 1850000, 2100000, 2350000, 2560000, 2840000, 3150000, 3500000, 3870000, 7200000,
         30800000, 35000000, 39800000, 45500000, 51800000, 59000000, 67300000, 76500000, 87000000, 56300000],
       // str001 rules 11 (war050 rules 4, plan §5; scenarios.js, run.js scenarioPlan): the Military Scenarios.
