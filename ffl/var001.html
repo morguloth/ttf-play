@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="17">
-<script>(function(){var B="c5d1bf3f56";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=17;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="c0c2469b1a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=17;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -60009,23 +60009,54 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     raw.set('outbox', JSON.stringify(readList('outbox').concat([it]).slice(-40)));
     flush();
   }
-  let flushing = false;
+  // 2026-12-04 (the owner: about one battle in seven never reached the sheet): the post was sent 'no-cors', so its answer
+  // could not be read: a post Google answered with an error page, or that hung, counted as delivered and was dropped, and a
+  // hung one held the next rows back until it let go. The collector's answer is readable from the page ('ok', or
+  // 'error: ...'; its redirect carries Access-Control-Allow-Origin: *), so a row leaves the outbox only on 'ok'. Anything
+  // else (an error answer, a network failure, no answer in POST_MS) keeps the row and tries again after a growing wait, on
+  // the next battle and on the next load; a row refused MAX_TRIES times is dropped (one too large for the sheet, say). A row
+  // the sheet took whose answer was lost goes twice: read the sheet by its key (column json, "key").
+  const POST_MS = 30000, MAX_TRIES = 8, RETRY_MS = [5000, 15000, 30000, 60000, 120000, 300000];
+  let flushing = false, retryT = null;
+  const later = (ms) => {
+    if (retryT || typeof setTimeout !== 'function') return;
+    retryT = setTimeout(() => { retryT = null; flush(); }, ms);
+    if (retryT && typeof retryT.unref === 'function') retryT.unref();
+  };
+  /** Was the post taken? An answer that can be read must say 'ok'; one that cannot (an opaque answer, a test's stub) counts
+   *  as taken, as before. */
+  const taken = (r) => {
+    if (!r || typeof r.text !== 'function' || r.type === 'opaque') return Promise.resolve(true);
+    if (r.ok === false) return Promise.resolve(false);
+    return Promise.resolve(r.text()).then((t) => String(t || '').trim().slice(0, 2) === 'ok', () => false);
+  };
   function flush() {
     if (!enabled() || flushing || typeof fetch !== 'function') return;
     const box = readList('outbox');
     if (!box.length) return;
     flushing = true;
     const it = box[0];
-    // text/plain and no-cors: a simple request the Apps Script web app takes without a preflight
-    fetch(SHARE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(it) })
-      .then(() => {
-        raw.set('outbox', JSON.stringify(readList('outbox').filter((x) => x.key !== it.key)));
-        flushing = false;
-        flush();
-      }, () => { flushing = false; });
+    const body = Object.assign({}, it);
+    delete body.tries;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const tm = ctl && typeof setTimeout === 'function' ? setTimeout(() => { try { ctl.abort(); } catch (e) { /* done */ } }, POST_MS) : null;
+    if (tm && typeof tm.unref === 'function') tm.unref();
+    const done = (ok) => {
+      if (tm) clearTimeout(tm);
+      const now = readList('outbox'), tries = (it.tries || 0) + 1;
+      if (ok || tries >= MAX_TRIES) raw.set('outbox', JSON.stringify(now.filter((x) => x.key !== it.key)));
+      else raw.set('outbox', JSON.stringify(now.map((x) => (x.key === it.key ? Object.assign({}, x, { tries }) : x))));
+      flushing = false;
+      if (ok || tries >= MAX_TRIES) flush();
+      else later(RETRY_MS[Math.min(RETRY_MS.length - 1, tries - 1)]);
+    };
+    // text/plain: a simple request the Apps Script web app takes without a preflight
+    let p;
+    try { p = fetch(SHARE_URL, Object.assign({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }, ctl ? { signal: ctl.signal } : {})); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(taken).then(done, () => done(false));
   }
 
-  globalThis.L1Share = { battle, flush, enabled, available: !!SHARE_URL && SHAREABLE, item, daily, dailyItem, dailyRecord, dailyKey, wasSent, board, boardUrl, parseBoard, cleanName, playerId };
+  globalThis.L1Share = { battle, flush, enabled, POST_MS, MAX_TRIES, available: !!SHARE_URL && SHAREABLE, item, daily, dailyItem, dailyRecord, dailyKey, wasSent, board, boardUrl, parseBoard, cleanName, playerId };
 })();
 </script>
 <script>
