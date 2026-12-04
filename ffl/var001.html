@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="20">
-<script>(function(){var B="a184181eb2";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=20;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="bf831ec058";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=20;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7657,10 +7657,10 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .vp-fm { transition: box-shadow .12s ease; }
 /* (the owner: "beside please") the card at the right of the options; the story, the head, the options and the lines under
    them move left to make its room (the options a little smaller when there are three); the buttons and the deck stay */
-.vp-refw { position: absolute; right: 14px; top: 84px; z-index: 30; pointer-events: none; }
+.vp-refw { position: absolute; right: 14px; top: 8px; z-index: 30; pointer-events: none; }
 .vp-refw[hidden] { display: none; }
 .vp-refw .vp-refs { display: none; }
-.vp-refw .pnl.fref { position: relative; left: auto; top: auto; width: 250px; max-height: 356px; zoom: 1.2; pointer-events: auto; }
+.vp-refw .pnl.fref { position: relative; left: auto; top: auto; width: 250px; max-height: none; overflow: visible; zoom: var(--rz, 1.2); pointer-events: auto; }
 .mo.refon > .pk-story, .mo.refon > .vp-head, .mo.refon > .mo-steps, .mo.refon > .vp-opts, .mo.refon > .vp-below { margin-right: 324px; }
 .mo.refon > .vp-opts.n3 { zoom: .9; }
 .mo.refon > .vp-below .vp-forms { max-width: 830px; flex-wrap: wrap; }
@@ -7668,7 +7668,7 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 #stage[data-shape="tall"] .vp-refw { inset: 0; right: 0; top: 0; display: grid; place-items: center; pointer-events: auto; }
 #stage[data-shape="tall"] .vp-refw[hidden] { display: none; }
 #stage[data-shape="tall"] .vp-refw .vp-refs { display: block; position: absolute; inset: 0; background: rgba(10,7,4,.62); }
-#stage[data-shape="tall"] .vp-refw .pnl.fref { width: 300px; max-height: 92%; zoom: 1.35; }
+#stage[data-shape="tall"] .vp-refw .pnl.fref { width: 300px; max-height: 92%; overflow: auto; zoom: 1.35; }
 #stage[data-shape="tall"] .mo.refon > .pk-story, #stage[data-shape="tall"] .mo.refon > .vp-head, #stage[data-shape="tall"] .mo.refon > .mo-steps, #stage[data-shape="tall"] .mo.refon > .vp-opts, #stage[data-shape="tall"] .mo.refon > .vp-below { margin-right: 0; zoom: 1; }
 .vp-refw .fref .frb { display: none; }
 .vp-forms { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; max-width: 1116px; }
@@ -57062,6 +57062,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         wrap.hidden = false;
         // (the owner: "beside please"): the card stands at the right, the options and the lines under them move over (moments.css)
         host.classList.add('refon');
+        // (the owner: "don't like having to scroll here"): the card is drawn whole, at the size that fits between the top of
+        // the screen and the buttons (1.2 at most; its compact look first when it would go under 0.9); never a scroll bar
+        const card = wrap.querySelector('.fref'), act = host.querySelector('.mo-act'), st = app.stage || null;
+        if (card && act && card.style && card.style.setProperty && !(st && st.getAttribute && st.getAttribute('data-shape') === 'tall')) {
+          const room = act.offsetTop - wrap.offsetTop - 10;
+          card.style.setProperty('--rz', '1');
+          let h = card.offsetHeight;
+          if (h > 0 && room > 0) {
+            if (room / h < 0.9) { card.classList.add('cmp'); h = card.offsetHeight || h; }
+            card.style.setProperty('--rz', Math.max(0.7, Math.min(1.2, room / h)).toFixed(3));
+          } else card.style.setProperty('--rz', '1.2');
+        }
       };
       formsEl.addEventListener('click', (e) => {
         const fm = e.target && e.target.closest ? e.target.closest('.vp-fm[data-fid]') : null;
