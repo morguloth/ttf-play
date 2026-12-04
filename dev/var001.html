@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="20">
-<script>(function(){var B="bf831ec058";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=20;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="1a6dce85ee";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=20;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3027,12 +3027,14 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 /* (the chip a tap lit: its groups ringed on the board, the formation glow held still, the other tiles dimmed; battle.js) */
 .dt.ftap::before { content: ''; position: absolute; inset: -3px; border-radius: 8px; pointer-events: none; transform: translateZ(1px);
   box-shadow: inset 0 0 0 3px #e3d2ff, inset 0 0 22px rgba(180,147,234,.6), 0 0 20px 4px rgba(180,147,234,.75); }
-.ftapon .dt:not(.ftap) { filter: brightness(.8) saturate(.85); }
+/* 2026-12-04 (the owner: the board "all wonky" with the card open and units on it): the other tiles are dimmed by a
+   shade laid on their ground, never by a filter on the tile - a filter flattens the tile's 3D, and the unit standing on
+   it and its value badge fell out of place */
+.ftapon .dt:not(.ftap):not(.ftapf):not(.fglow)::before { content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; transform: translateZ(.5px); background: rgba(12,8,3,.24); }
 /* var001 rules 10 (screens): a lit spaced group's free line (the Ring's middle tile): part of the shape, not a member - a
    faint dashed outline only, never the members' glow (a unit standing there is not in the formation) */
 .dt.ffree::after, .dt.ffreeg::after { content: ''; position: absolute; inset: 3px; border-radius: 7px; pointer-events: none; transform: translateZ(1px);
   border: 2px dashed rgba(227,210,255,.62); }
-.ftapon .dt.ffree { filter: brightness(.9) saturate(.9); }
 .dt.ffreeg::after { animation: l1-fglow .78s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .dt.ffreeg::after { animation: none !important; } }
 .calm-motion .dt.ffreeg::after { animation: none !important; }
@@ -3099,6 +3101,7 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fref .frb { font-size: var(--fs-xs, 13px); color: var(--ink2); font-style: italic; }
 .fref.ny .frs { color: rgba(58,36,16,.6); }
 /* the compact look (battle.js placeRef: taller than the room under the score panel) */
+.fref.cmp2 .frr { display: none; }
 .pnl.fref.cmp { gap: 4px; padding-top: 6px; padding-bottom: 8px; }
 .fref.cmp .frx { height: 44px; }
 .fref.cmp .frtab { height: 30px; }
@@ -3114,7 +3117,6 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fcol .l1plaque.fchip .fvt.fsel { box-shadow: inset 0 0 0 2px var(--ink-violet, #4e2f7a), 0 0 6px rgba(180,147,234,.8); }
 .dt.ftapf::before { content: ''; position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; transform: translateZ(1px);
   box-shadow: inset 0 0 0 2px rgba(227,210,255,.5), 0 0 10px 1px rgba(180,147,234,.35); }
-.ftapon .dt.ftapf { filter: brightness(.92) saturate(.92); }
 /* the number chain a size smaller where the columns are full (battle.js showChain) */
 .bchain.cmp { scale: .82; transform-origin: 0 0; width: 292px; max-width: 292px; padding-top: 4px; padding-bottom: 4px; }
 .bchain.cmp.side { width: 317px; max-width: 317px; }
@@ -44962,6 +44964,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    */
   /** The smallest the next hand's cards are drawn to leave the Formations panel room under them (fitScore, .peek.fit). */
   const PEEK_MIN = 0.55;
+  /** The smallest the formation reference card is drawn to stay under the score panel (placeRef). */
+  const REF_MIN = 0.8;
   function colPlan(o) {
     const foot = STAGE_H - 10, ex = o.extra > 0 ? 18 + o.extra - 16 : 0, F = o.forms || [0, 0, 0, 0];
     for (let lv = 0; lv <= 2; lv++) {
@@ -45452,9 +45456,25 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // (taller than the room under the score panel: its compact look - the shape a size smaller, the gaps closed up - and
       // only past that over the score panel's foot)
       const room = bot - (el.score.offsetTop + el.score.offsetHeight + 8);
-      n.classList.remove('cmp');
-      if (n.offsetHeight > room) n.classList.add('cmp');
-      n.style.top = Math.max(90, bot - n.offsetHeight) + 'px';
+      // 2026-12-04 (the owner, the card cutting through the score panel's objective: "that's not right"): the card stays under
+      // the score panel - its compact look, then without its rule line (.cmp2: the units line says the types), then drawn
+      // smaller (never under REF_MIN of its size); only past all that over the score panel's foot. Its height is read as
+      // drawn (the stage's scale divided out), so a zoomed card measures true in every browser.
+      const sg = app.stage || root, sr = sg && sg.getBoundingClientRect ? sg.getBoundingClientRect() : null, sc = sr && sg.offsetWidth ? sr.width / sg.offsetWidth : 1;
+      const tall = () => { const r = n.getBoundingClientRect ? n.getBoundingClientRect() : null; return r && r.height && sc > 0 ? r.height / sc : n.offsetHeight; };
+      n.classList.remove('cmp', 'cmp2');
+      n.style.zoom = '';
+      if (tall() > room) n.classList.add('cmp');
+      if (tall() > room) n.classList.add('cmp2');
+      let z = 1;
+      for (let k = 0; k < 2 && tall() > room + 0.5 && z > REF_MIN; k++) {
+        z = Math.max(REF_MIN, z * room / tall());
+        n.style.zoom = z.toFixed(3);
+        n.style.left = (left / z) + 'px';
+        n.style.width = (w / z) + 'px';
+        n.style.maxHeight = (Math.max(160, bot - 90) / z) + 'px';
+      }
+      n.style.top = (Math.max(90, bot - tall()) / z) + 'px';
     }
     // the hold (touch and mouse), the right-click and the keys on the panel's chips
     {
