@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="9">
-<script>(function(){var B="7e9e46f6b5";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-fix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("fix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="b2cd442865";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-fix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("fix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3166,6 +3166,15 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fcol:is(.tighter, .tightest) .l1plaque.fchip .fst { height: 19px; padding: 0 3px; }
 .fcol.tightest .l1plaque.fchip .fst b { display: none; }
 .fcol.tightest .l1plaque.fchip .fst .fsg .l1fex { --fc: 3.5px; }
+
+/* fix001 rules 9 (display only): while the held card's hints are being weighed (ui/battle.js hintWork), the tiles it can
+   take breathe softly (a light over the tile, its opacity only); the home marks, best tiles and formation edges appear
+   when the hints are in. Still under reduced motion: a steady soft light instead. */
+.dio.hweigh .dt.q-legal:not(.pv):not(.shim) .gr::after { content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+  background: rgba(243,213,142,.14); opacity: 0; animation: hweigh 1.2s ease-in-out infinite alternate; }
+@keyframes hweigh { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dio.hweigh .dt.q-legal:not(.pv):not(.shim) .gr::after { animation: none; opacity: .5; } }
+.calm-motion .dio.hweigh .dt.q-legal:not(.pv):not(.shim) .gr::after { animation: none; opacity: .5; }
 </style>
 <style>
 /*
@@ -17763,12 +17772,28 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // board order (its slots, lowest first). A group that stops being live hands the place to the next by the same rule. Was
   // every formation group ×1.2 (+0.1).
   /** tri001 rules 16: the Captain of Honour's group among L.instances, or null. */
+  // fix001 rules 9 (speed, no score change; the owner's battle 70 slowed on its last plays): the memb step asks once for
+  // every piece, so the answer is kept on L for the groups list it was worked out on (L.instances, a new array for every
+  // grouping scored, never changed after) and the placement turns it read (L.placed, fixed for the prepared board)
+  const FIRST_SL = typeof WeakMap === 'function' ? new WeakMap() : null;
   const firstGroup = (L) => {
+    const xs = L.instances, memo = !!xs && typeof xs === 'object';
+    if (memo && L._fgXs === xs && L._fgPl === L.placed) return L._fgX;
+    const x = firstGroup0(L);
+    if (memo) { L._fgXs = xs; L._fgPl = L.placed; L._fgX = x; }
+    return x;
+  };
+  const firstGroup0 = (L) => {
     let b = null, bt = 0;
     const doneAt = (x) => x.slots.reduce((a, s) => Math.max(a, typeof L.placed[s] === 'number' ? L.placed[s] : -1), -1);
     const before = (x, y) => { for (let k = 0; k < Math.min(x.slots.length, y.slots.length); k++) if (x.slots[k] !== y.slots[k]) return x.slots[k] < y.slots[k]; return x.slots.length < y.slots.length; };
     for (const x of L.instances || []) {
-      const s = { slots: x.slots.slice().sort((p, q) => p - q) }, t = doneAt(x);
+      // (fix001 rules 9, speed: a group's sorted tiles and completion turn kept per tiles list - the candidates' own arrays,
+      // never changed - and placement turns)
+      const keep = FIRST_SL && x.slots && typeof x.slots === 'object';
+      let k = keep ? FIRST_SL.get(x.slots) : null;
+      if (!k || k.placed !== L.placed) { k = { placed: L.placed, s: { slots: x.slots.slice().sort((p, q) => p - q) }, t: doneAt(x) }; if (keep) FIRST_SL.set(x.slots, k); }
+      const s = k.s, t = k.t;
       if (!b || t < bt || (t === bt && before(s, b.s))) { b = { x, s }; bt = t; }
     }
     return b ? b.x : null;
@@ -19271,7 +19296,34 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     short: 'Formations in its row and column ×{heroes.warwolf.N}', desc: 'It counts as touching every unit in its row and column. Every completed formation with a unit in its row or column gains ×{heroes.warwolf.N}. Units touching it gain ×{heroes.warwolf.M}.' },
   { N: 1.3, M: 1.25 }, {
     link: (L, me) => lineOf(L, me.slot).filter((j) => L.isPiece(j)).map((j) => [me.slot, j]),
-    memb: (L, me, i) => { const on = [me.slot].concat(lineOf(L, me.slot)); return LIB.formTimes(L, (x) => x.slots.some((s) => on.indexOf(s) >= 0), me.N, i); },
+    memb: (L, me, i) => {
+      // fix001 rules 9 (speed, no score change; the owner's battle 70): which groups reach its row or column is worked out
+      // once per groups list (L.instances: a new array for every grouping scored, never changed after), not once a piece;
+      // the factor is then LIB.formTimes' own (the same groups, in the same order, ×N each)
+      const xs = L.instances;
+      if (!xs || typeof xs !== 'object' || !(L.S > 0)) { const on = [me.slot].concat(lineOf(L, me.slot)); return LIB.formTimes(L, (x) => x.slots.some((s) => on.indexOf(s) >= 0), me.N, i); }
+      // its row, its column and its own tile (fixed for the prepared board: `me` is this board's own source)
+      let on = me._wwOn;
+      if (!on) { on = new Uint8Array(L.S); on[me.slot] = 1; for (const j of lineOf(L, me.slot)) on[j] = 1; me._wwOn = on; }
+      // (per tile: how many of those groups it is part of - a member or a joined gun, once a group - so its factor is ×N
+      // that many times, multiplied one ×N at a time as LIB.formTimes does; kept on `me` for the list it was worked out on)
+      let n = me._wwXs === xs ? me._wwN : null;
+      if (!n) {
+        n = new Uint8Array(L.S);
+        for (const x of xs) {
+          const sl = x.slots;
+          let reach = false;
+          for (let k = 0; k < sl.length && !reach; k++) if (on[sl[k]]) reach = true;
+          if (!reach) continue;
+          for (let k = 0; k < sl.length; k++) n[sl[k]]++;
+          if (x.guns) for (const g of x.guns) if (sl.indexOf(g) < 0) n[g]++;
+        }
+        me._wwXs = xs; me._wwN = n;
+      }
+      let f = 1;
+      for (let k = n[i] || 0; k > 0; k--) f *= me.N;
+      return f;
+    },
     mult: sideMult
   });
 
@@ -22827,6 +22879,23 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (!xs) return;
     for (const s of xs) pushParts(out, s, s.rule[hook](L, s, i), step, op);
   }
+  /** fix001 rules 9 (speed, no score change; the owner's battle 70 slowed on its last plays): f multiplied by the factors
+   *  libAdd(L, hook, i, .., 'mul') would list, one at a time in the same order (pushParts' own reading of each answer: a
+   *  number, {v} or a list of them, a ×1 or a non-number dropped, a Double squared), without building the parts.
+   *  leanCore's path: it only multiplies them. */
+  function libMul(L, hook, i, f) {
+    const xs = L._hk[hook];
+    if (!xs) return f;
+    for (const s of xs) f = mulParts(f, s, s.rule[hook](L, s, i));
+    return f;
+  }
+  function mulParts(f, s, x) {
+    if (x === null || x === undefined || x === false) return f;
+    if (Array.isArray(x)) { for (const y of x) f = mulParts(f, s, y); return f; }
+    const v0 = typeof x === 'object' ? x.v : x;
+    if (typeof v0 !== 'number' || !isFinite(v0) || v0 === 1) return f;
+    return f * (s.dbl && !s.dblN ? v0 * v0 : v0);
+  }
   /** rank: the ranks each scored piece is lifted ({n, src: the first lifter}), or null. */
   function libRank(L) {
     const xs = L._hk.rank;
@@ -22907,6 +22976,30 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     for (let i = 0; i < S; i++) if (out[i]) val[i] += out[i].add;
     return out;
+  }
+  /** fix001 rules 9 (speed, no score change): libLate's adds into val without its record (leanCore's path): each tile's
+   *  adds summed in the same order from 0 (pushParts' reading of each answer: +0 and non-numbers dropped, a Double
+   *  doubled), rounded, added once every tile is read - the same numbers libLate adds. */
+  function libLateAdd(L, val) {
+    const xs = L._hk.late;
+    if (!xs) return;
+    L.val = val.slice();
+    const S = L.S, add = new Array(S).fill(null);
+    for (let i = 0; i < S; i++) {
+      if (L.ty[i] < 0) continue;
+      const a = { n: 0, sum: 0 };
+      for (const s of xs) addParts(a, s, s.rule.late(L, s, i));
+      if (a.n) add[i] = Math.round(a.sum);
+    }
+    for (let i = 0; i < S; i++) if (add[i] !== null) val[i] += add[i];
+  }
+  function addParts(a, s, x) {
+    if (x === null || x === undefined || x === false) return;
+    if (Array.isArray(x)) { for (const y of x) addParts(a, s, y); return; }
+    const v0 = typeof x === 'object' ? x.v : x;
+    if (typeof v0 !== 'number' || !isFinite(v0) || v0 === 0) return;
+    a.n++;
+    a.sum += s.dbl && !s.dblN ? v0 * 2 : v0;
   }
   function libBattle(L, battle) {
     const xs = L._hk.battle;
@@ -23580,12 +23673,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   }
   /** `chosen` with the guns joined by `pick` ([group index or -1, per R.guns]): each group that takes a gun a copy
    *  with guns [slot], gunB [bonus] and its pct raised by the bonuses (a part 'artillery:<id>' each). */
-  function withGuns(R, chosen, pick) {
+  // fix001 rules 9 (speed, no score change): `lean` - the copies leanCore reads (guns and pct joined; gunB and pparts, the
+  // record's, left as they were), for the joinings weighed on the search path
+  function withGuns(R, chosen, pick, lean) {
     const out = chosen.slice();
     R.guns.forEach((g, q) => {
       const k = pick[q];
       if (k < 0) return;
-      const u = R.U[g], c0 = out[k], c = Object.assign({}, c0, { guns: (c0.guns || []).concat([g]), gunB: (c0.gunB || []).concat([u.gun]), pct: c0.pct + u.gun, pparts: c0.pparts.concat([Object.assign({ src: 'artillery:' + u.id, v: u.gun }, u.pit ? { via: 'work:gun_pit' } : u.gcap ? { via: 'general:gun_captain' } : null)]) });
+      const u = R.U[g], c0 = out[k];
+      const c = lean ? Object.assign({}, c0, { guns: (c0.guns || []).concat([g]), pct: c0.pct + u.gun })
+        : Object.assign({}, c0, { guns: (c0.guns || []).concat([g]), gunB: (c0.gunB || []).concat([u.gun]), pct: c0.pct + u.gun, pparts: c0.pparts.concat([Object.assign({ src: 'artillery:' + u.id, v: u.gun }, u.pit ? { via: 'work:gun_pit' } : u.gcap ? { via: 'general:gun_captain' } : null)]) });
       out[k] = c;
     });
     return out;
@@ -23618,55 +23715,78 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    *  group index first): every combination while there are at most GUN_JOINT, else gun by gun in slot order, each its
    *  best with the earlier ones fixed. A gun touching no group joins none (it scores its bare power); one touching a
    *  group always joins one (joining only raises numbers: its group's × on every member and on the gun itself). */
-  function gunsJoin(R, cty, chosen) {
-    if (!R.guns || !R.guns.length) return chosen;
+  function gunsJoin(R, cty, chosen) { return gunsBest(R, cty, chosen, false).chosen; }
+  /** gunsJoin's answer {chosen, total}: total is leanCore's total of `chosen` when the joining weighed it (it tried more
+   *  than one way), else undefined. fix001 rules 9 (speed, no score change): leanTotal reads it rather than scoring the
+   *  winner a second time (leanCore is a pure function of R, cty and the groups: each call sets every L field it reads),
+   *  and the joinings are weighed on withGuns' lean copies (all leanCore reads); `lean` false: the chosen joining is
+   *  returned as the record's full copies (withGuns of the same pick), else as its lean copies. */
+  function gunsBest(R, cty, chosen, lean) {
+    if (!R.guns || !R.guns.length) return { chosen };
     const opts = R.guns.map((g) => { const o = gunOpts(R, chosen, g); return o.length ? o : [-1]; });
-    if (opts.every((o) => o.length === 1)) return opts.every((o) => o[0] < 0) ? chosen : withGuns(R, chosen, opts.map((o) => o[0]));
+    if (opts.every((o) => o.length === 1)) return { chosen: opts.every((o) => o[0] < 0) ? chosen : withGuns(R, chosen, opts.map((o) => o[0]), lean) };
     const prod = opts.reduce((a, o) => a * o.length, 1);
-    let best = null, bt = -Infinity;
+    let best = null, bp = null, bt = -Infinity;
     if (prod <= GUN_JOINT) {
       const p = new Array(opts.length).fill(0);
       for (let c = 0; c < prod; c++) {
         let r = c;
         for (let q = 0; q < opts.length; q++) { p[q] = opts[q][r % opts[q].length]; r = (r / opts[q].length) | 0; }
-        const ch = withGuns(R, chosen, p), t = leanCore(R, cty, ch);
-        if (t > bt + EPS) { bt = t; best = ch; }
+        const ch = withGuns(R, chosen, p, true), t = leanCore(R, cty, ch);
+        if (t > bt + EPS) { bt = t; best = ch; bp = p.slice(); }
       }
-      return best;
+      if (!best) return { chosen: best };
+      return { chosen: lean ? best : withGuns(R, chosen, bp, false), total: bt };
     }
     const p = opts.map(() => -1);
     for (let q = 0; q < opts.length; q++) {
       let bk = -1;
       bt = -Infinity;
-      for (const k of opts[q]) { p[q] = k; const t = leanCore(R, cty, withGuns(R, chosen, p)); if (t > bt + EPS) { bt = t; bk = k; } }
+      for (const k of opts[q]) { p[q] = k; const t = leanCore(R, cty, withGuns(R, chosen, p, true)); if (t > bt + EPS) { bt = t; bk = k; } }
       p[q] = bk;
     }
-    return withGuns(R, chosen, p);
+    // (bt: the last gun's best, every earlier gun already at its own - the total of exactly these joinings)
+    const ch = withGuns(R, chosen, p, lean);
+    return bt > -Infinity ? { chosen: ch, total: bt } : { chosen: ch };
   }
   /** A gun's own factor once its group is known (finish step 3): its tile's factors (multA), and while it is a member
    *  the membership factors every member takes (the library's `memb` rules; the type-reading ones see no type). A gun
    *  never takes the Quartermaster's, a Rally's or a hero's membership factors (those are for units). */
-  function leanTotal(R, cty, chosen) { return leanCore(R, cty, gunsJoin(R, cty, chosen)); }
+  /** fix001 rules 9 (speed): unit u's own products for leanCore - _lfA (multA), _lf0 (multA then heroP), _lf1 (_lf0 then
+   *  genP then libP) - each multiplied one factor at a time from 1, in leanCore's order. */
+  function lfOf(u) {
+    let f = 1;
+    for (const x of u.multA) f *= x.v;
+    u._lfA = f;
+    for (const x of u.heroP) f *= x.v;
+    u._lf0 = f;
+    for (const x of u.genP) f *= x.v;
+    for (const x of u.libP) f *= x.v;
+    u._lf1 = f;
+  }
+  function leanTotal(R, cty, chosen) { const g = gunsBest(R, cty, chosen, true); return g.total !== undefined ? g.total : leanCore(R, cty, g.chosen); }
   function leanCore(R, cty, chosen) {
     const { X, U, weight, hero, L } = R, T = X.T;
     const S = (X.G || G0).S, member = new Array(S).fill(0);
     for (const c of chosen) { for (const s of c.slots) member[s]++; if (c.guns) for (const g of c.guns) member[g]++; }
     if (L) { L.cty = cty; L.member = member; L.instances = chosen.map(instOf); }
-    const H = heroTun(T), val = new Array(S).fill(0), memb = !!(L && L._hk.memb), lm = [];
+    const H = heroTun(T), val = new Array(S).fill(0), memb = !!(L && L._hk.memb);
     for (let i = 0; i < S; i++) {
       const u = U[i];
       if (!u) continue;
+      // fix001 rules 9 (speed, no score change): the products of the prepared board's own factors (multA, heroP; then genP,
+      // libP) are kept on the unit (u._lf0, u._lf1: the same multiplications in the same order, from 1); they are fixed
+      // once prepare has built the unit
+      if (u._lf0 === undefined) lfOf(u);
       if (u.gun !== undefined) {
-        let f = 1;
-        for (const x of u.multA) f *= x.v;
-        if (memb && member[i]) { lm.length = 0; libAdd(L, 'memb', i, lm, 'mult', 'mul'); for (const x of lm) f *= x.v; }
+        let f = u._lfA;
+        if (memb && member[i]) f = libMul(L, 'memb', i, f);
         val[i] = Math.max(1, u.base * f);
         continue;
       }
       // the factors in finish's order: multA, heroP (+ Huntsman, Skirmisher, Rally), the Quartermaster, genP, libP, memb
-      let f = 1;
-      for (const x of u.multA) f *= x.v;
-      for (const x of u.heroP) f *= x.v;
+      let f = u._lf0;
+      const f0 = f;
       // (hlp001 rules 10: R.dbl, a Double effect: the factor twice)
       if (hero[i] === 'huntsman' && member[i]) { const v = Math.pow(H.huntsman, member[i]); f *= R.dbl[i] ? v * v : v; }
       if (hero[i] === 'skirmisher' && !member[i]) f *= R.dbl[i] ? H.skirmisher * H.skirmisher : H.skirmisher;
@@ -23674,33 +23794,36 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (X.tw.rally && (!X.twz || !X.twz.rally || X.twz.rally[i]) && !member[i] && !(X.free && X.free[i])) f *= bossTunOf(T).rally;
       if (R.qm !== null && !member[i]) f *= chosen.length ? R.qm : R.qm + qmBare(T);
       if (R.qmc !== null && R.qmc !== undefined && !member[i]) f *= chosen.length ? R.qmc : R.qmc + qmBare(T);
-      for (const x of u.genP) f *= x.v;
-      for (const x of u.libP) f *= x.v;
-      if (memb) { lm.length = 0; libAdd(L, 'memb', i, lm, 'mult', 'mul'); for (const x of lm) f *= x.v; }
+      // (f still the very number u._lf0 is: genP and libP take it where they take u._lf0 - u._lf1)
+      if (f === f0) f = u._lf1;
+      else { for (const x of u.genP) f *= x.v; for (const x of u.libP) f *= x.v; }
+      if (memb) f = libMul(L, 'memb', i, f);
       // hlp001 rules 17: the own value is not rounded (only the final number is: finalTotal)
       val[i] = Math.max(1, (u.base + u.flat) * f);
     }
-    if (L) libLate(L, val);
+    if (L) libLateAdd(L, val);
     const fm = new Array(S).fill(1);
-    const forms = chosen.map((c) => {
-      const w = c.slots.map((s, k) => weight[s] * (c.sw ? c.sw[k] : 1));
-      const now = c.slots.map((s) => val[s] * fm[s]);
-      const fOf = (k) => { const f = 1 + c.pct * w[k]; return c.twice ? f * f : f; };
-      const shares = now.map((v, k) => (c.twice ? Math.round((fOf(k) - 1) * v) : Math.round(c.pct * v * w[k])));
-      const sum = Math.round(now.reduce((a, v, k) => a + v * w[k], 0));
-      c.slots.forEach((s, k) => { fm[s] *= fOf(k); });
-      // frm001 rules 6: a joined gun takes its group's × as a member of weight 1 (squared under a `twice` rule)
-      let gb = 0;
-      if (c.guns) for (const g of c.guns) { const f = c.twice ? (1 + c.pct) * (1 + c.pct) : 1 + c.pct; gb += Math.round((f - 1) * val[g] * fm[g]); fm[g] *= f; }
-      return Object.assign({}, c, { sum, bonus: shares.reduce((a, b) => a + b, 0) + gb, shares });
-    });
-    const battle = battleList(X, forms);
-    if (L) {
-      const shareOf = new Array(S).fill(0);
-      for (let i = 0; i < S; i++) if (U[i]) shareOf[i] = Math.max(1, Math.round(val[i] * fm[i])) - Math.round(val[i]);
-      L.forms = forms; L.shares = shareOf; libBattle(L, battle);
+    // 4b each tile's formation factor: every group in order multiplies its members by 1 + pct x their share weight
+    // (squared under a `twice` rule), a joined gun as a member of weight 1.
+    // fix001 rules 9 (speed, no score change; the owner's battle 70 slowed on its last plays): the search path no longer
+    // builds the groups' sums, bonuses and shares (finish's record does): nothing here read them but L.forms / L.shares, and
+    // no library rule reads those (the `battle` rules read the board, the pieces and the groups' levels). The factors are
+    // the same products in the same order; the battle factors read the groups' levels off `chosen` (battleList: f.live).
+    for (const c of chosen) {
+      const sl = c.slots;
+      for (let k = 0; k < sl.length; k++) { const f = 1 + c.pct * (weight[sl[k]] * (c.sw ? c.sw[k] : 1)); fm[sl[k]] *= c.twice ? f * f : f; }
+      if (c.guns) for (const g of c.guns) { const f = c.twice ? (1 + c.pct) * (1 + c.pct) : 1 + c.pct; fm[g] *= f; }
     }
-    return finalTotal(R, val, fm, battle, cty, member, false).total;
+    const battle = battleList(X, chosen);
+    if (L) { L.forms = null; L.shares = null; libBattle(L, battle); }
+    // (fix001 rules 9, speed: with no library `final` or `score` rule finalTotal's total is every unit's rounded number
+    // summed in slot order - worked out here without its record's arrays; L.val set as finalTotal sets it)
+    if (L && (L._hk.final || L._hk.score)) return finalTotal(R, val, fm, battle, cty, member, false).total;
+    const factor = battle.reduce((a, b) => a * b.factor, 1);
+    if (L) L.val = val;
+    let total = 0;
+    for (let i = 0; i < S; i++) if (U[i]) total += Math.max(1, Math.round(val[i] * fm[i] * factor));
+    return total;
   }
   /** finish step 6: every unit's final value (its value x its formations x the battle factors, the library's final
    *  factors and own scores joined, rounded once) and the battle total. -> {factor, fin, finals, extras, total} */
@@ -23738,11 +23861,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // var001 rules 17 (speed, no score change): kept by the groups themselves (each candidate's cid, in the order chosen),
     // not by the packings' ids: wildSearch's assignments reach the same groups through many different candidate lists
     // (a group's pct, parts and share weights are the prepared board's; its `twice` reads the types on its tiles: tc)
-    let rk = '';
-    for (const c of mb.chosen) rk += c.cid + ',';
-    rk += '|' + tc;
-    let t = M.rest.get(rk);
-    if (t === undefined) { t = leanTotal(R, cty, mb.chosen); M.rest.set(rk, t); }
+    // fix001 rules 9 (speed, no score change): the same key as a path of maps - each group's cid in the order chosen (the
+    // candidates' own strings: read, never rebuilt), then the types - in place of one joined string built every call
+    let node = M.rest;
+    for (const c of mb.chosen) { let nx = node.get(c.cid); if (nx === undefined) { nx = new Map(); node.set(c.cid, nx); } node = nx; }
+    // (the types under a key of their own kind: a number never meets a cid string)
+    let t = node.get(tc);
+    if (t === undefined) { t = leanTotal(R, cty, mb.chosen); node.set(tc, t); }
     return t;
   }
   /**
@@ -24134,7 +24259,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   }
   /** frm002 Wave 0 (2026-11-22): evaluate1's search without the record: {R (the prepared board), best (the assignment
    *  evaluate1 scores, or null: no wildcard), total (its total)}. evaluate builds the record of the winning copy only. */
-  function search(board, F, P, X) {
+  function search(board, F, P, X) { return drain(searchGen(board, F, P, X)); }
+  /** fix001 rules 9 (speed, no score change): search as steps - it yields now and then between two assignments' scorings
+   *  (never inside one), so a caller may spread it over slices of time (evaluateGen); drained in one go it is search. */
+  function* searchGen(board, F, P, X) {
     const R = prepare(board, F, P, X);
     let vs = [];
     const wOk = () => X.live.length > 0;
@@ -24158,14 +24286,25 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // (var001 rules 17: the types they stand as before any search: wildSearch's start and its domains' own types)
     const own = as.map((x) => x[1]);
     let best = null, bt = -Infinity;
+    // fix001 rules 9 (speed, no score change; the owner's battle 70 slowed on its last plays): what the wildcards' types
+    // can change (wildDomains) is worked out before this pass, not after it, and the pass keys each formation's packing by
+    // its own fill (R.wsig, as wildSearch does): two assignments that fill the same placements give it the same candidate
+    // list, so the same packing, and the packings found here are found again by wildSearch. Without orders taken, an
+    // assignment whose fill an earlier one made is not scored again: the same groups and the same types on their tiles,
+    // so the same total (leanOf's key), never above the earlier one's - it could not have taken the lead (strictly higher)
+    const W = wildDomains(R, X, vs, own, ok), sg0 = W.sig;
+    const taken0 = X.st && Array.isArray(X.st.orders) && X.st.orders.length;
+    R.wsig = sg0;
     if (Math.pow(NT, m) <= ASSIGN_CAP) {
-      const n = Math.pow(NT, m);
+      const n = Math.pow(NT, m), met = sg0 && !taken0 ? new Set() : null;
       for (let c = 0; c < n; c++) {
         let r = c;
         for (let k = m - 1; k >= 0; k--) { as[k][1] = r % NT; r = (r / NT) | 0; }
         if (!okAll(as)) continue;
+        if (met) { const k = sg0.key(as); if (met.has(k)) continue; met.add(k); }
         const t = finish(R, as, false);
         if (t > bt + EPS) { bt = t; best = as.map((x) => x.slice()); }
+        if ((c & 31) === 31) yield;
       }
     } else {
       if (C._searchStats) C._searchStats.climbs++;   // tools/fix001-evalpin.js: the oracle notes a climbing search
@@ -24210,8 +24349,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       }
     }
     R.noPick = false;
+    R.wsig = null;
     // var001 rules 17: then on the real total (wildSearch); the search above stays the start and the tie-break
-    return wildSearch(R, X, vs, as, own, ok, okAll, best, bt);
+    return yield* wildSearch(R, X, vs, as, own, ok, okAll, best, bt, W);
   }
   /**
    * var001 rules 17 (2026-12-04, a partner's battle 50: an Ensign laid on the Left Wing took 137,123 off it - "it feels
@@ -24236,12 +24376,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // one board past FILL_CAP stayed 10% below; about twice rules 16's time an evaluation: tools/fix001-evalpin.js --bench,
   // docs/VAR001.md rules 17)
   const EXACT_CAP = 512, FILL_STATES = 1500, FILL_CAP = 512, CLIMB_STEPS = 12;
-  function wildSearch(R, X, vs, as, own, ok, okAll, best0, bt0) {
-    const W = wildDomains(R, X, vs, own, ok);
+  function* wildSearch(R, X, vs, as, own, ok, okAll, best0, bt0, W0) {
+    // (fix001 rules 9: search has it already - the same answer: wildDomains reads the prepared board, never the pass)
+    const W = W0 || wildDomains(R, X, vs, own, ok);
     R.wsig = W.sig;
-    try { return wildRun(R, vs, as, own, okAll, best0, bt0, W); } finally { R.wsig = null; }
+    try { return yield* wildRun(R, vs, as, own, okAll, best0, bt0, W); } finally { R.wsig = null; }
   }
-  function wildRun(R, vs, as, own, okAll, best0, bt0, W) {
+  function* wildRun(R, vs, as, own, okAll, best0, bt0, W) {
     const m = vs.length, dom = W.dom;
     let best = best0, rt = best0 ? finish(R, best0, false) : -Infinity;
     const better = (a, t) => { if (t > rt + EPS) { rt = t; best = a.map((x) => x.slice()); return true; } return false; };
@@ -24257,13 +24398,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     };
     if (sg && best0) seen.set(sg.key(best0), rt);
     // every assignment (the same order as the search above: the first on a tie); a fill met before adds nothing new
-    const every = (doms) => {
+    // (fix001 rules 9: as steps - a yield after every few scorings)
+    const every = function* (doms) {
       const ix = new Array(m).fill(0), n = doms.reduce((x, d) => x * d.length, 1);
+      let w = 0;
       for (let c = 0; c < n; c++) {
         for (let k = 0; k < m; k++) as[k][1] = doms[k][ix[k]];
         if (okAll(as)) {
-          if (!sg) better(as, finish(R, as, false));
-          else { const k = sg.key(as); if (!seen.has(k)) { const t = finish(R, as, false); seen.set(k, t); better(as, t); } }
+          if (!sg) { better(as, finish(R, as, false)); w++; }
+          else { const k = sg.key(as); if (!seen.has(k)) { const t = finish(R, as, false); seen.set(k, t); better(as, t); w++; } }
+          if (w >= 8) { w = 0; yield; }
         }
         for (let k = m - 1; k >= 0; k--) { if (++ix[k] < doms[k].length) break; ix[k] = 0; }
       }
@@ -24271,19 +24415,20 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (Math.pow(NT, m) <= ASSIGN_CAP) {
       const all = [];
       for (let t = 0; t < NT; t++) all.push(t);
-      every(vs.map(() => all));
+      yield* every(vs.map(() => all));
       return { R, best, total: rt, total0: bt0 };
     }
     const prod = dom.reduce((a, d) => a * d.length, 1);
     // every assignment of the types that matter (exact)
-    if (prod <= EXACT_CAP) { every(dom); return { R, best, total: rt, total0: bt0 }; }
+    if (prod <= EXACT_CAP) { yield* every(dom); return { R, best, total: rt, total0: bt0 }; }
     // past that, every distinct fill (wildFills: one assignment for each, the first) while there are few enough
     const reps = sg ? sg.fills(dom, FILL_STATES) : null;
     if (C._searchStats) { C._searchStats.wild = (C._searchStats.wild || 0) + 1; if (!reps || reps.length > FILL_CAP) C._searchStats.wildClimb = (C._searchStats.wildClimb || 0) + 1; else C._searchStats.fills = (C._searchStats.fills || 0) + reps.length; }
     if (reps && reps.length <= FILL_CAP) {
+      let w = 0;
       for (const r of reps) {
         for (let k = 0; k < m; k++) as[k][1] = r.a[k];
-        if (!seen.has(r.key)) { const t = finish(R, as, false); seen.set(r.key, t); better(as, t); }
+        if (!seen.has(r.key)) { const t = finish(R, as, false); seen.set(r.key, t); better(as, t); if (++w >= 8) { w = 0; yield; } }
       }
       return { R, best, total: rt, total0: bt0 };
     }
@@ -24492,9 +24637,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     return { lean: finish(best.R, best.best, false), full: rec.total };
   }
   /** Evaluate a board; with copy choices (PLAN 60) the assignment with the best total (the first on a tie). */
-  function evaluate(board, F, P, X) {
+  function evaluate(board, F, P, X) { return drain(evaluateGen(board, F, P, X)); }
+  /** fix001 rules 9 (speed, no score change; the owner's battle 70): a generator's answer, run to its end in one go. */
+  function drain(g) { let r = g.next(); while (!r.done) r = g.next(); return r.value; }
+  /** fix001 rules 9: evaluate as steps (a generator: it yields after each copy choice's search, so a caller may spread an
+   *  evaluation over several slices of time; drained in one go it is evaluate itself - the same code, the same answer). */
+  function* evaluateGen(board, F, P, X) {
     const opts = X.copyAs ? null : copyOptions(P, X);
-    if (!opts) return evaluate1(board, F, P, X);
+    if (!opts) { const s = yield* searchGen(board, F, P, X); return finish(s.R, s.best, true); }
     const n = Math.min(COPY_CAP, opts.reduce((a, o) => a * o.options.length, 1));
     let best = null;
     for (let c = 0; c < n; c++) {
@@ -24502,8 +24652,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       let r = c;
       for (let k = opts.length - 1; k >= 0; k--) { const os = opts[k].options; as[opts[k].key] = os[r % os.length]; r = Math.floor(r / os.length); }
       // each copy choice's search by its total (the record's own: the same steps); the record of the best one only
-      const res = search(board, F, P, copyX(X, as));
+      const res = yield* searchGen(board, F, P, copyX(X, as));
       if (copyBetter(res, best)) best = res;
+      yield;
     }
     return finish(best.R, best.best, true);
   }
@@ -24525,12 +24676,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     for (let j = 0; j < keys.length; j++) if (keys[j] !== e.keys[j] || st[keys[j]] !== e.vals[j]) return false;
     return true;
   }
-  function evalFresh(st) { const X = ctxOf(st); return evaluate(st.board, fortArr(st.forts, X.G), toArr(st.pieces, X.G), X); }
-  function evalState(st) {
-    if (!EVAL_CACHE || !st || typeof st !== 'object') return evalFresh(st);
+  function evalFresh(st) { return drain(evalFreshGen(st)); }
+  function* evalFreshGen(st) { const X = ctxOf(st); return yield* evaluateGen(st.board, fortArr(st.forts, X.G), toArr(st.pieces, X.G), X); }
+  function evalState(st) { return drain(evalStateGen(st)); }
+  /** fix001 rules 9: evalState as steps (evaluateGen's); a state scored meanwhile by anyone is read from the cache. */
+  function* evalStateGen(st) {
+    if (!EVAL_CACHE || !st || typeof st !== 'object') return yield* evalFreshGen(st);
     const hit = EVAL_CACHE.get(st);
     if (fresh(hit, st)) return hit.res;
-    const res = evalFresh(st);
+    const res = yield* evalFreshGen(st);
+    // (scored in one go meanwhile - a placement between two slices: that record stays the state's one)
+    const now = EVAL_CACHE.get(st);
+    if (fresh(now, st)) return now.res;
     EVAL_CACHE.set(st, stamp(st, res));
     return res;
   }
@@ -25845,15 +26002,27 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     VIEW_CACHE.set(st0, stamp(st0, view));
     return view;
   }
-  function predict(st0, pick, slot) {
+  function predict(st0, pick, slot) { return drain(predictGen(st0, pick, slot)); }
+  /** fix001 rules 9: is predict(st0, pick, slot) ready without an evaluation (its state placed and both states scored)? */
+  const scoredNow = (s) => !!(EVAL_CACHE && s && typeof s === 'object' && fresh(EVAL_CACHE.get(s), s));
+  function predictKept(st0, pick, slot) {
+    const st = viewOf(st0), nx = nextOf(st, pick, slot);
+    return !!nx && scoredNow(st) && scoredNow(nx);
+  }
+  /** fix001 rules 9 (speed, no score change; the owner's battle 70): predict as steps (its two evaluations evalStateGen's),
+   *  and the state a tile's play leaves kept per (state, card, tile) - place is pure, so the kept one is the state place
+   *  returns, already scored: a second preview of the tile, the hover after the hints and the play itself score it once. */
+  function* predictGen(st0, pick, slot) {
     // 2026-10-23 (user): the preview sees what the player sees: under the fog twist a hidden
     // tile reads as fields (nobody's home) until a card is played on it, so hovering a card over
     // the fog no longer gives its terrain away through the ghost value or the total
     const st = viewOf(st0);
-    let nx;
-    try { nx = place(st, pick, slot); } catch (e) { return null; }
-    if (st === st0) keepNext(st0, pick, slot, nx);
-    const before = evalState(st), after = evalState(nx);
+    let nx = nextOf(st, pick, slot);
+    if (!nx) {
+      try { nx = place(st, pick, slot); } catch (e) { return null; }
+      keepNext(st, pick, slot, nx);
+    }
+    const before = yield* evalStateGen(st), after = yield* evalStateGen(nx);
     const bv = {}, av = {};
     for (const u of before.units) bv[u.slot] = u.final;
     for (const u of after.units) av[u.slot] = u;
@@ -25899,12 +26068,30 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const out = [];
     for (const s of legalSlots(st, card)) {
       let fs;
-      try { fs = score(nextOf(st, pick, s) || place(st, pick, s)).formations; } catch (e) { continue; }
+      try { fs = score(nextKept(st, pick, s)).formations; } catch (e) { continue; }
       let best = null;
       for (const f of fs) if (!had[instKey(f)] && (fs.length > n0 || rank(f) > (top[f.id] || 0)) && (!best || rank(f) > best.rank)) best = { slot: s, id: f.id, level: f.level || 1, stage: f.stage || 1, rank: rank(f) };
       if (best) { delete best.rank; out.push(best); }
     }
     return out;
+  }
+  /** fix001 rules 9 (speed): the state place(st, pick, slot) returns, kept (place is pure; throws as place does). */
+  function nextKept(st, pick, slot) {
+    let nx = nextOf(st, pick, slot);
+    if (!nx) { nx = place(st, pick, slot); keepNext(st, pick, slot, nx); }
+    return nx;
+  }
+  /** fix001 rules 9 (speed): completesLevels' evaluations made as steps beforehand (the state and each tile's play
+   *  scored and kept), so completesAt then reads them all from the caches - the same answer, no long call. */
+  function* completesWarm(st, pick) {
+    const card = st && st.phase === 'draft' ? (st.offer || [])[pick] : null;
+    if (!card || (card.kind !== 'unit' && card.kind !== 'hero')) return;
+    yield* evalStateGen(st);
+    for (const s of legalSlots(st, card)) {
+      let nx;
+      try { nx = nextKept(st, pick, s); } catch (e) { continue; }
+      yield* evalStateGen(nx);
+    }
   }
   /** frm002 Wave 0 (2026-11-22): the states predict placed (a hand index on a tile), kept per state (place is pure: the
    *  same state, card and tile give the same next state), so completesAt scores the held card's tiles once, not twice
@@ -26380,6 +26567,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     spoilsOf, goldOf, libArea, twistFreeOf, gensOf, liveOf, scoredTypeOf,
     // rules 15 (2026-11-10, review): the cached evaluation (score, total, breakdown and the rest read it)
     evalState,
+    // fix001 rules 9 (speed): the evaluation and the preview as steps (generators; drain runs one to its end), the state a
+    // previewed play leaves (placeKept: the kept one, else place's)
+    evalStateGen, predictGen, predictKept, drain, completesWarm, placeKept: nextKept,
     // rules 15 (Wave B): pacts, skirmishes, the Second-in-Command's source
     pactsOf, upkeepOf, isSkirmish, sicSourceOf, candidatesAny,
     // str001 rules 6 (tasks/str001-plan2.md §2): the orders (orders.js holds the defs)
@@ -43944,20 +44134,37 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    *  (its home tiles), completes (C.completesAt: the tiles where it makes a formation live), gens
    *  (the generals who feed it), illegal (the real tiles it cannot take), type. */
   const HINTS = new WeakMap();
+  const hintMap = (st) => { let m = HINTS.get(st); if (!m) { m = {}; HINTS.set(st, m); } return m; };
+  /** The hints of (st, i) if already worked out, else null. */
+  const hintsKept = (st, i) => { const m = HINTS.get(st); return (m && m[i]) || null; };
   function hintsOf(st, i, run) {
-    let m = HINTS.get(st);
-    if (!m) { m = {}; HINTS.set(st, m); }
+    const m = hintMap(st);
+    if (m[i]) return m[i];
+    return C.drain ? C.drain(hintsGen(st, i, run)) : drainGen(hintsGen(st, i, run));
+  }
+  const drainGen = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; };
+  /**
+   * fix001 rules 9 (the owner's battle 70: "the performance took a big hit on the last few plays"; display only, no rule):
+   * hintsOf as steps - a generator that yields inside each tile's preview (C.predictGen: after each copy choice's search),
+   * so the battle screen works the hints out a slice at a time (hintWork) and never freezes on a held card. Run to its end
+   * in one go it is hintsOf: the same code, the same record, kept in the same place.
+   */
+  function* hintsGen(st, i, run) {
+    const m = hintMap(st);
     if (m[i]) return m[i];
     // ptl001 rules 4: each tile's move is also judged on whether the battle can still be won after it (Run.winnable: a
     // scenario's condition met or still reachable, the last move judged as the battle is); bestOf ranks on that first
     const R = C.Run, rn = run || null;
     const c = st.offer[i], legalS = C.legalSlots(st, c), home = [], gens = {}, slots = {};
+    // (the board as it stands scored as steps first: the standing below reads it - on a fog board the previews score the
+    // player's view, not st)
+    try { if (C.evalStateGen) yield* C.evalStateGen(st); } catch (e) { /* read as before, below */ }
     for (const s of legalS) {
       // (2026-12-01, owner: "the play hints show on fog levels even though I can't see what's there"): a tile the fog
       // hides gives no hint - no home mark, no star, no part in which card or tile is best (its ground is not known)
       if (C.isHidden && C.isHidden(st, s)) continue;
       let pv = null;
-      try { pv = C.predict(st, i, s); } catch (e) { pv = null; }
+      try { pv = C.predictGen ? yield* C.predictGen(st, i, s) : C.predict(st, i, s); } catch (e) { pv = null; }
       if (!pv) continue;
       // (2026-11-29: a tile that takes a front, a side of the Siege or the target from met to unmet ranks with the unwinnable
       // ones - Run.marksDropped; the owner's Field of Kings, lost on the starred tile)
@@ -43968,10 +44175,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       genIds(u, gens);
     }
     let completes = [];
+    // (its evaluations as steps first: a fog board's tiles were previewed on the player's view, not on st)
+    try { if (C.completesWarm) yield* C.completesWarm(st, i); } catch (e) { /* completesAt says */ }
     try { completes = C.completesAt(st, i) || []; } catch (e) { completes = []; }
     const G = C.geoOf(st), illegal = G.real.filter((s) => legalS.indexOf(s) < 0 && !(st.board[s] || {}).void);
     let type = null;
     try { type = C.cardTypeOf(c); } catch (e) { type = c.type; }
+    // (worked out meanwhile in one go - a held card's hints asked for at once: that record stays the one kept)
+    if (m[i]) return m[i];
     m[i] = { i, st, legal: legalS, home, illegal, gens: Object.keys(gens), slots, completes, type: TYPES.indexOf(type) >= 0 ? type : '' };
     return m[i];
   }
@@ -44108,8 +44319,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** The index of the offer's card whose best tile gives the highest total (hintsOf: C.predict per legal tile), or -1:
    *  fewer than two cards that take a tile, the top shared by two cards, or no card ahead of another. Pure but for the
    *  hints cache. */
-  /** The most one card's previews may take (ms) before the hand goes without its star this turn (renderHand). */
-  const STAR_SLOW = 150;
+  /** fix001 rules 9: the work of one slice of the hand's hints (ms; hintWork), then the screen's turn. */
+  const HINT_SLICE = 10;
   /**
    * var001 (2026-12-02, display; owner: "In this case taking the order should get the recommendation star"): an order in
    * hand that can be taken now as the turn's play (not a free one: frm002 rules 4, taking it costs the placement), its
@@ -44626,7 +44837,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       held: null, pv: null, pvSlot: null,
       mode: null,            // {kind: 'choose' | 'survey', first: slot | null}
       ending: false, timers: [], drag: null, press: null, eatUntil: 0,
-      hint: null, gpv: [], areaSlot: null, twOpen: {}, kfOpen: {}, pvKf: null, frontShown: null, tierCall: null, flyD: 0, metSeen: null, shimmed: false, idleT: null, dtimers: [],
+      hint: null, pvWant: null, starFor: null, gpv: [], areaSlot: null, twOpen: {}, kfOpen: {}, pvKf: null, frontShown: null, tierCall: null, flyD: 0, metSeen: null, shimmed: false, idleT: null, dtimers: [],
       // rules 8, the walled Siege: the preview's siegeOf, each side's met state (its flip), the reveal's totals
       pvSg: null, sideMet: null, sideShown: null,
       // PLAN 63: the end waiting on the last placement's motion (endT), the target's chime (once a
@@ -45342,14 +45553,93 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     /** A held card's hints on the board: its home tiles, the tiles it cannot take (board.js hints). */
     // rules 15 (2026-11-10, review): cached per (state, card) in hintsOf
-    const hintsFor = (i) => hintsOf(S.st, i, S.run);
+    // ---- fix001 rules 9 (the owner's battle 70: "the performance took a big hit on the last few plays"; display only) ----
+    // The hand's hints are worked out a slice at a time (HINT_SLICE ms of work, then the screen's turn: a MessageChannel
+    // post, setTimeout where there is none), in this order: a hovered or tapped tile's preview (S.pvWant), the held card's
+    // hints, then every other card's (the star). Each card's work is hintsGen (hintsOf as steps: the same record, kept in
+    // the same place), resumed where it stopped. A new state (a play, an undo, an order, a choice) drops the lot; a new
+    // hold or hover only reorders it; leaving the screen stops it. HW.gen: only the newest chain of slices runs, so a
+    // stale slice never paints. Nothing here decides a play: placing never waits for it (placeAt).
+    const HW = { st: null, jobs: {}, bad: {}, gen: 0, pv: null, port: null, fn: null };
+    /** The hand's cards whose hints the star reads (every card but the orders). */
+    const hintCards = () => (S.st.offer || []).map((c, i) => (c && !isOrder(c) ? i : -1)).filter((i) => i >= 0);
+    const hintPost = (fn) => {
+      if (typeof MessageChannel !== 'function') { S.timers.push(setTimeout(fn, 0)); return; }
+      if (!HW.port) { const ch = new MessageChannel(); HW.port = ch; ch.port1.onmessage = () => { const f = HW.fn; HW.fn = null; if (f) f(); }; }
+      HW.fn = fn;
+      HW.port.port2.postMessage(0);
+    };
+    function hintStop() {
+      HW.gen++;
+      HW.jobs = {};
+      HW.pv = null;
+      HW.fn = null;
+      if (HW.port) { try { HW.port.port1.close(); HW.port.port2.close(); } catch (e) { /* closed */ } HW.port = null; }
+    }
+    /** Start (or restart, reordered) the slices for the state shown now. */
+    function hintKick() {
+      if (S.destroyed) return;
+      if (HW.st !== S.st) { HW.st = S.st; HW.jobs = {}; HW.bad = {}; HW.pv = null; }
+      const g = ++HW.gen;
+      hintPost(() => hintWork(g));
+    }
+    /** The cards still to work out, in order: the held one, then (for the star) the rest. */
+    function hintTodo() {
+      const out = [], held = S.held !== null && heldCard() && !isOrder(heldCard()) && !S.mode ? S.held : null;
+      if (held !== null) out.push(held);
+      if (S.starFor === S.st) for (const i of hintCards()) if (i !== held) out.push(i);
+      return out.filter((i) => !HW.bad[i] && !hintsKept(S.st, i));
+    }
+    function hintWork(g) {
+      if (g !== HW.gen || S.destroyed || HW.st !== S.st) return;
+      const t0 = Date.now();
+      for (;;) {
+        // a wanted tile's preview first (hover, a first tap): shown as soon as it is in
+        const w = S.pvWant;
+        if (w !== null && w !== undefined && S.held !== null && !S.mode) {
+          const key = S.held + '|' + w;
+          if (!HW.pv || HW.pv.key !== key) HW.pv = { key, it: C.predictGen(S.st, S.held, w) };
+          let r;
+          try { r = HW.pv.it.next(); } catch (e) { r = { done: true }; }
+          if (r.done) { HW.pv = null; S.pvWant = null; try { if (legal(w)) previewNow(w); } catch (e) { /* no preview there */ } }
+        } else {
+          const todo = hintTodo();
+          if (!todo.length) { hintsIn(); return; }
+          const i = todo[0];
+          const job = HW.jobs[i] || (HW.jobs[i] = hintsGen(S.st, i, S.run));
+          let r;
+          try { r = job.next(); } catch (e) { HW.bad[i] = true; r = { done: true }; }
+          if (r.done) { delete HW.jobs[i]; if (i === S.held) { try { applyHints(false); } catch (e) { /* drawn next time */ } } }
+        }
+        if (g !== HW.gen || S.destroyed || HW.st !== S.st) return;
+        if (Date.now() - t0 >= HINT_SLICE) { hintPost(() => hintWork(g)); return; }
+      }
+    }
+    /** Every hint asked for is in: the hand's star, and the held card's cues again (an order may take the turn's star). */
+    function hintsIn() {
+      if (S.starFor !== S.st) return;
+      S.starFor = null;
+      try { markBestCard(); if (S.hint && !S.hint.pending) setCues(S.hint); } catch (e) { /* the star only */ }
+    }
+    /** The held card's hints while they are worked out: what needs no preview (its tiles, the tiles it cannot take, its
+     *  type); no home marks, best tiles or generals yet. */
+    function pendingHint(st, i) {
+      const c = st.offer[i], legalS = C.legalSlots(st, c), G = C.geoOf(st);
+      let type = null;
+      try { type = C.cardTypeOf(c); } catch (e) { type = c.type; }
+      return { i, st, pending: true, legal: legalS, home: [], illegal: G.real.filter((s) => legalS.indexOf(s) < 0 && !(st.board[s] || {}).void), gens: [], slots: {}, completes: [], type: TYPES.indexOf(type) >= 0 ? type : '' };
+    }
     /** rules 15 (2026-11-10, review): the held card's tile cues (board.js L1Board.cues):
      *  its best 1-2 tiles (bestOf: a brighter rim and a star), the tiles where it completes a
      *  formation (a violet edge), its legal and home tiles. null clears them. */
     const NO_CUES = { best: [], completes: [], legal: [], home: [] };
+    /** Are the hints of every card of the hand in (orderPick reads them all)? */
+    const allHintsIn = () => hintCards().every((i) => !!hintsKept(S.st, i));
     function setCues(h) {
       // (var001, 2026-12-02: the turn's pick an order - the star on its card - no tile starred)
-      const orderFirst = h && !S.ending && S.st.phase === 'draft' && orderPick(S.st, S.st.offer || [], S.run) >= 0;
+      // (fix001 rules 9: weighed once every card's hints are in - hintsIn sets the cues again then; an order in the hand only)
+      const hasOrder = (S.st.offer || []).some((c) => c && isOrder(c));
+      const orderFirst = h && !h.pending && !S.ending && S.st.phase === 'draft' && hasOrder && allHintsIn() && orderPick(S.st, S.st.offer || [], S.run) >= 0;
       L1Board.cues(el.board, h ? { best: orderFirst ? [] : aidBest(h) || bestOf(h), completes: (h.completes || []).slice(), legal: h.legal.slice(), home: h.home.slice() } : NO_CUES);
     }
     function applyHints(shim) {
@@ -45358,9 +45648,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         L1Board.hints(el.board, null);
         setCues(null);
         decorateGens(false);
+        el.board.classList.remove('hweigh');
         return;
       }
-      if (!S.hint || S.hint.i !== S.held || S.hint.st !== S.st) S.hint = hintsFor(S.held);
+      // fix001 rules 9: the held card's hints when they are in, else what needs no preview while hintWork weighs the rest
+      // (the board's .hweigh: its tiles pulse softly until then)
+      if (!S.hint || S.hint.i !== S.held || S.hint.st !== S.st || S.hint.pending) S.hint = hintsKept(S.st, S.held) || pendingHint(S.st, S.held);
+      el.board.classList.toggle('hweigh', !!S.hint.pending);
+      if (S.hint.pending) hintKick();
       // rules 8: a held card that can take the sealed gate lights it (the way into the city)
       const gt = C.isSiege && C.isSiege(S.st) && !C.breachedOf(S.st) && S.hint.legal.indexOf(S.st.siege.gate) >= 0 ? S.st.siege.gate : null;
       L1Board.hints(el.board, { home: S.hint.home, illegal: S.hint.illegal, type: S.hint.type, shim: shim ? S.hint.legal : [], gate: gt });
@@ -45908,23 +46203,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       }).join('');
       // 2026-11-20 (owner: "a little star symbol on the card in hand that produces the highest score that turn ... a companion
       // to the greedy on the board star"): the hand's best card wears a star (markBestCard), worked out after the deal is drawn
-      clearTimeout(S.bestT);
-      const stNow = S.st;
       // 2026-11-21 (the owner's iPad: "serious performance issues ... it gets worse as a battle progresses"): the star
-      // needs every card's preview on every tile, three times the work of the one card a player holds, and it ran in one
-      // piece right after each deal. Now a card a task (the screen answers a tap between them; hintsOf keeps each card's
-      // answer, so the card the player then holds costs nothing), and a turn whose first card takes over STAR_SLOW ms
-      // (a board of wildcards and copies) goes without its star rather than stall
-      const cardsToDo = n > 1 && !S.ending && stNow.phase === 'draft' ? (stNow.offer || []).map((c, i) => (c && !isOrder(c) ? i : -1)).filter((i) => i >= 0) : [];
-      const starStep = (j) => {
-        if (S.destroyed || S.st !== stNow) return;
-        if (j >= cardsToDo.length) { markBestCard(); return; }
-        const t0 = Date.now();
-        try { hintsOf(stNow, cardsToDo[j], S.run); } catch (e) { /* that card has no preview */ }
-        if (Date.now() - t0 > STAR_SLOW) return;
-        S.bestT = setTimeout(() => starStep(j + 1), 0);
-      };
-      S.bestT = cardsToDo.length > 1 ? setTimeout(() => starStep(0), 60) : null;
+      // needs every card's preview on every tile, three times the work of the one card a player holds.
+      // fix001 rules 9 (the owner's battle 70; display only): every card's hints are worked out a slice at a time
+      // (hintWork: the held card's first, then the rest of the hand), the star once all of them are in - on every board
+      // now (a slow one went without its star: STAR_SLOW); the screen answers a tap between two slices
+      S.starFor = n > 1 && !S.ending && S.st.phase === 'draft' && hintCards().length > 1 ? S.st : null;
+      hintKick();
       // the deal's end comes by animationend (onHandAnim); this is its safety net
       clearTimeout(S.settleT);
       S.settleT = anim ? setTimeout(settleHand, Math.max(0, dd || 0) + 300 + 50 * (n - 1) + 250) : null;
@@ -46083,6 +46368,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     function preview(slot) {
       if (S.held === null || !legal(slot)) { clearPv(); return; }
       if (S.pvSlot === slot) return;
+      // fix001 rules 9 (display only): a tile whose preview is not worked out yet is weighed first by hintWork, a slice at
+      // a time, and shown as soon as it is in (if the pointer or the tap is still on it); one already in shows at once
+      if (C.predictKept && !C.predictKept(S.st, S.held, slot)) {
+        if (S.pvWant !== slot) { if (S.pv) clearPv(); S.pvWant = slot; hintKick(); }
+        return;
+      }
+      previewNow(slot);
+    }
+    function previewNow(slot) {
+      if (S.held === null || !legal(slot)) { clearPv(); return; }
+      if (S.pvSlot === slot) return;
+      S.pvWant = null;
       const pv = C.predict(S.st, S.held, slot);
       if (!pv) { clearPv(); return; }
       S.pv = pv;
@@ -46091,7 +46388,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // the units after the placement: the changed numbers' badges, and the generals who feed them
       let after = null;
       try {
-        const nx = C.place(C.playerView ? C.playerView(S.st) : S.st, S.held, slot);
+        // (fix001 rules 9: the state the preview placed on the player's view - pv.after, already scored - where this
+        // placed it again and scored it a second time)
+        const nx = pv.after || C.place(C.playerView ? C.playerView(S.st) : S.st, S.held, slot);
         S.pvNext = nx;
         after = {};
         for (const u of C.score(nx).units || []) after[u.slot] = u;
@@ -46112,6 +46411,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       coachPreview(slot);
     }
     function clearPv() {
+      S.pvWant = null;
       if (S.pv === null && S.pvSlot === null) return;
       S.pv = null;
       S.pvSlot = null;
@@ -46243,6 +46543,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       S.opv = null;
       S.pv = null;
       S.pvSlot = null;
+      S.pvWant = null;
       S.gpv = [];
       S.hint = null;
       S.areaSlot = null;
@@ -46292,7 +46593,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // what the board was: the placement's motion shows what it changed (feedback)
       const fx = snapOf(S.st);
       let nx;
-      try { nx = C.place(S.st, S.held, slot); } catch (e) { app.toast('That card cannot go there', el.board.querySelector('.dt[data-slot="' + slot + '"]')); return; }
+      // (fix001 rules 9: the state the tile's preview placed, kept and already scored - place is pure - else place's own)
+      try { nx = C.placeKept ? C.placeKept(S.st, S.held, slot) : C.place(S.st, S.held, slot); } catch (e) { app.toast('That card cannot go there', el.board.querySelector('.dt[data-slot="' + slot + '"]')); return; }
       guardLoss(nx, 'Place anyway', () => {
         // the unplayed cards slide away (set aside), whatever comes next: the next hand, a choice, the end
         // hlp001 rules 3: a free play (Fleetfoots) keeps the turn and the rest of the hand: nothing slides away
@@ -47385,7 +47687,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (e.pointerType === 'mouse' && !S.press && S.held !== null && drafting() && !S.mode) {
         const slot = boardSlot(e);
         if (slot !== null && legal(slot)) preview(slot);
-        else if (S.pv) clearPv();
+        else { S.pvWant = null; if (S.pv) clearPv(); }
       }
     }
     function onUp(e) {
@@ -47494,7 +47796,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (S.mode) { modeTap(slot); return; }
       if (slot !== null) {
         const p = S.st.pieces[slot];
-        const ta = tileTap({ held: S.held !== null, legal: S.held !== null && legal(slot), pv: S.pvSlot === slot, piece: !!p, tapped: S.chainSlot === slot });
+        // (fix001 rules 9: a tile whose preview is still being weighed counts as previewed - a second tap places at once,
+        // never waiting for it)
+        const ta = tileTap({ held: S.held !== null, legal: S.held !== null && legal(slot), pv: S.pvSlot === slot || (S.pvWant === slot && S.held !== null), piece: !!p, tapped: S.chainSlot === slot });
         if (ta === 'place') { placeAt(slot); return; }
         if (ta === 'preview') { preview(slot); return; }
         if (ta === 'refuse') { refuse(slot); if (S.pv) clearPv(); return; }
@@ -47793,6 +48097,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         S.fxT = [];
         clearFormFx();
         [S.idleT, S.openT, S.flashT, S.endT, S.settleT].forEach(clearTimeout);
+        // fix001 rules 9: the hints' slices stop (hintWork reads S.destroyed; the channel closes)
+        hintStop();
         if (S.press && S.press.timer) clearTimeout(S.press.timer);
         if (L1Board.stop) L1Board.stop(el.board);
         if (colRO) colRO.disconnect();
@@ -47835,7 +48141,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** wmp001 rules 15 (task D): the callout when the Rearguard Marshal's reshuffle fires (once a battle). */
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
-  globalThis.L1Battle = { colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, formX, homePlace, routeOf,
+  globalThis.L1Battle = { colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, formX, homePlace, routeOf,
     bandsOf, bandState, marginBasis, payLine, victoryTier, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, orderChips, orderBeats, isOrder };
 })();
 </script>
