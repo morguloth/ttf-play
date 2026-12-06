@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="22">
-<script>(function(){var B="9e8b7c5673";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=22;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="b852bb5b66";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=22;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-var001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("var001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -61018,6 +61018,19 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // ---- var001 rules 10 (screens): the folded formations' notice --------------------------------------------------------
   /** Once a run (its seed and its fold entries), on the first screen shown after the load that folded them (its words:
    *  L1Cards.foldNotice). */
+  /** 2026-12-06 (owner): once per device (one key for the FFL and dev sites), outside a battle, an optional note that
+   *  a newer version to test is on the dev page; this run and this version stay as they are. */
+  const NEWVER_KEY = 'ttf-var001:notice:fix001';
+  const DEV_URL = 'https://morguloth.github.io/ttf-play/dev/';
+  function newVersionOnce() {
+    const S = globalThis.L1Screens;
+    if (!S || !S.modal || store.get(NEWVER_KEY)) return;
+    if (!store.set(NEWVER_KEY, { at: Date.now() })) return;   // storage blocked: never nag on every screen
+    const m = S.modal(stage, { w: 640, top: 150, title: 'A new version to try (optional)',
+      line: 'The Drill Master, our newest test version, is on the dev page. Trying it is entirely up to you: this version and your run here stay just as they are, so keep playing if you prefer.',
+      buttons: [{ a: 'cancel', label: 'Keep playing', cls: 'ghost' }, { a: 'devpage', label: 'Open the dev page' }],
+      on: { devpage: () => { m.remove(); try { window.open(DEV_URL, '_blank', 'noopener'); } catch (e) { location.href = DEV_URL; } } } });
+  }
   function foldOnce() {
     const run = A.run, K = globalThis.L1Cards;
     const text = run && K && K.foldNotice ? K.foldNotice(run) : '';
@@ -61425,6 +61438,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     } else current = L1Screens[name](root, name === 'daily' ? Object.assign(ctx(), { daily: dailyOpts }) : ctx()) || null;
     // var001 rules 10 (screens): a save whose formations were folded on load says so, once, on the first screen
     try { foldOnce(); } catch (e) { /* a notice only */ }
+    // 2026-12-06 (owner): a one-time, optional pointer to the newer test version (fix001) on the dev page
+    if (name !== 'battle' && name !== 'chests') { try { newVersionOnce(); } catch (e) { /* a notice only */ } }
     // the incoming top bar sits where the old one is: the old one's contents go at once (no double print)
     if (out && root.querySelector('.top2')) out.classList.add('l1-notop');
     if (old) entered(root, out);
@@ -61669,5 +61684,5 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 </head>
 <body>
 <div id="stage" class="stage"></div>
-<!-- ttf-latest-notice:start --><style>#ttf-latest{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;box-sizing:border-box;width:min(460px,calc(100vw - 24px));padding:14px 16px 14px;border-radius:12px;background:linear-gradient(180deg,#2a1c0e,#170f07);color:#f1e3c4;box-shadow:0 0 0 1px #0c0a08,0 0 0 2px #b98a3a,0 14px 34px rgba(0,0,0,.7);font:16px/1.35 Georgia,"Times New Roman",serif;text-align:left}#ttf-latest b{display:block;font-size:18px;color:#ffe2a0;margin-bottom:4px}#ttf-latest p{margin:0 0 12px;font-size:15px;color:#d8c8a6}#ttf-latest .r{display:flex;gap:10px;flex-wrap:wrap}#ttf-latest a,#ttf-latest button{font:inherit;font-size:15px;font-weight:700;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;text-decoration:none;box-sizing:border-box}#ttf-latest a{color:#2a1606;background:linear-gradient(180deg,#f3d58e,#c99a45);box-shadow:0 0 0 1px #5a3608}#ttf-latest button{color:#e6d6b4;background:transparent;border:1px solid rgba(230,214,180,.45)}</style><script>(function(){var K="ttf-latest-notice:fix001:"+location.pathname;try{if(sessionStorage.getItem(K))return;}catch(e){}function show(){if(document.getElementById("ttf-latest"))return;var d=document.createElement("div");d.id="ttf-latest";d.setAttribute("role","dialog");d.setAttribute("aria-label","A newer version is available");d.innerHTML="<b>You aren’t playing the latest version</b><p>The latest is Fixed Formations. Your run in this version stays saved here.</p><div class=\"r\"><a href=\"fix001.html\">Play the latest version</a><button type=\"button\">Keep playing this one</button></div>";d.querySelector("button").addEventListener("click",function(){try{sessionStorage.setItem(K,"1");}catch(e){}d.remove();});document.body.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();})();</script><!-- ttf-latest-notice:end --></body>
+</body>
 </html>
