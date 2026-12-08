@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="25">
-<script>(function(){var B="ba8e5864fb";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=25;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="b9bbb839b7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=25;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8009,7 +8009,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 /* one001 rules 25 (2026-12-09, the owner: "a proper deck display screen"): the opening's army step (s-moments.js armyScreen).
    The 1180 x 820 stage, 756 px under the top bar: the head (formation, title and steps, general), the four type columns,
    the Sappers band, March. Mini cards at full size (no text under 13 stage px: 11.3 on screen at the iPad's x.868 fit). */
-.mo.mo-pick.k-army { justify-content: flex-start; padding: 14px 28px 0; gap: 14px; }
+/* 2026-12-09 (owner: fix the dead space under March): the four bands share the height evenly, March a clear margin off the bottom edge */
+.mo.mo-pick.k-army { justify-content: space-between; padding: 16px 28px 24px; gap: 10px; }
 .k-army .ar-k { display: block; font-family: var(--label); font-size: var(--fs-xs, 13px); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #7a5a2c; }
 .k-army .ar-head { width: 100%; display: grid; grid-template-columns: 292px minmax(0, 1fr) 292px; align-items: center; gap: 16px; }
 .k-army .ar-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -44584,7 +44585,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         corduroy: ['free', 'the card on it is free'], wagenburg: ['any', 'two units beside: any type'],
         // one001 rules 22: the twenty engineer cards
         breastwork: ['×' + fmt(WK.mult) + '/' + fmt(WK.last), '×' + fmt(WK.last) + ' placed on the last turn'], storming_breach: ['×' + fmt(WK.mult), 'basic unit; then it leaves'],
-        semaphore: ['row+col', 'officer on it reaches further'], militia_camp: ['+1', 'a levy beside it'], levelling: ['line', 'a line takes its terrain'],
+        semaphore: ['lines', 'officer on it: his row and column'], militia_camp: ['+1', 'a levy beside it'], levelling: ['line', 'a line takes its terrain'],
         barracks: ['+' + fmt(WK.steps || 1), 'power to units beside it on a win'], abatis: ['home', 'tiles beside it: every type'], parallels: ['×' + fmt(WK.mult), 'every piece in its row'],
         blockhouse: ['×' + fmt((T.fort || {}).mult || 3), 'a fort every battle of the campaign'], infernal: ['×N', 'battle total; pieces beside it go'],
         outpost: ['×' + fmt(WK.mult), 'a smaller group touching'], pavilion: ['×' + fmt(WK.hero), 'hero on it; ×' + fmt(WK.near) + ' beside him'],
@@ -45675,6 +45676,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     reg('u:' + key, card, T);
     if (k === 'order') return orderMini(card, o, nf, key);
     var r = rule(card, T);
+    // 2026-12-09 (owner: the army screen's Baggage Master read "×" and its Company Archer "+", nothing after): a per-card /
+    // per-gold piece's chip is a bare sign with no run (rule: RATE); with the run known the mini shows what it gets now,
+    // as the full card does (ruleHtml); with none, no chip at all rather than a sign alone
+    if (r.rate) {
+      var nowM = o.run || o.st ? (musterNow(card, o, T) || rateNow(card, o, T)) : null;
+      r = Object.assign({}, r, { chip: nowM && nowM.text ? '<b>' + esc(String(nowM.text).replace(/^up to /, '')) + '</b>' : '' });
+    }
     var mIc = k === 'engineer' && card.id && C.worksDef && C.worksDef(card.id) ? 'w-' + card.id : 'fort';
     var foot = k === 'unit' ? I(nf.type) : (k === 'hero' ? I('hero') : k === 'officer' ? I('officer') : k === 'artillery' ? I('gun') : I(mIc)) + (r.chip ? '<b>' + r.chip.replace(/<[^>]+>/g, '') + '</b>' : '');
     var gild = nf.max && !nf.legend;
