@@ -61481,5 +61481,25 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 </head>
 <body>
 <div id="stage" class="stage"></div>
+<!-- 2026-12-09 (user): on dev the version to test is one001 (The Banner): a notice with the choice to go there or to stay; asked once a browser (ttf-fix001:notice:one001). Added to the published page only; the game's own code is untouched. -->
+<script>
+(function () {
+  var KEY = 'ttf-fix001:notice:one001';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  function show() {
+    var w = document.createElement('div');
+    w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'A new version to test');
+    w.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:rgba(5,4,3,.78);padding:16px;box-sizing:border-box;font:17px/1.5 Georgia,serif;color:#e9dcc0;text-align:center';
+    w.innerHTML = '<div style="max-width:460px;padding:26px 24px;border:1px solid #6b5527;border-radius:12px;background:#17120c">' +
+      '<div style="font-size:22px;color:#f3c95a;font-weight:600;margin-bottom:10px">A new version to test</div>' +
+      '<p style="margin:0 0 18px">The version to test now is <b>The Banner</b>. Your run here stays saved in this browser.</p>' +
+      '<a href="one001.html" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#8a1f17;border:1px solid #f3c95a;color:#fff1dc;text-decoration:none;font-weight:600">Play The Banner</a>' +
+      '<button type="button" style="display:block;margin:14px auto 0;padding:8px 14px;background:none;border:0;color:#c9b68a;font:15px Georgia,serif;cursor:pointer;text-decoration:underline">Keep playing The Drill Master</button></div>';
+    w.querySelector('button').addEventListener('click', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} w.remove(); });
+    document.body.appendChild(w);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
+</script>
 </body>
 </html>

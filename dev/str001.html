@@ -6,17 +6,24 @@
 <meta name="theme-color" content="#080706">
 <title>Take the Field</title>
 <link rel="icon" href="data:,">
-<!-- 2026-12-07 (user): str001 retired; only fix001 (The Drill Master) stays up. Saved runs in the browser are untouched. -->
-<meta http-equiv="refresh" content="0; url=fix001.html">
-<script>location.replace('fix001.html');</script>
+<!-- 2026-12-09 (user): str001 retired on dev; the version to test is one001 (The Banner). A notice with the way there, not a silent redirect. Saved runs in the browser are untouched. -->
 <style>
 :root { color-scheme: dark; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #080706; color: #e9dcc0;
   font: 17px/1.5 Georgia, serif; text-align: center; padding: 16px; box-sizing: border-box; }
-a { color: #f3c95a; }
+.box { max-width: 460px; padding: 26px 24px; border: 1px solid #6b5527; border-radius: 12px; background: #17120c; }
+h1 { margin: 0 0 10px; font-size: 22px; color: #f3c95a; font-weight: 600; }
+p { margin: 0 0 18px; }
+a.go { display: inline-block; padding: 12px 22px; border-radius: 10px; background: #8a1f17; border: 1px solid #f3c95a; color: #fff1dc; text-decoration: none; font-weight: 600; }
+a.alt { display: block; margin-top: 14px; color: #c9b68a; font-size: 15px; }
 </style>
 </head>
 <body>
-<p>This version has been retired.<br>Taking you to <a href="fix001.html">The Drill Master</a>, the version to test now.</p>
+<div class="box">
+<h1>This version has been retired</h1>
+<p>The version to test now is <b>The Banner</b>.</p>
+<a class="go" href="one001.html">Play The Banner</a>
+<a class="alt" href="./">Back to the versions page</a>
+</div>
 </body>
 </html>
