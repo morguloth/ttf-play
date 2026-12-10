@@ -240,11 +240,15 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   function clean(v) { return String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); }
   function ids() { return VERS.map(function (v) { return get('ttf-' + v + ':player'); }).filter(function (x) { return /^p[a-z0-9]{6,20}$/.test(x || ''); }); }
   function num(v) {
-    v = Number(v) || 0;
-    if (v < 10000) return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ',');
-    var u = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
-    for (var i = 0; i < u.length; i++) if (v >= u[i][0]) { var x = v / u[i][0]; return (x >= 100 ? Math.round(x) : Math.round(x * 10) / 10) + u[i][1]; }
-    return String(v);
+    // 2026-12-10 (user): scores as the game shows them: exact with commas under 1,000,000, then three figures and a
+    // letter (1M, 4.76M, 210M, 1.27B, 12.7T, then Qa), cut down, never rounded up, trailing zeros dropped.
+    var a = Math.max(0, Math.round(Number(v) || 0));
+    if (!isFinite(a)) return String(v);
+    var s = a < 1e21 ? String(a) : BigInt(a).toString();
+    if (a < 1e6) return s.replace(/\B(?=(\d{3})+$)/g, ',');
+    var U = ['', '', 'M', 'B', 'T', 'Qa'], grp = Math.min(Math.floor((s.length - 1) / 3), U.length - 1), i = s.length - 3 * grp;
+    var frac = s.slice(i, i + Math.max(0, 3 - i)).replace(/0+$/, '');
+    return s.slice(0, i).replace(/\B(?=(\d{3})+$)/g, ',') + (frac ? '.' + frac : '') + U[grp];
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function row(rank, r, ver, opts) {
