@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="31">
-<script>(function(){var B="65601092ac";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=31;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="2f1d14c34f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=31;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6313,6 +6313,12 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .so-own .dn { gap: 5px; padding-top: 7px; padding-bottom: 7px; }
 .so-own .dn .so-t { font-size: var(--fs-xs, 13px); line-height: 1.2; }
 .so-own .dn2 .gw, .so-own .dn2 .so-xp span { display: none; }
+/* (2026-12-11, owner: 'seventh general clips': the tightest step - fitOwn's .dn3 - for seven generals that each carry a
+   'now' line: rows closer, boxes and buttons lower, every word kept) */
+.so-own .so-gg.dn3 { gap: 6px; }
+.so-own .so-gb.dn3 { gap: 2px; padding-top: 4px; padding-bottom: 4px; }
+.so-own .so-gb.dn3 .sa-rb { height: 34px; }
+.so-own .so-gb.dn3 .so-ph2 { min-height: 0; }
 .so-own .so-gb.lg { background: linear-gradient(180deg, rgba(122,29,10,.45), rgba(46,9,4,.6)); box-shadow: inset 0 0 0 1px rgba(255,236,170,.35), 0 0 0 2px #f3c95a; }
 /* portrait (820 x 1180): your generals over your formations; March On under them */
 #stage[data-shape="tall"] .qm.sa.one .so-one { grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -36882,6 +36888,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // (2026-12-11, grw001's: the whole record, as buyQm keeps it - The King's Gambit bought here said "0 left your deck")
     for (const key of ['added', 'removed', 'changed', 'back', 'gained', 'mark', 'left', 'lostMarks']) if (res.rec[key] !== undefined) { b[key] = res.rec[key]; e[key] = res.rec[key]; }
     gainLegend(out, it.id);
+    // 2026-12-11 (owner: the Ledger and a Royal Armoury ware "don't work together and they should"): a ware bought here that
+    // picks one card from the deck is the visit's first for the Quartermaster's Ledger too, as buyQm's (store.ledger)
+    const qd = C.QM.def(it.id);
+    if (heldWith(run, 'ledger') && !run.store.ledgerDone && qd && qd.pick && qd.pick.n === 1) {
+      out.store.ledgerDone = true;
+      out.store.ledger = { k: null, id: it.id, first: ((picks || {}).uids || [])[0], shown: C.QM.targets(run, it.id, []) };
+    }
     out.store.slots[slot].spent = true;
     syncViews(out.store);
     return out;
@@ -58895,10 +58908,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // steps follow each list instead: every box of it a step down while the list runs past its room)
       layer.querySelectorAll('.so-own .so-gg, .so-own .so-fg').forEach((g) => {
         const bs = Array.from(g.querySelectorAll('.so-gb, .so-fb'));
-        bs.forEach((b) => b.classList.remove('dn', 'dn2'));
+        g.classList.remove('dn3');
+        bs.forEach((b) => b.classList.remove('dn', 'dn2', 'dn3'));
         const over = () => g.scrollHeight > g.clientHeight;
         if (over()) bs.forEach((b) => b.classList.add('dn'));
         if (over()) bs.forEach((b) => b.classList.add('dn2'));
+        // 2026-12-11 (owner: 'seventh general clips' - seven generals that each carry a 'now' line): the tightest step, the
+        // boxes and their buttons a little lower, the rows closer; never a word dropped
+        if (over()) { g.classList.add('dn3'); bs.forEach((x) => x.classList.add('dn3')); }
       });
     }
     /** tri001: the one screen (a fixed store). */
