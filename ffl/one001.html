@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="1687004582";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="19079bbaa3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3143,6 +3143,10 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fcol.fbcol.tightest .fgrp .fgd { display: none; }
 /* the Banner's reference card: its line a size up, its growth bar under it */
 .fref.fban .fbl.ref .fbt { min-height: 46px; }
+/* 2026-12-11 (owner): each tile shows its size large when tapped; the one shown carries the ring (not the top one) */
+.fref.fban .fbl.ref .fbt[data-fr] { cursor: pointer; }
+.fref.fban .fbl.ref .fbt.cur:not(.sel):not(.on) { box-shadow: none; }
+.fref.fban .fbl.ref .fbt.sel { outline: 2px solid var(--form2, #6a3fb4); outline-offset: -2px; }
 .fref.fban .fbf.ref .fbb { height: 6px; border-radius: 3px; }
 .fref.fban.cmp .fbl.ref .fbs { display: none; }
 /* 2026-12-04 (the owner: "we absolutely need better formation reference in battle, the little icons are too small"): the
@@ -45764,7 +45768,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (!v) return '';
     o = o || {};
     // one001 rules 4, UI: the Banner's card (one formation: no tabs)
-    if (v.isBanner) return bannerRefHtml(v);
+    if (v.isBanner) return bannerRefHtml(v, o);
     // (the card covers the Formations panel: the formations held as tabs on its head switch it, the one shown marked)
     var tabs = (o.tabs || []).length > 1 ? '<div class="frtabs" role="group" aria-label="Formations held">' + o.tabs.map(function (t) {
       var me = t.id === v.id;
@@ -45898,7 +45902,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // (o.words 'short', a narrow card: "Start" or "+1" and the type's icon)
       var ws = o.words === 'short' ? '<span class="fbs">' + (s.added ? '+1' : 'Start') + (s.added && s.addType ? '<span class="fbi t-' + s.addType + '">' + I(s.addType) + '</span>' : '') + '</span>'
         : o.words ? '<span class="fbs">' + esc(sw) + '</span>' : '';
-      return '<span class="fbt' + (s.cur ? ' cur' : '') + (s.on ? ' on' : '') + (s.off ? ' off' : '') + '" role="listitem" data-size="' + s.size + '" aria-label="' + esc(say) + '">' +
+      // (o.pick, the reference card: each tile a button that shows its size large, the one shown marked)
+      var btn = o.pick ? ' data-fr="size" tabindex="0" aria-current="' + (s.size === o.pick) + '"' : '';
+      return '<span class="fbt' + (s.cur ? ' cur' : '') + (s.on ? ' on' : '') + (s.off ? ' off' : '') + (o.pick && s.size === o.pick ? ' sel' : '') + '" role="listitem" data-size="' + s.size + '"' + btn + ' aria-label="' + esc(say) + '">' +
         '<span class="fbg">' + fexactAdd(s.rows, o.marks ? s.added : null) + '</span>' + ws + '<b class="fbx">×' + fmt(s.x) + '</b></span>';
     }).join('');
     var nx = !v.full && o.next !== false ? '<span class="fbt nx" role="listitem" aria-label="' + esc('Next: ' + v.next + ' units, ' + bannerGrowWords(v)) + '"><span class="fbg fbq" aria-hidden="true">+1</span>' +
@@ -45958,13 +45964,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** The Banner's reference card (the battle's tap; formRefHtml for a line view): its top shape large, its units of the cap
    *  and ×N, what scores on the board now (.frb: battle.js keeps it), its line (each step's unit ringed and named) and the
    *  growth bar. Close carries data-fr="close". */
-  function bannerRefHtml(v) {
+  // 2026-12-11 (owner: "when I click on the little formation icons in this mode, I'd like the big one to show what I click";
+  // "whenever I click any of them on the normal panel, only the max shows"): o.size - the size the card shows large (its
+  // shape, units, x and types); none, or one not held: the top. Each tile of its line is a button (data-fr="size").
+  function bannerRefHtml(v0, o) {
+    var pick = o && o.size ? v0.sizes.filter(function (s) { return s.size === o.size; })[0] : null;
+    var v = pick ? Object.assign({}, v0, { size: pick.size, rows: pick.rows, x: pick.x, words: shapeWords(pick.rows) }) : v0;
     return '<div class="pnl fref fban" data-fid="banner" data-level="1" role="dialog" aria-label="' + esc(v.name + ', ' + v.size + ' units of ' + v.cap + ', ×' + fmt(v.x)) + '">' +
       '<div class="frh"><span class="lab">' + esc(v.name) + '</span><button type="button" class="frx" data-fr="close">Close</button></div>' +
       '<div class="frmain"><div class="frm" role="img" aria-label="' + esc('Its shape: ' + v.size + ' units, ' + v.words) + '">' + fbig(v.rows) + '</div>' +
       '<div class="frst"><span class="frlv">' + v.size + ' units<small> of ' + v.cap + '</small></span><b class="frxx">×' + fmt(v.x) + '</b>' +
       '<span class="frw">' + esc(v.words) + '</span><span class="frb">' + esc(bannerBoardWords(v.onSizes && v.onSizes.length ? v.onSizes : v.onSize)) + '</span></div></div>' +
-      '<div class="fline"><span class="fline-c">Every size still scores, each at its own ×</span>' + bannerLineHtml(v, { cls: 'ref', marks: true, words: 'short' }) + '</div>' +
+      '<div class="fline"><span class="fline-c">Every size still scores, each at its own ×</span>' + bannerLineHtml(v0, { cls: 'ref', marks: true, words: 'short', pick: v.size }) + '</div>' +
       bannerGrowHtml(v, { cls: 'ref' }) + '</div>';
   }
   /** one001 rules 15 (wave 10 review S3): on a split field (the walled Siege, the Field of Kings) each front's scoring Banner
@@ -50374,6 +50385,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (!S.fTap) return;
       S.fTap = null;
       S.fLv = 0;
+      S.fSize = 0;
       el.fref.innerHTML = '';
       paintFormTap();
     }
@@ -50384,10 +50396,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
      * lights its groups (paintFormTap); the same chip again closes it, another chip or level switches it. No group on the
      * board: the card still opens ("None on the board yet"). Nothing waits on it, no sound.
      */
-    function formTap(id) {
-      if (S.fTap === id) { clearFormTap(); return; }
-      openRef(id);
+    // (2026-12-11, owner: a size's plaque tapped shows that size on the card; the same one again closes it)
+    function formTap(id, size) {
+      const sz = +size || 0;
+      if (S.fTap === id && (!sz || sz === (S.fSize || 0) || (!S.fSize && sz === topSize()))) { clearFormTap(); return; }
+      openRef(id, sz);
     }
+    /** The top size of the Banner held (0 without one). */
+    function topSize() { const p = C.linePathOf ? C.linePathOf(S.run || S.st) : []; const v = p.length && C.FV ? C.FV.lineView(p[p.length - 1]) : null; return v ? v.size : 0; }
     /** one001 rules 4, UI: the Banner as the battle holds it now (L1Cards.bannerView): each size at its live ×, the size of
      *  the group scoring on the board, The Rival Marshal's full-Banner rule; null without a path. */
     function bannerNow() {
@@ -50397,10 +50413,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       return Cards.bannerView(S.run || S.st, { T, run: S.run || S.st, xs: Cards.bannerLiveXs(S.st), on: Cards.bannerScoringAll(fs), onX: g ? formX(g) : null, onlyTop: S.st.bossBattle === 'rival' });
     }
     /** fix001 wave 3: the card of formation `id` at the level held (one shape a formation: no level to step through). */
-    function openRef(id) {
+    function openRef(id, size) {
       if (!(Cards && Cards.formRefView)) return;
       const x = S.run || S.st;
       S.fTap = id;
+      S.fSize = +size || 0;
       S.fLv = C.formLevelOf ? C.formLevelOf(x, id) : 1;
       drawRef();
     }
@@ -50419,7 +50436,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // (the card covers the Formations panel: the formations held ride on its head as tabs that switch it)
       const tabs = (Cards.formsList({ T, run: S.run, learned: learned(), st: S.st }) || []).filter((y) => y.on);
       const fg = formGroups(id);
-      el.fref.innerHTML = Cards.formRefHtml(v, { board: fg.map((g) => g.level), shapes: fg.map((g) => g.shape), tabs });
+      el.fref.innerHTML = Cards.formRefHtml(v, { board: fg.map((g) => g.level), shapes: fg.map((g) => g.shape), tabs, size: S.fSize || 0 });
       placeRef();
       paintFormTap();
     }
@@ -50490,7 +50507,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         const c = chipOf(e.target);
         if (!c || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === 'ContextMenu' || (e.key === 'Enter' && e.shiftKey)) { e.preventDefault(); e.stopPropagation(); formDetail(c.dataset.fid); }
-        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); formTap(c.dataset.fid); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); formTap(c.dataset.fid, c.dataset.size); }
       });
     }
     // 2026-12-04 (formation reference): the card's own box takes its taps (never a drag's or a tile's: the wrapper is
@@ -50505,6 +50522,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         const a = b.dataset.fr;
         if (a === 'close') clearFormTap();
         else if (a === 'form' && b.dataset.fid !== S.fTap) openRef(b.dataset.fid);
+        else if (a === 'size' && S.fTap) { S.fSize = +b.dataset.size || 0; drawRef(); }
       });
       // a tab held (a right-click, the menu key, Shift+Enter): that formation's details view, as on its chip
       el.fref.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-fr="form"]'); if (!t) return; e.preventDefault(); formDetail(t.dataset.fid); });
@@ -53306,7 +53324,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (fc && el.ftab.contains(fc)) {
         if (Date.now() - (S.fHeld || 0) < 700) { S.fHeld = 0; return; }
         // (fix001 wave 3: one shape a formation - the chip's tap opens its card)
-        formTap(fc.dataset.fid);
+        formTap(fc.dataset.fid, fc.dataset.size);
         return;
       }
       const g = e.target.closest ? e.target.closest('[data-gid]') : null;
