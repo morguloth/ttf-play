@@ -153,6 +153,9 @@ main.wide { max-width: 1140px; }
 .tog { order: 2; display: flex; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 1px #6e5532; }
 .tog button { border: 0; padding: 5px 14px 4px; cursor: pointer; font-family: var(--body); font-weight: 600; font-size: 15px; letter-spacing: .5px; text-transform: none; color: var(--sub); background: #1b1611; -webkit-tap-highlight-color: transparent; }
 .tog button.on { color: #2a1c06; background: linear-gradient(180deg, #f3d58e, #c99a3c); }
+.rb .tog2 { display: inline-flex; align-self: flex-start; width: max-content; margin: 0 0 6px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 1px #6e5532; }
+.rb .tog2 button { border: 0; padding: 4px 12px 3px; cursor: pointer; font-family: var(--body); font-weight: 600; font-size: 14px; letter-spacing: .5px; color: var(--sub); background: #1b1611; -webkit-tap-highlight-color: transparent; }
+.rb .tog2 button.on { color: #2a1c06; background: linear-gradient(180deg, #f3d58e, #c99a3c); }
 .rbnote { grid-column: 1 / -1; text-align: center; font-size: 14px; letter-spacing: .3px; color: rgba(185,171,143,.55); }
 .rbh small { font-family: var(--body); font-weight: 500; font-size: 14px; letter-spacing: .5px; text-transform: none; color: rgba(185,171,143,.7); }
 .lead { grid-column: 1; }
@@ -213,7 +216,7 @@ main.wide { max-width: 1140px; }
     <span class="go">Play</span></a>
   <div class="rb" data-rb="mix001" aria-live="polite"><div class="empty">…</div></div>
   <div class="me-line" id="rbMe"></div>
-  <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle. Usual: each version as it normally plays. Multiply or Add: only runs played that way.</div>
+  <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle. Usual: each version as it normally plays. Multiply or Add: only runs played that way. The Banner has its own switch.</div>
   </div>
   <div class="foot">Your saved run stays in this browser.</div>
 </main>
@@ -232,7 +235,10 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbzrzPXwodAuYL_OyNq2V-V2yJ-esqiYEYEFQnoXSEJvnfcbTvZdOA1eA9_P0XtU443_Bw/exec';
   var VERS = ['one001', 'grw001', 'drm002', 'mix001'], USUAL = { grw001: 'add', drm002: 'mult', mix001: 'mult' };
-  var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', TOP = 3;
+  var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', GROW = 'ttf-home:runBoardGrow', TOP = 3;
+  // 2026-12-11 (user): The Banner has its own switch - how its formation grows (the run's option, "grow" in each battle's
+  // record): by type (its usual way) or one of three drawn shapes. The Usual / Multiply / Add buttons do not touch its list.
+  var grow = get(GROW) === 'shape' ? 'shape' : 'type';
   // 2026-12-11 (user): the board opens on Usual - each version's list in the mode it normally plays (The Field Manual adds, the
   // other two multiply); Multiply and Add still show one mode for all. A new key, so every browser starts on Usual.
   var MODES = { usual: 1, mult: 1, add: 1 }, mode = MODES[get(MODE)] ? get(MODE) : 'usual', last = null;
@@ -266,12 +272,22 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   }
   var open = {};
   // a version's list for the chosen mode; The Banner has one formation, so one list whatever the mode
-  function pick(ver, g) { if (!g) return null; var m = g.modes || {}; var md = mode === 'usual' ? USUAL[ver] : mode; return (USUAL[ver] ? m[md] : (m[''] || m[md])) || { rows: [] }; }
+  function pick(ver, g) { if (!g) return null; var m = g.modes || {}; var md = mode === 'usual' ? USUAL[ver] : mode; return (ver === 'one001' ? m[grow] : USUAL[ver] ? m[md] : (m[''] || m[md])) || { rows: [] }; }
+  function growTog(g0, myName) {
+    var t = el('span', 'tog2'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'How the formation grows');
+    [['type', 'Choose the type'], ['shape', 'Drawn shapes']].forEach(function (o) {
+      var b = el('button', grow === o[0] ? 'on' : '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', grow === o[0]);
+      b.onclick = function () { grow = o[0]; set(GROW, grow); open.one001 = false; draw('one001', g0, myName); };
+      t.appendChild(b);
+    });
+    return t;
+  }
   function draw(ver, g0, myName) {
     var box = document.querySelector('.rb[data-rb="' + ver + '"]'); if (!box) return;
     var g = pick(ver, g0);
     box.textContent = '';
     if (!g) { box.appendChild(el('div', 'empty', 'The Run Board is not available right now.')); return; }
+    if (ver === 'one001') box.appendChild(growTog(g0, myName));
     var rows = g.rows || [];
     if (!rows.length) { box.appendChild(el('div', 'empty', 'No runs yet. Be the first.')); return; }
     var show = open[ver] ? rows.length : Math.min(TOP, rows.length), mine = (myName || '').toLowerCase(), seen = false;
