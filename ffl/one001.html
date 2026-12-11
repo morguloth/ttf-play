@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="e57fa739fc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="1687004582";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3130,6 +3130,17 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fcol.fbcol:is(.tighter, .tightest) .l1plaque.fbsz .gt .gn { white-space: nowrap; }
 .fcol.fbcol:is(.tighter, .tightest) .l1plaque.fbsz .gw.fbgw { display: block; margin: 0; font-size: var(--fs-xs, 13px); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .fcol.fbcol.tighter .l1plaque.fbsz:has(> .fxpb.chip) .gt { margin-bottom: 5px; }
+/* 2026-12-11 (owner: 'the redraw button is hidden by the larger formation panel'): six sizes or more in the smallest look
+   stand two to a row - each its shape and its x (the spoken label names its size); an odd last one keeps the whole row and
+   its words */
+.fcol.fbcol.tightest:has(.fbsz:nth-child(6)) .fcl { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 4px; }
+.fcol.fbcol.tightest:has(.fbsz:nth-child(6)) .l1plaque.fbsz { width: auto; min-width: 0; justify-content: space-between; }
+.fcol.fbcol.tightest:has(.fbsz:nth-child(6)) .l1plaque.fbsz:not(.fbtop:nth-child(odd)) .gt { display: none; }
+.fcol.fbcol.tightest:has(.fbsz:nth-child(6)) .l1plaque.fbsz.fbtop:nth-child(odd) { grid-column: 1 / -1; }
+/* the smallest look keeps its head on one line and the groups' line short (each lit plaque shows its own x) */
+.fcol.fbcol.tightest .fch .lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; letter-spacing: .08em; }
+.fcol.fbcol.tightest .fch .fcnt { flex: none; }
+.fcol.fbcol.tightest .fgrp .fgd { display: none; }
 /* the Banner's reference card: its line a size up, its growth bar under it */
 .fref.fban .fbl.ref .fbt { min-height: 46px; }
 .fref.fban .fbf.ref .fbb { height: 6px; border-radius: 3px; }
@@ -35595,6 +35606,25 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     return out;
   }
 
+  /** 2026-12-11 (owner, a run lost at battle 60 to the reload bug foldState had: "is there any way you can restore my run so
+   *  I can keep playing?"): a lost run back in the battle it lost (the address's ?revive=1, ui/app.js) - phase 'battle', the
+   *  lost result taken off its record, the battle dealt again from its first part (run.retry, as the Reprieve's re-fight);
+   *  logged ('revive'). Its deck, generals, formation, gold and orders stand as the loss left them. A copy; any other run
+   *  as it is. */
+  function revive(run) {
+    if (!run || run.phase !== 'lost' || !(run.battle >= 1)) return run;
+    const out = clone(run), last = (out.results || [])[out.results.length - 1];
+    if (last && last.battle === out.battle) out.results.pop();
+    out.phase = 'battle';
+    delete out.reached;
+    delete out.part1;
+    out.retry = { battle: out.battle, part: partOf(out), n: ((run.retry && run.retry.battle === run.battle && run.retry.n) || 0) + 1 };
+    out.levelUps = [];
+    if (!Array.isArray(out.log)) out.log = [];
+    out.log.push({ battle: out.battle, kind: 'revive' });
+    return out;
+  }
+
   // ---- gold and the store (prog001 §2) -----------------------------------------------------------
   /**
    * What winning battle state `st` pays the run, from tun.store.pay: victory (win; a boss battle:
@@ -38033,11 +38063,19 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** A battle state saved before rules 2 (no st.formRules >= 11) fights with its run's formations as they stand after
    *  Run.migrate. A copy; `st` as it is otherwise. */
   function foldState(run, st) {
-    if (!st || typeof st !== 'object' || st.formRules >= FORM_RULES || !run) return st;
+    if (!st || typeof st !== 'object' || !run) return st;
+    // 2026-12-11 (owner: the panel showed one blank plaque after the game reloaded in a battle): a battle state carries no
+    // formRules mark, so every reload came through here and lost the Banner's path (st.formPath) - no size of it scored or
+    // showed for the rest of that battle. The path is kept from the run; a state that already lost it (marked, no path)
+    // gets it back.
+    const lp = C.linePathOf(run), hasL = (f) => Array.isArray(f) && f.indexOf(LINE) >= 0;
+    const lost = lp.length > 0 && hasL(st.formations) && hasL(run.formations) && !C.linePathOf(st).length;
+    if (st.formRules >= FORM_RULES && !lost) return st;
     const out = Object.assign({}, st, { formRules: FORM_RULES });
     if (Array.isArray(st.formations)) {
       out.formations = (run.formations || []).slice();
       delete out.formPath;
+      if (lp.length && hasL(out.formations)) out.formPath = { [LINE]: lp };
       const fl = formLvsOf(run), fs = formStagesOf(run);
       if (Object.keys(fl).length) out.formLv = fl; else delete out.formLv;
       if (Object.keys(fs).length) out.formStage = fs; else delete out.formStage;
@@ -38203,7 +38241,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // wmp001 rules 8 (Wave 6): the map
     hasMap, nodeAt, pathNodes, roadBoards, roadBoardSeed, rumourOf, nodeBattle, boardRec, boardOf, marchRecord, RUMOUR_ORDER, hardOf, hardPrizePack, hardLine, hardPrize, hardPlan, hardWords, hardHolds, standAt, routeTo, isClash, clashBattles, mapChoices, mapRoads, mapClosed, roadClosed, leaveMap, chooseNode, defaultNode, pickDefault, nodePreview, nodeTerrain, twistsSure, legacySchedule,
     // war050 rules 5: the set pieces, the skirmish kinds, the Reprieve
-    kingsTargets, kingsTwists, bannerOf, skirmishKinds, reprieveOf, reprieveName, reprieveOffered, reprieveHeld, grantReprieve,
+    kingsTargets, kingsTwists, bannerOf, skirmishKinds, reprieveOf, reprieveName, reprieveOffered, reprieveHeld, grantReprieve, revive,
     campaignOf: C.campaignOf, battleInCampaign: C.battleInCampaign,
     dealtFor, maxGeneralsOf, needsLeave, placedUnitUids,
     // wmp001 rules 5: the general seats and selling a general
@@ -47425,7 +47463,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         '<div class="fch"><span class="lab">' + esc(bv.name) + '</span><span class="fcnt">' + esc(bc) + '</span></div>' +
         // (one001 rules 18: on a split field the panel says so too - one scoring group a side / a front; rules 32: each side's
         // own groups, and with two or more groups scoring how many and their sizes)
-        (rv ? '<div class="fhint fnote">Only your full formation counts</div>' : ng > 1 ? '<div class="fhint fnote fgrp">' + esc(ng + ' groups score: ' + gnow.map(function (g) { return g.n + ' units ×' + fmt(g.x); }).join(', ')) + '</div>' : split ? '<div class="fhint fnote">' + (split.siege ? 'Each side scores its own groups' : 'Each front scores its own groups') + '</div>' : o.hint ? '<div class="fhint">Tap: its group · Hold: details</div>' : '') +
+        (rv ? '<div class="fhint fnote">Only your full formation counts</div>' : ng > 1 ? '<div class="fhint fnote fgrp">' + esc(ng + ' groups score') + '<span class="fgd">' + esc(': ' + gnow.map(function (g) { return g.n + ' units ×' + fmt(g.x); }).join(', ')) + '</span></div>' : split ? '<div class="fhint fnote">' + (split.siege ? 'Each side scores its own groups' : 'Each front scores its own groups') + '</div>' : o.hint ? '<div class="fhint">Tap: its group · Hold: details</div>' : '') +
         '<div class="fcl">' + bannerPlaques(o).join('') + '</div></div>';
     }
     var sv = o.run ? formSlotsView(o.run, o.learned) : null;
@@ -67528,6 +67566,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     let saved = store.get(KEY.run);
     if (saved) { try { saved = R.migrate(saved); } catch (e) { saved = null; } }
     let run = fresh ? null : saved;
+    // 2026-12-11 (owner: a run lost to the reload bug): ?revive=1 puts a lost saved run back in the battle it lost
+    // (Run.revive), once - the switch leaves the address below
+    const revQ = q.get('revive') === '1';
+    if (revQ && run && run.phase === 'lost' && R.revive) { run = R.revive(run); store.del(KEY.battle); }
     // 2026-11-29 (owner: "force his run to reset"): rules 9-11 changed the whole run (a company a battle, a formation scored
     // only at its level, larger boards late, new targets), so a run saved before them starts over, once: this browser's
     // run epoch (P + 'epoch') below RUN_EPOCH drops the saved run and its battle (its records are kept, as for any run
@@ -67556,8 +67598,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     else A.run = null;
     // ?new and ?debugBattle, once their run is made and saved, leave the address: a reload resumes
     // that run (its ?seed stays, so it opens straight on it)
-    if ((fresh || dbg) && run && history.replaceState) {
+    if ((fresh || dbg || revQ) && run && history.replaceState) {
       q.delete('new');
+      q.delete('revive');
       q.delete('debugBattle');
       // str001 rules 11: the dev hooks go with it
       for (const k of ['scen', 'skirm', 'reprieve', 'martyr']) q.delete(k);
