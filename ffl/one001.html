@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="19079bbaa3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="d3548acdb6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27801,7 +27801,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (d.when === 'draft' && st.phase !== 'draft') return 'Only while you still have a play to make';
     if ((id === 'double_time' || id === 'night_march') && !anyPlayable(st)) return 'No card left to play';
     if (id === 'pay_mercs' && kitGold(st) < kitNum(st, id, 'cost')) return 'Not enough gold: it costs ' + kitNum(st, id, 'cost');
-    if (id === 'desperate' && runningTotal(st) >= target(st) - 1e-9) return 'Only while your total is short of the target';
+    // 2026-12-11 (bug; the owner at the walled Siege, battle 30: the Inside had met its target, the Outside had not, and the
+    // order was refused): where a battle has two targets it is short while either side is (siegeOf / frontsOf .won)
+    if (id === 'desperate' && (st.siege ? siegeOf(st).won : isKings(st) ? frontsOf(st).won : runningTotal(st) >= target(st) - 1e-9)) return 'Only while your total is short of the target';
     if (id === 'dress_ranks' && !liveOf(st).length) return 'No formation in this battle';
     if (id === 'general_advance' && !(st.generals || []).length && !(st.improvements || []).length) return 'No general in this battle';
     if (id === 'reconnaissance' && !hiddenSlots(st).length) return 'No fog on this board';
@@ -60552,12 +60554,12 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     /** Close the pick showing: `close` (v: its strength) unless quiet; then s-arm may point again. */
     function closePop(quiet, v) {
       if (!pop) return;
+      const after = pop.after;
       pop.el.remove();
       pop = null;
       if (pk) pk.el.classList.remove('under');
-      if (quiet) return;
-      sfx('close', v ? { v } : undefined);
-      wait(60, () => { deckFull(); armTip(); });
+      if (!quiet) { sfx('close', v ? { v } : undefined); wait(60, () => { deckFull(); armTip(); }); }
+      if (after) after();   // (2026-12-11: the Ledger's second pick after a ware that shows its result first)
     }
     /** Close the pick after its choice settled (instantly under reduced motion), then `then`. */
     function settle(p, cls, ms, then) {
@@ -60638,6 +60640,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     /** frm002 rules 3: a ware's pick (openQm's), for any source: src {id, rarity?, price? (a fixed price: the Armoury's;
      *  null: free, a chest's or pack's pick), buy(picks) -> the new run, cancel?()}. */
+    /** The Quartermaster's Ledger: its second pick, if one waits, opens for the ware the Ledger holds (2026-12-11, the owner:
+     *  Commission gave one pick, then Purge opened a second pick that would not work - the pick opened for the ware just
+     *  bought, and never after a ware that shows its result first). */
+    function ledgerNext() {
+      if (!R.ledgerOf || !R.ledgerOf(run)) return;
+      wait(calm() ? 0 : 500, () => {
+        const L = !dead && !pop && R.ledgerOf(run);
+        if (L) openWare({ id: L.id, rarity: (C.QM.def(L.id) || {}).rarity, price: null, ledger: true, buy: (p) => R.ledgerTake(run, p) });
+      });
+    }
     function openWare(src) {
       if (dead) return;
       const id = src.id, d = C.QM.def(id), rar = src.rarity || d.rarity, fixed = Object.prototype.hasOwnProperty.call(src, 'price');
@@ -60814,11 +60826,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
           pop.busy = false;
           // 2026-12-11 (owner: The King's Gambit taken from a pack showed "0 left your deck; these 0 grew stronger"): a pack's or
           // chest's take logs the ware's record under rec.ware
-          if (QM_RANDOM[id]) { done = rec.ware && rec.ware.id === id ? rec.ware : rec; sfx('deal'); paint(); return; }
+          if (QM_RANDOM[id]) { done = rec.ware && rec.ware.id === id ? rec.ware : rec; sfx('deal'); paint(); if (!src.ledger) pop.after = ledgerNext; return; }
           app.toast(qmDoneLine(r, id, rec));
           closePop(false, 0.5);
           // one001 rules 6: the Quartermaster's Ledger - the visit's first deck ware picks a second card, free
-          if (!src.ledger && R.ledgerOf && R.ledgerOf(r)) wait(calm() ? 0 : 500, () => { if (!dead && R.ledgerOf(run)) openWare({ id, rarity: rar, price: null, ledger: true, buy: (p) => R.ledgerTake(run, p) }); });
+          if (!src.ledger) ledgerNext();
         }
       };
       paint();
