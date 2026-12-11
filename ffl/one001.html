@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="31">
-<script>(function(){var B="eec2655e51";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=31;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="65601092ac";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=31;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36879,7 +36879,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     for (const key of ['uids', 'mark']) if (picks[key] !== undefined) extra[key] = clone(picks[key]);
     const out = spend(res.run, price, 'qm', extra);
     const b = out.store.bought[out.store.bought.length - 1], e = out.log[out.log.length - 1];
-    for (const key of ['changed', 'mark']) if (res.rec[key] !== undefined) { b[key] = res.rec[key]; e[key] = res.rec[key]; }
+    // (2026-12-11, grw001's: the whole record, as buyQm keeps it - The King's Gambit bought here said "0 left your deck")
+    for (const key of ['added', 'removed', 'changed', 'back', 'gained', 'mark', 'left', 'lostMarks']) if (res.rec[key] !== undefined) { b[key] = res.rec[key]; e[key] = res.rec[key]; }
     gainLegend(out, it.id);
     out.store.slots[slot].spent = true;
     syncViews(out.store);
@@ -37033,6 +37034,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
           Object.assign(out, { deck: res.run.deck, nextUid: Math.max(out.nextUid || 0, res.run.nextUid || 0) }, res.run.eyeMarshal ? { eyeMarshal: true } : {});
           gainLegend(out, it.id);
           ware = { id: it.id, uids: wp.uids ? clone(wp.uids) : [], mark: wp.mark, type: wp.type, changed: res.rec.changed || [] };
+          // (2026-12-11, grw001's: + what left and what joined, for the ware's summary - a pack's King's Gambit read "0 left")
+          for (const key of ['added', 'removed', 'left', 'lostMarks']) if (res.rec[key] !== undefined) ware[key] = clone(res.rec[key]);
         }
       } else if (it.kind === 'improvement') {
         // gnd001 rules 8: a rare Improvement (the Hard Road's prize) owned at its first tier, free (nothing paid: a dismissal
@@ -45823,7 +45826,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (imp && d && !d.legendary) {
       var v = impView(tunOf(o), card.id, 1), rr = d.rarity || 'rare';
       var g = '<div class="l1card k-order k-li t-neutral r-' + esc(rr) + (o.sel ? ' sel' : '') + (o.mark ? ' m-' + o.mark : '') + (o.dim ? ' dim' : '') + (o.size === 's' || o.size === 'l' ? ' z-' + o.size : '') +
-        '" data-li="' + esc(card.id) + '" aria-label="' + esc(v.name + ', ' + rr + ' Improvement: ' + v.short) + '">';
+        '" data-li="' + esc(card.id) + '" data-lk="' + (imp ? 'improvement' : 'ware') + '" aria-label="' + esc(v.name + ', ' + rr + ' Improvement: ' + v.short) + '">';
       g += '<span class="pow ord li">' + v.glyph + '</span>';
       g += '<div class="in"><div class="art oart liart"><span class="lie">' + v.glyph + '</span></div><div class="name ' + cardNameCls(v.name) + '">' + esc(v.name) + '</div><span class="kt">improvement</span>' +
         '<div class="rule ordr"><div class="cap' + (v.short.length > 25 ? ' long' : '') + '">' + esc(v.short) + '</div></div></div>';
@@ -45834,7 +45837,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     var name = (d && d.name) || card.id, rule = imp ? ((C.generalShort && C.generalShort(tunOf(o), card.id, 1)) || 'One chosen card in every opening hand') : (C.QM ? C.QM.desc(card.id, tunOf(o), true) : '');
     var ic = imp ? 'crown' : 'qm-' + card.id;
     var h = '<div class="l1card k-order k-li t-neutral r-legendary lg' + (o.sel ? ' sel' : '') + (o.mark ? ' m-' + o.mark : '') + (o.dim ? ' dim' : '') + (o.size === 's' || o.size === 'l' ? ' z-' + o.size : '') +
-      '" data-li="' + esc(card.id) + '" aria-label="' + esc(name + ', legendary ' + (imp ? 'Improvement' : 'Quartermaster ware') + ': ' + rule) + '">';
+      '" data-li="' + esc(card.id) + '" data-lk="' + (imp ? 'improvement' : 'ware') + '" aria-label="' + esc(name + ', legendary ' + (imp ? 'Improvement' : 'Quartermaster ware') + ': ' + rule) + '">';
     h += '<span class="pow ord li">' + I(ic) + '</span>';
     h += '<div class="in"><div class="art oart liart"><span class="lie">' + I(ic) + '</span>' + LG_ART + '</div><div class="name ' + cardNameCls(name) + '">' + esc(name) + '</div><span class="kt">' + (imp ? 'improvement' : 'ware') + '</span>' +
       '<div class="rule ordr"><div class="cap' + (rule.length > 25 ? ' long' : '') + '">' + esc(rule) + '</div></div></div>';
@@ -46503,7 +46506,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     return h + '<div class="blk"><div class="lab">One use, free</div><p>' + emph(C.slotOrderText(x.id, T)) + '</p>' +
       '<p>' + esc('It waits in one of your order slots. Use it from the order bar in any battle, any time before your last play. Using it never takes your play; then it is gone.' + (d.when === 'draft' ? ' This one needs a play still to come.' : '')) + '</p></div></div>';
   }
+  /** 2026-12-11 (owner: "i can't hold for the full info like other cards", Signal Drums in a pack): the long-press view of an
+   *  Improvement or a Quartermaster ware drawn as a card (legendItemFace): its card large, its kind and rarity, its whole text. */
+  function liDetailHtml(x, T) {
+    var imp = x.kind === 'improvement', d = (imp ? (C.generalDef ? C.generalDef(x.id) : null) : (C.QM ? C.QM.def(x.id) : null)) || {};
+    var rar = d.legendary ? 'legendary' : d.rarity || 'rare', v = imp ? impView(T, x.id, 1) : null;
+    var text = imp ? (v.desc || v.short || '') : (C.QM ? C.QM.desc(x.id, T) : '');
+    return '<div class="big">' + legendItemFace(x, { T: T, size: 'l' }) + '</div><div class="det"><h1>' + esc(d.name || x.id) + '</h1><div class="kind">' +
+      tag(null, imp ? 'Improvement' : 'Quartermaster ware') + tag(null, cap1(rar), 't-' + rar) + '</div>' +
+      '<div class="blk"><div class="lab">' + (imp ? 'Yours for the rest of the run' : 'Done once, when you take it') + '</div><p>' + emph(text) + '</p></div></div>';
+  }
   function detailHtml(x, T, run, unit, cx) {
+    if (x.kind === 'improvement' || x.kind === 'ware') return liDetailHtml(x, T);
     if (x.kind === 'sorder' || x.kind === 'gold') return kitDetailHtml(x, T);
     if (x.kind === 'formation') return formDetailHtml(x, T, Object.assign({ run: run }, cx || {}));
     var isGen = !CARD_KINDS[x.kind], h = '', lv = levelText(x, T), live = liveLine(x, T, run);
@@ -46708,7 +46722,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     window.addEventListener('click', function (e) { if (Date.now() < LP.swallowUntil) { LP.swallowUntil = 0; e.stopPropagation(); e.preventDefault(); } }, true);
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
   }
-  var SEL = '[data-uid].l1card, [data-uid].l1mini, [data-gid].l1plaque';
+  var SEL = '[data-uid].l1card, [data-uid].l1mini, [data-gid].l1plaque, [data-li].l1card';
   function bindLongPress(root, opts) {
     if (!root || !root.addEventListener) return function () {};
     opts = opts || {};
@@ -46719,7 +46733,12 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       var c = typeof opts.ctx === 'function' ? opts.ctx() : opts.ctx;
       return Object.assign({ T: rec.T }, c || {});
     };
-    var lookup = function (t) { var uid = t.getAttribute('data-uid'), gid = t.getAttribute('data-gid'); return REG[uid != null ? 'u:' + uid : 'g:' + gid] || null; };
+    var lookup = function (t) {
+      // (2026-12-11: an Improvement or ware card, legendItemFace: no registry, its id and kind on the card)
+      var li = t.getAttribute('data-li');
+      if (li != null && t.getAttribute('data-uid') == null) return { obj: { kind: t.getAttribute('data-lk') === 'ware' ? 'ware' : 'improvement', id: li } };
+      var uid = t.getAttribute('data-uid'), gid = t.getAttribute('data-gid'); return REG[uid != null ? 'u:' + uid : 'g:' + gid] || null;
+    };
     var open = function (t) { var rec = lookup(t); if (!rec) return false; detail(rec.obj, ctxOf(rec)); return true; };
     var cancel = function () { if (timer) clearTimeout(timer); timer = null; tgt = null; };
     var down = function (e) {
@@ -60235,7 +60254,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
           backToast(r);
           const rec = (r.log || [])[r.log.length - 1] || {};
           pop.busy = false;
-          if (QM_RANDOM[id]) { done = rec; sfx('deal'); paint(); return; }
+          // 2026-12-11 (owner: The King's Gambit taken from a pack showed "0 left your deck; these 0 grew stronger"): a pack's or
+          // chest's take logs the ware's record under rec.ware
+          if (QM_RANDOM[id]) { done = rec.ware && rec.ware.id === id ? rec.ware : rec; sfx('deal'); paint(); return; }
           app.toast(qmDoneLine(r, id, rec));
           closePop(false, 0.5);
           // one001 rules 6: the Quartermaster's Ledger - the visit's first deck ware picks a second card, free
