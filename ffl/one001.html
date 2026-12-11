@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="59d71ebc9f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="e57fa739fc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3124,6 +3124,12 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fcol.fbcol.tight { gap: 3px; }
 .fcol.fbcol.tight .fcl { gap: 3px; }
 .fcol.fbcol.tighter .fcl { gap: 4px; }
+/* 2026-12-11 (owner: seven sizes held, the rows' words ran into each other): in the compact looks a size's row keeps its
+   name ("7 units") on one line and its extra line ("2 groups score", the growth) on one line under it, clear of the bar */
+.fcol.fbcol:is(.tighter, .tightest) .l1plaque.fbsz .gt { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; }
+.fcol.fbcol:is(.tighter, .tightest) .l1plaque.fbsz .gt .gn { white-space: nowrap; }
+.fcol.fbcol:is(.tighter, .tightest) .l1plaque.fbsz .gw.fbgw { display: block; margin: 0; font-size: var(--fs-xs, 13px); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.fcol.fbcol.tighter .l1plaque.fbsz:has(> .fxpb.chip) .gt { margin-bottom: 5px; }
 /* the Banner's reference card: its line a size up, its growth bar under it */
 .fref.fban .fbl.ref .fbt { min-height: 46px; }
 .fref.fban .fbf.ref .fbb { height: 6px; border-radius: 3px; }
@@ -45900,13 +45906,15 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     var per = {}; (o.st && !rv ? bannerGroupsNow(o.st) : []).forEach(function (g) { per[g.n] = (per[g.n] || 0) + 1; });
     return v.sizes.map(function (s, i) {
       var ngs = per[s.size] > 1 ? per[s.size] + ' groups score' : '';
-      var on = !!s.on, x = on && pv.b ? (typeof pv.onXs[s.size] === 'number' ? pv.onXs[s.size] : pv.b.x) : s.x, nm = v.name + ' · ' + s.size + ' units', top = i === last;
+      var on = !!s.on, x = on && pv.b ? (typeof pv.onXs[s.size] === 'number' ? pv.onXs[s.size] : pv.b.x) : s.x, nm = v.name + ' · ' + s.size + ' units', rn = s.size + ' units', top = i === last;
       var cnt = rv && top && on, wait = rv && s.off;
       var bar = top && !v.full ? '<span class="fxpb chip" role="img" aria-label="' + esc(gw) + '"><i style="width:' + Math.round(v.frac * 100) + '%"></i></span>' : '';
       var say = v.name + ', ' + s.size + ' units, ×' + fmt(x) + (ngs ? ', ' + ngs : on ? ', scoring now' : '') + (s.off ? ', counts for nothing this battle' : '') + (top ? '; ' + gw : '');
       return '<div class="l1plaque s-chip teach form fchip fban fbsz' + (on ? ' lit' : '') + (cnt ? ' cnt' : wait ? ' wait' : '') + (top ? ' fbtop' : '') + (o.tapped === 'banner' ? ' ftap' : '') + '" data-fid="banner" data-size="' + s.size + '" role="button" tabindex="0" aria-label="' + esc(say) + '">' +
         '<div class="gp gform">' + fexact(s.rows) + (cnt ? '<span class="fck on-gp" aria-hidden="true">' + I('check') + '</span>' : '') + '</div>' +
-        '<div class="gt"><div class="gn ' + nameCls(nm) + '">' + esc(nm) + '</div>' + (top ? '<div class="gw fbgw">' + esc((ngs ? ngs + ' · ' : '') + gw) + '</div>' : ngs ? '<div class="gw fbgw">' + esc(ngs) + '</div>' : '') + '</div>' + chip('×' + fmt(x), true) + bar + '</div>';
+        // 2026-12-11 (owner: with seven sizes held the rows' two-line names ran into the line under them): the row says
+        // its size alone - the panel's head carries the formation's name (the spoken label keeps it)
+        '<div class="gt"><div class="gn ' + nameCls(rn) + '">' + esc(rn) + '</div>' + (top ? '<div class="gw fbgw">' + esc((ngs ? ngs + ' · ' : '') + gw) + '</div>' : ngs ? '<div class="gw fbgw">' + esc(ngs) + '</div>' : '') + '</div>' + chip('×' + fmt(x), true) + bar + '</div>';
     });
   }
   /** The Banner's reference card (the battle's tap; formRefHtml for a line view): its top shape large, its units of the cap
