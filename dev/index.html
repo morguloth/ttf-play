@@ -189,7 +189,7 @@ main.wide { max-width: 1140px; }
   <h1>Take the Field</h1>
   <p class="invite">Choose a version to test.</p>
   <div class="rows">
-  <div class="lead"></div><div class="rbh"><span>Run Board</span><span class="tog" role="group" aria-label="How two formations on one unit combine"><button type="button" data-m="mult">Multiply</button><button type="button" data-m="add">Add</button></span></div>
+  <div class="lead"></div><div class="rbh"><span>Run Board</span><span class="tog" role="group" aria-label="How two formations on one unit combine"><button type="button" data-m="usual">Usual</button><button type="button" data-m="mult">Multiply</button><button type="button" data-m="add">Add</button></span></div>
   <!-- 2026-12-10 (user): four cards to compare the formation models, all plain, each with one sentence: one001 (The Banner),
        grw001 (The Field Manual), drm002 (Drill Master 2: The War College with the Drill Master's evolved shapes), mix001 (The War College) -->
   <a class="opt" href="one001.html">
@@ -213,7 +213,7 @@ main.wide { max-width: 1140px; }
     <span class="go">Play</span></a>
   <div class="rb" data-rb="mix001" aria-live="polite"><div class="empty">…</div></div>
   <div class="me-line" id="rbMe"></div>
-  <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle. Multiply or Add: how two formations on one unit combine in that run.</div>
+  <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle. Usual: each version as it normally plays (The Field Manual adds, the other two multiply). Multiply or Add: only the runs played that way.</div>
   </div>
   <div class="foot">Your saved run stays in this browser.</div>
 </main>
@@ -232,8 +232,10 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbzrzPXwodAuYL_OyNq2V-V2yJ-esqiYEYEFQnoXSEJvnfcbTvZdOA1eA9_P0XtU443_Bw/exec';
   var VERS = ['one001', 'grw001', 'drm002', 'mix001'], USUAL = { grw001: 'add', drm002: 'mult', mix001: 'mult' };
-  var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode', TOP = 3;
-  var mode = get(MODE) === 'add' ? 'add' : 'mult', last = null;
+  var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', TOP = 3;
+  // 2026-12-11 (user): the board opens on Usual - each version's list in the mode it normally plays (The Field Manual adds, the
+  // other two multiply); Multiply and Add still show one mode for all. A new key, so every browser starts on Usual.
+  var MODES = { usual: 1, mult: 1, add: 1 }, mode = MODES[get(MODE)] ? get(MODE) : 'usual', last = null;
   var LIVE = location.protocol === 'https:' && /\.github\.io$/.test(location.hostname);
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
@@ -264,7 +266,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   }
   var open = {};
   // a version's list for the chosen mode; The Banner has one formation, so one list whatever the mode
-  function pick(ver, g) { if (!g) return null; var m = g.modes || {}; return (USUAL[ver] ? m[mode] : (m[''] || m[mode])) || { rows: [] }; }
+  function pick(ver, g) { if (!g) return null; var m = g.modes || {}; var md = mode === 'usual' ? USUAL[ver] : mode; return (USUAL[ver] ? m[md] : (m[''] || m[md])) || { rows: [] }; }
   function draw(ver, g0, myName) {
     var box = document.querySelector('.rb[data-rb="' + ver + '"]'); if (!box) return;
     var g = pick(ver, g0);
@@ -320,7 +322,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     Array.prototype.forEach.call(document.querySelectorAll('.tog button'), function (b) { b.className = b.getAttribute('data-m') === mode ? 'on' : ''; b.setAttribute('aria-pressed', b.getAttribute('data-m') === mode); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tog button'), function (b) {
-    b.onclick = function () { mode = b.getAttribute('data-m') === 'add' ? 'add' : 'mult'; set(MODE, mode); open = {}; drawAll(); };
+    b.onclick = function () { mode = MODES[b.getAttribute('data-m')] ? b.getAttribute('data-m') : 'usual'; set(MODE, mode); open = {}; drawAll(); };
   });
   meLine(false);
   drawAll();
