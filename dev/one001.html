@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="b294766d63";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="59d71ebc9f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20879,7 +20879,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     gold: (S, me) => (challenged(S.st, me) ? me.num('gold') : 0)
   });
   LIB.hero({ id: 'gunner_hale', name: 'Master Gunner Hale', type: 'mac', rarity: 'uncommon', step: 'formation', gunHero: true,
-    short: 'Joins your formation as a gun: +{heroes.gunner_hale.N}', desc: 'A War Machines hero. Place him like a gun, on an empty tile touching your complete formation: he scores his power, joins it and adds +{heroes.gunner_hale.N} to its ×.' },
+    short: 'Joins your formation as a gun: +{heroes.gunner_hale.N}', desc: 'A War Machines hero. Place him like a gun, on an empty tile touching a scoring group of your formation: he scores his power, joins that group and adds +{heroes.gunner_hale.N} to its ×.' },
   { N: 0.5 }, {});
   LIB.hero({ id: 'endless_day', name: 'The Endless Day', type: 'inf', rarity: 'legendary', legendary: true, step: 'place',
     short: 'Beside your formation with Infantry: +{heroes.endless_day.N} turn', desc: 'A legendary Infantry hero. Played touching your complete formation when it already holds another Infantry unit, the battle gains {heroes.endless_day.N} more turn.' },
@@ -21141,11 +21141,11 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // on the last turn; every unit of its group ×3; never a luck roll's or a stall's: the Royal Armoury, the Legendary Pack)
     // (their texts carry the default numbers: tun.artillery, read when this file loads)
     Object.freeze({ id: 'gun_organ', name: 'Organ Gun', rarity: 'common', per: true,
-      short: 'Its group ×+' + gunNum('gun_organ', 'per', 0.1) + ' a unit', desc: 'Place it on an empty tile touching your scoring formation group; it joins it: +' + gunNum('gun_organ', 'per', 0.1) + ' to its × for each unit in that group.' }),
+      short: 'Its group ×+' + gunNum('gun_organ', 'per', 0.1) + ' a unit', desc: 'Place it on an empty tile touching a scoring group of your formation; it joins that group: +' + gunNum('gun_organ', 'per', 0.1) + ' to its × for each unit in that group.' }),
     Object.freeze({ id: 'gun_case', name: 'Case Shot Gun', rarity: 'uncommon', memb: 'basic',
-      short: 'Its group ×+' + gunNum('gun_case', 'bonus', 0.3) + ', basic units ×' + gunNum('gun_case', 'mult', 2), desc: 'Place it on an empty tile touching your scoring formation group; it joins it: +' + gunNum('gun_case', 'bonus', 0.3) + ' to its ×, and every basic unit in that group is ×' + gunNum('gun_case', 'mult', 2) + '.' }),
+      short: 'Its group ×+' + gunNum('gun_case', 'bonus', 0.3) + ', basic units ×' + gunNum('gun_case', 'mult', 2), desc: 'Place it on an empty tile touching a scoring group of your formation; it joins that group: +' + gunNum('gun_case', 'bonus', 0.3) + ' to its ×, and every basic unit in that group is ×' + gunNum('gun_case', 'mult', 2) + '.' }),
     Object.freeze({ id: 'gun_mons', name: 'The Great Bombard of Mons', rarity: 'legendary', legendary: true, memb: 'all', lastTurn: true,
-      short: 'Last turn: its group ×' + gunNum('gun_mons', 'mult', 3), desc: 'A legendary gun. Only on your last turn. Place it on an empty tile touching your scoring formation group; it joins it: every unit in that group is ×' + gunNum('gun_mons', 'mult', 3) + '.' })
+      short: 'Last turn: its group ×' + gunNum('gun_mons', 'mult', 3), desc: 'A legendary gun. Only on your last turn. Place it on an empty tile touching a scoring group of your formation; it joins that group: every unit in that group is ×' + gunNum('gun_mons', 'mult', 3) + '.' })
   ]);
   C.ARTILLERY_IDS = C.ARTILLERY.map((g) => g.id);
   C.artilleryDef = (id) => C.ARTILLERY.find((g) => g.id === id) || null;
@@ -29719,7 +29719,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     { id: 'night_march', name: 'Night March', rarity: 'rare', glyph: 'turn', when: 'draft', nums: {},
       pay: () => '+1', text: () => 'Use: this battle gets one more turn.' },
     { id: 'dress_ranks', name: 'Dress the Ranks', rarity: 'uncommon', glyph: 'any', when: 'any', nums: { plus: 1 },
-      pay: (n) => '+' + n.plus, text: (n) => 'Use: your formation’s × goes up by ' + n.plus + ' this battle (×3 becomes ×' + (3 + n.plus) + ').' },
+      pay: (n) => '+' + n.plus, text: (n) => 'Use: every group of your formation has its × ' + n.plus + ' higher this battle (×3 becomes ×' + (3 + n.plus) + ').' },
     { id: 'general_advance', name: 'Sound the General Advance', rarity: 'legendary', glyph: 'star', when: 'any', nums: {},
       pay: () => '×2', text: () => 'Use: every general’s boost counts twice this battle.' },
     { id: 'advance_pay', name: 'Advance Pay', rarity: 'common', glyph: 'gold', when: 'any', nums: { gold: 6 },
