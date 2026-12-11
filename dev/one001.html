@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="f4cd341e8d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="b294766d63";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17268,7 +17268,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // tri001 rules 16 (2026-11-30, owner: punch-up): Cavalry or Infantry in formations, the better, and ×N while formed
     // (was +3 power a free tile in his row)
     { id: 'dragoon', name: 'Dragoon', type: 'cav', ability: { kind: 'dragoon' }, step: 'mult', short: 'Cavalry or Infantry in your formation ×{heroes.dragoon}',
-      desc: 'In your formation he counts as Cavalry or Infantry, whichever scores more. He gains ×{heroes.dragoon} while he is in a group of your formation.' },
+      desc: 'In your formation he counts as Cavalry or Infantry, whichever forms the larger group. He gains ×{heroes.dragoon} while he is in a group of your formation.' },
     { id: 'hussar', name: 'Hussar', type: 'cav', ability: { kind: 'hussar' }, step: 'flat', short: 'Per unit in his row and column +{heroes.hussar}',
       desc: 'He gains +{heroes.hussar} power for each unit in his row and his column.' },
     { id: 'bulwark', name: 'Bulwark', type: 'inf', ability: { kind: 'bulwark' }, step: 'mult', short: 'Infantry on both sides ×{heroes.bulwark}',
@@ -19199,7 +19199,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   // cty: a wildcard slot (counts as the type that scores best). rules 15 (2026-11-10, review): uncommon -> common
   // war001 rules 1 (2026-11-11): the text names the four types (C.TYPES)
   LIB.officer({ id: 'wildcard_officer', name: 'Wildcard Officer', type: 'inf', rarity: 'common', area: 'self',
-    short: 'Any type in your formation', desc: 'In your formation he counts as whichever of the four types scores best. For everything else he is Infantry.' },
+    short: 'Any type in your formation', desc: 'In your formation he counts as whichever of the four types forms the larger group. For everything else he is Infantry.' },
   { base: 0, up: 0 }, {
     cty: (L, me) => ({ wild: [me.slot] })
   });
@@ -19588,7 +19588,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   LIB.officer({ id: 'bannerman', name: 'Bannerman of Two Colours', type: 'arc', rarity: 'rare', area: 'cross',
     // (one001 rules 18, the owner: "this should affect heroes and officers too" - it always did: every scored piece in his cross
     // is a wildcard; the text now says pieces)
-    short: 'He and pieces beside him: any type in your formation', desc: 'In your formation, he and the pieces touching him count as whichever of the four types scores best. For everything else they keep their own types.' },
+    short: 'He and pieces beside him: any type in your formation', desc: 'In your formation, he and the pieces touching him count as whichever of the four types forms the larger group. For everything else they keep their own types.' },
   { base: 0, up: 0 }, {
     cty: (L, me) => ({ wild: [me.slot].concat(L.area(me).filter((s) => L.isScored(s))) })
   });
@@ -20329,7 +20329,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 
   // war001 rules 1 (2026-11-11): the text names the four types (War Machines joined)
   LIB.hero({ id: 'the_twins', name: 'The Twins', plural: true, type: 'arc', rarity: 'rare', step: 'mult',
-    short: 'Any type in your formation ×{heroes.the_twins}', desc: 'In your formation they count as whichever of the four types scores best. They gain ×{heroes.the_twins}.' },
+    short: 'Any type in your formation ×{heroes.the_twins}', desc: 'In your formation they count as whichever of the four types forms the larger group. They gain ×{heroes.the_twins}.' },
   1.5, {
     cty: (L, me) => ({ wild: [me.slot] }),
     mult: own((L, me) => me.N)
@@ -20698,7 +20698,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   const gangReach = (x, me) => beside(x, me.slot);
   const gangOf = (L, me) => gangReach(L, me).filter((j) => j !== me.slot && L.isScored(j));
   LIB.hero({ id: 'press_gang', light: true, name: 'Press-Gang Rider', type: 'cav', rarity: 'uncommon', step: 'formation',
-    short: 'Units beside him may ride as Cavalry ×{heroes.press_gang.N}', desc: 'A light hero: his power grows from 1 to 7. The units beside him in his row gain ×{heroes.press_gang.N} and can count as Cavalry in your formation when that scores more.',
+    short: 'Units beside him may ride as Cavalry ×{heroes.press_gang.N}', desc: 'A light hero: his power grows from 1 to 7. The units beside him in his row gain ×{heroes.press_gang.N} and can count as Cavalry in your formation when that forms a larger group.',
     cells: (S, me) => gangReach(S, me) },
   { N: 1.1, levels: [1.1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6] }, {
     cty: (L, me) => {
