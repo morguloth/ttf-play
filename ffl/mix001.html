@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="9">
-<script>(function(){var B="ad2cd66527";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-mix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("mix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="7d8c7e04b9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-mix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("mix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -9193,6 +9193,19 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 #stage[data-small="2"] .dy-end .dy-disp .dy-mods { margin-top: 0; }
 #stage[data-small="2"] .dy-end .dy-disp .dy-mod { padding-top: 1px; padding-bottom: 1px; line-height: 1.15; }
 #stage[data-small="2"] .dy-end .ch-fnote.at { font-size: clamp(17.8px, 2.2cqw, 24px); }
+
+/* ---------- polish wave 4 (2026-12-11): the Run Board name (ui/runname.js), asked once before a first run; the Leaderboard
+   name plate's look, a line saying it is asked once, Save inactive until a letter is typed; over everything on the stage ---------- */
+.l1ov.dy-ask.rn-ask { z-index: 70; }
+.pnl.dy-name.rn-plate { left: calc(50% - 250px); gap: 14px; }
+/* the field in the parchment's own ink (the plate is a sheet now): a cream well, a dark rule, a gold ring when focused */
+.rn-plate .dy-in.rn-in { color: var(--ink, #2a1a0c); caret-color: #7a2216; background: rgba(255,250,236,.72); box-shadow: inset 0 0 0 1.5px rgba(42,26,12,.6), inset 0 2px 4px rgba(58,36,16,.18); }
+.rn-plate .dy-in.rn-in:focus-visible { outline: none; }
+.rn-plate .dy-in.rn-in:focus { box-shadow: inset 0 0 0 2px #b9893a, inset 0 2px 4px rgba(58,36,16,.18), 0 0 0 3px rgba(243,213,142,.55); }
+.rn-plate .mbtns { margin-top: 2px; }
+.rn-plate .ms.rn-l { margin: -4px 0 2px; font-size: var(--fs-md, 17px); line-height: 1.3; text-align: center; color: var(--ink2, #4e3519); }
+.rn-plate .mbtns .btn.rn-ok { min-width: 180px; }
+.rn-plate .mbtns .btn.rn-ok.off { cursor: default; }
 </style>
 <style>
 /*
@@ -20710,11 +20723,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     mult: own((L, me) => me.N)
   });
   // the raise is a choice when he is played (rules.js 'pick' act 'raise': st.target ×raise, st.challenge {slot})
-  const challenged = (st, me) => !!(st && st.challenge && st.challenge.slot === me.slot);
+  // 2026-12-12 (bug fix, no rules bump; the owner: "i have two challenge heralds in my deck, and the second one doesn't
+  // trigger"): every Herald played asks (the first raise used to close the question for the battle); st.challenge keeps the
+  // first raise's {slot, base} and lists every raised Herald's tile in `slots`
+  const challenged = (st, me) => !!(st && st.challenge && (st.challenge.slot === me.slot || (st.challenge.slots || []).indexOf(me.slot) >= 0));
   LIB.hero({ id: 'challenge_herald', name: 'Challenge Herald', type: 'cav', rarity: 'uncommon', step: 'place',
     short: 'Raise the target: ×{heroes.challenge_herald.N}, +{heroes.challenge_herald.gold} gold', desc: 'A Cavalry hero. When played, you may raise this battle\'s target ×{heroes.challenge_herald.raise}. If you do, he is ×{heroes.challenge_herald.N}, and a win pays +{heroes.challenge_herald.gold} gold.' },
   { N: 3, raise: 1.3, gold: 10 }, {
-    ask: (S, me) => (S.st.challenge ? null : { kind: 'pick', act: 'raise', factor: me.num('raise') || 1.3, options: [{ v: 1, label: 'Raise the target ×' + (me.num('raise') || 1.3) }] }),
+    ask: (S, me) => (challenged(S.st, me) ? null : { kind: 'pick', act: 'raise', factor: me.num('raise') || 1.3, options: [{ v: 1, label: 'Raise the target ×' + (me.num('raise') || 1.3) }] }),
     mult: own((L, me) => (challenged(L.st, me) ? me.N : null)),
     gold: (S, me) => (challenged(S.st, me) ? me.num('gold') : 0)
   });
@@ -28466,7 +28482,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     if (c.kind === 'pick' && c.act === 'raise') {
       out.target = Math.round(target(st) * (c.factor || 1.3));
-      out.challenge = { slot: c.slot, base: target(st) };
+      // (2026-12-12: a second Herald raises again - the first raise's slot and base kept, every raised tile listed)
+      const ch0 = st.challenge;
+      out.challenge = ch0 ? Object.assign({}, ch0, { slots: (ch0.slots || [ch0.slot]).concat([c.slot]) }) : { slot: c.slot, base: target(st), slots: [c.slot] };
       return out;
     }
     // the Second Wave's copy on its tile; the order taken notes where (st.orders' entry: put)
@@ -65175,6 +65193,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         toggle('hint', 'Draft hint', app.setting('draftHint') !== false, 'Marks the recommended general') +
         '<button class="h-set h-row-go" data-h="sound"><span class="t">Sound</span><span class="h-val">' + (S.on ? 'On' : 'Off') + icon('chev') + '</span></button>' +
         (globalThis.L1Share && L1Share.available ? toggle('share', 'Share play data', app.setting('share') !== false) : '') +
+        // 2026-12-12 (from one001 polish 4): the Run Board name (ui/runname.js), changed here with the same plate and a Cancel
+        (globalThis.L1RunName ? '<button class="h-set h-row-go" data-h="rname"><span class="t">Your name</span><span class="h-val">' + esc(L1RunName.get() || 'Not set') + icon('chev') + '</span></button>' : '') +
         (app.daily && app.daily.name && app.daily.name() && globalThis.L1Daily ? '<button class="h-set h-row-go" data-h="dname"><span class="t">Leaderboard name</span><span class="h-val">' + esc(app.daily.name()) + icon('chev') + '</span></button>' : '') +
         (inDaily() ? '<button class="btn red" data-h="quit">Abandon daily</button>' : '<button class="btn red" data-h="new"' + (rows().ask ? '' : NOSFX) + '>New run</button>');
       centre(pnl);
@@ -65240,6 +65260,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       quit: () => quit(),
       quitYes: () => { ov.close(); app.daily.abandon(); },
       dname: () => { ov.close(true); globalThis.L1Daily.askName(root, app.daily.name(), (n) => app.daily.setName(n), true); },
+      rname: () => { ov.close(true); globalThis.L1RunName.ask(app.stage || root, { edit: true }); },
       // a run lost or won (or none) is over: nothing ends, so no question
       new: () => { if (rows().ask) ask(); else { ov.close(); app.newRun(); } },
       back: main,
@@ -66713,7 +66734,141 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     Promise.resolve(p).then(taken).then(done, () => done(false));
   }
 
-  globalThis.L1Share = { battle, flush, enabled, POST_MS, MAX_TRIES, available: !!SHARE_URL && SHAREABLE, item, daily, dailyItem, dailyRecord, dailyKey, wasSent, board, boardUrl, parseBoard, cleanName, playerId };
+  /**
+   * polish wave 4 (2026-12-11, owner: "have the game ask for a name before a first run"): the Run Board's name for this
+   * browser's ids, sent as the Pages home page's register() sends it - {kind: 'name', name, ids} to the same web app
+   * (tools/sheets/collect.gs namePost), text/plain, once per name and set of ids (its 'ttf-home:runBoardSent' signature,
+   * written on an ok answer), fire and forget: a failed post is dropped, play never waits on it. Not sent where play data
+   * is not (enabled(): a local test page, a headless browser, sharing turned off). -> Promise<boolean> (sent and taken).
+   */
+  const NAME_SENT = 'ttf-home:runBoardSent';
+  function postName(name, ids) {
+    const list = Array.isArray(ids) ? ids.slice() : [], sig = JSON.stringify([name, list]);
+    let was = null;
+    try { was = localStorage.getItem(NAME_SENT); } catch (e) { was = null; }
+    if (!enabled() || typeof fetch !== 'function' || !name || !list.length || was === sig) return Promise.resolve(false);
+    let p;
+    try { p = fetch(SHARE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'name', name, ids: list }) }); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).then((r) => {
+      if (r && r.ok) { try { localStorage.setItem(NAME_SENT, sig); } catch (e) { /* storage blocked */ } return true; }
+      return false;
+    }, () => false);
+  }
+
+  globalThis.L1Share = { battle, flush, enabled, POST_MS, MAX_TRIES, available: !!SHARE_URL && SHAREABLE, item, daily, dailyItem, dailyRecord, dailyKey, wasSent, board, boardUrl, parseBoard, cleanName, playerId, postName };
+})();
+</script>
+<!-- 2026-12-12 (from one001 polish 4): the Run Board name, asked once before a first run -->
+<script>
+/*
+ * mix001/ui/runname.js - carried from one001 polish wave 4 (2026-12-12, no rule change; 2026-12-11, owner: "have the game ask for a name before a first run" ... "make it
+ * mandatory, no skip, but make it clear they'll only need to type it that one time"). Not a rule change.
+ *
+ * The Run Board's name for this browser lives where the Pages home page keeps it (same origin): localStorage
+ * 'ttf-home:runBoardName', cleaned as the home page cleans it (control characters and < > out, spaces folded, 16
+ * characters). A run started from the game (app.newRun: New run on the title, the menu, the end screens) with no name
+ * kept asks for it first, on a plate that cannot be skipped or closed (no Cancel, no outside tap, no Escape); its button
+ * stays inactive until a letter is typed, Enter confirms. A name kept is never asked again. The menu's "Your name" row
+ * opens the same plate with the name in it and, there only, a Cancel.
+ * On confirm the name is kept and sent to the play sheet as the home page sends it (L1Share.postName: {kind: 'name', name,
+ * ids}, ids = the four games' browser ids in this browser, 'ttf-<version>:player'); fire and forget.
+ *
+ * L1RunName = {KEY, VERSIONS, clean(v), get(), has(), ids(), save(name), plateHtml(o), ask(root, o)}:
+ *   ask(root, {edit, done(name), cancel()}) puts the plate over `root` (the stage) -> its element.
+ */
+(function () {
+  'use strict';
+  const G = globalThis;
+  const KEY = 'ttf-home:runBoardName';
+  const VERSIONS = ['one001', 'grw001', 'drm002', 'mix001'];
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = () => { try { return G.localStorage || null; } catch (e) { return null; } };
+  const read = (k) => { const s = LS(); try { return s ? s.getItem(k) : null; } catch (e) { return null; } };
+  const write = (k, v) => { const s = LS(); try { if (s) s.setItem(k, v); } catch (e) { /* private mode */ } };
+
+  /** A name as the home page and the sheet keep it (ttf-play index.html clean, collect.gs cleanBoardName). */
+  function clean(v) { return String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); }
+  const get = () => clean(read(KEY));
+  const has = () => !!get();
+  /** This browser's ids in the four games (this game's made now if it has none yet), as the home page lists them. */
+  function ids() {
+    if (G.L1Share && G.L1Share.playerId) { try { G.L1Share.playerId(); } catch (e) { /* the others still count */ } }
+    return VERSIONS.map((v) => read('ttf-' + v + ':player')).filter((x) => /^p[a-z0-9]{6,20}$/.test(x || ''));
+  }
+  /** Keep the name and send it (fire and forget); '' (nothing typed) keeps nothing. -> the name kept. */
+  function save(name) {
+    const n = clean(name);
+    if (!n) return '';
+    write(KEY, n);
+    if (G.L1Share && G.L1Share.postName) { try { Promise.resolve(G.L1Share.postName(n, ids())).catch(() => {}); } catch (e) { /* play never waits on it */ } }
+    return n;
+  }
+  const LINE_ASK = 'Your name for the Run Board. You type it once; this browser remembers it.';
+  const LINE_EDIT = 'Your name for the Run Board. This browser remembers it.';
+  /** The plate's markup: o = {edit, cur}. The button is inactive until a letter is typed. */
+  function plateHtml(o) {
+    const x = o || {}, v = clean(x.cur);
+    return '<div class="scrim"></div><div class="pnl h-menu dy-name rn-plate" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="rn-h" aria-describedby="rn-l">' +
+      '<div class="mh" id="rn-h">Your name</div><div class="ms rn-l" id="rn-l">' + esc(x.edit ? LINE_EDIT : LINE_ASK) + '</div>' +
+      '<input class="dy-in rn-in" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Your name for the Run Board" value="' + esc(v) + '">' +
+      '<div class="mbtns">' + (x.edit ? '<button class="btn ghost" data-a="cancel">Cancel</button>' : '') +
+      '<button class="btn rn-ok' + (v ? '' : ' off') + '" data-a="ok"' + (v ? '' : ' aria-disabled="true"') + '>Save</button></div></div>';
+  }
+  /** The plate over `root`: o = {edit (the menu's change: Cancel shown), done(name), cancel()}. */
+  function ask(root, o) {
+    const x = o || {}, host = root || (typeof document !== 'undefined' ? document.getElementById('stage') : null);
+    if (!host || typeof document === 'undefined') { if (x.done) x.done(get()); return null; }
+    const el = document.createElement('div');
+    el.className = 'l1ov dy-ask rn-ask';
+    el.innerHTML = plateHtml({ edit: !!x.edit, cur: x.edit ? get() : '' });
+    host.appendChild(el);
+    const pnl = el.querySelector('[data-r="pnl"]'), input = el.querySelector('.rn-in'), ok = el.querySelector('[data-a="ok"]');
+    // (high on the stage: a tablet's keyboard rises under it)
+    if (pnl && pnl.style) pnl.style.top = Math.max(24, Math.round((820 - (pnl.offsetHeight || 300)) / 2) - 120) + 'px';
+    let done = false, onKey = null;
+    const ready = () => !!clean(input && input.value);
+    const sync = () => { if (!ok) return; const on = ready(); ok.classList.toggle('off', !on); if (on) ok.removeAttribute('aria-disabled'); else ok.setAttribute('aria-disabled', 'true'); };
+    const finish = (save0) => {
+      if (done) return;
+      if (save0 && !ready()) return;
+      done = true;
+      if (onKey && typeof removeEventListener === 'function') removeEventListener('keydown', onKey, true);
+      const n = save0 ? save(input.value) : null;
+      // (polish wave 5: the name kept is sealed - the sound board's seal, 'signet')
+      if (n && G.L1Sfx && G.L1Sfx.play) { try { G.L1Sfx.play('signet', { v: 0.6 }); } catch (e) { /* sound only */ } }
+      el.remove();
+      if (n && x.done) x.done(n); else if (!n && x.cancel) x.cancel();
+    };
+    // nothing under it is reached: no tap passes, no outside tap closes it
+    ['click', 'pointerdown', 'pointerup', 'contextmenu'].forEach((t) => el.addEventListener(t, (e) => e.stopPropagation()));
+    el.addEventListener('click', (e) => {
+      const n = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
+      if (!n) { if (input && input.focus) { try { input.focus({ preventScroll: true }); } catch (err) { /* focus only */ } } return; }
+      if (n.dataset.a === 'ok') finish(true);
+      else if (n.dataset.a === 'cancel' && x.edit) finish(false);
+    });
+    if (input) {
+      input.addEventListener('input', sync);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+        else if (e.key === 'Escape') { e.preventDefault(); if (x.edit) finish(false); }
+        e.stopPropagation();
+      });
+    }
+    // (Escape outside the field: the menu's and the screens' own keys never see it while the plate is up)
+    onKey = (e) => {
+      if (done || !el.isConnected) { removeEventListener('keydown', onKey, true); return; }
+      if (e.target === input) return;
+      if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); if (x.edit) finish(false); }
+      else if (e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); finish(true); }
+    };
+    if (typeof addEventListener === 'function') addEventListener('keydown', onKey, true);
+    sync();
+    setTimeout(() => { try { if (input && el.isConnected) input.focus({ preventScroll: true }); } catch (e) { /* no focus */ } }, 60);
+    return el;
+  }
+
+  G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, plateHtml, ask, LINE_ASK, LINE_EDIT };
 })();
 </script>
 <script>
@@ -67347,7 +67502,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     if (!location.search || !history.replaceState) return;
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* file:// may refuse */ }
   };
+  // 2026-12-12 (from one001 polish 4; owner: "have the game ask for a name before a first run", "make it mandatory, no
+  // skip"): a run started here with no Run Board name kept in this browser asks for it first (ui/runname.js), once; never on
+  // a page opened with start parameters (?seed, ?new, ?debugBattle: the headless tools' starts)
+  let addressStart = false, nameAsked = false;
   A.newRun = (seed) => {
+    const N = globalThis.L1RunName;
+    if (N && stage && !addressStart && !nameAsked && !N.has()) { N.ask(stage, { done: () => { nameAsked = true; A.newRun(seed); } }); return; }
     leaveDaily();
     if (A.run) keepRecords(A.run, true);
     plainUrl();
@@ -67670,6 +67831,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const dbg = seedQ !== null && /^\d+$/.test(q.get('debugBattle') || '') ? +q.get('debugBattle') : 0;
     // the URL's start parameters go straight to the run; otherwise the title screen
     const direct = fresh || seedQ !== null;
+    addressStart = direct;
     records = store.get(KEY.records);
     let saved = store.get(KEY.run);
     if (saved) { try { saved = R.migrate(saved); } catch (e) { saved = null; } }
