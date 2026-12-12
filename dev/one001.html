@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="9f8fae81de";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="0aee002491";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1735,6 +1735,11 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
   :where(.btn, .btn-go, .btn-round, button.chip2):hover { filter: brightness(1.08); }
   :where(.h-set:not(.locked)):hover { filter: brightness(1.05); }
 }
+
+/* 2026-12-12 (owner: an order taken from a chest with the order slots full: "the switch stuff shows up behind the chest stuff and
+   you can't do it"): a pop-up opened over a chest opening (the chest layer is z 40) stands over it, under the toasts (60) */
+.l1-modal > .scrim { z-index: 44; }
+.l1-modal > .modal { z-index: 45; }
 </style>
 <style>
 /*
@@ -3434,6 +3439,10 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
    5.5 px ring and a glow that reached up over the line; the line sits 3 px higher with 3 px more under it (the column no
    taller) and is drawn over the glow */
 .fcol.fbcol .fhint.fgrp { position: relative; z-index: 2; margin: -3px 0 3px; }
+
+/* polish 7 (2026-12-12, owner: "the N UNITS text is too close to the icon circle ... same with the experience text"): the
+   roundel's 4 px ring ate the gap; the words (the size and its growth line) stand 9 px further right */
+.fcol.fbcol .l1plaque.fbsz .gt { margin-left: 9px; }
 </style>
 <style>
 /*
@@ -3737,6 +3746,20 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .endplate .efx .efi.up .erl > b { grid-row: 1; }
 .endplate .efx .efi.up .erl > small { grid-row: 2; padding-right: 96px; }
 .endplate .efx .efi.up .erv { grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: end; margin: 0; }
+
+/* polish 7 (2026-12-12, owner: "speed up button gets covered by large scores ... kind of small and hard to see/press"): the
+   hold control leaves the track (the running total rode over it at the far end) for the head of the count, at its right,
+   as a brass button a size up; the tiles-to-come words stand left of it */
+.cnt-h { right: 250px; }
+.cnt-hold, .cnt.low .cnt-hold { top: -9px; bottom: auto; right: 4px; height: 36px; box-sizing: border-box; padding: 0 18px 0 6px; gap: 9px; white-space: nowrap;
+  font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); letter-spacing: 1px; text-transform: uppercase; color: #3a2408;
+  background: linear-gradient(180deg, #f6dfa0, #d3a84c); box-shadow: inset 0 0 0 1.5px #8a6420, inset 0 1px 0 1px rgba(255,246,214,.7), 0 2px 6px rgba(0,0,0,.55); }
+.cnt-hold .cnt-key { width: 26px; height: 26px; font-size: 16px; color: #f6dfa0; background: #4a2f0c; box-shadow: none; }
+.cnt.held .cnt-hold { color: #2a1804; background: linear-gradient(180deg, #fff3c8, #ecc566); box-shadow: inset 0 0 0 2px #7a5414, 0 0 0 2px #fff1c2, 0 0 16px 4px rgba(255,214,120,.6); }
+.cnt.narrow .cnt-h { right: 4px; }
+.cnt.narrow .cnt-q { display: none; }
+.cnt.narrow .cnt-l { letter-spacing: 1px; }
+.cnt.narrow .cnt-l::after { margin-right: 234px; }
 </style>
 <!-- war050 rules 4 (2026-11-14): the Military Scenarios on screen -->
 <style>
@@ -50220,7 +50243,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   /** The rhythm for n tiles at `speed`: the tiles share about 2.2 s at Normal (a tile 100-400 ms), Fast half of it. */
   function pace(n, speed) {
     const k = speed === 'fast' ? 0.5 : 1, m = Math.max(1, n || 1);
-    const step = Math.max(100, Math.min(400, 2200 / m)) * k;
+    // 2026-12-12 (owner: "the count up is already super fast and impossible to follow"): a full board in about 6 s (it was
+    // 2.2 s, a tile every 110 ms: no ticket could be read); a tile stands 260 to 520 ms. Fast halves it, a hold is x4
+    const step = Math.max(260, Math.min(520, 6000 / m)) * k;
     return { step, fly: Math.min(350, Math.max(160, step * 1.6)) * (speed === 'fast' ? 0.7 : 1), freeze: 420 * k, lead: 260 * k, tail: 300 * k };
   }
   /** Total v's place on the track: 0.4 at the target, then a log scale up to ×10 of it at 1 (never past 1). */
@@ -54499,6 +54524,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       el.over.insertAdjacentHTML('beforeend', LC.bandHtml({ left, top, w, h, of: list.length, track, hint: 'Hold to speed up' }));
       const node = el.over.lastElementChild;
       if (h < 214) node.classList.add('low');
+      if (w < 560) node.classList.add('narrow');   // polish 7: the head keeps its label and the hold button
       const minis = w >= 780 ? 3 : w >= 620 ? 2 : 1;
       S.cnt = {
         el: node, items, best: {}, minis, max: Math.max(3, Math.min(8, Math.floor((w - minis * 92 - 84 - 160 - 110) / 88))), tw, target: sd.target,
