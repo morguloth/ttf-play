@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="1195a6e801";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="3048b7a6ca";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1522,6 +1522,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
      too, under the bar, so the stage no longer shows as a dark box between two lighter bands) */
   body:has(#stage .bintro)::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--l1-top, 0px) + var(--l1-bar-h, 0px)); z-index: -1;
     pointer-events: none; background: rgba(6,5,4,.86); animation: l1-dim .35s ease-out both; }
+  /* (polish 8: the level-up and Evolved moment - moments.css .mo-lv, an opaque ground that ends near #050403 at the
+     stage's edge - darkens the window around the stage alike, bar band included, so the stage no longer shows as a box) */
+  body:has(#stage .mo-lv)::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #050403;
+    animation: l1-dim .22s ease-out both; }
   /* (polish wave 6: !important - the end veil's dim, a more specific rule, still faded in under the game's Reduced motion) */
   body:has(#stage.calm-motion)::after { animation: none !important; }
 }
@@ -8930,7 +8934,8 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .h-x:active { color: var(--ink-brass, #f3d58e); filter: brightness(1.2); }
 
 /* ---------- the menu ---------- */
-.h-menu { left: 370px; top: 120px; width: 440px; padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 14px; }
+/* (polish 8: centred on the stage, whatever its width - the title's stage on a wide window is wider than 1180) */
+.h-menu { left: calc(50% - 220px); top: 120px; width: 440px; padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 14px; }
 .h-menu .mh { margin-bottom: 6px; }
 .h-menu > .btn { width: 100%; }
 .h-menu .lab { margin-top: 10px; }
@@ -9704,6 +9709,12 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .h-flt .lg .l1fex { --fc: 11px; gap: 1.5px; padding: 1px; background: none; box-shadow: none; }
 .h-flt .ln { font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: var(--fs-xs, 13px); line-height: 1.05; font-weight: 600; }
 .h-flt.s1 .ln { color: var(--ink-violet, #4a1652); font-weight: 700; }
+/* (polish 8: a phone held upright - 17 pages or more (22 or 23 in these versions) took three rows of eight dots, the third
+   under the panel's edge: two rows of up to eleven now, each dot 51 stage px wide (from 23 pages, twelve a row at 47 px),
+   all of them shown) */
+#stage[data-shape="tall"] .h-dots:has(> :nth-child(17)) { width: 568px; }
+#stage[data-shape="tall"] .h-dots:has(> :nth-child(17)) .h-dot { width: 51px; }
+#stage[data-shape="tall"] .h-dots:has(> :nth-child(23)) .h-dot { width: 47px; }
 </style>
 <style>
 /*
@@ -9834,6 +9845,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .rb-gap { height: 0; margin: 4px 6px; border-top: 1px dashed rgba(201,167,100,.35); }
 .rb-e { padding: 8px 6px; font-size: var(--fs-md, 17px); color: #cdbf9f; }
 .rb-f { margin-top: auto; padding-top: 6px; font-size: var(--fs-xs, 13px); letter-spacing: .3px; color: #a8977a; }
+/* (polish 8: runboard.js settle - a panel taller than the buttons is lifted, its foot on theirs (an inline top); still too
+   tall for the room above it, .rb-tight: shorter rows and paddings, no foot line; then .rb-snug: shorter still) */
+.hm-btns > .rb-side.rb-tight .rb { padding: 8px 12px 6px; }
+.hm-btns > .rb-side.rb-tight .rb-m { margin: 1px 0 3px; }
+.hm-btns > .rb-side.rb-tight .rb-r { height: 24px; }
+.hm-btns > .rb-side.rb-tight .rb-gap { margin: 3px 6px; }
+.hm-btns > .rb-side.rb-tight .rb-f { display: none; }
+.hm-btns > .rb-side.rb-snug .rb { padding: 6px 12px 4px; }
+.hm-btns > .rb-side.rb-snug .rb-m { margin: 0 0 2px; }
+.hm-btns > .rb-side.rb-snug .rb-r { height: 21px; font-size: var(--fs-sm, 15px); }
 /* the pop-up: the same panel, centred over the scrim, a Close under it */
 .l1ov.rb-ov { display: flex; align-items: center; justify-content: center; }
 .rb-ov > .rb-pnl { position: relative; z-index: 21; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 380px; animation: h-pop .16s ease-out both; }
@@ -10546,6 +10567,15 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
    edge. In the dispatch the two numbers wrap to a line each when they do not fit side by side, a step smaller) */
 .mo-table .mo-score .mo-sv { flex-wrap: wrap; row-gap: 2px; }
 .mo-table .mo-score .mo-sv b { font-size: var(--fs-2xl); }
+/* (polish 8: a phone held upright - the map's top bar on the 820 px portrait stage ran past the window's right edge with
+   "Back to the store" on one line; there its words take two short lines, the bar's chips sit a little closer, and the
+   place's name keeps some room) */
+#stage[data-screen="map"][data-shape="tall"] .top2 .res { flex: none; gap: 6px; }
+#stage[data-screen="map"][data-shape="tall"] .top2 .track { margin: 0 8px 0 2px; }
+#stage[data-screen="map"][data-shape="tall"] .top2 .res > .chip2 { flex: none; padding-left: 8px; padding-right: 8px; }
+#stage[data-screen="map"][data-shape="tall"] .top2 .res > .btn-round { flex: none; width: 46px; height: 46px; }
+#stage[data-shape="tall"] .top2 .chip2.wm-store { gap: 6px; }
+#stage[data-shape="tall"] .top2 .chip2.wm-store .n { white-space: normal; max-width: 70px; font-size: var(--fs-sm, 15px); line-height: 1.05; text-align: left; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -69310,7 +69340,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
  *
  * Layout: beside the title's buttons (.hm-btns > .rb-side), or, where there is no room beside them (a phone held upright,
  * any stage where it would run off or meet the Menu or Sound buttons), a small "Run Board" button under them that opens the
- * same panel as a centred pop-up with a Close (fit()).
+ * same panel as a centred pop-up with a Close (fit()). Polish 8: the panel never runs more than a few px below the buttons:
+ * lifted, then tightened, as the room above it allows (settle()), else the pop-up's button.
  *
  * L1RunBoard = {GAME, KEY, TOP, WAIT_MS, modeOf(app), modeLine(mode), url(rules, ids), parse(j, rules), view(state, mode,
  *   name), panelHtml(view, status), html(app), mount(root, app) -> {sync(), fit(), open(), close(), destroy(), state()},
@@ -69321,7 +69352,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   const G = globalThis;
   const GAME = 'one001';
   const P = 'ttf-' + GAME + ':', KEY = P + 'runBoard';
-  const TOP = 5, WAIT_MS = 10000;
+  const TOP = 5, WAIT_MS = 10000, SLACK = 4;
   // each version's usual list when the app says nothing (the dev home's Usual)
   const USUAL = { grw001: 'add', drm002: 'mult', mix001: 'mult', one001: 'type' };
   // the line under the head: [before, the option's own words (bold)]
@@ -69474,7 +69505,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       if (st === 'off' && ov) close();
     };
     drawn = side.innerHTML;
-    const sync = () => { if (gone) return; const m = modeOf(app); if (m !== mode) { mode = m; paint(); } };
+    const sync = () => { if (gone) return; const m = modeOf(app); if (m !== mode) { mode = m; paint(); fit(); } };
     // the room beside the buttons: the panel's box (22 px off the block, 292 px wide, 12 px clear of the stage's edge) on
     // the stage, clear of the Menu and Sound buttons; else the pop-up's button
     const fit = () => {
@@ -69486,10 +69517,40 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         const box = { left: b.right + 22 * k, right: b.right + (22 + 292) * k, top: b.top, bottom: b.bottom + 40 * k };
         const hit = (sel) => { const n = root.querySelector(sel); if (!n || !n.getBoundingClientRect) return false; const r = n.getBoundingClientRect(); return r.width > 0 && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top; };
         pop = tall || box.right > s.right - 12 * k || hit('.hm-menu') || hit('.hm-snd');
+        if (!pop) { btns.classList.remove('rb-pop'); pop = !settle(btns.getBoundingClientRect(), s, k); }
       } catch (e) { pop = false; }
       btns.classList.toggle('rb-pop', pop);
       if (!pop && ov) close();
     };
+    /** polish 8: the panel never runs more than SLACK px below the block's foot. Taller than the block, it is lifted (its foot
+     *  on the block's) as far as the room above it allows - up to whatever sits above it in the title's column (the name, the
+     *  records), 8 px clear; still too tall, it tightens (.rb-tight: shorter rows, no foot line; then .rb-snug: shorter still, the rows' words
+     *  a step smaller) and lifts again. -> false
+     *  when even that does not fit (the pop-up's button then). b, s: the block's (without the pop-up's button) and the stage's
+     *  boxes; k: the stage's scale. */
+    function settle(b, s, k) {
+      side.style.top = '';
+      side.classList.remove('rb-tight', 'rb-snug');
+      const pnl = side.querySelector ? side.querySelector('.rb') : null;
+      if (!pnl || !pnl.getBoundingClientRect) return true;
+      const x0 = b.right + 22 * k, x1 = b.right + (22 + 292) * k, col = btns.parentElement;
+      let ceil = s.top + 12 * k;
+      for (const n of (col && col.children) || []) {
+        if (n === btns || !n.getBoundingClientRect) continue;
+        const r = n.getBoundingClientRect();
+        if (r.width && r.bottom <= b.top + 1 && r.left < x1 && r.right > x0) ceil = Math.max(ceil, r.bottom + 8 * k);
+      }
+      for (const step of [0, 1, 2]) {
+        side.classList.toggle('rb-tight', step >= 1);
+        side.classList.toggle('rb-snug', step >= 2);
+        const over = b.top + pnl.getBoundingClientRect().height - b.bottom;
+        if (over <= SLACK * k) return true;
+        const lift = Math.min(over, Math.max(0, b.top - ceil));
+        if (over - lift <= SLACK * k) { side.style.top = -Math.round(lift / k) + 'px'; return true; }
+      }
+      side.classList.remove('rb-tight', 'rb-snug');
+      return false;
+    }
     function close() {
       if (!ov) return;
       if (onKey && typeof G.removeEventListener === 'function') G.removeEventListener('keydown', onKey, true);
