@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="18">
-<script>(function(){var B="941f6ce3ca";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-grw001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("grw001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="ca18cab065";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-grw001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("grw001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21261,11 +21261,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     mult: own((L, me) => me.N)
   });
   // the raise is a choice when he is played (rules.js 'pick' act 'raise': st.target ×raise, st.challenge {slot})
-  const challenged = (st, me) => !!(st && st.challenge && st.challenge.slot === me.slot);
+  // 2026-12-12 (bug fix, no rules bump; the owner: "i have two challenge heralds in my deck, and the second one doesn't
+  // trigger"): every Herald played asks (the first raise used to close the question for the battle); st.challenge keeps the
+  // first raise's {slot, base} and lists every raised Herald's tile in `slots`
+  const challenged = (st, me) => !!(st && st.challenge && (st.challenge.slot === me.slot || (st.challenge.slots || []).indexOf(me.slot) >= 0));
   LIB.hero({ id: 'challenge_herald', name: 'Challenge Herald', type: 'cav', rarity: 'uncommon', step: 'place',
     short: 'Raise the target: ×{heroes.challenge_herald.N}, +{heroes.challenge_herald.gold} gold', desc: 'A Cavalry hero. When played, you may raise this battle\'s target ×{heroes.challenge_herald.raise}. If you do, he is ×{heroes.challenge_herald.N}, and a win pays +{heroes.challenge_herald.gold} gold.' },
   { N: 3, raise: 1.3, gold: 10 }, {
-    ask: (S, me) => (S.st.challenge ? null : { kind: 'pick', act: 'raise', factor: me.num('raise') || 1.3, options: [{ v: 1, label: 'Raise the target ×' + (me.num('raise') || 1.3) }] }),
+    ask: (S, me) => (challenged(S.st, me) ? null : { kind: 'pick', act: 'raise', factor: me.num('raise') || 1.3, options: [{ v: 1, label: 'Raise the target ×' + (me.num('raise') || 1.3) }] }),
     mult: own((L, me) => (challenged(L.st, me) ? me.N : null)),
     gold: (S, me) => (challenged(S.st, me) ? me.num('gold') : 0)
   });
@@ -29032,7 +29035,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     if (c.kind === 'pick' && c.act === 'raise') {
       out.target = Math.round(target(st) * (c.factor || 1.3));
-      out.challenge = { slot: c.slot, base: target(st) };
+      // (2026-12-12: a second Herald raises again - the first raise's slot and base kept, every raised tile listed)
+      const ch0 = st.challenge;
+      out.challenge = ch0 ? Object.assign({}, ch0, { slots: (ch0.slots || [ch0.slot]).concat([c.slot]) }) : { slot: c.slot, base: target(st), slots: [c.slot] };
       return out;
     }
     // the Second Wave's copy on its tile; the order taken notes where (st.orders' entry: put)
