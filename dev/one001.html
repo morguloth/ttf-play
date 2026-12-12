@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="0aee002491";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="1195a6e801";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7175,6 +7175,28 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 /* (polish 7: a Sale or Reward ribbon on a stall whose first ware has its price button at the top right - the Sappers'
    camp, the orders - no longer touches that button: the first ware's button steps in from the ribbon's band) */
 #stage .so-one .sa-cell:is(.sale, .spoils) .qm-orows > .qm-orow:first-child .qo-f > .qm-pill { margin-right: 22px; }
+
+/* ---------- 14. polish (2026-12-12, the owner's approved mock tasks/polish-mocks/store-orders-tab.jpg): tab 4, Orders
+   (s-store.js ordersTabHtml) - display only. The tab carries "held of slots"; its page is one panel, "Your orders" and
+   "N of M slots filled" in its head, a column per order slot owned (a held order's card with its rule under it at reading
+   size; a free slot an empty outline the card's size) and one line of how an order works at its foot. ---------- */
+.so-tab .so-tn { display: inline-block; padding: 1px 8px; border-radius: 999px; font-family: var(--body); font-size: var(--fs-xs, 13px); font-weight: 600; letter-spacing: .2px; line-height: 1.35; color: var(--ink-brass, #f3d58e); background: rgba(214,177,104,.18); }
+.so-tab.on .so-tn { color: #4a3314; background: rgba(90,62,20,.2); }
+.so-ordt { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#stage .so-one .so-oord .so-h { align-items: center; gap: 14px; }
+#stage .so-one .so-oord .so-h::after { content: ''; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, rgba(214,177,104,.5), rgba(214,177,104,0)); }
+.so-oord .so-ofl { flex: none; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+.so-orw { flex: 1 1 auto; min-height: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 24px 44px; padding: 22px 0 8px; overflow-y: auto; }
+.so-ocol { flex: none; width: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.so-ocard { position: relative; flex: none; width: 170px; height: 250px; }
+.so-ort { margin: 0; text-align: center; font-size: var(--fs-lg, 20px); line-height: 1.25; color: var(--ink-hi, #f1dfb2); text-wrap: balance; }
+.so-ocol.free .so-ort { font-size: var(--fs-md, 17px); color: var(--sub, #b9ab8f); }
+.so-oslot { box-sizing: border-box; flex: none; width: 170px; height: 250px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.18); box-shadow: inset 0 0 0 1.5px rgba(214,177,104,.35); }
+.so-oslot b { font-family: var(--body); font-weight: 500; font-size: var(--fs-md, 17px); color: var(--sub, #b9ab8f); }
+.so-ofo { flex: none; margin: 0; padding-top: 6px; text-align: center; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); }
+#stage[data-shape="tall"] .so-orw { gap: 20px 18px; }
+#stage[data-shape="tall"] .so-ocol { width: 220px; }
+#stage[data-shape="tall"] .so-ort { font-size: var(--fs-md, 17px); }
 </style>
 <style>
 /* one001/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -9774,6 +9796,61 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   box-shadow: var(--burn-sm), inset 0 0 0 1.5px rgba(42,26,12,.7), var(--lift-sm), 0 2px 6px rgba(0,0,0,.45); }
 .hm .btn.ghost.hm-btn .ic, .mo.hm > .hm-menu .ic { color: var(--ink-h); }
 .hm .btn.ghost.hm-btn:active, .mo.hm > .hm-menu:active { filter: brightness(.92); }
+
+/* ---------- the Run Board (2026-12-12, the owner's mock; ui/runboard.js) ----------
+   Beside the buttons, their top and bottom (it grows down when its rows need more), on the Sound switch's dark plate with
+   the brass ring: the head in Cinzel small caps, the line of the option it lists, five rows (the leader's place in gold, the
+   player's own row lit and marked "you", shown under the five with its place when further down), the foot line. Where
+   there is no room beside them (.rb-pop: a phone held upright, a stage it would run off) a "Run Board" button under them
+   opens the same panel as a pop-up (.rb-ov, the scrim of the other pop-ups). Hidden when nothing could be read. */
+.hm-btns { position: relative; }
+.hm-btns > .rb-side { position: absolute; left: calc(100% + 22px); top: 0; min-height: 100%; width: 292px; display: flex; }
+.hm-btns > .rb-side.off, .hm-btns.rb-pop > .rb-side { display: none; }
+.hm-btns > .rb-open { display: none; }
+.hm-btns.rb-pop:not(.rb-none) > .rb-open { display: inline-flex; }
+.rb { flex: 1; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; padding: 11px 14px 9px; border-radius: 12px; text-align: left;
+  font-family: var(--body, 'Barlow Condensed', sans-serif); color: #e9dcc0;
+  background: rgba(18,12,7,.88); box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.55), 0 4px 10px rgba(0,0,0,.5); }
+.rb-h { display: flex; align-items: center; gap: 10px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); letter-spacing: 2px;
+  text-transform: uppercase; line-height: 1.2; color: #f3d58e; }
+.rb-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(217,184,116,.5), rgba(217,184,116,0)); }
+.rb-m { margin: 2px 0 6px; font-size: var(--fs-sm, 15px); line-height: 1.2; letter-spacing: .3px; color: #cdbf9f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-m b { font-weight: 600; color: #f3d58e; }
+.rb-rows { display: flex; flex-direction: column; }
+.rb-r { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 64px; align-items: center; gap: 8px; height: 28px; padding: 0 6px; border-radius: 7px;
+  font-size: var(--fs-md, 17px); line-height: 1; }
+.rb-r + .rb-r { box-shadow: 0 -1px 0 rgba(201,167,100,.16); }
+.rb-r > i { font-style: normal; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); text-align: center; color: #b79a62; }
+.rb-r.first > i { color: #ffe08a; }
+.rb-r .n { display: flex; align-items: baseline; min-width: 0; white-space: nowrap; color: #f4ead2; }
+.rb-r .nm { overflow: hidden; text-overflow: ellipsis; }
+.rb-r .n small { flex: none; padding-left: 3px; font-size: var(--fs-xs, 13px); color: #cdbf9f; }
+.rb-r .b { font-size: var(--fs-sm, 15px); white-space: nowrap; color: #cdbf9f; }
+.rb-r .b.w { color: #f3d58e; }
+.rb-r .s { font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); text-align: right; white-space: nowrap; color: #f4ead2; }
+.rb-r.me { background: rgba(201,167,100,.16); box-shadow: inset 0 0 0 1px rgba(243,213,142,.55); }
+.rb-r.me + .rb-r, .rb-gap + .rb-r { box-shadow: none; }
+.rb-r.me + .rb-r.me { box-shadow: inset 0 0 0 1px rgba(243,213,142,.55); }
+.rb-gap { height: 0; margin: 4px 6px; border-top: 1px dashed rgba(201,167,100,.35); }
+.rb-e { padding: 8px 6px; font-size: var(--fs-md, 17px); color: #cdbf9f; }
+.rb-f { margin-top: auto; padding-top: 6px; font-size: var(--fs-xs, 13px); letter-spacing: .3px; color: #a8977a; }
+/* the pop-up: the same panel, centred over the scrim, a Close under it */
+.l1ov.rb-ov { display: flex; align-items: center; justify-content: center; }
+.rb-ov > .rb-pnl { position: relative; z-index: 21; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 380px; animation: h-pop .16s ease-out both; }
+.rb-ov .rb-pp { display: flex; width: 100%; min-height: 250px; }
+#stage[data-shape="tall"] .rb-ov > .rb-pnl { width: 700px; gap: 24px; }
+#stage[data-shape="tall"] .rb-ov .rb { padding: 22px 26px 18px; border-radius: 20px; }
+#stage[data-shape="tall"] .rb-ov .rb-h { font-size: var(--fs-xl, 24px); }
+#stage[data-shape="tall"] .rb-ov .rb-m { font-size: var(--fs-xl, 24px); }
+#stage[data-shape="tall"] .rb-ov .rb-f { font-size: var(--fs-lg, 20px); }
+#stage[data-shape="tall"] .rb-ov .rb-m { margin: 6px 0 12px; }
+#stage[data-shape="tall"] .rb-ov .rb-r { grid-template-columns: 34px minmax(0, 1fr) auto 120px; gap: 14px; height: 60px; padding: 0 12px; border-radius: 12px; font-size: var(--fs-xl, 24px); }
+#stage[data-shape="tall"] .rb-ov .rb-r > i, #stage[data-shape="tall"] .rb-ov .rb-r .b, #stage[data-shape="tall"] .rb-ov .rb-r .s,
+#stage[data-shape="tall"] .rb-ov .rb-e { font-size: var(--fs-xl, 24px); }
+#stage[data-shape="tall"] .rb-ov .rb-r .n small { font-size: var(--fs-lg, 20px); }
+#stage[data-shape="tall"] .rb-ov .rb-x .btn { min-width: 240px; min-height: 72px; font-size: var(--fs-xl, 24px); }
+@media (prefers-reduced-motion: reduce) { .rb-ov > .rb-pnl { animation: none; } }
+.calm-motion .rb-ov > .rb-pnl { animation: none; }
 
 /* ---------- the corners: Menu, Sound, the play-data footer ---------- */
 .mo.hm > .hm-menu { position: absolute; top: 20px; right: 24px; z-index: 3; }
@@ -45974,7 +46051,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       (o.size === 's' || o.size === 'l' ? ' z-' + o.size : '');
     var key = uidKey(card);
     reg('u:' + key, card, T);
-    var h = '<div class="' + cls + '" data-uid="' + esc(key) + '"' + (gold ? '' : ' data-sorder="' + esc(card.id) + '"') + ' aria-label=""' + esc(name + (gold ? ', ' + (card.gold || 0) + ' gold' : ', order: ' + text)) + '">';
+    var h = '<div class="' + cls + '" data-uid="' + esc(key) + '"' + (gold ? '' : ' data-sorder="' + esc(card.id) + '"') + ' aria-label="' + esc(name + (gold ? ', ' + (card.gold || 0) + ' gold' : ', order: ' + text)) + '">';
     h += '<span class="pow ord' + (pay.length >= 5 ? ' p4' : pay.length === 4 ? ' p3' : '') + '">' + esc(pay) + '</span>';
     h += '<div class="in"><div class="art oart">' + (gold ? GOLD_PILE : kitArt(card.id)) + (rarity === 'legendary' ? LG_ART : '') + '</div><div class="name ' + cardNameCls(name) + '">' + esc(name) + '</div><span class="kt">' + (gold ? 'gold' : 'order · one use') + '</span>' +
       '<div class="rule ordr kitr"><div class="cap' + (text.length > 60 ? ' long' : '') + (text.length > 95 ? ' longer' : '') + '">' + esc(text) + '</div></div></div>';
@@ -61001,9 +61078,13 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     /** tri001 (2026-11-30): the store's tab on show (1 Offers, 2 Generals and formations); every store entry opens on 1. */
     // (rules 15: back from the map, the app asks for the second tab once - app.storeTab; var001 polish pass: any tab, so
     // Improve's pick of a formation's next shape comes back to the tab it was opened from, Back or a shape taken)
+    // (polish 2026-12-12, the Orders tab: 4 too, while the run owns an order slot - ordersTabOn)
+    const askedOrders = app0.storeTab === 4 && ordersTabOn(run);
     let tab = [1, 2, 3].indexOf(app0.storeTab) >= 0 ? app0.storeTab : 1;
     app0.storeTab = 0;
+    if (askedOrders) tab = 4;
     const TAB_LABEL = { 1: 'Offers', 2: 'Generals', 3: 'Improvements' };   // (one001 rules 4: one Banner; rules 18: its generals alone)
+    TAB_LABEL[4] = 'Orders';   // (polish 2026-12-12: tab 4, ordersTabHtml)
     /**
      * The offers: each stall kind's panel (one table: a new kind is one line here). `cell`: a card stall drawn as a Troops
      * cell (cellA: its cards sized by fitOne); the rest their own panels. Pseudo-stalls until the engine's drawn-stall
@@ -61293,10 +61374,43 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     /** The tab row: the three tabs (a tab marked while something on it waits); on tab 1 Restock (the top bar's chips carry
      *  the counts). 2026-11-30 (owner): Improvements a tab of its own, never a button inside tab 2. */
     function tabsHtml(v, rsHtml) {
-      const b = (k) => { const dot = tabWaiting(v, k);
-        return '<button class="so-tab' + (tab === k ? ' on' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-a="tab" data-t="' + k + '" data-sfx="none"' +
-          (dot ? ' aria-label="' + esc(TAB_LABEL[k] + ': something is waiting there') + '"' : '') + '><span class="v">' + TAB_LABEL[k] + '</span>' + (dot ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>'; };
-      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + b(3) + '</div>' + (tab === 1 ? rsHtml || '' : '') + '</div>';
+      const b = (k) => { const dot = tabWaiting(v, k), oc = k === 4 ? ordersCount(v) : null;
+        const lab = dot ? TAB_LABEL[k] + ': something is waiting there' : oc ? TAB_LABEL[k] + ': ' + oc.held + ' of ' + oc.slots + (oc.slots === 1 ? ' order slot' : ' order slots') + ' filled' : '';
+        return '<button class="so-tab' + (k === 4 ? ' so-tord' : '') + (tab === k ? ' on' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-a="tab" data-t="' + k + '" data-sfx="none"' +
+          (lab ? ' aria-label="' + esc(lab) + '"' : '') + '><span class="v">' + TAB_LABEL[k] + '</span>' + (oc ? '<span class="so-tn" aria-hidden="true">' + oc.held + ' of ' + oc.slots + '</span>' : '') +
+          (dot ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>'; };
+      return '<div class="so-tabs"><div class="so-tl" role="tablist" aria-label="Store">' + b(1) + b(2) + b(3) + (ordersTabOn(v) ? b(4) : '') + '</div>' + (tab === 1 ? rsHtml || '' : '') + '</div>';
+    }
+    // ---- polish (2026-12-12, the owner: "the only way to see which orders you hold in the store is to click to buy one";
+    // mock tasks/polish-mocks/store-orders-tab.jpg): tab 4, Orders - the orders you hold and your free order slots, display
+    // only (bought at the Orders stall, won in chests; nothing is bought, sold or used here). Shown while the run owns an
+    // order slot (every run under slot orders owns one from the start). Read through Run.slotOrdersOn / orderSlotsOf /
+    // ordersHeld, so a version without slot orders simply has no fourth tab. ----
+    /** Does the store show the Orders tab for run v (slot orders on and at least one order slot owned)? */
+    function ordersTabOn(v) {
+      try { return !!(v && R.slotOrdersOn && R.orderSlotsOf && R.ordersHeld && R.slotOrdersOn(v) && R.orderSlotsOf(v) > 0); } catch (e) { return false; }
+    }
+    /** {held: [{id}], slots}: the orders run v holds and the order slots it owns (null with no Orders tab). */
+    function ordersCount(v) {
+      if (!ordersTabOn(v)) return null;
+      const held = R.ordersHeld(v).map((o) => ({ id: o.id }));
+      return { list: held, held: held.length, slots: R.orderSlotsOf(v) };
+    }
+    /** Tab 4: "Your orders" and "N of M slots filled"; a column per slot owned - a held order's card (its long-press view
+     *  as every store card's) with its rule under it at reading size, or a free slot drawn as an empty outline; the one
+     *  line of how an order works at the foot. */
+    function ordersTabHtml(v) {
+      const o = ordersCount(v) || { list: [], held: 0, slots: 0 }, K = Cards(), n = Math.max(o.slots, o.held);
+      const col = (k) => {
+        const it = o.list[k];
+        if (!it) return '<div class="so-ocol free"><div class="so-oslot" role="img" aria-label="Empty order slot"><b>Empty slot</b></div><p class="so-ort">An order bought or won goes here.</p></div>';
+        const d = (C.slotOrderDef && C.slotOrderDef(it.id)) || { name: it.id }, text = C.slotOrderText ? C.slotOrderText(it.id, T) : '';
+        return '<div class="so-ocol" data-k="' + esc(it.id) + '"><div class="so-ocard">' + (K.kitFace ? K.kitFace({ kind: 'sorder', id: it.id }, { T }) : '<b>' + esc(d.name) + '</b>') + '</div>' +
+          '<p class="so-ort">' + esc(text) + '</p></div>';
+      };
+      return '<div class="so-ordt"><section class="pnl so-oc so-oord" aria-label="Your orders"><div class="so-oh"><h4 class="so-h">Your orders</h4><span class="so-ofl">' + o.held + ' of ' + o.slots + (o.slots === 1 ? ' slot' : ' slots') + ' filled</span></div>' +
+        '<div class="so-orw n' + n + '">' + Array.from({ length: n }, (x, k) => col(k)).join('') + '</div>' +
+        '<p class="so-ofo">An order is used once, in a battle, and does not cost a play.</p></section></div>';
     }
     /** Tab 3, Improvements (2026-11-30, owner): each improvement you hold in a row - its glyph, name and level, its whole
      *  rule, The King's Own's card and its picker, Dismiss (one press: impdTap); two columns past five. None yet: where
@@ -61471,7 +61585,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }
     /** tri001 (2026-11-30): show tab k (1 Offers, 2 Generals and formations), the screen drawn again (no deal). */
     function setTab(k) {
-      k = k === 2 || k === 3 ? k : 1;
+      k = k === 2 || k === 3 || (k === 4 && ordersTabOn(run)) ? k : 1;
       if (dead || k === tab) return;
       hideTip();
       tab = k;
@@ -61498,6 +61612,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     /** tri001: the one screen (a fixed store). */
     function drawOne(o, v, stalls) {
       const s = run.store || { slots: [] }, next = Math.min(run.battles || 70, run.battle + 1);
+      if (tab === 4 && !ordersTabOn(v)) tab = 1;   // (polish 2026-12-12: no order slot, no Orders tab)
       const enter = !!o.enter && !calm();
       let dealt = 0;
       const dealCls = () => ((o.deal || enter) && !calm() ? ' deal" style="animation-delay:' + ((enter ? 120 : 0) + dealt++ * 70) + 'ms' : '');
@@ -61513,7 +61628,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
       // top bar holds the run (title, track, deck, gold, debt, help, menu, March On); Restock heads the offers it re-rolls
       layer.innerHTML = app.topbar({ title: 'Store', sub: 'Then march to Battle ' + next, battle: next, deckTitle: 'View deck: ' + (v.deck || []).length + ' cards' }) +
         // tri001 (2026-11-30): the tab row (the two tabs; on Offers Restock), then the tab on show
-        '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
+        '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : tab === 4 ? ordersTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
       // (March On at the top bar's end, as the owner's mock; on the portrait stage, under your army)
       const res = layer.querySelector('.top2 .res'), one = layer.querySelector('.so-one');
       if (tall() && one) one.insertAdjacentHTML('beforeend', go); else if (res) res.insertAdjacentHTML('beforeend', go);
@@ -67998,6 +68113,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
  * to front (~900 ms), the logo settles, one sheen, then the line and buttons (transform/opacity; none
  * under reduced motion). L1Home = {ROWS, layout, figureSvg, sceneHtml, logoSvg, pitch, GROW_LABEL,
  * GROW_LINE, stats ({ms, nodes, w, figures, images} of the last draw)}.
+ *
+ * The Run Board (2026-12-12, the owner): beside the buttons, the list of the option the menu's run option (how the formation grows) sets, switching with
+ * it (ui/runboard.js L1RunBoard: its markup last in .hm-btns, mount() after; never holds the buttons up).
  */
 (function () {
   'use strict';
@@ -68400,13 +68518,16 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     // the figures draw from the kit's shared symbols (once a page; app.js does it too)
     try { const F = G.TTF && G.TTF.Figures; if (F && F.ensureDefs && typeof document !== 'undefined') F.ensureDefs(document); } catch (err) { /* art only */ }
     const P = pitch(T), btnsAt = recs ? 1100 : 1000;
+    // 2026-12-12 (the owner): the Run Board beside the buttons, the list of the option set now (ui/runboard.js); the
+    // last of the block, so it never holds the buttons up
+    const RB = G.L1RunBoard, rbHtml = RB && RB.html ? RB.html(app) : '';
     root.innerHTML = '<div class="mo hm' + (still ? ' still' : '') + (recs ? ' ret' : '') + '">' +
       '<div class="hm-bd lit" aria-hidden="true">' + sceneHtml(W) + '<div class="hm-motes">' + motes + '</div></div>' +
       '<div class="mo-center hm-col">' +
       '<div class="hm-name' + e(200) + '>' + logoSvg() + '<span class="hm-sheen" aria-hidden="true"><span class="hm-band"></span></span></div>' +
       '<div class="hm-pitch' + e(880) + '>' + P.map(esc).join('<i aria-hidden="true"></i>') + '</div>' + recs +
       '<div class="hm-btns' + e(btnsAt) + '>' + top + '<div class="hm-row">' + (live ? fresh : '') +
-      '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div></div></div>' +
+      '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + rbHtml + '</div></div>' +
       '<button class="btn-round hm-menu" data-a="menu" data-sfx="open" aria-label="Menu">' + icon('menu') + '</button>' +
       '<button class="hm-snd' + (soundOn(app) ? ' on' : '') + '" data-a="sound" data-sfx="none" role="switch" aria-checked="' + soundOn(app) + '">' + SND_ICON + 'Sound<i></i></button>' +
       (share ? '<div class="hm-foot">Shares anonymous play data to tune the game · turn it off in the menu</div>' : '') + '</div>';
@@ -68440,6 +68561,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     const btns = root.querySelector('.hm-btns');
     const takeTaps = () => btns.classList.add('live');
     btns.addEventListener('animationend', (ev) => { if (ev.target === btns) takeTaps(); });
+    let rb = null;
+    try { rb = rbHtml && RB.mount ? RB.mount(root, app) : null; } catch (err) { rb = null; /* the board never holds the title up */ }
     const go = () => {
       if (went) return;
       went = true;
@@ -68492,7 +68615,7 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
         }
       }
     });
-    return { destroy() { timers.forEach((t) => clearTimeout(t)); if (stg && stg.removeEventListener) stg.removeEventListener('l1:shape', onShape); } };
+    return { destroy() { timers.forEach((t) => clearTimeout(t)); if (stg && stg.removeEventListener) stg.removeEventListener('l1:shape', onShape); if (rb) rb.destroy(); } };
   }
 
   G.L1Records = { empty, norm, update, abandon, reached, view, standing, inProgress, canDaily };
@@ -69045,7 +69168,8 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
     }, () => false);
   }
 
-  globalThis.L1Share = { battle, flush, enabled, POST_MS, MAX_TRIES, available: !!SHARE_URL && SHAREABLE, item, daily, dailyItem, dailyRecord, dailyKey, wasSent, board, boardUrl, parseBoard, cleanName, playerId, postName };
+  // (2026-12-12: URL, the web app the title's Run Board reads, ui/runboard.js)
+  globalThis.L1Share = { URL: SHARE_URL, battle, flush, enabled, POST_MS, MAX_TRIES, available: !!SHARE_URL && SHAREABLE, item, daily, dailyItem, dailyRecord, dailyKey, wasSent, board, boardUrl, parseBoard, cleanName, playerId, postName };
 })();
 </script>
 <!-- polish wave 4 (2026-12-11): the Run Board name, asked once before a first run -->
@@ -69159,6 +69283,267 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
   }
 
   G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, plateHtml, ask, LINE_ASK, LINE_EDIT };
+})();
+</script>
+<!-- 2026-12-12: the Run Board on the title screen (L1RunBoard; reads the play-data web app, L1Share.URL) -->
+<script>
+/*
+ * one001/ui/runboard.js - the Run Board on the title screen (2026-12-12, the owner: "add a leaderboard on each version's home
+ * page ... it should switch what it shows based on if the checkbox already there is checked/unchecked"). Display only: no
+ * rule changes, nothing written to the play sheet.
+ *
+ * The list is the dev home page's (ttf-play/dev/index.html; tools/sheets/collect.gs runBoard, unchanged): GET the play-data
+ * web app (L1Share.URL) ?board=<game>:<rules>&players=<this browser's play ids>, this game only, its rules from the engine
+ * (C.RULES_VERSION) -> {board: {<game>: {rules, modes: {<mode>: {rows: [{name, battle, won, best}], me?: {rank, ..}}}}}}.
+ * The lists are by mode: 'add' | 'mult' (how two formations on one unit combine; The Field Manual, Drill Master 2, The War
+ * College) or 'type' | 'shape' (how The Banner's formation grows). The title shows the list of the option set now: the
+ * title's Formations box (app.sharePref / app.formsAdd) or The Banner's menu option (app.growPref), and switches at once
+ * when it changes. Up to five rows (place, name, "Battle N" or "Won the war", the best battle score as the title's records
+ * show numbers: L1Cards.short); the player's own row marked "you" (the server's `me`, or the name this browser keeps), and
+ * shown under the five, with its place, when it is further down. Only named players are listed (the server's rule).
+ *
+ * Loading: once each time the title shows, at most WAIT_MS; the last answer is kept for the session and in localStorage
+ * (KEY, additive; only used while its rules are the engine's), so a return to the title shows it at once while it
+ * refreshes. While nothing is known: a quiet "Loading" line. A failed load with nothing kept hides the board (never an
+ * error on the title). Reading is allowed anywhere, as the dev home reads it (sharing turned off included: only this
+ * browser's own play ids go out). Never fetched under node (the test harness) unless a fetch is stubbed (setFetch).
+ *
+ * Layout: beside the title's buttons (.hm-btns > .rb-side), or, where there is no room beside them (a phone held upright,
+ * any stage where it would run off or meet the Menu or Sound buttons), a small "Run Board" button under them that opens the
+ * same panel as a centred pop-up with a Close (fit()).
+ *
+ * L1RunBoard = {GAME, KEY, TOP, WAIT_MS, modeOf(app), modeLine(mode), url(rules, ids), parse(j, rules), view(state, mode,
+ *   name), panelHtml(view, status), html(app), mount(root, app) -> {sync(), fit(), open(), close(), destroy(), state()},
+ *   load(), setFetch(fn | null), reset() (tests)}
+ */
+(function () {
+  'use strict';
+  const G = globalThis;
+  const GAME = 'one001';
+  const P = 'ttf-' + GAME + ':', KEY = P + 'runBoard';
+  const TOP = 5, WAIT_MS = 10000;
+  // each version's usual list when the app says nothing (the dev home's Usual)
+  const USUAL = { grw001: 'add', drm002: 'mult', mix001: 'mult', one001: 'type' };
+  // the line under the head: [before, the option's own words (bold)]
+  const LINES = {
+    add: ['Runs with ', 'Formations add'],
+    mult: ['Runs with ', 'Formations multiply'],
+    type: ['Runs where you ', 'choose the type'],
+    shape: ['Runs with ', 'drawn shapes']
+  };
+  const FOOT = 'Furthest battle, then best battle score';
+  const EMPTY = 'No runs yet with this option.';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NODE = typeof process !== 'undefined' && !!(process.versions && process.versions.node);
+  const LS = () => { try { return G.localStorage || null; } catch (e) { return null; } };
+  const read = (k) => { const s = LS(); try { return s ? s.getItem(k) : null; } catch (e) { return null; } };
+  const write = (k, v) => { const s = LS(); try { if (s) s.setItem(k, v); } catch (e) { /* storage blocked */ } };
+  const rulesNow = () => { const C = G.TTFCore4; return C && C.RULES_VERSION != null ? +C.RULES_VERSION : null; };
+  const short = (n) => (G.L1Cards && G.L1Cards.short ? G.L1Cards.short(n) : String(Math.round(+n || 0)));
+
+  /** The list the title shows now: the option a new run would take. */
+  function modeOf(app) {
+    const a = app || {};
+    try {
+      if (a.growPref) return a.growPref() === 'shape' ? 'shape' : 'type';
+      if (a.formsAdd) return a.formsAdd() ? 'add' : 'mult';
+      if (a.sharePref) return a.sharePref() === 'mult' ? 'mult' : 'add';
+    } catch (e) { /* the usual list */ }
+    return USUAL[GAME] || 'add';
+  }
+  const modeLine = (mode) => { const l = LINES[mode] || LINES[USUAL[GAME]] || LINES.add; return esc(l[0]) + '<b>' + esc(l[1]) + '</b>'; };
+
+  /** This browser's play ids in the four games, as the dev home sends them (none made here). */
+  function ids() {
+    const vs = (G.L1RunName && G.L1RunName.VERSIONS) || [GAME];
+    return vs.map((v) => read('ttf-' + v + ':player')).filter((x) => /^p[a-z0-9]{6,20}$/.test(x || ''));
+  }
+  const endpoint = () => (G.L1Share && G.L1Share.URL) || '';
+  /** The request: this game only, on these rules, with this browser's ids. */
+  const url = (rules, list) => endpoint() + '?board=' + encodeURIComponent(GAME + ':' + rules) + '&players=' + encodeURIComponent((list || []).join(','));
+
+  const clean = (v) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  const int = (v, hi) => Math.max(0, Math.min(hi, Math.round(+v || 0)));
+  const yes = (v) => v === true || v === 1 || v === 'TRUE' || v === 'true';
+  const rowOf = (x) => ({ name: clean(x.name) || 'Anonymous', battle: int(x.battle, 999), won: yes(x.won), best: Math.max(0, Math.round(+x.best || 0)) });
+  /** The server's answer -> {rules, modes: {mode: {rows, me}}} for this game on these rules, or null (an error, another
+   *  rules number, no list). */
+  function parse(j, rules) {
+    const g = j && typeof j === 'object' && !j.error && j.board && typeof j.board === 'object' ? j.board[GAME] : null;
+    if (!g || typeof g !== 'object' || (g.rules != null && rules != null && +g.rules !== +rules)) return null;
+    const modes = {};
+    const src = g.modes && typeof g.modes === 'object' ? g.modes : {};
+    Object.keys(src).forEach((k) => {
+      const m = src[k];
+      if (!m || typeof m !== 'object') return;
+      const rows = (Array.isArray(m.rows) ? m.rows : []).filter((x) => x && typeof x === 'object').slice(0, 20).map(rowOf);
+      const me = m.me && typeof m.me === 'object' ? Object.assign(rowOf(m.me), { rank: Math.max(1, Math.round(+m.me.rank || 1)) }) : null;
+      modes[k] = { rows, me };
+    });
+    return { rules: rules != null ? +rules : +g.rules, modes };
+  }
+
+  /** What the panel shows: {line, rows: [{place, name, battle, won, best, me}], extra (the player's row further down) | null,
+   *  empty}; null with no state. `name`: the name this browser keeps (its row is "you" when the server names none). */
+  function view(state, mode, name) {
+    if (!state || !state.modes) return null;
+    const g = state.modes[mode] || { rows: [], me: null };
+    const mine = String(name || '').toLowerCase();
+    const me = g.me || null;
+    const rows = (g.rows || []).slice(0, TOP).map((r, i) => Object.assign({}, r, { place: i + 1,
+      me: me ? me.rank === i + 1 : !!mine && r.name.toLowerCase() === mine }));
+    const extra = me && me.rank > TOP ? Object.assign({}, me, { place: me.rank, me: true }) : null;
+    return { mode, line: modeLine(mode), rows, extra, empty: !rows.length };
+  }
+  function rowHtml(r) {
+    return '<div class="rb-r' + (r.place === 1 ? ' first' : '') + (r.me ? ' me' : '') + '"><i>' + r.place + '</i><span class="n"><span class="nm">' + esc(r.name) + '</span>' +
+      (r.me ? '<small> · you</small>' : '') + '</span><span class="b' + (r.won ? ' w' : '') + '">' + (r.won ? 'Won the war' : 'Battle ' + r.battle) + '</span>' +
+      '<span class="s">' + esc(short(r.best)) + '</span></div>';
+  }
+  /** The panel's markup: status 'ok' (v the view), 'loading', or 'off' (''; the board is hidden). */
+  function panelHtml(v, status) {
+    if (status === 'off') return '';
+    let body;
+    if (!v) body = '<div class="rb-e">Loading</div>';
+    else if (v.empty && !v.extra) body = '<div class="rb-e">' + EMPTY + '</div>';
+    else body = v.rows.map(rowHtml).join('') + (v.extra ? '<div class="rb-gap" aria-hidden="true"></div>' + rowHtml(v.extra) : '');
+    return '<div class="rb" role="group" aria-label="Run Board"><div class="rb-h">Run Board</div>' +
+      (v ? '<div class="rb-m">' + v.line + '</div>' : '') + '<div class="rb-rows">' + body + '</div><div class="rb-f">' + FOOT + '</div></div>';
+  }
+
+  // ---- the answer, kept --------------------------------------------------------------------------------------------
+  let mem = null, inflight = null, fetcher = null, failed = false;
+  /** The last answer for these rules: the session's, else this browser's kept one. */
+  function cached() {
+    const r = rulesNow();
+    if (mem && mem.rules === r) return mem;
+    try {
+      const j = JSON.parse(read(KEY) || 'null');
+      if (j && j.rules === r && j.modes && typeof j.modes === 'object') { mem = { rules: j.rules, modes: j.modes }; return mem; }
+    } catch (e) { /* none kept */ }
+    return null;
+  }
+  const getFetch = () => fetcher || (NODE ? null : (typeof G.fetch === 'function' ? G.fetch.bind(G) : null));
+  /** One load (shared while it runs), at most WAIT_MS -> Promise<state | null> (null: failed). */
+  function load() {
+    if (inflight) return inflight;
+    const f = getFetch(), r = rulesNow();
+    // (nothing to read it with: the test harness, an old browser) the board stays hidden unless a list is kept
+    if (!f || !endpoint() || r == null) { failed = true; return Promise.resolve(null); }
+    let ctl = null, timer = 0;
+    try { ctl = typeof AbortController === 'function' ? new AbortController() : null; } catch (e) { ctl = null; }
+    const late = new Promise((res) => { timer = setTimeout(() => { if (ctl) { try { ctl.abort(); } catch (e) { /* gone */ } } res(null); }, WAIT_MS); });
+    let get;
+    try { get = Promise.resolve(f(url(r, ids()), ctl ? { signal: ctl.signal } : {})).then((x) => (x && x.ok !== false && typeof x.json === 'function' ? x.json() : null)).catch(() => null); } catch (e) { get = Promise.resolve(null); }
+    inflight = Promise.race([get, late]).then((j) => {
+      clearTimeout(timer);
+      inflight = null;
+      const st = parse(j, r);
+      failed = !st;
+      if (st) { mem = st; write(KEY, JSON.stringify({ v: 1, rules: st.rules, at: Date.now(), modes: st.modes })); }
+      return st;
+    });
+    return inflight;
+  }
+  /** The board's status now: 'ok' (a list known), 'loading', 'off' (failed, nothing kept). */
+  const status = () => (cached() ? 'ok' : failed || !getFetch() || !endpoint() ? 'off' : 'loading');
+  const myName = () => { try { return G.L1RunName && G.L1RunName.get ? G.L1RunName.get() : ''; } catch (e) { return ''; } };
+
+  const BTN = '<button class="btn ghost hm-btn rb-open" data-a="runboard" data-sfx="open" aria-haspopup="dialog">Run Board</button>';
+  /** The title's markup for the board (in .hm-btns, last): the side panel and the pop-up's button. */
+  function html(app) {
+    const st = status(), v = st === 'ok' ? view(cached(), modeOf(app), myName()) : null;
+    return '<div class="rb-side' + (st === 'off' ? ' off' : '') + '" aria-live="polite" data-m="' + esc(modeOf(app)) + '">' + panelHtml(v, st) + '</div>' + BTN;
+  }
+
+  /** Wire the board on the title in `root` (after its markup is in): load, switch with the option, fit, the pop-up. */
+  function mount(root, app) {
+    const btns = root && root.querySelector ? root.querySelector('.hm-btns') : null;
+    const side = btns ? btns.querySelector('.rb-side') : null;
+    if (!btns || !side) return { sync() {}, fit() {}, open() {}, close() {}, destroy() {}, state: status };
+    const stage = (app && app.stage) || (root.closest ? root.closest('#stage') : null) || root;
+    let mode = modeOf(app), drawn = null, ov = null, gone = false, onKey = null;
+    const paint = () => {
+      const st = status(), v = st === 'ok' ? view(cached(), mode, myName()) : null;
+      const h = panelHtml(v, st);
+      btns.classList.toggle('rb-none', st === 'off');
+      side.classList.toggle('off', st === 'off');
+      if (side.dataset) side.dataset.m = mode;
+      if (h !== drawn) { side.innerHTML = h; drawn = h; }
+      if (ov) { const p = ov.querySelector('.rb-pp'); if (p) p.innerHTML = h || panelHtml(null, 'loading'); }
+      if (st === 'off' && ov) close();
+    };
+    drawn = side.innerHTML;
+    const sync = () => { if (gone) return; const m = modeOf(app); if (m !== mode) { mode = m; paint(); } };
+    // the room beside the buttons: the panel's box (22 px off the block, 292 px wide, 12 px clear of the stage's edge) on
+    // the stage, clear of the Menu and Sound buttons; else the pop-up's button
+    const fit = () => {
+      if (gone || !btns.getBoundingClientRect || !stage.getBoundingClientRect) return;
+      let pop = false;
+      try {
+        const tall = !!(stage.dataset && stage.dataset.shape === 'tall');
+        const s = stage.getBoundingClientRect(), b = btns.getBoundingClientRect(), k = s.width / (stage.offsetWidth || s.width || 1) || 1;
+        const box = { left: b.right + 22 * k, right: b.right + (22 + 292) * k, top: b.top, bottom: b.bottom + 40 * k };
+        const hit = (sel) => { const n = root.querySelector(sel); if (!n || !n.getBoundingClientRect) return false; const r = n.getBoundingClientRect(); return r.width > 0 && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top; };
+        pop = tall || box.right > s.right - 12 * k || hit('.hm-menu') || hit('.hm-snd');
+      } catch (e) { pop = false; }
+      btns.classList.toggle('rb-pop', pop);
+      if (!pop && ov) close();
+    };
+    function close() {
+      if (!ov) return;
+      if (onKey && typeof G.removeEventListener === 'function') G.removeEventListener('keydown', onKey, true);
+      onKey = null;
+      ov.remove();
+      ov = null;
+    }
+    function open() {
+      if (gone || ov || typeof document === 'undefined' || status() === 'off') return;
+      ov = document.createElement('div');
+      ov.className = 'l1ov rb-ov';
+      ov.innerHTML = '<div class="scrim" data-a="rbclose"></div><div class="rb-pnl" role="dialog" aria-modal="true" aria-label="Run Board"><div class="rb-pp">' +
+        (side.innerHTML || panelHtml(null, 'loading')) + '</div><div class="rb-x"><button class="btn ghost" data-a="rbclose">Close</button></div></div>';
+      ov.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const n = e.target && e.target.closest ? e.target.closest('[data-a="rbclose"]') : null;
+        if (n) close();
+      });
+      onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
+      if (typeof G.addEventListener === 'function') G.addEventListener('keydown', onKey, true);
+      stage.appendChild(ov);
+      try { const c = ov.querySelector('.rb-x .btn'); if (c && c.focus) c.focus({ preventScroll: true }); } catch (e) { /* focus only */ }
+    }
+    const opener = btns.querySelector('.rb-open');
+    const onOpen = (e) => { if (e && e.preventDefault) e.preventDefault(); open(); };
+    if (opener && opener.addEventListener) opener.addEventListener('click', onOpen);
+    // The Banner's option is in the menu: a tap anywhere on the stage (the menu's switch) is checked once it has run
+    const onTap = () => { setTimeout(sync, 0); };
+    if (stage.addEventListener) stage.addEventListener('click', onTap, true);
+    const onShape = () => fit();
+    if (stage.addEventListener) stage.addEventListener('l1:shape', onShape);
+    const onResize = () => fit();
+    if (typeof G.addEventListener === 'function' && !NODE) G.addEventListener('resize', onResize);
+    fit();
+    paint();
+    // fetched each time the title shows (the kept list stays up meanwhile)
+    load().then(() => { if (!gone) { paint(); fit(); } }, () => {});
+    return {
+      sync, fit, open, close, state: status,
+      destroy() {
+        gone = true;
+        close();
+        if (stage.removeEventListener) { stage.removeEventListener('click', onTap, true); stage.removeEventListener('l1:shape', onShape); }
+        if (typeof G.removeEventListener === 'function' && !NODE) G.removeEventListener('resize', onResize);
+      }
+    };
+  }
+
+  /** Tests: a stub for fetch (null: the page's own, never under node). */
+  const setFetch = (fn) => { fetcher = typeof fn === 'function' ? fn : null; };
+  /** Tests: forget the session's answer and state. */
+  const reset = () => { mem = null; inflight = null; failed = false; };
+
+  G.L1RunBoard = { GAME, KEY, TOP, WAIT_MS, LINES, FOOT, EMPTY, modeOf, modeLine, ids, url, parse, view, panelHtml, html, mount, load, cached, status, setFetch, reset };
 })();
 </script>
 <script>
