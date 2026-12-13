@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="0f1d040439";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="bea4e35287";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -9802,6 +9802,21 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .hm-go small { font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: 19px; /* off-step: the button's small line */ font-weight: 600; letter-spacing: 1px; text-transform: none;
   color: rgba(255,241,220,.8); padding-left: 12px; border-left: 1px solid rgba(255,241,220,.35); line-height: 1; position: relative; top: -1px; }   /* its baseline on the label's */
 .hm-row { display: flex; gap: 16px; }
+/* 2026-12-13: the growth box back on the title (s-home.js growHtml), The Field Manual's box look */
+.hm-share { position: relative; display: flex; align-items: center; gap: 12px; width: 440px; box-sizing: border-box; min-height: 56px; padding: 7px 16px 7px 10px;
+  border-radius: 14px; cursor: pointer; text-align: left; background: rgba(18,12,7,.8);
+  box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.55), 0 4px 10px rgba(0,0,0,.5); }
+.hm-share input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.hm-share .bx { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: transparent;
+  background: rgba(10,8,6,.7); box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.7); }
+.hm-share .bx .ic { width: 22px; height: 22px; }
+.hm-share.on .bx { background: #c9a764; color: #241608; box-shadow: inset 0 0 0 1.5px #f1dfb2; }
+.hm-share .tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hm-share .tx b { font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-sm, 15px); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; line-height: 1.2; color: #f3d58e; }
+.hm-share .tx small { font-size: var(--fs-sm, 15px); line-height: 1.2; color: #cdbf9f; }
+.hm-share:focus-within { box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.55), 0 0 0 3px rgba(243,213,142,.55), 0 4px 10px rgba(0,0,0,.5); }
+#stage[data-shape="tall"] .hm-share { width: 640px; min-height: 64px; }
+#stage[data-shape="tall"] .hm-share .tx b, #stage[data-shape="tall"] .hm-share .tx small { font-size: var(--fs-md, 17px); }
 .btn.hm-btn { width: 172px; min-height: 56px; }
 /* on the field the secondary buttons are paper slips with an ink outline, as the menu's (New run, Help, Daily challenge, the
    Menu button) */
@@ -11646,6 +11661,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .mo-lv .mo-lvn { left: auto; right: -12px; top: -12px; margin-top: 0; }
 #stage[data-portrait] .mo-ev .mo-lv-hint .mo-evl { font-size: var(--pf-lg); }
 #stage[data-portrait] .mo-ev .mo-lv-hint .mo-evo { font-size: var(--pf-md); }
+/* 2026-12-13: the title's growth box as wide as the buttons */
+#stage[data-portrait] .hm-share { width: 100%; min-height: 52px; padding: 6px 12px 6px 8px; gap: 10px; }
+#stage[data-portrait] .hm-share .tx b { font-size: var(--pf-sm); letter-spacing: 1.1px; }
+#stage[data-portrait] .hm-share .tx small { font-size: var(--pf-xs); }
 </style>
 <style>
 /*
@@ -70095,6 +70114,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // box left the title screen for the menu (s-help.js, over the title screen), with these words.
   const GROW_LABEL = 'Choose the type when your formation grows';
   const GROW_LINE = 'Unticked: choose one of three drawn shapes.';
+  // 2026-12-13 (the owner: "why did you move the checkbox ... into settings instead of their title screens? that's no good"): the box
+  // is back on the title under the road's buttons, as The Field Manual's (home.css .hm-share); the menu keeps its row too.
+  function growHtml(on) {
+    return '<label class="hm-share' + (on ? ' on' : '') + '" data-a="grow" data-sfx="none"><input type="checkbox"' + (on ? ' checked' : '') + ' aria-label="' + GROW_LABEL + '">' +
+      '<span class="bx" aria-hidden="true">' + icon('check') + '</span><span class="tx"><b>' + GROW_LABEL + '</b><small>' + esc(GROW_LINE) + '</small></span></label>';
+  }
   const SND_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const soundOn = (app) => !!(app && app.setting && app.setting('sound') === true);
   // 2026-12-12 (phone wave 6, the iPhone pass): on an iPhone or iPad in Safari, not opened from the Home Screen, one line on the
@@ -70162,7 +70187,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="mo-center hm-col">' +
       '<div class="hm-name' + e(200) + '>' + logoSvg() + '<span class="hm-sheen" aria-hidden="true"><span class="hm-band"></span></span></div>' +
       '<div class="hm-pitch' + e(880) + '>' + P.map(esc).join('<i aria-hidden="true"></i>') + '</div>' + recs +
-      '<div class="hm-btns' + e(btnsAt) + '>' + top + '<div class="hm-row">' + (live ? fresh : '') +
+      '<div class="hm-btns' + e(btnsAt) + '>' + top + (app.growPref ? growHtml(app.growPref() !== 'shape') : '') + '<div class="hm-row">' + (live ? fresh : '') +
       '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + rbHtml + '</div></div>' +
       '<button class="btn-round hm-menu" data-a="menu" data-sfx="open" aria-label="Menu">' + icon('menu') + '</button>' +
       '<button class="hm-snd' + (soundOn(app) ? ' on' : '') + '" data-a="sound" data-sfx="none" role="switch" aria-checked="' + soundOn(app) + '">' + SND_ICON + 'Sound<i></i></button>' +
@@ -70227,6 +70252,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const cx = { run, T, app };
       // one001 polish 2: the Sound switch is the menu's master (settings.sound; off by default): turned on, the tap is the
       // gesture that makes the audio context and the sound answers at once; turned off, the context is suspended
+      if (a === 'grow') {
+        ev.preventDefault();
+        const nv = !(app.growPref && app.growPref() !== 'shape');
+        if (app.setGrowPref) app.setGrowPref(nv ? 'type' : 'shape');
+        n.classList.toggle('on', nv);
+        const inp = n.querySelector('input');
+        if (inp) inp.checked = nv;
+        if (rb) rb.sync();
+        try { if (G.L1Sfx && G.L1Sfx.play) G.L1Sfx.play('pick'); } catch (err) { /* sound only */ }
+        return;
+      }
       if (a === 'a2hs') {
         try { G.localStorage.setItem(A2HS_KEY, 'off'); } catch (err) { /* storage blocked: hidden for this visit */ }
         const tip = n.closest('.hm-a2hs');
