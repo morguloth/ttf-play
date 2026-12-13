@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="9">
-<script>(function(){var B="03096f2758";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-mix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("mix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="1be98a6eff";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-mix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("mix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3428,6 +3428,33 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
    5.5 px ring and a glow that reached up over the line; the line sits 3 px higher with 3 px more under it (the column no
    taller) and is drawn over the glow */
 .fcol.fbcol .fhint.fgrp { position: relative; z-index: 2; margin: -3px 0 3px; }
+/* (2026-12-13, carried from smp001 B11, the owner: "each shape should be highlighted by a continuous line (each formation
+   shape) so you can easily identify the formations; right now it's just a blob"): one outline a completed formation group,
+   board.js outlines - flat segments on each member tile's own box (.dt > .fo), lifted just off the ground so the next tile
+   never covers a run across the gap; a dark edge under a violet line (k0), the second violet (k1) for a group sharing a tile
+   with another; a spaced shape's corner contact a turned run (its pivot the run's left end). The per-tile rings give way to
+   it (a faint violet wash on each member's ground keeps the member read without merging); the gold rings of a tap, a
+   preview, a pick, an officer's area and a refused tap still win, drawn as before */
+.dt > .fo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; transform-style: preserve-3d; }
+.dt > .fo > i { position: absolute; inset: 0; transform-style: preserve-3d; }
+.dt > .fo > .fo-d { transform: translateZ(1px); }
+.dt > .fo > .fo-l { transform: translateZ(1.5px); }
+.dt > .fo b { position: absolute; display: block; border-radius: 1px; transform-origin: 0 50%; }
+.dt > .fo > .fo-d b { background: rgba(24,8,28,.85); box-shadow: 0 0 0 1.5px rgba(24,8,28,.85); }
+.dt > .fo > .fo-l b { background: #b061d0; }
+.dt > .fo > .fo-l b.k1 { background: #e6c3f2; }
+.dt > .fo.pvo > .fo-l b { background: #d9a0f0; }
+.dio.fol .dt.member:not(.pclear) .gr > .gm, .dio.fol .dt.pmember .gr > .gm, .dio.fol .dt.best .gr > .gm { box-shadow: none; background: rgba(116,49,138,.14); }
+.dio.fol .dt:is(.member, .best):not(.pv, .q-tap, .cand, .picked, .oarea, .nope, .hhome) .gr, .dio.fol .dt.member:not(.pv, .q-tap, .cand, .picked, .oarea, .nope, .hhome) .gr > .gd {
+  box-shadow: inset 0 1.5px 0 rgba(255,246,214,.2), inset 0 0 0 1px rgba(0,0,0,.24), inset 0 -10px 16px rgba(0,0,0,.16); }
+/* (2026-12-13) a formation tapped in the Formations panel (battle.js paintFormTap, board.js tapOutlines): its groups' outlines
+   drawn again over the board's own in the lit colour (.fo.fto), the other groups' lines a muted violet with the other tiles'
+   shade; the lit tiles keep a flat lit wash in place of the ring a tile */
+.dt > .fo.fto > .fo-d { transform: translateZ(1.75px); }
+.dt > .fo.fto > .fo-l { transform: translateZ(2px); }
+.dt > .fo.fto > .fo-l b { background: #f2dcef; }
+.dio.fol.ftapon .dt > .fo:not(.fto) > .fo-l b { background: #7a4f8a; }
+.dio.fol .dt.ftap::before { box-shadow: none; background: rgba(242,220,239,.1); }
 </style>
 <style>
 /*
@@ -3721,6 +3748,8 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .cnt-gow { position: absolute; left: 22px; right: 22px; bottom: 18px; z-index: 29; display: flex; align-items: center; justify-content: center; gap: 16px; pointer-events: none; font-size: var(--fs-sm, 15px); color: #f3d58e; }
 .cnt-gow .cnt-go { position: static; pointer-events: auto; height: 40px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); letter-spacing: 1px; text-transform: uppercase; color: #3a2408;
   background: linear-gradient(180deg, #f6dfa0, #d3a84c); box-shadow: inset 0 0 0 1.5px #8a6420, 0 2px 6px rgba(0,0,0,.55); }
+/* 2026-12-13 (owner): with Count speed Fast the Hold to speed up tag does not show */
+.cnt.fast:not(.exam) .cnt-hold { display: none; }
 </style>
 <!-- war050 rules 4 (2026-11-14): the Military Scenarios on screen -->
 <style>
@@ -50740,7 +50769,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   formGlow(el, slots, ms, free) mix001: the formation completed moment's glow on its tiles (held ms); its free tiles outlined
  *   formFlash(el, slots)         a formation just completed: a violet light runs over its tiles and
  *                                the members' discs pop in sequence
- *   nope(el, slot)               a tap the tile cannot take: its edge flashes red
+ *   outlines(el, groups, cls)    2026-12-13: one continuous outline a formation group (mount and the
+ *                                preview draw them; formEdges / formLinks / formSegs / formSteps pure)
+ *   tapOutlines(el, groups)      2026-12-13: a tapped formation's groups outlined in the lit colour
+ *   nope(el, slot)              a tap the tile cannot take: its edge flashes red
  *   breach(el)                   rules 8, the walled Siege: the breach moment on the mounted board
  *                                (the gate opens, the inside lights up; the caller skips it under
  *                                calm / reduced motion: the board already shows the open gate)
@@ -51572,6 +51604,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     else { el.classList.remove('breach'); el._l1brT = 0; }
     // a boss battle (10, 20, 30) wears an ember rim; the Siege a stone wall too (battle.css)
     el.classList.toggle('boss', !!(C.isBossBattle && C.isBossBattle(st)));
+    // (2026-12-13, from smp001 B11) one outline a completed formation group (the per-tile violet rings gave way to it:
+    // battle.css .dio.fol); the groups are the ones the rings followed (sc.formations, a joined gun included)
+    // (a tapped formation's lit layer goes too: battle.js paints it again after a remount)
+    el._folG = groupsOf(sc.formations);
+    el.classList.add('fol');
+    el.querySelectorAll('.dt > .fo.fto').forEach((n) => n.remove());
+    outlines(el, el._folG);
     const F = Fig();
     if (F && F.ensureDefs) { try { F.ensureDefs(document); } catch (e) { /* presentation only */ } }
   }
@@ -51622,6 +51661,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (n._nmk !== undefined) { const m = n.querySelector('.u-dot'); if (m) m.remove(); if (n._nmk) n.insertAdjacentHTML('beforeend', n._nmk); delete n._nmk; }
     });
     el.querySelectorAll('.up.unit.dimmed').forEach((n) => n.classList.remove('dimmed'));
+    // (2026-12-13) the board's own outlines back, if a preview drew its own
+    if (el.querySelector('.dt > .fo.pvo')) outlines(el, el._folG || []);
   }
 
   function setNum(el, slot, v, u) {
@@ -51693,6 +51734,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     el.querySelectorAll('.dt.member').forEach((te) => { if (!after[+te.dataset.slot]) te.classList.add('pclear'); });
     // 2026-11-29: a tile the placement makes a member (the previewed one too) wears the ring now (battle.css .pmember)
     for (const k of Object.keys(after)) { const te = tileEl(el, +k); if (te && !te.classList.contains('member')) te.classList.add('pmember'); }
+    // (2026-12-13) the outlines the placement would leave: each formation group after it, a new one included
+    const pg = groupsOf(pv.formations);
+    for (const f of pv.newFormations || []) { const sl = (f.slots || []).concat(f.guns || []); if (!pg.some((x) => x.length === sl.length && sl.every((s) => x.indexOf(s) >= 0))) pg.push(sl); }
+    outlines(el, pg, 'pvo');
     el.querySelectorAll('.dt').forEach((te) => {
       const s = +te.dataset.slot, n = te.querySelector('.up.unit:not(.ghostp) .num');
       if (!n) return;
@@ -51787,6 +51832,138 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (n) { n.classList.remove('bump', 'bumpl'); once(el, n, x.gain ? 'bump' : 'bumpl', x.delay !== undefined ? x.delay : Math.min(k * 50, 400), 260); }
     });
   }
+  // ---- (2026-12-13, carried from smp001 B11) one outline a completed formation group ---------------------------------------
+  // The owner: "each shape should be highlighted by a continuous line (each formation shape) so you can easily identify the
+  // formations; right now it's just a blob." Each group the rings followed (sc.formations) is traced by one line round its
+  // outer edge (holes too): drawn per tile as flat segments on the tile's own box (so it keeps to the tilted board at every
+  // size), a side carrying the line only where the tile beside it is not in the group; the segments run on across the gaps
+  // between the group's tiles and round its inner corners. A spaced shape whose parts touch only at a corner (Crossfire's
+  // a.a/.m., the Wedge, the Bastion) is joined by a short diagonal run from corner to corner, so it still reads as one line.
+  // Each group sits a step inside its tiles' edges; a group sharing a tile with an earlier one goes a step further in, in the
+  // second violet, so both stay traceable; neighbouring groups never fuse.
+  const FO_STEP = [5, 14, 23], FO_W = 4;
+  /** (pure; tests) Which sides of each tile of a group carry its outline: {slot: {t, r, b, l}} on a board `cols` wide - a
+   *  side carries it where the tile beside it (up, right, down, left) is not in the group. */
+  function formEdges(slots, cols) {
+    const on = {}, out = {};
+    for (const s of slots || []) on[s] = 1;
+    for (const s of slots || []) {
+      const c = s % cols;
+      out[s] = { t: !on[s - cols], r: c === cols - 1 || !on[s + 1], b: !on[s + cols], l: c === 0 || !on[s - 1] };
+    }
+    return out;
+  }
+  /** (pure; tests) The corner contacts that join a group's side-connected parts: [{from, to, dir}] - `from` the upper tile,
+   *  `to` the one diagonally below it (dir 1 down-right, -1 down-left), one contact for each part it joins (none when the
+   *  group is one piece, so a side-connected shape is never crossed). */
+  function formLinks(slots, cols) {
+    const on = {}, comp = {}, out = [];
+    for (const s of slots || []) on[s] = 1;
+    let n = 0;
+    for (const s of slots || []) {
+      if (comp[s] !== undefined) continue;
+      comp[s] = n;
+      const q = [s];
+      while (q.length) {
+        const a = q.pop(), c = a % cols;
+        for (const b of [a - cols, a + cols, c > 0 ? a - 1 : -1, c < cols - 1 ? a + 1 : -1]) if (b >= 0 && on[b] && comp[b] === undefined) { comp[b] = n; q.push(b); }
+      }
+      n++;
+    }
+    if (n < 2) return out;
+    const par = [];
+    for (let k = 0; k < n; k++) par.push(k);
+    const find = (x) => (par[x] === x ? x : (par[x] = find(par[x])));
+    for (const a of (slots || []).slice().sort((x, y) => x - y)) {
+      const c = a % cols;
+      for (const [b, dir] of [[c < cols - 1 ? a + cols + 1 : -1, 1], [c > 0 ? a + cols - 1 : -1, -1]]) {
+        if (b < 0 || !on[b]) continue;
+        const x = find(comp[a]), y = find(comp[b]);
+        if (x === y) continue;
+        par[x] = y;
+        out.push({ from: a, to: b, dir });
+      }
+    }
+    return out;
+  }
+  /** (pure; tests) A group's outline as segments on each tile's own box: {slot: [{x, y, w, h}]} (tile px, a tile TS square,
+   *  GAP between tiles), the line `sw` thick with its middle `d` inside the tile's edge. A straight run goes on to the middle
+   *  of the gap; at an inner corner it runs on across the gap to meet the next side's line. A corner contact (formLinks) adds
+   *  a run turned r degrees (about its left end's middle) from the upper tile's corner to the lower one's. */
+  function formSegs(slots, cols, TS, GAP, d, sw) {
+    const E = formEdges(slots, cols), out = {}, h = sw / 2;
+    const has = (s, side) => !!(E[s] && E[s][side]);
+    // a run's end toward neighbour n (in the group or not) for a line on side `side`: the corner, the gap's middle, the far corner
+    const end = (n, side) => (!E[n] ? d - h : has(n, side) ? -GAP / 2 : -(GAP + d) - h);
+    const fx = (q) => { const o = { x: +q.x.toFixed(2), y: +q.y.toFixed(2), w: +q.w.toFixed(2), h: +q.h.toFixed(2) }; if (q.r) o.r = q.r; return o; };
+    for (const s of slots || []) {
+      const e = E[s], L = s - 1, R = s + 1, U = s - cols, D = s + cols, segs = [];
+      const lIn = e.l ? -1 : L, rIn = e.r ? -1 : R, uIn = e.t ? -1 : U, dIn = e.b ? -1 : D;
+      const x0 = (side) => (lIn < 0 ? d - h : end(lIn, side)), x1 = (side) => TS - (rIn < 0 ? d - h : end(rIn, side));
+      const y0 = (side) => (uIn < 0 ? d - h : end(uIn, side)), y1 = (side) => TS - (dIn < 0 ? d - h : end(dIn, side));
+      if (e.t) segs.push({ x: x0('t'), y: d - h, w: x1('t') - x0('t'), h: sw });
+      if (e.b) segs.push({ x: x0('b'), y: TS - d - h, w: x1('b') - x0('b'), h: sw });
+      if (e.l) segs.push({ x: d - h, y: y0('l'), w: sw, h: y1('l') - y0('l') });
+      if (e.r) segs.push({ x: TS - d - h, y: y0('r'), w: sw, h: y1('r') - y0('r') });
+      out[s] = segs.map(fx);
+    }
+    // the corner runs: from the upper tile's lower corner (its line's middle) to the lower tile's upper one, a half width
+    // past each end so the joints close
+    for (const k of formLinks(slots, cols)) {
+      const len = Math.SQRT2 * (GAP + 2 * d) + sw, a = k.dir > 0 ? 45 : 135, cx = k.dir > 0 ? TS - d : d, cy = TS - d;
+      const sx = cx - h * Math.cos(a * Math.PI / 180), sy = cy - h * Math.sin(a * Math.PI / 180);
+      out[k.from].push(fx({ x: sx, y: sy - h, w: len, h: sw, r: a }));
+    }
+    return out;
+  }
+  /** (pure; tests) Each group's step in: the first not taken by an earlier group sharing a tile with it. */
+  function formSteps(groups) {
+    const k = [];
+    groups.forEach((g, i) => {
+      const used = {};
+      for (let j = 0; j < i; j++) if (groups[j].some((s) => g.indexOf(s) >= 0)) used[k[j]] = 1;
+      let n = 0;
+      while (used[n]) n++;
+      k.push(Math.min(n, FO_STEP.length - 1));
+    });
+    return k;
+  }
+  /** The outlines of `groups` (arrays of slots) on mounted board `el` (cls: 'pvo' for a preview's): every tile's own .fo layer
+   *  made anew (battle.css .dt > .fo); a tapped formation's lit layer (.fto, tapOutlines) is left alone. */
+  function outlines(el, groups, cls) {
+    if (!el) return;
+    el.querySelectorAll('.dt > .fo:not(.fto)').forEach((n) => n.remove());
+    const gs = (groups || []).filter((x) => x && x.length);
+    drawOutlines(el, gs, formSteps(gs), cls);
+  }
+  /** The groups of the formation tapped in the Formations panel (battle.js paintFormTap; [] clears them): their outlines drawn
+   *  again over the board's own in the lit colour (.fo.fto), each at its own step on the board (a group the board does not
+   *  outline: the first step). */
+  function tapOutlines(el, groups) {
+    if (!el) return;
+    el.querySelectorAll('.dt > .fo.fto').forEach((n) => n.remove());
+    const gs = (groups || []).filter((x) => x && x.length), bg = el._folG || [], bs = formSteps(bg);
+    const same = (a, b) => a.length === b.length && a.every((s) => b.indexOf(s) >= 0);
+    drawOutlines(el, gs, gs.map((x) => { const j = bg.findIndex((y) => same(x, y)); return j >= 0 ? bs[j] : 0; }), 'fto');
+  }
+  function drawOutlines(el, gs, steps, cls) {
+    const g = el._l1geo;
+    if (!g || !gs.length) return;
+    const cols = g.G.cols, TS = g.TS, per = {};
+    gs.forEach((grp, i) => {
+      const d = FO_STEP[steps[i]] * (g.small ? 0.75 : 1), segs = formSegs(grp, cols, TS, GAP, d, FO_W);
+      for (const s of Object.keys(segs)) (per[s] = per[s] || []).push({ k: steps[i] % 2, segs: segs[s] });
+    });
+    const px = (q) => 'left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.w + 'px;height:' + q.h + 'px' + (q.r ? ';transform:rotate(' + q.r + 'deg)' : '');
+    for (const s of Object.keys(per)) {
+      const te = tileEl(el, +s);
+      if (!te) continue;
+      let dk = '', lt = '';
+      for (const x of per[s]) for (const q of x.segs) { dk += '<b style="' + px(q) + '"></b>'; lt += '<b class="k' + x.k + '" style="' + px(q) + '"></b>'; }
+      te.insertAdjacentHTML('beforeend', '<i class="fo' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><i class="fo-d">' + dk + '</i><i class="fo-l">' + lt + '</i></i>');
+    }
+  }
+  const groupsOf = (fs) => (fs || []).map((f) => (f.slots || []).concat(f.guns || []));
   /** A formation just completed (see the header). PLAN 63 fix wave: the members' discs pop larger
    *  (battle.css .num.fpop, to about 1.35) in the sweep's order; a member's formation pop takes the
    *  place of its change pop (a pulse() bump left under it would replay once the fpop is off). */
@@ -51896,7 +52073,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return out.sort((a, b) => a.slot - b.slot);
   }
 
-  globalThis.L1Board = { workArt: (id) => WORK_ART[id] || '', geom, fitTile, frontWidth, depthOf, scenCues, setPieceCues, tierOpen, mount, setPreview, clearPreview, mark, hints, cues, area, pulse, formFlash, formGlow, formHint, nope, breach, gateCue, hideNums, stop, slotOf, tileAt, nums, figureFor, zoomOf, wallSvg, gateSvg, figuresHtml, badgesOf, dotOf, plateFit, numHtml, liftOf, TILT };
+  globalThis.L1Board = { workArt: (id) => WORK_ART[id] || '', geom, fitTile, frontWidth, depthOf, scenCues, setPieceCues, tierOpen, mount, setPreview, clearPreview, mark, hints, cues, area, pulse, formFlash, formGlow, formHint, nope, breach, gateCue, hideNums, stop, slotOf, tileAt, nums, figureFor, zoomOf, wallSvg, gateSvg, figuresHtml, badgesOf, dotOf, plateFit, numHtml, liftOf, TILT, PAD, GAP, formEdges, formLinks, formSegs, formSteps, outlines, tapOutlines };
 })();
 </script>
 <script>
@@ -53608,6 +53785,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const gs = S.fTap ? formGroups(S.fTap) : [], at = gs;
       b.classList.toggle('ftapon', gs.length > 0);
       for (const g of at) for (const s of g.slots || []) { const t = b.querySelector('.dt[data-slot="' + s + '"]'); if (t) t.classList.add('ftap'); }
+      // (2026-12-13) each lit group traced by its own outline in the lit colour, in place of a ring a tile (board.js tapOutlines)
+      if (L1Board.tapOutlines) L1Board.tapOutlines(b, at.map((g) => (g.slots || []).concat(g.guns || [])));
       // var001 rules 10 (screens): only the members light; a spaced group's free line (the Ring's middle tile) gets a faint
       // dashed outline, so the line reads as part of the shape without its tiles seeming to belong to it
       for (const s of freeOf(at)) { const t = b.querySelector('.dt[data-slot="' + s + '"]'); if (t && !t.classList.contains('ftap')) t.classList.add('ffree'); }
@@ -56240,6 +56419,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const track = two || !(sd.target > 0) ? '' : LC.trackHtml({ w: tw, target: sd.target, marks: LC.trackMarks({ target: sd.target, basis: mb, bands: BANDS.map((b) => ({ x: b.x, gold: b.gold })), words: VIC_WORDS.slice().reverse() }) });
       el.over.insertAdjacentHTML('beforeend', LC.bandHtml({ left, top, w, h, of: list.length, track, hint: 'Hold to speed up' }));
       const node = el.over.lastElementChild;
+      // 2026-12-13 (owner: "hold to speed up tag doesn't need to be there when you select fast count"): hidden, not removed (the examine state's Continue takes its place)
+      if (LC.settingSpeed(app) === 'fast') node.classList.add('fast');
       if (!PB) {
         if (h < 214) node.classList.add('low');
         if (w < 560) node.classList.add('narrow');   // polish 7: the head keeps its label and the hold button
