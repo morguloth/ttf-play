@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="9f43275fce";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-drm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("drm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="053fdce2fe";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-drm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("drm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10614,6 +10614,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .top2 .res .own.ords { display: flex; }
 #stage[data-portrait] .top2 .chip2 { height: 44px; min-width: 44px; padding: 0 9px; font-size: var(--pf-lg); gap: 5px; }
 #stage[data-portrait] .top2 .btn-round { width: 44px; height: 44px; }
+/* (board pass 2, 2026-12-13: a long campaign name - "The March on the Capital" - was cut to "The Borderlan..." on a phone:
+   the line under the title wraps to a second line inside the bar's 52 px, and the chips are a little narrower, the name's
+   room the wider) */
+#stage[data-portrait] .top2 .chip2 { padding: 0 7px; gap: 4px; }
+#stage[data-portrait] .top2 .where b { line-height: 1.15; }
+#stage[data-portrait] .top2 .where span { white-space: normal; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; text-wrap: balance; }
 
 /* ---------- the shared bottom sheet (ui/phone.js sheet) ---------- */
 #stage[data-portrait] .pb-sheetw { position: absolute; inset: 0; z-index: 40; visibility: hidden; pointer-events: none; transition: visibility 0s linear .24s; }
@@ -10673,7 +10679,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * scaled to fit by --pb-bk, placed by --pb-bx / --pb-by), the chips (.pb-chips), the bar (.pb-bar: Undo, the hint or the
  * preview line, Aid), the hand (--pb-cz: its cards' scale; .pb-fan: 5 or more overlap, --pb-step apart). The sheets hold
  * the generals column (.pb-gsheet), the Formations panel and its card (.pb-fsheet), the order bar (.pb-osheet) and a
- * tapped tile's number (.pb-tsheet). .pb-flat: the Flat board (the menu's setting): the board seen from above.
+ * tapped tile's number (.pb-tsheet). (The Flat board, .pb-flat, was dropped in board pass 2, 2026-12-13.)
  */
 #stage[data-portrait] > .screen.pb-on { display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #stage[data-portrait] > .screen.pb-on > .top2 { position: relative; flex: none; order: 1; }
@@ -10690,6 +10696,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .prompt, #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .kcount {
   left: 6px; right: auto; width: calc(var(--pb-sw, 390px) - 12px); top: 58px; bottom: auto; box-sizing: border-box; }
 #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .prompt .pt { font-size: var(--pf-md); }
+/* (board pass 2: they follow the strip where it is dropped, --pb-st) */
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .prompt, #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .kcount { top: calc(58px + var(--pb-st, 0px)); }
 #stage[data-portrait] > .screen.pb-on > .gens, #stage[data-portrait] > .screen.pb-on > [data-r="ftab"], #stage[data-portrait] > .screen.pb-on > .frefw,
 #stage[data-portrait] > .screen.pb-on > .kbar, #stage[data-portrait] > .screen.pb-on > .peek, #stage[data-portrait] > .screen.pb-on > .bchain { display: none; }
 
@@ -10717,7 +10725,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .bo-hd { display: none; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .oi { width: 22px; height: 22px; flex: none; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot { font-size: var(--pf-sm); line-height: 1.15; display: block; }
-#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot small { display: inline; font-size: var(--pf-xs); margin-left: 6px; }
+/* (board pass 2, 2026-12-13, the owner: it wrapped "at an arbitrary point" - "+4 gold ·" / "not yet" - "if you're going to two
+   lines anyway, might as well put the reward sentence all on the second line": the goal and the reward with where it stands
+   two pieces - on one line when both fit, else the reward a line of its own under the goal (a long goal wrapping in its own
+   block); the reward never split) */
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 1px; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot small { display: block; font-size: var(--pf-xs); margin: 0; white-space: nowrap; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot small .bo-rw { display: inline; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot small .bo-rw .ic { margin-right: 3px; vertical-align: -.14em; }
 
 /* (board pass, 2026-12-13, the owner: "too much screen space is dedicated to the top panel in detriment to the board": the
    strip as one slim band - Target and Turn each a small label over its value, the score between them over both lines, its
@@ -10728,12 +10743,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt, #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt .v { line-height: 1.05; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt .v { gap: 6px; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt .v .ic { font-size: var(--pf-xl); }
-#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) { grid-row: 1 / span 2; align-self: center; line-height: .78; padding-bottom: 8px; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) { grid-row: 1 / span 2; align-self: center; line-height: .78; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-ml { grid-column: 2; grid-row: 2; align-self: end; justify-self: center; position: relative; width: 64px; height: 5px; overflow: hidden; color: transparent; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-ml .sc-meter { position: absolute; left: 0; top: 0; width: 64px; height: 5px; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) ~ .tn { align-self: center; }
+/* (board pass 2, 2026-12-13, the owner: the strip "a bit crowded up against the top", "maybe equidistant": it is drawn
+   --pb-st lower - midway between the top bar and the board's back edge, never nearer that edge than the back row's figures
+   stand: ui/phone.js stripAt - over the board's empty head room; the rows under it keep their places) */
+#stage[data-portrait] > .screen.pb-on > .scorep { top: var(--pb-st, 0px); }
 /* (a score of five or six figures - battle.js .xxlong, its condensed figures - a size down, so it stays between Target and Turn) */
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot.xxlong [data-r="tot"] { font-size: var(--fs-3xl); }
+/* (board pass 2, 2026-12-13, the owner: the score "crowded/cut off" against the strip's top: its figures trimmed to their
+   own height - cap to baseline - and set in a box of one height for every length, as much air over them as under them
+   above the meter line; the strip a few px taller, the score's size kept) */
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) { padding: 6px 0 13px; box-sizing: border-box; min-height: calc(var(--pf-score) * .72 + 19px); }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) > [data-r="tot"] { text-box: trim-both cap alphabetic; }
 
 /* the two-target boss battles (the Siege's two sides, the Field of Kings' three fronts) and a scenario's objectives, folded
    as the landscape's compact strip folds them (battle.css .cmp1: a front's twist line and the plain notes open with a tap
@@ -10757,19 +10781,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) > .lab { display: none; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) .sc-ob { min-height: 0; padding: 3px 8px 3px 4px; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) .ot small, #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) .ocd { display: inline; margin: 0 0 0 6px; font-size: var(--pf-xs); }
+/* (board pass 2: so with a scenario's objectives - the goal on its line, where it stands and the count of plays left together
+   on the next, never split; an amber or red note its own line under them, as before. A folded boss chip keeps its one line) */
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) .ot small { margin-left: 0; white-space: nowrap; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) .ot small::before { content: "\A"; white-space: pre; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs:not(.bo) .ocd { white-space: nowrap; }
 
 /* ---------- the board in its room ---------- */
 #stage[data-portrait] > .screen.pb-on > .pb-board { position: relative; order: 3; flex: 1 1 0; min-height: 120px; margin-top: 4px; }
 /* (a boss battle's banner over the board's room: ui/phone.js callSlot) */
 #stage[data-portrait] > .screen.pb-call > .pb-board { margin-top: calc(var(--pb-cs, 0px) + 12px); }
 #stage[data-portrait] > .screen.pb-on > .pb-board > .dio { left: var(--pb-bx, 0px) !important; top: var(--pb-by, 0px) !important; scale: var(--pb-bk, .6); transform-origin: 0 0; }
-/* the Flat board: the plane untilted, the figures upright on it, the plates where they stand */
-#stage[data-portrait] > .screen.pb-flat > .pb-board > .dio { perspective: none; }
-#stage[data-portrait] > .screen.pb-flat > .pb-board > .dio .plane { transform: none !important; }
-#stage[data-portrait] > .screen.pb-flat > .pb-board > .dio .dt, #stage[data-portrait] > .screen.pb-flat > .pb-board > .dio .dw { --tilt: 0deg !important; }
-#stage[data-portrait] > .screen.pb-flat > .pb-board > .dio .up { transform: none !important; }
-#stage[data-portrait] > .screen.pb-flat > .pb-board > .dio .num { translate: none !important; scale: none !important; }
-#stage[data-portrait] > .screen.pb-flat > .pb-board > .dio .czm { transform: none !important; }
+/* (board pass 2, 2026-12-13: the Flat board dropped - the owner: "It looks weird. It takes up more space": the portrait board
+   is always tilted, ui/phone.js) */
 
 /* ---------- the three chips (mock 01) ---------- */
 #stage[data-portrait] .pb-chips { position: relative; z-index: 3; order: 4; flex: none; display: grid; grid-template-columns: 1fr 1.55fr .85fr; gap: 6px; margin: 6px 6px 0; }
@@ -10840,6 +10864,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-lift > .pb-bar { order: 4; }
 #stage[data-portrait] > .screen.pb-lift > .pb-chips { order: 5; }
 #stage[data-portrait] > .screen.pb-lift > .hand > .hc.pb-up { translate: 0 calc(var(--pb-hy, 0px) / var(--pb-cz, 1)); scale: var(--pb-hs, 1); transform-origin: 50% 100%; }
+/* (board pass 2, 2026-12-13, the owner: the flat board "much smaller than the tilted board" on a short screen - the height
+   found under the board: the chips 46 high (their label over their line, 44 px still to tap), the bar as high as its
+   44 px buttons, the gaps between the rows 4 px, and the hand's top margin no more than its cards' roundels stand over
+   them - ui/phone.js counts each as measured) */
+#stage[data-portrait] .pb-chips { margin-top: 4px; }
+#stage[data-portrait] .pb-chip { height: 46px; gap: 2px; }
+#stage[data-portrait] .pb-bar { min-height: 44px; margin-top: 4px; }
+#stage[data-portrait] > .screen.pb-on > .hand { padding-top: 16px; }
+#stage[data-portrait="tablet"] > .screen.pb-on > .hand { padding-top: 18px; }
 /* (a counsel that only repeats the strip's columns: ui/phone.js dupCall) */
 #stage[data-portrait] > .screen.pb-dup > [data-r="over"] > .sgcall { display: none; }
 /* (the general firing now on a compact strip's one line: ui/phone.js fireSlot) */
@@ -10910,6 +10943,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* ---------- the end's rooms ---------- */
 #stage[data-portrait] > .screen.pb-on > .pb-trk, #stage[data-portrait] > .screen.pb-on > .pb-cnt { display: none; }
 #stage[data-portrait] > .screen.pb-end > .pb-trk { display: block; order: 3; flex: none; height: 62px; }
+/* (board pass 2: the track's slot under the dropped strip, ui/phone.js stripAt) */
+#stage[data-portrait] > .screen.pb-end > .pb-trk { margin-top: var(--pb-st, 0px); }
 #stage[data-portrait] > .screen.pb-end > .pb-cnt { display: block; order: 6; flex: none; height: var(--pb-ch, 300px); }
 #stage[data-portrait] > .screen.pb-end > .pb-chips, #stage[data-portrait] > .screen.pb-end > .pb-bar, #stage[data-portrait] > .screen.pb-end > .hand, #stage[data-portrait] > .screen.pb-end > .hand.empty { display: none; }
 #stage[data-portrait] > .screen.pb-end > .scorep > .tn { visibility: hidden; }
@@ -51815,9 +51850,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const g = el && el._l1geo;
     if (!g) return null;
     const r = el.getBoundingClientRect(), k = r.width / g.W || 1;
-    // (2026-12-12, ui/phone.js: the portrait battle's Flat board - the plane drawn untilted, so no projection to invert)
-    const fl = !!(el.closest && el.closest('.pb-flat'));
-    const X = (x - r.left) / k, Y = (y - r.top) / k, th = (fl ? 0 : TILT) * Math.PI / 180;
+    // (board pass 2, 2026-12-13: the portrait Flat board is gone, so the board is always the tilted plane)
+    const X = (x - r.left) / k, Y = (y - r.top) / k, th = TILT * Math.PI / 180;
     const den = PERSP * Math.cos(th) + Y * Math.sin(th);
     if (Y < 0 || den <= 0) return null;
     const v = Y * PERSP / den, s = PERSP / (PERSP - v * Math.sin(th)), u = g.W / 2 + (X - g.W / 2) / s;
@@ -56310,13 +56344,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const size = LC.popSize(value, sd.sum, sd.target), L = LC.popLook(size, P.fly);
       const W = f ? f.W : STAGE_W, H = f ? f.H : STAGE_H, m = 24 + 10 * size;
       // (over the unit: above its number disc, a larger pop a little higher)
-      const x = Math.min(Math.max(p.x, m), W - m), y = Math.min(Math.max(p.y - 22 - 6 * size, m), H - m);
+      let x = Math.min(Math.max(p.x, m), W - m), y = Math.min(Math.max(p.y - 22 - 6 * size, m), H - m), pk = L.k;
       const n = document.createElement('div');
       n.className = 'cpop s' + size;
       n.setAttribute('aria-hidden', 'true');
       n.innerHTML = '<b>' + (value > 0 ? '+' : '') + esc(big(value)) + '</b>';
       n.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
       el.over.appendChild(n);
+      // (board pass 2, 2026-12-13, portrait: a large pop was kept inside by a fixed margin only, so "+12,345" at its punch ran
+      // past the screen's edge; there it is kept inside the stage by its own drawn size, its punch and rise counted, and
+      // drawn smaller when even centred it would not fit - L1Phone.popFit; its flight is aimed from where it then stands)
+      if (phoneOn() && L1Phone.popFit && n.firstElementChild) {
+        const b = n.firstElementChild, ft = L1Phone.popFit({ x: p.x, y: p.y - 22 - 6 * size, w: b.offsetWidth, h: b.offsetHeight, k: L.k, W, H });
+        x = ft.x; y = ft.y; pk = ft.k;
+        n.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+      }
       const c = S.cnt, rb = c && c.rb && cntGeoOk(c) ? c.rb : c && c.rail ? stageBox(c.rail) : null;
       const tp = c && c.track ? LC.trackPos(to, c.target) * 0.92 : null;
       const q = rb && tp !== null ? { x: rb.l + tp * (rb.r - rb.l), y: (rb.t + rb.b) / 2 } : q0;
@@ -56327,7 +56369,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           n.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.78 }, { opacity: 0 }], { duration: life, easing: 'linear', fill: 'forwards' });
         } else {
           // pop up over the unit, stand (L.hold of the way), then an arc to the track, smaller as it goes
-          const k = L.k, h = L.hold, dx = q.x - x, dy = q.y - y;
+          const k = pk, h = L.hold, dx = q.x - x, dy = q.y - y;
           const cx = dx * 0.35, cy = Math.min(-8, dy) - 36 - 18 * size;
           const fr = [
             { transform: 'translate(0px,0px) scale(' + (0.35 * k).toFixed(2) + ')', opacity: 0, offset: 0 },
@@ -69134,8 +69176,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         toggle('hint', 'Draft hint', app.setting('draftHint') !== false, 'Marks the recommended general') +
         // polish wave 3 (2026-12-11): the end count's pace (settings field 'countSpeed': 'fast' | 'normal'; missing: Normal)
         countSpeedHtml(app.setting('countSpeed') === 'fast') +
-        // 2026-12-12 (carried from one001; ui/phone.js): on the portrait stage only, the Flat board (stored under L1Phone.FLAT_KEY; missing: tilted)
-        (phoneOn() ? toggle('flat', 'Flat board', L1Phone.flat(), 'Shows the board from above, with larger tiles.') : '') +
+        // (2026-12-12 the Flat board row, portrait only; board pass 2, 2026-12-13, the owner: "drop the flat panel" - the row
+        // is gone, the portrait board always tilted; its stored key, L1Phone.FLAT_KEY, is left as it is)
         // 2026-12-12 (carried from one001, owner: "have post fight being able to stay on the board and examine scores as a setting,
         // off by default"): Examine the board (stored under L1Count.EXAMINE_KEY; missing: off), on both stages
         (globalThis.L1Count && L1Count.setExamine ? toggle('exam', L1Count.EXAMINE_LABEL, L1Count.examineOn(), L1Count.EXAMINE_LINE) : '') +
@@ -69180,7 +69222,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // help opens on the page of the screen below the menu
       help: () => { ov.close(true); help(root, ctx, { page: pageFor(screenOf(root)) }); },
       calm: () => { if (motionState(app).forced) return; app.setSetting('calm', !app.setting('calm')); main(); },
-      flat: () => { if (!phoneOn()) return; L1Phone.setFlat(!L1Phone.flat()); main(); },
       exam: () => { if (!(globalThis.L1Count && L1Count.setExamine)) return; L1Count.setExamine(!L1Count.examineOn()); main(); },
       hap: () => { if (!globalThis.L1Haptics) return; L1Haptics.setOn(!L1Haptics.on()); L1Haptics.tick(); main(); },
       sound: () => sound('h-from-r'),
@@ -71410,8 +71451,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * is drawn as before.
  *
  * The battle (battle.js draws it as ever; this file re-seats its parts while the portrait stage is up, and puts them back
- * when it goes): a slim top bar, the score strip, the board full width (scaled to its room; tilted, or flat with the
- * menu's Flat board), three chips (Generals, Formation, Orders) each opening a bottom sheet that holds the battle's own
+ * when it goes): a slim top bar, the score strip, the board full width (scaled to its room; always tilted - board pass 2,
+ * 2026-12-13, the owner: "drop the flat panel ... keep the tilted panel"), three chips (Generals, Formation, Orders) each opening a bottom sheet that holds the battle's own
  * live panel (the generals column, the Formations panel and its reference card, the order bar: their taps work as
  * before), then Undo, a hint or the held card's preview line, Aid, then the hand (3-4 cards side by side as large as
  * they fit; 5 or more on a phone an overlapping fan, the touched card on top). A tap on a placed unit opens its tile
@@ -71449,8 +71490,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   mounted(name, root, ctl, app), fitted(stage), portrait(), flat(), setFlat(on), holding(), ending(root), countBox(),
  *   fireSlot(), fireAt(id, text), leave(), STORE_TABS, STALL_SAY, SAY_MAX, stallKind(el), stallSay(kind, o), wareLine(cardEl),
  *   storeDrawn(layer, o)}
- * Storage: FLAT_KEY ('ttf-drm002:flatBoard', the dev site's under 'ttf-drm002:dev:'): true while the Flat board is on
- * (missing: tilted). Nothing else.
+ * Storage: FLAT_KEY ('ttf-drm002:flatBoard', the dev site's under 'ttf-drm002:dev:'): true while the Flat board was on
+ * (missing: tilted). Board pass 2 (2026-12-13): kept as it is stored, read by no board now - the portrait board is always
+ * tilted and the menu has no Flat board row. Nothing else.
  */
 (function () {
   'use strict';
@@ -71498,11 +71540,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // (.pb-lift: the bar stands over the chips, the held card stands up whole over the chips); only past that is the board
   // drawn smaller (layout)
   const HAND_LIFT = 0.62, PHONE_LIFT = 0.56, PEEK = 0.72;
-  // (board pass, 2026-12-13, the owner: "the flat board is much smaller than the tilted board" - seen from above the board
-  // is as deep as it is wide, so on a short phone, Safari's bars showing, it was held to its height: the Flat board's
-  // figures stand inside their tiles, so it keeps only HEAD_FLAT of a tile over its back row (the tilted board's 0.5 is
-  // its figures' height over the plane), and its resting hand sinks further, down to PEEK_FLAT of the cards showing)
-  const HEAD_FLAT = 0.06, PEEK_FLAT = 0.45;
+  // (board pass 2, 2026-12-13: the Flat board is dropped - the owner: "It looks weird. It takes up more space" - with it
+  // its own head room and its sunk hand, HEAD_FLAT and PEEK_FLAT)
+  // (board pass 2, the owner: the score strip "a bit crowded up against the top", a large empty gap under it: the strip
+  // stands as far under the top bar as over the board's back edge - layout - but never nearer that edge than the back
+  // row's figures stand over it: STRIP_FIG of a tile at the board's scale, as measured on the tallest of them, the pikes)
+  const STRIP_FIG = 0.36;
   /** The board's room at its least (css/phone-battle.css .pb-board min-height), design px. */
   const BOX_MIN = 120;
   /**
@@ -71656,7 +71699,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const flat = () => { try { return G.localStorage && localStorage.getItem(FLAT_KEY) === 'true'; } catch (e) { return false; } };
   function setFlat(on) {
     try { if (on) localStorage.setItem(FLAT_KEY, 'true'); else localStorage.removeItem(FLAT_KEY); } catch (e) { /* storage blocked */ }
-    if (B) { B.root.classList.toggle('pb-flat', !!on); layoutSoon(); }
   }
   /** Is the stage portrait now (the menu's Flat board row shows only then; battle.js: the count's band and the plates)? */
   const portrait = () => { const s = G.document && document.getElementById ? document.getElementById('stage') : null; return !!(s && s.dataset && s.dataset.portrait); };
@@ -71702,7 +71744,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // room (Hold to speed up) is what the chips, the bar and the hand had (and the boss's banner, which leaves), less the
     // track's slot (TRK_H); the board drawn at the scale it had (B.kEnd: layout)
     const rest = B.root.clientHeight - (B.box.offsetTop + B.box.offsetHeight);
-    B.root.style.setProperty('--pb-ch', countRoom(rest, B.callH || 0) + 'px');
+    // (board pass 2: the track's slot stands under the dropped strip - its drop, B.drop, is room the count does not have)
+    B.root.style.setProperty('--pb-ch', countRoom(rest - (B.drop || 0), B.callH || 0) + 'px');
     B.kEnd = +B.root.style.getPropertyValue('--pb-bk') || 0;
     B.root.classList.add('pb-end');
     // (rough spots: the boss's banner leaves with the end - battle.js renderSiegeCall - and its slot with it, before the count measures)
@@ -71793,7 +71836,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const move = (n, into) => { if (!n) return; moved.push([n, n.parentNode, n.nextSibling]); into.appendChild(n); };
     const mk = (cls, html) => { const n = document.createElement('div'); n.className = cls; if (html) n.innerHTML = html; return n; };
     root.classList.add('pb-on');
-    root.classList.toggle('pb-flat', flat());
     // the board's room
     const box = mk('pb-board');
     root.insertBefore(box, el.board);
@@ -71859,8 +71901,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       B.obs = mo;
     }
     if (typeof ResizeObserver === 'function') { B.ro = new ResizeObserver(layoutSoon); B.ro.observe(box); }
-    layout();
+    // (board pass 2: the boss's banner's slot first - sync, callSlot - so the first layout measures the room it leaves)
     sync();
+    layout();
   }
   function onMut(list) {
     if (!B) return;
@@ -71905,6 +71948,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (isFinite(x) && hw > 0) n.style.left = Math.round(keepX(x, hw, W)) + 'px';
     return n;
   }
+  // (board pass 2, 2026-12-13: the count's points pops - battle.js cntPop - kept inside the stage by their own drawn size: the
+  // largest a pop is drawn is POP_PUNCH x its look's scale (its rise), POP_RISE px over where it stands)
+  const POP_PUNCH = 1.2, POP_RISE = 8;
+  /** (pure; tests) A points pop o = {x, y (where it would stand, stage px), w, h (its figures' size at scale 1), k (its look's
+   *  scale), W, H (the stage)} -> {x, y, k}: kept KEEP_M px inside the stage at its punch, its scale cut when even centred
+   *  it would not fit the width. */
+  function popFit(o) {
+    const m = KEEP_M, w = +o.w || 0, h = +o.h || 0;
+    let k = +o.k || 1;
+    if (w > 0 && w * POP_PUNCH * k > o.W - 2 * m) k = (o.W - 2 * m) / (w * POP_PUNCH);
+    const hw = w / 2 * POP_PUNCH * k, hh = h / 2 * POP_PUNCH * k;
+    const lo = m + hh + POP_RISE, hi = o.H - m - hh;
+    return { x: +keepX(o.x, hw, o.W, m).toFixed(1), y: +(lo > hi ? o.H / 2 : Math.min(hi, Math.max(lo, o.y))).toFixed(1), k: +k.toFixed(3) };
+  }
   /** Put the landscape battle back (restore: the nodes go back where they were; a leaving screen keeps them). */
   function detach(restore) {
     const b = B;
@@ -71925,23 +71982,31 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (b.el.score.removeEventListener) b.el.score.removeEventListener('click', b.sxh);
     b.root.classList.remove('pb-lift', 'pb-sx', 'pb-dup');
     b.root.classList.remove('pb-on', 'pb-flat', 'pb-end', 'pb-short', 'pb-call');
-    ['--pb-cz', '--pb-step', '--pb-bk', '--pb-bx', '--pb-by', '--pb-sw', '--pb-sh', '--pb-ch', '--pb-cs', '--pb-cy', '--pb-sink', '--pb-hy', '--pb-hs'].forEach((v) => { b.el.hand.style.removeProperty(v); b.root.style.removeProperty(v); });
+    ['--pb-cz', '--pb-step', '--pb-bk', '--pb-bx', '--pb-by', '--pb-sw', '--pb-sh', '--pb-ch', '--pb-cs', '--pb-cy', '--pb-sink', '--pb-hy', '--pb-hs', '--pb-st'].forEach((v) => { b.el.hand.style.removeProperty(v); b.root.style.removeProperty(v); });
     b.el.hand.classList.remove('pb-fan');
   }
 
-  /** The board scaled into its room: its drawn shape (tilted: the plane's projection; flat: the plane) and the figures'
-   *  headroom over the back row fit the box's width and height, centred. */
+  /** The board scaled into its room: its drawn shape (the tilted plane's projection) and the figures'
+   *  headroom over the back row fit the box's width and height, centred.
+   *  (board pass 2, 2026-12-13, the owner: "the board shows small for about a second" as a battle loads: the first pass
+   *  measured the board's room with the hand still at its first size, and the hand's new size reached the board only a
+   *  frame or more later - its sync, then a resize of the room. Now the hand takes its size at once and the room is
+   *  measured again in the same call, so the board is drawn at its size from the first frame.) */
   function layout() {
-    if (!B) return;
+    for (let i = 0; i < 3 && layoutPass(); i++) { /* the hand changed: the room again */ }
+  }
+  /** One pass of layout; -> true when it changed the hand (its scale or its lift), so the board's room is measured again. */
+  function layoutPass() {
+    if (!B) return false;
     const Bd = G.L1Board, st = B.ctl.st;
-    if (!Bd || !Bd.geom || !st) return;
-    const g = Bd.geom(st), fl = B.root.classList.contains('pb-flat');
+    if (!Bd || !Bd.geom || !st) return false;
+    const g = Bd.geom(st);
     const bw = B.box.clientWidth, bh = B.box.clientHeight;
-    if (!bw || !bh) return;
-    let pw, ph, pl;
-    if (fl) { pw = g.W; ph = g.H; pl = 0; }
-    else { pw = Bd.frontWidth(g.G.cols, g.G.rows, g.TS); ph = Bd.depthOf(g.G.rows, g.TS); pl = (g.W - pw) / 2; }
-    const head = Math.round(g.TS * (fl ? HEAD_FLAT : 0.5)), pad = 4, peek = fl ? PEEK_FLAT : PEEK;
+    if (!bw || !bh) return false;
+    let changed = false;
+    const pw = Bd.frontWidth(g.G.cols, g.G.rows, g.TS), pl = (g.W - pw) / 2;
+    let ph = Bd.depthOf(g.G.rows, g.TS);
+    const head = Math.round(g.TS * 0.5), pad = 4;
     // (wave 6, 2026-12-12: the Field of Kings' front tags hang past the board's front edge - board.js kingsParts - so the board
     // keeps room under it for them, as part of its depth: they stood under the chips)
     const kft = B.box.querySelector('.kft');
@@ -71961,14 +72026,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const kt = (room - over - CARD_H * HAND_TAB - 2 * pad) / (ph + head);
     if (!B.end) {
       lift = (room - Math.max(BOX_MIN, (ph + head) * kw + 2 * pad) - over) / CARD_H < kRest;
-      if (lift) kw = Math.min(kw, (room - padT - CARD_H * kRest * peek - 2 * pad) / (ph + head));
+      if (lift) kw = Math.min(kw, (room - padT - CARD_H * kRest * PEEK - 2 * pad) / (ph + head));
     }
-    if (!B.end && !!B.lift !== lift) { B.lift = lift; B.root.classList.toggle('pb-lift', lift); syncSoon(); }
+    if (!B.end && !!B.lift !== lift) { B.lift = lift; B.root.classList.toggle('pb-lift', lift); changed = true; }
     // (rough spots, 2026-12-12: never less than the board's room at its least - css/phone-battle.css .pb-board min-height,
     // BOX_MIN - so a tall score strip, a Siege's or the Field of Kings', makes the hand give way before it leaves the stage)
     const need = Math.max(BOX_MIN, (ph + head) * kw + 2 * pad);
     const kcap = +(lift ? kRest : tab && kt >= kw ? HAND_TAB : (room - need - over) / CARD_H).toFixed(3);
-    if (!B.end && Math.abs((B.kcap || 0) - kcap) > 0.004) { B.kcap = kcap; syncSoon(); }
+    if (!B.end && Math.abs((B.kcap || 0) - kcap) > 0.004) { B.kcap = kcap; handFit(); changed = true; }
     if (!B.end) sunk(lift, room - need, kRest, padT, over);
     let k = Math.max(0.2, Math.min(kw, (bh - 2 * pad) / (ph + head)));
     // (2026-12-12: once the end begins the board keeps the scale it had - the count's room is sized to that, ending)
@@ -71993,6 +72058,25 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     s.setProperty('--pb-bk', k.toFixed(4));
     s.setProperty('--pb-bx', x.toFixed(1) + 'px');
     s.setProperty('--pb-by', y.toFixed(1) + 'px');
+    if (!B.end) stripAt(g.TS * k, B.box.offsetTop + y);
+    return changed;
+  }
+  /** (pure; tests) The score strip's drop (design px, >= 0): `top` px between the top bar and the strip now (undropped),
+   *  `under` px between the strip and the board's back edge, `fig` px the back row's figures stand over that edge -> the
+   *  drop that makes the two gaps equal, the lower one never under `fig` (nor the drop under 0). */
+  function stripGap(top, under, fig) {
+    const T = top + under, bot = Math.max(T / 2, Math.min(under, fig));
+    return Math.max(0, Math.round(T - bot - top));
+  }
+  /** Board pass 2: the strip dropped to stand midway between the top bar and the board's back edge (`edge`, stage px; `ts`
+   *  a tile at the board's scale); none while a boss's banner stands between them (.pb-call). --pb-st: the drop (the strip
+   *  is drawn lower by it, css/phone-battle.css; the count's track slot follows it). */
+  function stripAt(ts, edge) {
+    const sc = B.el.score, bar = B.root.querySelector('.top2');
+    const was = B.drop || 0, base = sc.offsetTop - was;
+    let d = 0;
+    if (bar && !B.root.classList.contains('pb-call')) d = stripGap(base - (bar.offsetTop + bar.offsetHeight), edge - (base + sc.offsetHeight), STRIP_FIG * ts);
+    if (d !== was) { B.drop = d; B.root.style.setProperty('--pb-st', d + 'px'); }
   }
   /** Wave 7: the hand's cards sunk below the stage's foot while lifted (`vis` design px of the hand show; kRest: its cards'
    *  scale at rest, padT its top margin, over its margins), and the held card stood up whole (standUp; the bar stands over
@@ -72015,6 +72099,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { sink: Math.max(0, Math.round(ch + o.over - o.vis)), hy: 0 - Math.max(0, Math.round(o.padT + ch + 6 - o.vis)), hs: +(kh / o.kRest).toFixed(3) };
   }
 
+  /** The hand's look: its cards' scale (never over B.kcap, the room layout leaves it), a fan of 5 or more, the held card on top. */
+  function handFit() {
+    const n = B.el.hand.querySelectorAll('.hc[data-i]').length, lk = handLook(n, B.cls, B.kcap);
+    const hs = B.el.hand.style;
+    if (hs.getPropertyValue('--pb-cz') !== String(lk.k)) hs.setProperty('--pb-cz', String(lk.k));
+    hs.setProperty('--pb-step', lk.step + 'px');
+    B.el.hand.classList.toggle('pb-fan', lk.fan);
+    // (the held card on top of a fan)
+    B.el.hand.querySelectorAll('.hc[data-i]').forEach((x) => x.classList.toggle('pb-up', +x.dataset.i === B.ctl.held));
+  }
   /** The portrait parts follow the battle: the chips (once per state), the hand's look, the bar, the tile sheet. */
   function sync() {
     if (!B) return;
@@ -72027,14 +72121,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (c) paintChips(c, st, run);
       try { B.before = C.Run.standing(run, st).sum; } catch (e) { B.before = 0; }
     }
-    // the hand
-    const n = B.el.hand.querySelectorAll('.hc[data-i]').length, lk = handLook(n, B.cls, B.kcap);
-    const hs = B.el.hand.style;
-    if (hs.getPropertyValue('--pb-cz') !== String(lk.k)) hs.setProperty('--pb-cz', String(lk.k));
-    hs.setProperty('--pb-step', lk.step + 'px');
-    B.el.hand.classList.toggle('pb-fan', lk.fan);
-    // (the held card on top of a fan)
-    B.el.hand.querySelectorAll('.hc[data-i]').forEach((x) => x.classList.toggle('pb-up', +x.dataset.i === ctl.held));
+    handFit();
     // (the Formations panel in its sheet at its full look: the column's compact looks are for the landscape column)
     const fc = B.el.ftab && B.el.ftab.firstElementChild;
     if (fc) ['tight', 'tighter', 'tightest'].forEach((c) => { if (fc.classList.contains(c)) fc.classList.remove(c); });
@@ -72247,7 +72334,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     });
   }
 
-  G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, PEEK, HEAD_FLAT, PEEK_FLAT, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
+  G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, PEEK, STRIP_FIG, stripGap, POP_PUNCH, POP_RISE, popFit, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
     previewWords, plateWord, countRoom, sheet, Sheets, mounted, fitted, portrait, flat, setFlat, holding: () => hold, attached: () => !!B, ending, countBox, fireSlot, fireAt, leave,
     STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, storeDrawn };
 })();
