@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="d47e6f554b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-smp001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("smp001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="dbcc122fff";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-smp001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("smp001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12339,6 +12339,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* 2026-12-13 (owner, phone: "Take the general" ran out of its button): Leave as wide as its words, Take the rest, two lines when needed */
 #stage[data-portrait] .mo.sm.sm-chest .mo-confirm .btn.sm-leave { flex: 0 0 auto; padding-left: 14px; padding-right: 14px; }
 #stage[data-portrait] .mo.sm.sm-chest .mo-confirm .btn.mo-ok { flex: 1 1 0; white-space: normal; line-height: 1.1; padding-left: 8px; padding-right: 8px; }
+/* 2026-12-13 (owner: "I'd rather see the small picture of all my formations over a count and mult"): one picture per formation held; ringed while it scores */
+#stage[data-portrait] .pb-chip.pb-form .pb-falls { gap: 6px; justify-content: center; }
+#stage[data-portrait] .pb-chip.pb-form .pb-fall { width: 30px; height: 30px; border-radius: 6px; }
+#stage[data-portrait] .pb-chip.pb-form .pb-falls.n4 .pb-fall { width: 27px; height: 27px; }
+#stage[data-portrait] .pb-chip.pb-form .pb-fall.on { box-shadow: 0 0 0 2px var(--fm-key, #e8c15e); }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -72280,7 +72285,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (list.length) {
         const ids = forms.map((f) => f.id), lit = list.filter((x) => ids.indexOf(x.id) >= 0);
         const top = (lit.length ? lit : list).slice().sort((a, b) => b.x - a.x)[0];
-        out.form = { multi: true, name: 'Formations', n: list.length, scoring: lit.length, x: top.x, lit: lit.length > 0, top: top.vid || top.id, level: top.level };
+        out.form = { multi: true, name: 'Formations', n: list.length, scoring: lit.length, x: top.x, lit: lit.length > 0, top: top.vid || top.id, level: top.level,
+          // (2026-12-13, owner: "I'd rather see the small picture of all my formations over a count and mult")
+          all: list.map((x) => ({ id: x.vid || x.id, level: x.level, on: ids.indexOf(x.id) >= 0 })) };
       }
     }
     return out;
@@ -72882,7 +72889,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       let gl = '';
       try { gl = K.formGlyph ? K.formGlyph(c.form.top, c.form.level, run || st) : ''; } catch (e) { gl = ''; }
       const say = c.form.scoring ? c.form.scoring + ' of ' + c.form.n + ' scoring' : c.form.n + ' held';
-      f.innerHTML = '<small>Formations</small><span class="pb-ln"><span class="pb-fgl">' + gl + '</span><span class="pb-u">' + esc(say) + '</span><b class="pb-xv">×' + esc(fx2(c.form.x)) + '</b></span>';
+      // (2026-12-13, owner: a small picture of every formation held, in place of the count and the ×; one scoring now is ringed)
+      const pics = (c.form.all || []).slice(0, 4).map((x) => { let p = ''; try { p = K.formGlyph ? K.formGlyph(x.id, x.level, run || st) : ''; } catch (e) { p = ''; } return '<span class="pb-fgl pb-fall' + (x.on ? ' on' : '') + '">' + p + '</span>'; }).join('');
+      f.innerHTML = pics ? '<small>Formations</small><span class="pb-ln pb-falls n' + Math.min(4, c.form.all.length) + '" title="' + esc(say) + '">' + pics + '</span>'
+        : '<small>Formations</small><span class="pb-ln"><span class="pb-fgl">' + gl + '</span><span class="pb-u">' + esc(say) + '</span><b class="pb-xv">×' + esc(fx2(c.form.x)) + '</b></span>';
       f.classList.toggle('lit', c.form.lit);
       f.setAttribute('aria-label', 'Your formations: ' + c.form.n + ' held, ' + (c.form.scoring ? c.form.scoring + ' scoring now, the best ×' : 'none on the board yet, the best ×') + fx2(c.form.x));
       B.sh.form.setSub(c.form.scoring ? c.form.scoring + ' of ' + c.form.n + ' scoring now' : 'None on the board yet');
