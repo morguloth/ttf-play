@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="9">
-<script>(function(){var B="6ef9a7fe8f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-mix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("mix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="03096f2758";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=9;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-mix001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("mix001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11151,6 +11151,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   - Your generals and your improvements as one list; the orders (the top bar's Orders button) in a sheet, three cards in a row
  *   - the store's pop-ups (a pick, a general's rule, the pack, a swap): a full-screen panel on a phone, its buttons at its
  *     foot; a centred panel on a tablet
+ *   - the upright iPad (2026-12-13, the owner's photos): no CSS zoom over words in the offers (iPad WebKit drew them at
+ *     their unzoomed size), cards and plaques scaled whole by a transform; two stalls a row, rows as tall as their taller
+ *     stall, the stalls of rows (and a half one left alone) across the full width (ui/phone.js offerWide)
  * Every rule starts under #stage[data-portrait] (the landscape and the tall 820 x 1180 store are drawn as before).
  */
 /* ---------- the screen: a column under the top bar ---------- */
@@ -11207,7 +11210,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .so-one.ps-store .so-hire .sa-hire { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: auto; padding: 0; }
 #stage[data-portrait] .so-one.ps-store .so-hire .sa-off.hc { flex: none; width: auto; max-width: none; height: auto; margin: 0; padding: 8px 10px 8px 8px; gap: 12px; align-items: center; }
 #stage[data-portrait] .so-one.ps-store .so-hire .sa-off.hc .hc-p .l1plaque { zoom: .66; }
-#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-off.hc .hc-p .l1plaque { zoom: .72; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-off.hc .hc-p .l1plaque { zoom: 1; }   /* (2026-12-13: at its own size, no zoom - the iPad pass below) */
 #stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-off.hc { flex-direction: column; align-items: center; padding: 10px; }
 #stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-off.hc .hc-t { align-self: stretch; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 #stage[data-portrait] .so-one.ps-store .so-hire .sa-off.hc .hc-t { flex: 1 1 auto; min-width: 0; align-items: flex-start; gap: 10px; }
@@ -11410,6 +11413,44 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="phone"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .sa-oh { justify-content: flex-start; }
 #stage[data-portrait="phone"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-p .l1plaque { zoom: .5; }
 #stage[data-portrait="phone"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-t { gap: 6px; }
+
+/* ---------- the upright iPad (2026-12-13, the owner's photos): no zoom over words, two stalls a row ---------- */
+/* (iPad WebKit draws the words under a CSS zoom at their unzoomed size: the store's card faces came out garbled - the name
+   band cut, the type line over it - and the plaque's rule spilt out of it. Here nothing that carries words is zoomed: a card
+   for sale is scaled whole by a transform in a box of its scaled size, a plaque is drawn at its own size or scaled so) */
+/* the stalls two a row, each row as tall as its taller stall; a stall of rows and a half one left alone take the full width
+   (ui/phone.js offerWide marks them .ps-w2); a shorter stall's offer stands in the middle of the room under its head */
+#stage[data-portrait="tablet"] .so-one.ps-store > .so-offers { align-items: stretch; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .so-row > .ps-w2 { grid-column: 1 / -1 !important; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .so-row > * > :is(.qm-sb, .sa-hire.n1, .sa-io) { flex: 0 0 auto; margin-top: auto; margin-bottom: auto; }
+/* "This visit" inside its stall, a line of its own over the stall's name (it stood across the border with the stall above) */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .sa-cell.rot > .sa-vtab { position: static; align-self: flex-start; flex: none; margin: 0 0 6px; transform: none; }
+/* a card for sale: 170 x 250 drawn at x.8 (136 x 200) beside its name and line, its price under them */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .qm-ware { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; row-gap: 12px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .qm-ware > .qm-med:not(.qm-obj) { --z: 1; grid-row: 1; width: 136px; height: 200px; margin: 8px 0 0 6px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .qm-ware > .qm-med:not(.qm-obj) > .l1card { scale: .8; transform-origin: 0 0; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .qm-ware > .ps-wt { grid-row: 1; align-self: center; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .qm-ware > .qm-pr { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+/* the general for hire: his plaque at its own size (196 x 162; zoom 1 in the hire rules above); the Royal Muster's three side
+   by side over the full width, each plaque at x.86 */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) { flex-direction: row; align-items: stretch; gap: 10px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc { flex: 1 1 0; min-width: 0; padding: 10px 6px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-p { width: 169px; height: 139px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-p .l1plaque { zoom: 1; scale: .86; transform-origin: 0 0; }
+/* the Quartermaster over the full width: each ware one row - its mark, its name over its line, its Choose */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-qm .so-ware { grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: "e h f" "e d f"; column-gap: 12px; row-gap: 4px; align-items: center; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-qm .so-ware .qe { align-self: start; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-qm .so-ware .qd { padding-left: 0; }
+/* (a card stall over the full width: the price beside the card, under its name) */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .ps-w2 .qm-ware > .qm-med:not(.qm-obj) { grid-row: 1 / span 2; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .ps-w2 .qm-ware > .ps-wt { align-self: end; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .ps-w2 .qm-ware > .qm-pr { grid-column: 2; align-self: start; }
+/* a pack: its crate (150 x 188) scaled whole to x.6, the room it leaves taken back; its long name wraps */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .qm-ware > .qm-med.qm-obj { --z: 1; scale: .6; transform-origin: 0 0; margin: 8px -60px -75px 6px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-offers .so-row > * > .qm-sl .k { min-width: 0; white-space: normal; line-height: 1.2; }
+/* (the Muster's narrow columns: the level and tags, then the seats line and Hire, each centred and wrapping) */
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-t { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; }
+#stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc :is(.sa-oh, .hc-f) { flex-wrap: wrap; justify-content: center; gap: 6px; text-align: center; }
 </style>
 <style>
 /*
@@ -72269,8 +72310,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const what = kd === 'unit' ? (TYPE_NAME[ty] || '') : KIND_WORD[kd] || '';
     return { name: nm ? String(nm.textContent || '').replace(/\s+/g, ' ').trim() : '', line: [what, /^\d+$/.test(pow) ? 'power ' + pow : ''].filter(Boolean).join(' · ') };
   }
+  /** iPad pass (2026-12-13, the owner's photos of the upright iPad): the tablet's offers stand two stalls a row. Which take
+   *  the full width: a stall of rows (needs[i] true: the Quartermaster, the Orders, the Sappers' Camp, the Royal Muster),
+   *  and a half one left with no half one beside it (before a full one, or the last), so no row holds one stall and an
+   *  empty half. -> [bool] in the stalls' order. */
+  function offerWide(needs) {
+    const out = needs.map(Boolean);
+    let open = -1;
+    needs.forEach((w, i) => {
+      if (w) { if (open >= 0) out[open] = true; open = -1; } else if (open >= 0) open = -1; else open = i;
+    });
+    if (open >= 0) out[open] = true;
+    return out;
+  }
+  /** (the stalls of rows, offerWide's needs) */
+  const WIDE_STALL = '.so-qm, .w2, .so-hire:not(.n1)';
   /** s-store.js drew the store (layer: its screen's layer) on the portrait stage: the tab bar, the stall sentences, the
-   *  cards' lines. o: {tab}. */
+   *  cards' lines, the full-width stalls (.ps-w2: css/phone-store.css draws them so on a tablet only). o: {tab}. */
   function storeDrawn(layer, o) {
     if (!layer || !layer.querySelectorAll) return;
     o = o || {};
@@ -72305,11 +72361,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       t.innerHTML = '<b>' + esc(x.name) + '</b>' + (x.line ? '<span>' + esc(x.line) + '</span>' : '');
       if (pr) w.insertBefore(t, pr); else w.appendChild(t);
     });
+    const stalls = Array.from(layer.querySelectorAll('.so-offers .so-row > *'));
+    const wide = offerWide(stalls.map((s) => s.matches(WIDE_STALL)));
+    stalls.forEach((s, i) => s.classList.toggle('ps-w2', wide[i]));
   }
 
   G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, PEEK, STRIP_FIG, stripGap, POP_PUNCH, POP_RISE, popFit, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
     previewWords, plateWord, countRoom, sheet, Sheets, mounted, fitted, portrait, flat, setFlat, holding: () => hold, attached: () => !!B, ending, countBox, fireSlot, fireAt, leave,
-    STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, storeDrawn };
+    STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, offerWide, WIDE_STALL, storeDrawn };
 })();
 </script>
 <script>
