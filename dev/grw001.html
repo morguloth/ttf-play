@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="18">
-<script>(function(){var B="066dfa5109";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-grw001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("grw001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="38d8dd646f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-grw001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("grw001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10796,6 +10796,22 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot { font-size: var(--pf-sm); line-height: 1.15; display: block; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs.bo .ot small { display: inline; font-size: var(--pf-xs); margin-left: 6px; }
 
+/* (board pass, 2026-12-13, the owner: "too much screen space is dedicated to the top panel in detriment to the board": the
+   strip as one slim band - Target and Turn each a small label over its value, the score between them over both lines, its
+   meter a thin line under it, the word Score dropped; the board's room takes the height saved. The Siege's and the Field
+   of Kings' strips keep their own compact look, css/phone-screens.css .sgmin) */
+#stage[data-portrait] > .screen.pb-on > .scorep:not(.boss) { margin-top: 4px; padding: 2px 12px 4px; row-gap: 0; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .lab:first-child, #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) ~ .sc-tnl { line-height: 1.25; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt, #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt .v { line-height: 1.05; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt .v { gap: 6px; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tgt .v .ic { font-size: var(--pf-xl); }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) { grid-row: 1 / span 2; align-self: center; line-height: .78; padding-bottom: 8px; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-ml { grid-column: 2; grid-row: 2; align-self: end; justify-self: center; position: relative; width: 64px; height: 5px; overflow: hidden; color: transparent; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-ml .sc-meter { position: absolute; left: 0; top: 0; width: 64px; height: 5px; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot:not(.sgmin) ~ .tn { align-self: center; }
+/* (a score of five or six figures - battle.js .xxlong, its condensed figures - a size down, so it stays between Target and Turn) */
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-tot.xxlong [data-r="tot"] { font-size: var(--fs-3xl); }
+
 /* the two-target boss battles (the Siege's two sides, the Field of Kings' three fronts) and a scenario's objectives, folded
    as the landscape's compact strip folds them (battle.css .cmp1: a front's twist line and the plain notes open with a tap
    on the front; the scoring rule stays): rough spots, 2026-12-12 - at full height they pushed the hand off the stage */
@@ -10908,6 +10924,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > .scorep.boss > .sc-objs:not(.bo) .sc-ob.open .ot { white-space: normal; }
 #stage[data-portrait] > .screen.pb-on > .scorep.boss > .sc-objs:not(.bo) .sc-ob.open .ot small { display: inline; }
 
+/* (board pass, 2026-12-13: a formation's name plate on the narrow stage - a size down, never wider than the stage, a long
+   name wrapping inside it; ui/phone.js keepIn keeps it inside the stage wherever its group stands) */
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .fmo { width: max-content; max-width: calc((var(--pb-sw, 390px) - 16px) / 1.08); box-sizing: border-box; padding: 5px 16px 6px; white-space: normal; }
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .fmo b { font-size: var(--pf-xl); letter-spacing: 1.4px; text-wrap: balance; }
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .fmo span { font-size: var(--pf-sm); }
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .fmo em { font-size: var(--pf-md); }
+
 /* the coach's tips on the narrow stage: a size down (the optional objective's tip is a strip the stage's width under its chip) */
 #stage[data-portrait] > .l1coach { font-size: var(--pf-md); padding: 8px 12px 9px 10px; }
 
@@ -10966,6 +10989,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-end > .pb-cnt { display: block; order: 6; flex: none; height: var(--pb-ch, 300px); }
 #stage[data-portrait] > .screen.pb-end > .pb-chips, #stage[data-portrait] > .screen.pb-end > .pb-bar, #stage[data-portrait] > .screen.pb-end > .hand, #stage[data-portrait] > .screen.pb-end > .hand.empty { display: none; }
 #stage[data-portrait] > .screen.pb-end > .scorep > .tn { visibility: hidden; }
+/* (board pass, 2026-12-13: the slim strip's turn label gives way too - the general firing stands level with the score) */
+#stage[data-portrait] > .screen.pb-end > .scorep > .sc-tot:not(.sgmin) ~ .sc-tnl { visibility: hidden; }
 
 /* ---------- the strip's general slot: the general firing now, his roundel and his × ---------- */
 #stage[data-portrait] > .screen.pb-on > .pb-fire { position: absolute; z-index: 4; height: 46px; display: flex; align-items: center; gap: 5px; pointer-events: none; visibility: hidden; }
@@ -72498,6 +72523,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // (.pb-lift: the bar stands over the chips, the held card stands up whole over the chips); only past that is the board
   // drawn smaller (layout)
   const HAND_LIFT = 0.62, PHONE_LIFT = 0.56, PEEK = 0.72;
+  // (board pass, 2026-12-13, the owner: "the flat board is much smaller than the tilted board" - seen from above the board
+  // is as deep as it is wide, so on a short phone, Safari's bars showing, it was held to its height: the Flat board's
+  // figures stand inside their tiles, so it keeps only HEAD_FLAT of a tile over its back row (the tilted board's 0.5 is
+  // its figures' height over the plane), and its resting hand sinks further, down to PEEK_FLAT of the cards showing)
+  const HEAD_FLAT = 0.06, PEEK_FLAT = 0.45;
   /** The board's room at its least (css/phone-battle.css .pb-board min-height), design px. */
   const BOX_MIN = 120;
   /**
@@ -72751,6 +72781,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // line, over its pips, a size down: .pb-fsm)
     const one = sc.querySelector('.sc-tot.sgmin');
     if (one) { n.classList.add('pb-fsm'); n.style.top = Math.round(sc.offsetTop + one.offsetTop + one.offsetHeight / 2 - 23) + 'px'; }
+    // (board pass, 2026-12-13: the slim strip - one band - has it a size down, level with the score, where the turn label
+    // and the pips stood: css/phone-count.css hides the label once the end begins)
+    const tot = sc.querySelector('.sc-tot');
+    if (!one && tot) { n.classList.add('pb-fsm'); n.style.top = Math.round(sc.offsetTop + tot.offsetTop + tot.offsetHeight / 2 - 23) + 'px'; }
     n.style.right = (B.root.clientWidth - sc.offsetLeft - sc.offsetWidth + 12) + 'px';
     B.root.appendChild(n);
     B.fire = n;
@@ -72872,8 +72906,42 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (m.target !== B.el.over) continue;
       // (wave 3) a plate comes up: it rises from the bottom
       for (const n of m.addedNodes) if (n.classList && n.classList.contains('endplate')) plateRise(n);
+      // (board pass) a label laid over the board stays inside the stage
+      for (const n of m.addedNodes) keepIn(n, B.root.clientWidth);
     }
     syncSoon();
+  }
+
+  // ---- labels kept inside the stage (board pass, 2026-12-13) ----------------------------------------------------------
+  // The owner: "if you complete a formation the name that pops up is often cut off by the edge of the screen". What the
+  // battle lays over the board centred on a point - a formation's name plate (.fmo), an order's beat (.rv-ord), Target
+  // reached (.cnt-stamp), a formation's × in the count (.cpx) - and an anchored toast (app.js) were kept inside the board
+  // or the landscape stage by fixed half widths (150 px, 130 px): on the narrow stage the board is narrower than a long
+  // name, so the plate ran past the window's edge. On the portrait stage each is kept KEEP_M px inside the stage by its own
+  // drawn half width, its punch (KEEP: the largest scale its motion reaches) counted. (The count's points pops, .cpop, keep
+  // their own clamp: their flight to the track is aimed from where they stand.)
+  const KEEP = { fmo: 1.08, 'rv-ord': 1, 'cnt-stamp': 1.04, cpx: 1.28, toast: 1 }, KEEP_M = 8;
+  /** (pure; tests) The centre x of a label hw px half wide, kept m px inside a stage W px wide (centred when wider). */
+  function keepX(x, hw, W, m) {
+    m = typeof m === 'number' ? m : KEEP_M;
+    const lo = m + hw, hi = W - m - hw;
+    return lo > hi ? W / 2 : Math.min(hi, Math.max(lo, x));
+  }
+  /** Label n (centred on its style.left, or - a 0 x 0 node, .cpx - on its style.translate's x) kept inside a stage W px
+   *  wide (the callers: the portrait stage only); -> n. */
+  function keepIn(n, W) {
+    if (!n || !n.classList || !(W > 0)) return n;
+    const k = Object.keys(KEEP).find((c) => n.classList.contains(c));
+    if (!k) return n;
+    const tr = n.style.translate ? n.style.translate.split(' ') : null;
+    if (tr && tr.length === 2) {
+      const b = n.firstElementChild, hw = (b ? b.offsetWidth : 0) / 2 * KEEP[k], x = parseFloat(tr[0]);
+      if (isFinite(x) && hw > 0) n.style.translate = keepX(x, hw, W).toFixed(1) + 'px ' + tr[1];
+      return n;
+    }
+    const x = parseFloat(n.style.left), hw = n.offsetWidth / 2 * KEEP[k];
+    if (isFinite(x) && hw > 0) n.style.left = Math.round(keepX(x, hw, W)) + 'px';
+    return n;
   }
   /** Put the landscape battle back (restore: the nodes go back where they were; a leaving screen keeps them). */
   function detach(restore) {
@@ -72911,7 +72979,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let pw, ph, pl;
     if (fl) { pw = g.W; ph = g.H; pl = 0; }
     else { pw = Bd.frontWidth(g.G.cols, g.G.rows, g.TS); ph = Bd.depthOf(g.G.rows, g.TS); pl = (g.W - pw) / 2; }
-    const head = Math.round(g.TS * (fl ? 0.42 : 0.5)), pad = 4;
+    const head = Math.round(g.TS * (fl ? HEAD_FLAT : 0.5)), pad = 4, peek = fl ? PEEK_FLAT : PEEK;
     // (wave 6, 2026-12-12: the Field of Kings' front tags hang past the board's front edge - board.js kingsParts - so the board
     // keeps room under it for them, as part of its depth: they stood under the chips)
     const kft = B.box.querySelector('.kft');
@@ -72931,7 +72999,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const kt = (room - over - CARD_H * HAND_TAB - 2 * pad) / (ph + head);
     if (!B.end) {
       lift = (room - Math.max(BOX_MIN, (ph + head) * kw + 2 * pad) - over) / CARD_H < kRest;
-      if (lift) kw = Math.min(kw, (room - padT - CARD_H * kRest * PEEK - 2 * pad) / (ph + head));
+      if (lift) kw = Math.min(kw, (room - padT - CARD_H * kRest * peek - 2 * pad) / (ph + head));
     }
     if (!B.end && !!B.lift !== lift) { B.lift = lift; B.root.classList.toggle('pb-lift', lift); syncSoon(); }
     // (rough spots, 2026-12-12: never less than the board's room at its least - css/phone-battle.css .pb-board min-height,
@@ -73205,7 +73273,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     });
   }
 
-  G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, PEEK, standUp, classOf, decide, handLook, chipsOf, hintOf,
+  G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, PEEK, HEAD_FLAT, PEEK_FLAT, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
     previewWords, plateWord, countRoom, sheet, Sheets, mounted, fitted, portrait, flat, setFlat, holding: () => hold, attached: () => !!B, ending, countBox, fireSlot, fireAt, leave,
     STORE_TABS, ARMY_TAB, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, storeDrawn };
 })();
@@ -73642,6 +73710,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       t.classList.add('top');
     }
     stage.appendChild(t);
+    // (board pass, 2026-12-13: on the portrait stage an anchored toast is kept inside the stage by its own width -
+    // L1Phone.keepIn; its 130 px clamp is the landscape's)
+    if (r && stage.dataset.portrait && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, stage.offsetWidth);
     const still = A.reducedMotion();
     const hold = typeof o.ms === 'number' && o.ms > 1700 ? o.ms : 1700;
     setTimeout(() => { if (still) t.remove(); else t.classList.add('out'); }, still ? hold : hold - 180);
