@@ -165,6 +165,8 @@ main.wide { max-width: 1140px; }
 .r .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .r .b { text-align: right; white-space: nowrap; } .r .b small { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(185,171,143,.7); margin-right: 4px; }
 .r .s { text-align: right; color: var(--sub); font-size: 16px; }
+.r button.s.rp { justify-self: end; appearance: none; -webkit-appearance: none; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 16px; line-height: inherit; text-align: right; color: #f3d58e; text-decoration: underline; text-decoration-color: rgba(243,213,142,.45); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+.r button.s.rp:hover, .r button.s.rp:focus-visible { color: #ffe08a; text-decoration-color: #ffe08a; outline: none; }
 .r.first { color: #f3c95a; } .r.first .s { color: #e2bf72; }
 .r .you, .r .md { margin-left: 5px; font-size: 13px; color: rgba(185,171,143,.7); }
 .r.mine { border-top: 1px dashed rgba(214,177,104,.3); }
@@ -267,7 +269,18 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     d.appendChild(who);
     var b = el('span', 'b'); b.appendChild(el('small', '', 'Battle')); b.appendChild(document.createTextNode(r.battle));
     if (r.won) b.appendChild(el('span', 'star', '\u2605'));
-    d.appendChild(b); d.appendChild(el('span', 's', num(r.best)));
+    d.appendChild(b);
+    // 2026-12-14 (owner: the replay here too): a score with a kept best battle is a button. It leaves the row in that game's
+    // storage (same site) and opens the game with ?replay=1, which draws the battle; Close there comes back here.
+    if (r.rp && ver) {
+      var sb = el('button', 's rp', num(r.best)); sb.type = 'button';
+      sb.setAttribute('aria-label', 'Watch ' + r.name + '\u2019s best battle, ' + num(r.best));
+      sb.onclick = function () {
+        try { localStorage.setItem('ttf-' + ver + ':replayOpen', JSON.stringify({ at: Date.now(), row: { name: r.name, battle: r.battle, won: r.won, best: r.best, rp: r.rp } })); } catch (e) { return; }
+        location.href = ver + '.html?replay=1';
+      };
+      d.appendChild(sb);
+    } else d.appendChild(el('span', 's', num(r.best)));
     return d;
   }
   var open = {};

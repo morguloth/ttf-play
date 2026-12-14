@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="70197b90f0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-drm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("drm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="580e773b80";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-drm002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("drm002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7206,6 +7206,18 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .ow-ords .so-oord { position: static; width: auto; height: auto; display: flex; flex-direction: column; padding: 0; box-shadow: none; background: none; }
 .ow-ords .so-orw { flex: none; padding: 12px 0 10px; overflow: visible; }
 #stage[data-shape="tall"] .pnl.fdraw.ow.ow-ords { width: 760px; }
+
+/* 2026-12-14 (owner, PC, five generals: the bottom left Sell cut off): with five or six generals beside the formations the
+   cards stand in three rows of two and had no height to spare for Improve over Sell; there the two buttons share one row. */
+#stage:not([data-portrait]) .so-one .so-own:not(.solo) .so-gg:is(.n5, .n6) .so-gb .so-pb { flex-wrap: nowrap; gap: 6px; align-self: stretch; margin-left: 0; justify-content: flex-end; }
+#stage:not([data-portrait]) .so-one .so-own:not(.solo) .so-gg:is(.n5, .n6) .so-gb .so-pb .sa-rb { flex: 0 1 auto; min-width: 0; padding: 0 6px; letter-spacing: 0; }
+
+/* 2026-12-14 (owner, PC, the store before battle 30: March on cut off at the right): the bar was wider than the screen with a
+   long next-battle name, so its button hung past the edge. The button gives way, and its battle name takes the small size it
+   was meant to have here (an older rule of the old store button was winning). */
+#stage .top2 > .res { min-width: 0; }
+#stage .qm.sa.one .res > .btn-go.so-go.has-next { flex: 0 1 auto; min-width: 0; }
+#stage .qm.sa.one .res > .btn-go.so-go.has-next .qm-next .t { font-size: var(--fs-xs, 13px); }
 </style>
 <style>
 /* drm002/css/chests.css - the battle's chests over the battle screen (ui/chests.js; 2026-11-27, owner: "just have the chest open
@@ -73775,6 +73787,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * which goes back to the title. Read-only: the battle screen gets an app whose writes do nothing (replayApp) - the
    * viewer's run, battle, records, ui marks and play data are never touched. -> false when the row has no replay.
    */
+  let boardBack = false;
   A.replay = (row) => {
     const X = globalThis.L1Replay, got = X && row && row.rp ? X.restore(row.rp) : null;
     if (!got) return false;
@@ -73805,7 +73818,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     root.classList.add('rp-scr');
     const ctl = {
       again: () => { if (current === m) show('battle', rp); },
-      close: () => { if (current === m) show('home'); }
+      // (2026-12-14: opened from the dev home's Run Board, Close goes back to that page)
+      close: () => {
+        if (current !== m) return;
+        if (boardBack) { boardBack = false; try { if (history.length > 1) { history.back(); return; } location.replace('index.html'); return; } catch (e) { /* stay */ } }
+        show('home');
+      }
     };
     const m = L1Battle.mount(root, { run: rp.run, st: rp.st, app: replayApp(rp, ctl), replay: ctl });
     return m;
@@ -73959,7 +73977,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (globalThis.visualViewport && visualViewport.addEventListener) visualViewport.addEventListener('resize', fitSoon);
     addEventListener('pageshow', fitSoon);
     stage.addEventListener('click', onPress, true);
+    // 2026-12-14 (owner: the replay from the dev home's Run Board too): that page leaves the row it was asked for in this
+    // game's storage (replayOpen: {at, row}) and opens the game with ?replay=1; the row is taken once (a minute old at
+    // most), the switch leaves the address, and Close goes back to that page (boardBack)
+    let asked = null;
+    if (q.get('replay') === '1') {
+      const RK = P.slice(0, P.indexOf(':') + 1) + 'replayOpen';
+      try { const j = JSON.parse(localStorage.getItem(RK) || 'null'); localStorage.removeItem(RK); if (j && j.row && Date.now() - (+j.at || 0) < 60000) asked = j.row; } catch (e) { /* no row */ }
+      q.delete('replay');
+      const s2 = q.toString();
+      try { history.replaceState(null, '', location.pathname + (s2 ? '?' + s2 : '')); } catch (e) { /* file:// may refuse */ }
+    }
     if (direct) A.route(); else if (q.get('daily') === '1') A.daily.open(); else A.toHome();
+    if (asked && !direct) { try { boardBack = A.replay(asked) === true; } catch (e) { boardBack = false; } }
     if (globalThis.L1Share) { try { L1Share.flush(); } catch (e) { /* play data only */ } }
   }
   A.setRunQuiet = (run) => { A.run = run; store.set(KEY.run, run); keepRecords(run); };
