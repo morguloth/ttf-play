@@ -174,8 +174,7 @@ main.wide { max-width: 1140px; }
 .me-line input { width: 190px; padding: 6px 10px; border-radius: 8px; border: 1px solid #6e5532; background: #14110d; color: #f2e7cf; font: inherit; font-size: 17px; }
 .me-line .save { text-decoration: none; padding: 6px 14px; border-radius: 8px; color: #fff4de; background: linear-gradient(180deg, #cfa857, #6c4c1d); }
 @media (max-width: 1080px) { main.wide { max-width: 760px; } .rows { grid-template-columns: minmax(0, 1fr); } .lead { display: none; } .rbh { grid-column: 1; margin: 0 0 10px; } .rb { margin-top: -6px; margin-bottom: 18px; } }
-/* ffl (2026-12-10, user): the same four cards as dev, no Run Board */
-.rows { display: block; }
+/* ffl (2026-12-14, owner: "add the leaderboards to the ffl home page too"): the Run Board beside each card, as on dev */
 </style>
 </head>
 <body>
@@ -186,21 +185,26 @@ main.wide { max-width: 1140px; }
   <i style="left:57%;--s:4px;--t:25s;--md:11s;--dx:20px"></i><i style="left:68%;--s:3px;--t:18s;--md:6s;--dx:-14px"></i>
   <i style="left:79%;--s:5px;--t:22s;--md:13s;--dx:18px"></i><i style="left:91%;--s:3px;--t:20s;--md:3s;--dx:-20px"></i>
 </div>
-<main>
+<main class="wide">
   <h1>Take the Field</h1>
   <p class="invite">The versions to test.</p>
   <div class="rows">
+  <div class="lead"></div><div class="rbh"><span>Run Board</span></div>
   <!-- ffl, 2026-12-14 (owner: "Leave only close order on ffl. (only card)", "Change name to Simplicity of War"): one card, smp001.
        The other versions' pages stay at their addresses (one001, grw001, drm002, mix001) and on dev. -->
   <a class="opt" href="smp001.html">
     <div class="txt"><div class="nm">Simplicity of War</div><div class="ln">The simple version: 30 battles, a chest after every win, home base every few battles.</div>
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="smp001"></span></div></div>
     <span class="go">Play</span></a>
+  <div class="rb" data-rb="smp001" aria-live="polite"><div class="empty">…</div></div>
   <!-- ffl, 2026-12-14 (owner: "publish both simplicity's to ffl"): the 70-battle version beside it. -->
   <a class="opt" href="smp002.html">
     <div class="txt"><div class="nm">Simplicity of War 2</div><div class="ln">The long version: 70 battles, new conditions and grounds, a boss every ten, the Grand Field at the end.</div>
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="smp002"></span></div></div>
     <span class="go">Play</span></a>
+  <div class="rb" data-rb="smp002" aria-live="polite"><div class="empty">…</div></div>
+  <div class="me-line" id="rbMe"></div>
+  <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle.</div>
   </div>
   <div class="foot">Your saved run stays in this browser.</div>
 </main>
@@ -210,6 +214,134 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   fetch(el.dataset.v + '-version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j && j.rules) el.textContent = 'Rules ' + j.rules + ' · ' + String(j.build || '').slice(0, 6); }).catch(function () {});
 });
+</script>
+<script>
+// RUN BOARD on ffl (2026-12-14, owner; the dev page's script for the two Simplicity versions: one list each; tools/sheets/collect.gs runBoard / namePost in the game repo). The name is typed once here and
+// kept in this browser (ttf-home:runBoardName); the page tells the play sheet which browser ids are that name (the ids the
+// four games made in this browser: ttf-<version>:player), and reads the board back. Quiet when offline or not deployed.
+(function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbzrzPXwodAuYL_OyNq2V-V2yJ-esqiYEYEFQnoXSEJvnfcbTvZdOA1eA9_P0XtU443_Bw/exec';
+  var VERS = ['smp001', 'smp002'], USUAL = {};
+  var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', GROW = 'ttf-home:runBoardGrow', TOP = 3;
+  // 2026-12-11 (user): The Banner has its own switch - how its formation grows (the run's option, "grow" in each battle's
+  // record): by type (its usual way) or one of three drawn shapes. The Usual / Multiply / Add buttons do not touch its list.
+  var grow = get(GROW) === 'shape' ? 'shape' : 'type';
+  // 2026-12-11 (user): the board opens on Usual - each version's list in the mode it normally plays (The Field Manual adds, the
+  // other two multiply); Multiply and Add still show one mode for all. A new key, so every browser starts on Usual.
+  var MODES = { usual: 1, mult: 1, add: 1 }, mode = MODES[get(MODE)] ? get(MODE) : 'usual', last = null;
+  var LIVE = location.protocol === 'https:' && /\.github\.io$/.test(location.hostname);
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function clean(v) { return String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); }
+  function ids() { return VERS.map(function (v) { return get('ttf-' + v + ':player'); }).filter(function (x) { return /^p[a-z0-9]{6,20}$/.test(x || ''); }); }
+  function num(v) {
+    // 2026-12-10 (user): scores as the game shows them: exact with commas under 1,000,000, then three figures and a
+    // letter (1M, 4.76M, 210M, 1.27B, 12.7T, then Qa), cut down, never rounded up, trailing zeros dropped.
+    var a = Math.max(0, Math.round(Number(v) || 0));
+    if (!isFinite(a)) return String(v);
+    var s = a < 1e21 ? String(a) : BigInt(a).toString();
+    if (a < 1e6) return s.replace(/\B(?=(\d{3})+$)/g, ',');
+    var U = ['', '', 'M', 'B', 'T', 'Qa'], grp = Math.min(Math.floor((s.length - 1) / 3), U.length - 1), i = s.length - 3 * grp;
+    var frac = s.slice(i, i + Math.max(0, 3 - i)).replace(/0+$/, '');
+    return s.slice(0, i).replace(/\B(?=(\d{3})+$)/g, ',') + (frac ? '.' + frac : '') + U[grp];
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function row(rank, r, ver, opts) {
+    var d = el('div', 'r' + (rank === 1 ? ' first' : '') + (opts && opts.mine ? ' mine' : ''));
+    d.appendChild(el('span', 'n', rank));
+    var who = el('span', 'who', r.name);
+    if (opts && opts.you) who.appendChild(el('span', 'you', '(you)'));
+    d.appendChild(who);
+    var b = el('span', 'b'); b.appendChild(el('small', '', 'Battle')); b.appendChild(document.createTextNode(r.battle));
+    if (r.won) b.appendChild(el('span', 'star', '\u2605'));
+    d.appendChild(b);
+    // 2026-12-14 (owner: the replay here too): a score with a kept best battle is a button. It leaves the row in that game's
+    // storage (same site) and opens the game with ?replay=1, which draws the battle; Close there comes back here.
+    if (false) {
+      var sb = el('button', 's rp', num(r.best)); sb.type = 'button';
+      sb.setAttribute('aria-label', 'Watch ' + r.name + '\u2019s best battle, ' + num(r.best));
+      sb.onclick = function () {
+        try { localStorage.setItem('ttf-' + ver + ':replayOpen', JSON.stringify({ at: Date.now(), row: { name: r.name, battle: r.battle, won: r.won, best: r.best, rp: r.rp } })); } catch (e) { return; }
+        location.href = ver + '.html?replay=1';
+      };
+      d.appendChild(sb);
+    } else d.appendChild(el('span', 's', num(r.best)));
+    return d;
+  }
+  var open = {};
+  // a version's list for the chosen mode; The Banner has one formation, so one list whatever the mode
+  function pick(ver, g) { if (!g) return null; var m = g.modes || {}, best = null; Object.keys(m).forEach(function (k) { if (m[k] && (!best || (m[k].rows || []).length > (best.rows || []).length)) best = m[k]; }); return best || { rows: [] }; }
+  function growTog(g0, myName) {
+    var t = el('span', 'tog2'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'How the formation grows');
+    [['type', 'Choose the type'], ['shape', 'Drawn shapes']].forEach(function (o) {
+      var b = el('button', grow === o[0] ? 'on' : '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', grow === o[0]);
+      b.onclick = function () { grow = o[0]; set(GROW, grow); open.one001 = false; draw('one001', g0, myName); };
+      t.appendChild(b);
+    });
+    return t;
+  }
+  function draw(ver, g0, myName) {
+    var box = document.querySelector('.rb[data-rb="' + ver + '"]'); if (!box) return;
+    var g = pick(ver, g0);
+    box.textContent = '';
+    if (!g) { box.appendChild(el('div', 'empty', 'The Run Board is not available right now.')); return; }
+    if (ver === 'one001') box.appendChild(growTog(g0, myName));
+    var rows = g.rows || [];
+    if (!rows.length) { box.appendChild(el('div', 'empty', 'No runs yet. Be the first.')); return; }
+    var show = open[ver] ? rows.length : Math.min(TOP, rows.length), mine = (myName || '').toLowerCase(), seen = false;
+    for (var i = 0; i < show; i++) { var you = !!mine && rows[i].name.toLowerCase() === mine; if (you) seen = true; box.appendChild(row(i + 1, rows[i], ver, { you: you })); }
+    if (g.me && !seen) box.appendChild(row(g.me.rank, g.me, ver, { you: true, mine: true }));
+    if (rows.length > TOP) {
+      var btn = el('button', 'more', open[ver] ? 'Show top ' + TOP : 'Show top ' + rows.length); btn.type = 'button';
+      btn.onclick = function () { open[ver] = !open[ver]; draw(ver, g0, myName); };
+      box.appendChild(btn);
+    }
+  }
+  function meLine(editing) {
+    var box = document.getElementById('rbMe'), name = clean(get(NAME)); if (!box) return;
+    box.textContent = '';
+    if (name && !editing) {
+      box.appendChild(document.createTextNode('You play as ')); box.appendChild(el('b', '', name));
+      var ch = el('button', '', 'change'); ch.type = 'button'; ch.onclick = function () { meLine(true); }; box.appendChild(ch);
+      return;
+    }
+    box.appendChild(document.createTextNode('Your name for the Run Board'));
+    var inp = el('input'); inp.type = 'text'; inp.maxLength = 16; inp.value = name; inp.setAttribute('aria-label', 'Your name for the Run Board'); inp.autocomplete = 'nickname';
+    var ok = el('button', 'save', 'Save'); ok.type = 'button';
+    var done = function () { var v = clean(inp.value); if (!v) return; set(NAME, v); meLine(false); register(function () { setTimeout(load, 1500); }); };
+    ok.onclick = done; inp.onkeydown = function (e) { if (e.key === 'Enter') done(); };
+    box.appendChild(inp); box.appendChild(ok);
+  }
+  // tell the sheet which browser ids are this name (once per name and set of ids; only from the published page)
+  function register(then) {
+    var name = clean(get(NAME)), list = ids(), sig = JSON.stringify([name, list]);
+    if (!LIVE || !name || !list.length || get(SENT) === sig) { if (then) then(); return; }
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'name', name: name, ids: list }) })
+      .then(function (r) { if (r && r.ok) set(SENT, sig); }).catch(function () {}).then(function () { if (then) then(); });
+  }
+  function load() {
+    Promise.all(VERS.map(function (v) {
+      return fetch(v + '-version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    })).then(function (js) {
+      var spec = VERS.map(function (v, i) { return js[i] && js[i].rules ? v + ':' + js[i].rules : null; }).filter(Boolean);
+      if (!spec.length) throw new Error('no versions');
+      return fetch(URL + '?board=' + encodeURIComponent(spec.join(',')) + '&players=' + encodeURIComponent(ids().join(',')));
+    }).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (j) {
+      last = j && j.board ? j.board : null; drawAll();
+    }).catch(function () { last = null; drawAll(); });
+  }
+  function drawAll() {
+    var name = clean(get(NAME));
+    VERS.forEach(function (v) { draw(v, last ? (last[v] || { modes: {} }) : null, name); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tog button'), function (b) { b.className = b.getAttribute('data-m') === mode ? 'on' : ''; b.setAttribute('aria-pressed', b.getAttribute('data-m') === mode); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tog button'), function (b) {
+    b.onclick = function () { mode = MODES[b.getAttribute('data-m')] ? b.getAttribute('data-m') : 'usual'; set(MODE, mode); open = {}; drawAll(); };
+  });
+  meLine(false);
+  drawAll();
+  register(load);
+})();
 </script>
 </body>
 </html>
