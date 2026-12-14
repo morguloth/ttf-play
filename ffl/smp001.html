@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="13">
-<script>(function(){var B="89854bf80c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-smp001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("smp001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="6aeab2a0dd";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=13;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-smp001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("smp001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10845,6 +10845,21 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .sc-conds .sc-cond .tw-ic { background: radial-gradient(circle at 40% 35%, #c99a45, #6a4a1a); }
 .sc-conds .sc-cond .tw-ic svg { width: 20px; height: 20px; }
 .sc-conds .sc-cond .cn-s { display: none; }
+
+/* 2026-12-14 (the owner, a won run with 3 formations, 5 generals and 2 improvements at 1436x915: "victory screen bottom
+   buttons cut off", and its title ran under the top bar): the landscape end screen starts at the top, its plaques and
+   panels a little tighter, the improvements on one line beside their label; the buttons stay in view whatever is held
+   (the screen scrolls under them if it must). The upright stage keeps its own layout (phone-simple.css). */
+#stage:not([data-portrait]) .mo.mo-pick.mo-draft.sm-end { justify-content: flex-start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding-top: 10px; padding-bottom: 0; }
+#stage:not([data-portrait]) .sm-end .mo-kick { margin-top: 0; }
+#stage:not([data-portrait]) .sm-end .pnl.sm-sum { flex: none; margin-top: 10px; padding: 6px 40px 8px; }
+#stage:not([data-portrait]) .sm-end .pnl.sm-held { flex: none; margin-top: 10px; padding: 8px 20px 10px; }
+#stage:not([data-portrait]) .sm-end .sm-held-r { margin-top: 6px; }
+#stage:not([data-portrait]) .sm-end .sm-held-f > .l1plaque { height: 140px; }
+#stage:not([data-portrait]) .sm-end .pnl.sm-held:has(> .sm-held-r[data-r="imps"]) { display: flex; align-items: center; gap: 16px; }
+#stage:not([data-portrait]) .sm-end .pnl.sm-held:has(> .sm-held-r[data-r="imps"]) > .lab { flex: none; margin: 0; }
+#stage:not([data-portrait]) .sm-end .sm-held-r[data-r="imps"] { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 0; }
+#stage:not([data-portrait]) .sm-end .mo-act { position: sticky; bottom: 0; z-index: 3; flex: none; align-self: stretch; margin-top: auto; padding: 12px 0 14px; text-align: center; background: linear-gradient(180deg, rgba(14,11,9,0), rgba(14,11,9,.94) 34%); }
 </style>
 <!-- 2026-12-12 (tasks/phone-plan.md): the portrait layout, every rule under #stage[data-portrait] (ui/phone.js) -->
 <style>
@@ -71766,6 +71781,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // draws no Run Board)
     // 2026-12-14 (the owner: "add leaderboard to Simplicity of War, just like the other ones"): the board is drawn, one
     // list with no option line (ui/runboard.js); the collector counts this version's win at battle 30 (tools/sheets/collect.gs)
+    // (a name kept before this version had a play id: registered for it once, ui/runname.js register)
+    try { if (G.L1RunName && G.L1RunName.register) G.L1RunName.register(); } catch (err) { /* the title never waits on it */ }
     const RB = G.L1RunBoard, rbHtml = RB && RB.html ? RB.html(app) : '';
     // drm002 rules 3, as mix001 rules 7 (the owner: "a checkbox to each version which switches additive/mult and the score
     // targets"): under New run, "Formations add" (off at first; remembered on this device, app.formsAdd). Only while no run is
@@ -72487,8 +72504,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const n = clean(name);
     if (!n) return '';
     write(KEY, n);
-    if (G.L1Share && G.L1Share.postName) { try { Promise.resolve(G.L1Share.postName(n, ids())).catch(() => {}); } catch (e) { /* play never waits on it */ } }
+    if (G.L1Share && G.L1Share.postName) { try { const list = ids(), mark = n + '|' + (read('ttf-smp001:player') || ''); Promise.resolve(G.L1Share.postName(n, list)).then((ok) => { if (ok !== false) write('ttf-smp001:nameSent', mark); }).catch(() => {}); } catch (e) { /* play never waits on it */ } }
     return n;
+  }
+  /** 2026-12-14 (the owner finished a run and the Run Board listed nobody: his name was typed on another version's page
+   *  before this version had a play id, so the sheet's names never held this id). A name kept here is sent again with
+   *  this browser's ids, once per name and id (P + 'nameSent', set when the post went through). -> true when one was sent. */
+  const SENT = 'ttf-smp001:nameSent';
+  function register() {
+    const n = get();
+    if (!n || !(G.L1Share && G.L1Share.postName)) return false;
+    const list = ids(), me = read('ttf-smp001:player') || '', mark = n + '|' + me;
+    if (!me || read(SENT) === mark) return false;
+    try { Promise.resolve(G.L1Share.postName(n, list)).then((ok) => { if (ok !== false) write(SENT, mark); }).catch(() => {}); } catch (e) { return false; }
+    return true;
   }
   const LINE_ASK = 'Your name for the Run Board. You type it once; this browser remembers it.';
   const LINE_EDIT = 'Your name for the Run Board. This browser remembers it.';
@@ -72555,7 +72584,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return el;
   }
 
-  G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, plateHtml, ask, LINE_ASK, LINE_EDIT };
+  G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, register, plateHtml, ask, LINE_ASK, LINE_EDIT };
 })();
 </script>
 <!-- 2026-12-14 (as mix001's): the Run Board's battle replay (L1Replay: the best battle's snapshot, kept and drawn again) -->
