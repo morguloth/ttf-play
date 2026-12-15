@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="a12a524274";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="c81350260b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4106,6 +4106,11 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .tn.lots.most { gap: 3px; }
 .tn.lots.most i { width: 12px; height: 12px; }
 .tn.lots.most i.now { width: 18px; height: 18px; }
+/* 2026-12-15 (owner, battle 70 with 16 turns: the dots ran past the panel's edge): past 12 turns the dots shrink to fit
+   their row, at any count (the compact panel's 13px dots, battle.css .cmp2, did not) */
+.tn.lots.most, .scorep.cmp2 .tn.lots.most { min-width: 0; max-width: 100%; }
+.tn.lots.most i, .scorep.cmp2 .tn.lots.most i { flex: 0 1 12px; width: auto; height: auto; min-width: 0; aspect-ratio: 1; }
+.tn.lots.most i.now, .scorep.cmp2 .tn.lots.most i.now { flex: 0 1 18px; width: auto; height: auto; }
 .zt-rows { margin-top: 12px; display: flex; flex-direction: column; gap: 5px; }
 .zt-row { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 2px 9px 2px 3px; border-radius: 15px; line-height: 1.05; background: var(--well, rgba(0,0,0,.22)); box-shadow: inset 0 0 0 1px var(--edge, rgba(201,163,92,.35)); }
 .zt-row .zi { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #2a1d0d; background: #c99a45; }
