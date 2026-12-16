@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="c81350260b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="4666e8b00a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38249,6 +38249,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * [signature#uid], took uid, at slot}.
    */
   const TERR = { fields: 'f', plains: 'p', hills: 'h', forest: 'w' };
+  // 2026-12-16 (the owner: "make it so we record everything to get proper analysis"; the record only, no rule changes): every
+  // factor of a piece in the order the count applies it - units[].p [[step, op, source, value, via?]] (step b base, f flat,
+  // m mult, l late, F formation, B battle; op = set, + add, x multiply; evaluated left to right it rebuilds the piece's
+  // value), units[].own (its value before its formation's share); forms[].p [[source, value]]; battleAll [[id, factor,
+  // via?]] (battle keeps one factor an id: a Strategist's copy overwrote its general there, as x and a keep one a source);
+  // sums.pk / sums.kf (the total before the slot orders, their factor). x, a and battle stay as they were for old readers.
+  const REC_STEP = { base: 'b', flat: 'f', mult: 'm', late: 'l', formation: 'F', battle: 'B' }, REC_OP = { set: '=', add: '+', mul: 'x' };
+  const recNum = (x) => (typeof x === 'number' && isFinite(x) ? Number(x.toPrecision(8)) : x);
   function battleStats(st) {
     const sc = C.score(st), P = st.pieces || {};
     const r2 = (x) => Math.round(x * 100) / 100;
@@ -38270,6 +38278,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (q.op === 'mul') o.x[q.src] = r2(q.v);
         else if (q.op === 'add') (o.a = o.a || {})[q.src] = r2(q.v);
       }
+      o.p = (u.parts || []).map((q) => { const e = [REC_STEP[q.step] || q.step || '', REC_OP[q.op] || q.op || '', q.src, recNum(q.v)]; if (q.via) e.push(q.via); return e; });
+      if (typeof u.own === 'number' && Math.round(u.own) !== u.value) o.own = recNum(u.own);
       return o;
     });
     const battle = {};
@@ -38332,10 +38342,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       units,
       // the pieces that score on their own (the Muster Captain's extra) [{s slot, src, v, f final}]
       ex: ex.length ? ex.map((e) => ({ s: e.slot, src: e.src, v: e.v, f: e.final })) : undefined,
-      forms: (sc.formations || []).map((f) => ({ id: f.id, s: f.slots, sum: f.sum, pct: typeof f.pct === 'number' ? r2(f.pct) : f.pct, b: f.bonus })),
+      forms: (sc.formations || []).map((f) => ({ id: f.id, s: f.slots, sum: f.sum, pct: typeof f.pct === 'number' ? r2(f.pct) : f.pct, b: f.bonus, p: Array.isArray(f.parts) ? f.parts.map((q) => [q.src, recNum(q.v)]) : undefined })),
       // wmp001 rules 4: the run's learned formations this battle (st.formations)
       learned: (st.formations || []).slice(),
       battle,
+      battleAll: (sc.battle || []).length ? (sc.battle || []).map((b) => (b.via ? [b.id, recNum(b.factor), b.via] : [b.id, recNum(b.factor)])) : undefined,
       // str001 rules 6: the orders taken [{id, l level, m met, f factor, g gold}] and their product
       orders: sc.orders ? sc.orders.map((o) => ({ id: o.id, l: o.level, m: !!o.met, f: o.factor, g: o.gold || 0 })) : undefined,
       // one001 rules 18 (the play record; new optional keys): the slot orders used [{id, t turn, a answer, g gold}] and the ones
@@ -38349,7 +38360,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       gensLv: (() => { const e = C.gensOf ? C.gensOf(st) : {}, d = (st.generals || []).filter((g) => e[g.id] && e[g.id].level !== (g.level || 1)); return d.length ? (st.generals || []).map((g) => [g.id, e[g.id] ? e[g.id].level : g.level || 1]) : undefined; })(),
       rent: st.rented || undefined,
       ld: st.longDay ? 1 : undefined,
-      sums: { units: sc.unitsTotal, forms: sc.formationsTotal, sub: sc.subtotal, ex: ex.reduce((a, e) => a + (e.final || 0), 0), pre: sc.orders ? sc.preOrders : undefined, of: sc.orders ? sc.ordersFactor : undefined, total: sc.total }
+      sums: { units: sc.unitsTotal, forms: sc.formationsTotal, sub: sc.subtotal, ex: ex.reduce((a, e) => a + (e.final || 0), 0), pre: sc.orders ? sc.preOrders : undefined, of: sc.orders ? sc.ordersFactor : undefined, pk: typeof sc.preKit === 'number' ? sc.preKit : undefined, kf: typeof sc.kitFactor === 'number' ? sc.kitFactor : undefined, total: sc.total }
     };
   }
 
@@ -70518,7 +70529,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="mo-center hm-col">' +
       '<div class="hm-name' + e(200) + '>' + logoSvg() + '<span class="hm-sheen" aria-hidden="true"><span class="hm-band"></span></span></div>' +
       '<div class="hm-pitch' + e(880) + '>' + P.map(esc).join('<i aria-hidden="true"></i>') + '</div>' + recs +
-      '<div class="hm-btns' + e(btnsAt) + '>' + top + (app.growPref ? growHtml(app.growPref() !== 'shape') : '') + '<div class="hm-row">' + (live ? fresh : '') +
+      '<div class="hm-btns' + e(btnsAt) + '>' + top + '<div class="hm-row">' + (live ? fresh : '') +
       '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + rbHtml + '</div></div>' +
       '<button class="btn-round hm-menu" data-a="menu" data-sfx="open" aria-label="Menu">' + icon('menu') + '</button>' +
       '<button class="hm-snd' + (soundOn(app) ? ' on' : '') + '" data-a="sound" data-sfx="none" role="switch" aria-checked="' + soundOn(app) + '">' + SND_ICON + 'Sound<i></i></button>' +
@@ -71030,6 +71041,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (2026-11-25) a last stand offered and refused: the company, its price and the gap it would have closed
     if (r.aidNo && r.aidNo.id) row.aidNo = { id: r.aidNo.id, price: r.aidNo.price || 0, add: r.aidNo.add || 0, gap: r.aidNo.gap || 0 };
     if (replay && typeof replay === 'object' && +replay.b === +r.battle) row.replay = replay;
+    // 2026-12-16 (the record's factor lists, units[].p): a row too long for the sheet's cell sheds them first (on a copy: the
+    // run's own result keeps them), so it is sent as it was before they existed
+    const ROW_MAX = 46000;
+    if (row.result && row.result.stats && Array.isArray(row.result.stats.units) && JSON.stringify(row).length > ROW_MAX) {
+      const lean = (u) => { const c = Object.assign({}, u); delete c.p; return c; };
+      row.result = Object.assign({}, row.result, { stats: Object.assign({}, row.result.stats, { units: row.result.stats.units.map(lean) }) });
+    }
     return row;
   }
   /** A name as the board keeps it: control characters out, spaces folded, 16 characters; '' -> Anonymous. */
@@ -72817,9 +72835,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   };
   /** one001 rules 34: how the next new run grows its formation - 'type' (the title screen's box ticked, the default: nothing
    *  stored yet) or 'shape' (unticked), stored under KEY.grow; a run in progress keeps its own (run.grow). */
-  A.growPref = () => (store.get(KEY.grow) === 'shape' ? 'shape' : 'type');
-  /** Remembers the box for the next new run ('type' | 'shape'). */
-  A.setGrowPref = (m) => { store.set(KEY.grow, m === 'shape' ? 'shape' : 'type'); };
+  // 2026-12-16 (the owner: "we no longer need the switch. The selection is by unit, not pre-drawn"): the box is gone from the
+  // title and the menu; every new run grows by type. The stored key (KEY.grow) is left as it is, unread; a run in progress
+  // that grows by drawn shapes keeps its own way (run.grow). No setGrowPref: the menu's row needs it to show.
+  A.growPref = () => 'type';
 
   // ---- the stage -------------------------------------------------------------------------------
   // the safe areas (a notch, the home indicator): a hidden probe padded by env(safe-area-inset-*)
