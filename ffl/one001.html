@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="36">
-<script>(function(){var B="aaacc48244";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="d22985ed26";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=36;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -22185,11 +22185,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   // rank: N ranks per other piece of his type in his ring (no rank is read: nothing loops)
   // tri001 rules 16 (2026-11-30, owner: punch-up): every War Machines unit in his ring ×N for each other War Machines unit in
-  // his ring, multiplied (N 1.4, +0.1 a step; a count's power: the lifts go on the finished factor, fz). Was +1 step (+2 from
-  // step 4) per other War Machines unit there.
+  // his ring, multiplied (a count's power: the lifts go on the finished factor, fz). Was +1 step (+2 from step 4) per other
+  // War Machines unit there.
+  // 2026-12-16 (the owner, his battle 70 where three of them gave one Pavise Cart x47,000: "It's obviously ridiculous. You got
+  // to bring it in line with the other officers"): N 1.2, +0.05 a step (was 1.4, +0.1: x64 and x128 a copy at the top level with
+  // six and seven others around him, where the other officers end near x8 to x16). Now x11.4 and x17.1 there.
   LIB.officer({ id: fz('chief_artificer'), name: 'Chief Artificer', type: 'mac', rarity: 'rare', area: 'ring',
     short: 'War Machines around him, per other one there ×{N}', desc: 'War Machines units around him gain ×{N} for each other War Machines unit around him (×{N2} with two others).' },
-  { base: 1.4, up: 0.1 }, {
+  { base: 1.2, up: 0.05 }, {
     mult: (L, me, i) => { if (!inTypedArea(L, me, i)) return 1; const n = ownInAreaN(L, me, i); return n ? lifted(me, Math.pow(me.N, n)) : 1; }
   });
 
