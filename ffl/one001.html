@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="37">
-<script>(function(){var B="e5831db752";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="5795eacba5";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37547,7 +37547,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * (the first of the highest, part 1's before part 2's: the won screen's biggest unit, s-moments.js wonStats). The same
    * object when there is nothing to drop (idempotent).
    */
-  const DETAIL_KEYS = ['stats', 'stats1', 'levelUps'];
+  const DETAIL_KEYS = ['stats', 'stats1', 'statsParts', 'levelUps'];
   function pastResult(r) {
     if (!r || typeof r !== 'object' || !DETAIL_KEYS.some((k) => k in r)) return r;
     const out = {};
@@ -37778,6 +37778,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (T.cardTurns) p1.used = p1.placed.slice();
       try { p1.stats = battleStats(st); } catch (e) { /* the record stands without its detail */ }
       if (prev.stats) p1.stats1 = prev.stats1 || prev.stats;
+      // 2026-12-17 (owner: "also do that for any future multipart battles"): every earlier part's record is kept, in order
+      // (statsParts; stats1 stays the first for old readers), so a battle of three parts or more rebuilds whole
+      if (prev.stats) p1.statsParts = (prev.statsParts || []).concat([prev.stats]);
       out.part1 = p1;
       out.levelUps = [];
       out.log.push({ battle: run.battle, kind: 'part', part, total: tot });
@@ -37929,6 +37932,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       res.fields = res.parts.length;
       if (st.dry) res.dry = true;
       if (part >= 2 && run.part1 && run.part1.stats) res.stats1 = run.part1.stats1 || run.part1.stats;
+      // (2026-12-17) three parts or more: res.statsParts = every earlier part's record in order (two parts: stats1 is it)
+      if (part >= 3 && run.part1 && run.part1.stats) res.statsParts = (run.part1.statsParts || []).concat([run.part1.stats]);
     } else if (part === 1) { res.parts = [sd.total]; res.partTargets = [sd.target]; }
     if (part === 2 && sd.split) { res.total = run.part1.total + sd.total; res.target = targetFor(run); res.partTargets = [run.part1.target, sd.target]; }
     if (part === 2 && !st.fields) {
@@ -71117,9 +71122,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // run's own result keeps them), so it is sent as it was before they existed
     // (the sheet's script refuses a row over 45,000 characters, tools/sheets/collect.gs: shed below that)
     const ROW_MAX = 43000;
-    if (row.result && row.result.stats && Array.isArray(row.result.stats.units) && JSON.stringify(row).length > ROW_MAX) {
-      const lean = (u) => { const c = Object.assign({}, u); delete c.p; return c; };
-      row.result = Object.assign({}, row.result, { stats: Object.assign({}, row.result.stats, { units: row.result.stats.units.map(lean) }) });
+    // 2026-12-17: a battle of two parts or more carries a record for each (stats1, statsParts): the earlier parts shed
+    // their lists first, the last part's only if the row is still too long (before: only the last part's were shed, and a
+    // long two-part row could still be refused)
+    const lean = (u) => { const c = Object.assign({}, u); delete c.p; return c; };
+    const shed = (st) => (st && Array.isArray(st.units) ? Object.assign({}, st, { units: st.units.map(lean) }) : st);
+    const over = () => JSON.stringify(row).length > ROW_MAX;
+    if (row.result && row.result.stats && over()) {
+      if (row.result.stats1 || row.result.statsParts) {
+        const r2 = Object.assign({}, row.result);
+        if (r2.stats1) r2.stats1 = shed(r2.stats1);
+        if (Array.isArray(r2.statsParts)) r2.statsParts = r2.statsParts.map(shed);
+        row.result = r2;
+      }
+      if (over()) row.result = Object.assign({}, row.result, { stats: shed(row.result.stats) });
     }
     return row;
   }
