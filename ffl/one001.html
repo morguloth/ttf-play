@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="37">
-<script>(function(){var B="40d233219d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="e5831db752";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -29828,8 +29828,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * turnsOf(st) plays the phase is 'done' and the discarded and spent cards return to the deck.
    * Throws on anything illegal; never mutates `st`. PLAN 60: the card's `place` rule then changes
    * the state, its `ask` rule may open a choice (phase 'choose', §3.3); else the turn ends (endPlay).
+   * one001 rules 37 (pending): opt {ask: true} - a player's play (C.placeAsk): a `place` rule's copy with a choice of tiles
+   * (The Twin Blades' patch `put`) is asked ('put', act 'twin') instead of taking its best tile; the bots never pass it.
    */
-  function place(st, pick, slot) {
+  function place(st, pick, slot, opt) {
     if (!st || st.phase !== 'draft') throw new Error('not in draft');
     const pk = resolvePick(st, pick);
     if (!pk) throw new Error('no playable card ' + JSON.stringify(pick));
@@ -29936,7 +29938,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const ch = Object.assign({}, breach(Object.assign({}, st, mid)), { phase: 'choose', choice: ask });
       if (choices(ch).length) return ch;
     }
-    return afterPlay(breach(Object.assign({}, st, mid)), card, slot);
+    return afterPlay(breach(Object.assign({}, st, mid)), card, slot, !!(opt && opt.ask));
   }
   /** one001 rules 10: the basic units a Wagenburg holds (tun.works.wagenburg.units, 2). */
   const wagonMax = (st) => { const n = (worksTun(tunOf(st)).wagenburg || {}).units; return n > 0 ? Math.floor(n) : 2; };
@@ -30447,8 +30449,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     return out;
   }
-  function afterPlay(nx, card, slot) {
-    let cs = cardSource(card), via;
+  function afterPlay(nx, card, slot, ask) {
+    let cs = cardSource(card), via, putQ = null;
     // hlp001 rules 3 (Wave 2, C2): the Squire plays by the hero he copies (its place / ask / free, at his slot and rank)
     if (cs && cs[1] === 'hero' && libCopy(cs[0]) === 'prev') {
       const x = slot >= 0 ? heroLibSource(toArr(nx.pieces, geoOf(nx)), slot, nx.played) : null;
@@ -30460,10 +30462,29 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const T = tunOf(nx), p = slot >= 0 ? nx.pieces[slot] : null;
       const lvl = cs[1] === 'officer' ? officerRankOf(card) : cs[1] === 'hero' ? heroRankOf(p || card, T) : 1;
       const me = srcFor(cs[1], cs[0], slot, lvl, T, via);
-      if (r.place) nx = breach(applyPatch(nx, r.place(stateCtx(nx), me)));
+      if (r.place) {
+        let x = r.place(stateCtx(nx), me);
+        // one001 rules 37 (pending; the owner: "the twin blades should allow the player to place the copy"): on a player's
+        // play (ask) a copy with more than one tile it may take is asked - a 'put' choice (act 'twin': its tiles `to`, the
+        // copy `piece`, `best` the tile the bots take, which a skipped choice takes too); one tile places at once as before
+        const pq = ask && x && x.put && x.pieces ? x.put : null, pc = pq ? x.pieces[pq.best] : null;
+        if (pc && (pq.to || []).length > 1) {
+          x = Object.assign({}, x);
+          delete x.pieces;
+          putQ = { kind: 'put', act: 'twin', src: me.src, slot, to: pq.to.slice(), piece: pc, best: pq.best };
+        }
+        nx = breach(applyPatch(nx, x));
+      }
       // hlp001 rules 3 (Wave 2, E4): a `free` rule (Fleetfoots) - the play costs no turn: draw its answer's cards and go
       // on (freePlay); a choice the same card opens is answered first (choice.free carries the draw)
       const fr = r.free ? Math.max(0, Math.floor(+r.free(stateCtx(nx), me) || 0)) : -1;
+      if (putQ) {
+        const ch = Object.assign({}, nx, { phase: 'choose', choice: Object.assign(putQ, via ? { via } : null, fr >= 0 ? { free: fr } : null) });
+        const cq = choices(ch);
+        if (cq.length > 1) return ch;
+        // (one tile left after the choice's own checks: the copy takes it at once)
+        if (cq.length) { const o = Object.assign({}, applyChoice(ch, cq[0]), { phase: nx.phase }); delete o.choice; nx = o; }
+      }
       if (r.ask) {
         const q = r.ask(stateCtx(nx), me);
         if (q && q.kind) {
@@ -30799,7 +30820,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (c.kind === 'put') {
       out.pieces = Object.assign({}, st.pieces, { [ans.to]: Object.assign({}, c.piece) });
       if (st.revealed && st.revealed.indexOf(ans.to) < 0) out.revealed = sortNum(st.revealed.concat([ans.to]));
-      const os = (st.orders || []).slice(), k = os.map((o) => o.uid === c.uid && o.id === (c.src || '').slice(6)).lastIndexOf(true);
+      // (one001 rules 37, pending: The Twin Blades' copy, act 'twin', notes nothing - it is no order's)
+      const os = (st.orders || []).slice(), k = c.act === 'twin' ? -1 : os.map((o) => o.uid === c.uid && o.id === (c.src || '').slice(6)).lastIndexOf(true);
       if (k >= 0) { os[k] = Object.assign({}, os[k], { put: ans.to }); out.orders = os; }
       return breach(out);
     }
@@ -30840,15 +30862,28 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function skipChoice(st) {
     if (!st || st.phase !== 'choose') throw new Error('no choice pending');
     if (st.choice && st.choice.kind === 'order') return freeGoOn(st);
+    // one001 rules 37 (pending): The Twin Blades' copy is never lost - skipped, it takes the tile that scores best (`best`)
+    const tw = twinBest(st);
+    if (tw) return choose(st, tw);
     if (st.choice && st.choice.free >= 0) return freePlay(st, st.choice.free);
     // one001 rules 22: a blockhouse left unplaced - the next one, then the first hand
     if (st.choice && st.choice.kind === 'tile' && st.choice.act === 'blockhouse') return blockAsk(st, st.choice.left - 1) || blockDone(st);
     return endPlay(st);
   }
+  /** one001 rules 37 (pending): on The Twin Blades' copy choice (a 'put', act 'twin'), the answer of its `best` tile (the
+   *  bots' tile, the first answer should it be gone); null on any other choice. */
+  function twinBest(st) {
+    const c = st && st.phase === 'choose' ? st.choice : null;
+    if (!c || c.kind !== 'put' || c.act !== 'twin') return null;
+    const cs = choices(st);
+    return cs.find((a) => a.to === c.best) || cs[0] || null;
+  }
   /** The answer with the highest battle total, or null when none beats skipping (the sim's policy;
    *  str001 rules 23: The King's Command's pick takes the first option on a tie, never skips). */
   function bestChoice(st) {
     if (!st || st.phase !== 'choose') return null;
+    // one001 rules 37 (pending): The Twin Blades' copy - the tile their own rule found best (the bots' play)
+    if (st.choice && st.choice.act === 'twin') return twinBest(st);
     if (st.choice && st.choice.kind === 'order') {
       let best = null, bv = -Infinity;
       for (const a of choices(st)) { const v = evalState(applyChoice(st, a)).total; if (v > bv + EPS) { bv = v; best = a; } }
@@ -31083,6 +31118,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let nx = nextOf(st, pick, slot);
     if (!nx) { nx = place(st, pick, slot); keepNext(st, pick, slot, nx); }
     return nx;
+  }
+  /** one001 rules 37 (pending): a player's play of hand card `pick` on `slot` - nextKept's state, but a hero whose copy has
+   *  a choice of tiles (The Twin Blades) asks it (place's opt.ask: phase 'choose', a 'put' choice, act 'twin'). The bots,
+   *  the sims and the previews keep place's own play (the copy on its best tile). Throws as place does. */
+  function placeAsk(st, pick, slot) {
+    const kept = nextKept(st, pick, slot), pk = st && st.phase === 'draft' ? resolvePick(st, pick) : null;
+    if (!pk || !isHero(pk.card)) return kept;
+    const nx = place(st, pick, slot, { ask: true });
+    return nx.phase === 'choose' && nx.choice && nx.choice.act === 'twin' ? nx : kept;
   }
   /** fix001 rules 9 (speed): completesLevels' evaluations made as steps beforehand (the state and each tile's play
    *  scored and kept), so completesAt then reads them all from the caches - the same answer, no long call. */
@@ -31586,7 +31630,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     twiceX,
     // fix001 rules 9 (speed): the evaluation and the preview as steps (generators; drain runs one to its end), the state a
     // previewed play leaves (placeKept: the kept one, else place's)
-    evalStateGen, predictGen, predictKept, drain, completesWarm, placeKept: nextKept,
+    evalStateGen, predictGen, predictKept, drain, completesWarm, placeKept: nextKept, placeAsk,
     // rules 15 (Wave B): pacts, skirmishes, the Second-in-Command's source
     pactsOf, upkeepOf, isSkirmish, sicSourceOf, candidatesAny,
     // str001 rules 6 (tasks/str001-plan2.md §2): the orders (orders.js holds the defs)
@@ -31746,7 +31790,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!p) return false;
     const a = d.ask || {};
     if (a.occupy) return true;
-    if (a.type) return C.scoredTypeOf(p) === a.type;
+    // (2026-12-17, owner: "the fourfold knight should always complete the optional objective on board of 'an archer on it'"):
+    // The Fourfold Knight is every type at once (C.allTypesHero), here as everywhere else
+    if (a.type) return C.scoredTypeOf(p) === a.type || !!(C.allTypesHero && C.allTypesHero(p));
     if (a.hero) return p.kind === 'hero';
     if (a.officer) return p.kind === 'post' || !!p.officer;
     // frm001 rules 10 (owner: "no unit ranks for the player, only power"): the piece's own power (C.cardPower: an officer and
@@ -32228,7 +32274,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   The Engineer-General   War Machines on the field ×N (2); formLink: they all touch each other, for formations
  *                          only (not groups, nor a rule's "touching": a Battering Ram's count stays its own)
  *   The Twin Blades        place: a copy of the hero (a piece without a card: no uid, `twin: true`) takes
- *                          the empty tile touching it that makes the total highest (the first on a tie)
+ *                          the empty tile touching it that makes the total highest (the first on a tie);
+ *                          one001 rules 37 (pending, 2026-12-17, the owner: "the twin blades should allow the
+ *                          player to place the copy"): the patch's `put` {to, best} lets a player's play
+ *                          (C.place's opt.ask: C.placeAsk) ask the tile instead - a 'put' choice, act 'twin';
+ *                          one tile places at once, a skipped choice takes `best`; the bots keep the best tile
  *   The Hawkeye            ×N (5) while no piece touches it
  *   The Paladin King       Cavalry touching it ×M (2), and it ×N (2) for each of them
  *   The Leviathan          final: the best other piece in its row and the best in its column ×N (2)
@@ -32336,7 +32386,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   // ==== the heroes (join at rank tun.legend.leaderRank; numbers flat at every rank) =============
   LIB.hero(Object.assign({ id: 'twin_blades', name: 'The Twin Blades', plural: true, type: 'inf', step: 'place', area: 'cross',
-    short: 'Two units from one card', desc: 'A legendary hero. When played, a copy of them appears on the empty tile touching them that scores best.' }, LEG),
+    short: 'Two units from one card', desc: 'A legendary hero. When played, you place a copy of them on an empty tile touching them.' }, LEG),
   0, {
     place: (S, me) => {
       const st = S.st, P = st.pieces || {}, self = P[me.slot];
@@ -32354,7 +32404,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const v = C.total(Object.assign({}, st, { pieces: Object.assign({}, P, { [s]: copy }) }));
         if (v > bv + 1e-9) { bv = v; best = s; }
       }
-      return best >= 0 ? { pieces: { [best]: copy } } : null;
+      // one001 rules 37 (pending): `put` - the tiles a player may pick instead (rules.js afterPlay, asked only on a player's
+      // play: C.placeAsk); `pieces` is the bots' one step, and a skipped choice's tile
+      return best >= 0 ? { pieces: { [best]: copy }, put: { to: free.slice(), best } } : null;
     }
   });
   LIB.hero(Object.assign({ id: 'hawkeye', name: 'The Hawkeye', type: 'arc', step: 'mult', area: 'cross',
@@ -38997,7 +39049,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         out[at] = { kind: 'gold', gold: G[Math.max(0, Math.min(G.length - 1, camp - 1))] };
       } else if (kind === 'order') {
         const W = Object.assign({ common: 4, uncommon: 3, rare: 2, legendary: row.up > 0 ? 1 : 0 }, ordersTun(T).chestOdds || {});
-        const pool = (C.SLOT_ORDERS || []).filter((d) => (W[d.rarity] || 0) > 0);
+        // (2026-12-17, owner with two Rolling Volleys, one from a chest: "repeat orders are fine. the issue is that it's
+        // legendary"): never a legendary order the run already holds; any other may repeat
+        const have = ordersHeld(run).map((o) => o.id);
+        const pool = (C.SLOT_ORDERS || []).filter((d) => (W[d.rarity] || 0) > 0 && !(d.rarity === 'legendary' && have.indexOf(d.id) >= 0));
         if (pool.length) out[at] = { kind: 'sorder', id: pool[R.index(pool.map((d) => W[d.rarity]))].id };
       }
     });
@@ -55157,7 +55212,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const fx = snapOf(S.st);
       let nx;
       // (fix001 rules 9: the state the tile's preview placed, kept and already scored - place is pure - else place's own)
-      try { nx = C.placeKept ? C.placeKept(S.st, S.held, slot) : C.place(S.st, S.held, slot); } catch (e) { app.toast('That card cannot go there', el.board.querySelector('.dt[data-slot="' + slot + '"]')); return; }
+      // (one001 rules 37, pending: C.placeAsk - The Twin Blades ask the tile of their copy, a 'put' choice)
+      try { nx = C.placeAsk ? C.placeAsk(S.st, S.held, slot) : C.placeKept ? C.placeKept(S.st, S.held, slot) : C.place(S.st, S.held, slot); } catch (e) { app.toast('That card cannot go there', el.board.querySelector('.dt[data-slot="' + slot + '"]')); return; }
       guardLoss(nx, 'Place anyway', () => {
         // the unplayed cards slide away (set aside), whatever comes next: the next hand, a choice, the end
         // hlp001 rules 3: a free play (Fleetfoots) keeps the turn and the rest of the hand: nothing slides away
@@ -55960,7 +56016,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         title = (osrc ? osrc.name : C.libName && S.st.choice && S.st.choice.src ? C.libName(S.st.choice.src) : '') || (mv ? 'Move' : 'Swap');
         // str001 rules 7: The Grand Constable moves one other Cavalry piece to any empty tile
         const gc = mv && /grand_constable/.test(String(S.st.choice && S.st.choice.src || ''));
-        line = ck === 'put' && /marshal_echoes/.test(String(S.st.choice.src || '')) ? 'Place the copy: tap an empty tile touching your formation'
+        // one001 rules 37 (pending): The Twin Blades' copy ('Tap' on touch, 'Click' with a mouse)
+        line = ck === 'put' && S.st.choice.act === 'twin' ? (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' a tile beside them for the copy'
+          : ck === 'put' && /marshal_echoes/.test(String(S.st.choice.src || '')) ? 'Place the copy: tap an empty tile touching your formation'
           : ck === 'put' && /militia_camp/.test(String(S.st.choice.src || '')) ? 'Place the levy: tap an empty tile touching the camp'
           : ck === 'put' ? 'Place the copy: tap an empty tile touching your last basic unit'
           : ck === 'tile' && S.st.choice.act === 'blockhouse' ? 'Place your blockhouse' + (S.st.choice.left > 1 ? ' (' + S.st.choice.left + ' to place)' : '') + ': tap an empty tile, a fort for this battle'
@@ -55997,6 +56055,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (m.kind === 'choose' && S.st.choice && S.st.choice.kind === 'put') {
         const wsrc = /^work:/.test(String(S.st.choice.src || '')) && C.worksDef ? C.worksDef(String(S.st.choice.src).slice(5)) : null;
         const okP = C.choices(S.st).find((a) => a.to === slot), oname = wsrc ? wsrc.name : C.cardName({ kind: 'order', id: String(S.st.choice.src || '').slice(6) });
+        // one001 rules 37 (pending): The Twin Blades' copy lands where it is tapped, with their gold line (legendCall)
+        if (okP && S.st.choice.act === 'twin') {
+          const tname = C.libName ? C.libName(S.st.choice.src) : 'The Twin Blades', nxW = C.choose(S.st, okP);
+          guardLoss(nxW, 'Place anyway', () => { commit(nxW, { deal: handChanged(S.st, nxW), land: [okP.to], refill: true }); legendCall(tname + ': their copy takes the tile beside them'); }, { obj: false });
+          return;
+        }
         // (frm001 rules 2: an order is free - the turn and the hand go on: a new deal only when the hand changed)
         // (2026-11-29: an answer that ends the battle lost while another play wins asks first: guardLoss)
         if (okP) { const nxP = C.choose(S.st, okP); guardLoss(nxP, 'Place anyway', () => { commit(nxP, { deal: handChanged(S.st, nxP), land: [okP.to], refill: true }); app.toast(oname + (wsrc ? ': the levy takes the tile' : ': the copy takes the tile')); }, { obj: false }); }
@@ -57264,8 +57328,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // Second Wave's too (every order is free)
         // (frm002 rules 4: the Second Wave took the turn again: its skipped copy ends the turn, a new deal)
         const kc = S.st.choice && S.st.choice.kind === 'order', nx = C.skipChoice(S.st);
+        // (one001 rules 37, pending: The Twin Blades' copy skipped takes the tile that scores best - it lands there)
+        const twB = S.st.choice && S.st.choice.act === 'twin' ? S.st.choice : null;
         // (2026-11-29: a skip that ends the battle lost while another play wins asks first: guardLoss)
-        guardLoss(nx, 'Skip anyway', () => commit(nx, { deal: !kc || handChanged(S.st, nx), refill: true }), { obj: false });
+        guardLoss(nx, 'Skip anyway', () => {
+          commit(nx, Object.assign({ deal: !kc || handChanged(S.st, nx), refill: true }, twB ? { land: [twB.best] } : null));
+          if (twB) legendCall((C.libName ? C.libName(twB.src) : 'The Twin Blades') + ': their copy takes the tile that scores best');
+        }, { obj: false });
         return;
       }
       if (act === 'twist') { const k = +a.dataset.k; S.twOpen[k] = !S.twOpen[k]; renderScore(); return; }
