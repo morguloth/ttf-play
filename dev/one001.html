@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="37">
-<script>(function(){var B="a49a0de809";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="ce766f0dde";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10195,6 +10195,18 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .rn-plate .ms.rn-l { margin: -4px 0 2px; font-size: var(--fs-md, 17px); line-height: 1.3; text-align: center; color: var(--ink2, #4e3519); }
 .rn-plate .mbtns .btn.rn-ok { min-width: 180px; }
 .rn-plate .mbtns .btn.rn-ok.off { cursor: default; }
+
+/* ---------- 2026-12-19 (owner): the title screen's note on The Banner II (ui/b2note.js), the name plate's sheet, small: the
+   title with a gold-edged New tag (the card detail's legendary tag colours), one line, Not now and Play ---------- */
+.l1ov.dy-ask.b2-ask { z-index: 45; }
+.pnl.dy-name.b2-plate { left: calc(50% - 260px); width: 520px; gap: 12px; padding: 22px 28px 24px; }
+.b2-plate .mh.b2-h { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.b2-new { font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: 15px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; line-height: 1;
+  padding: 4px 9px 3px; border-radius: 6px; color: #fff1c8; background: linear-gradient(180deg, #e8932c, #8c2412); box-shadow: 0 0 0 1px #f3c95a; }
+.b2-plate .ms.b2-l { margin: 0 0 2px; font-size: var(--fs-md, 17px); line-height: 1.3; text-align: center; color: var(--ink2, #4e3519); }
+.b2-plate .mbtns { margin-top: 4px; }
+.b2-plate .mbtns .btn { min-width: 0; padding: 0 20px; }
+.b2-plate .mbtns .btn.b2-go { min-width: 230px; }
 </style>
 <style>
 /*
@@ -11825,6 +11837,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .hm-share { width: 100%; min-height: 52px; padding: 6px 12px 6px 8px; gap: 10px; }
 #stage[data-portrait] .hm-share .tx b { font-size: var(--pf-sm); letter-spacing: 1.1px; }
 #stage[data-portrait] .hm-share .tx small { font-size: var(--pf-xs); }
+
+/* 2026-12-19: the title screen's note on The Banner II (ui/b2note.js), as the name plate: full width on a phone, 480 px on an upright tablet */
+#stage[data-portrait] .pnl.dy-name.b2-plate { left: 12px !important; right: 12px; width: auto !important; top: 50% !important; translate: 0 -50%; box-sizing: border-box; padding: 18px 16px 16px; }
+#stage[data-portrait="tablet"] .pnl.dy-name.b2-plate { left: 50% !important; right: auto; width: 480px !important; margin-left: -240px; }
+#stage[data-portrait] .b2-plate .mh { font-size: var(--pf-xl); }
+#stage[data-portrait] .b2-plate .ms { font-size: var(--pf-md); }
+#stage[data-portrait] .b2-plate .mbtns { gap: 10px; }
+#stage[data-portrait] .b2-plate .mbtns .btn { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 10px; font-size: var(--pf-md); touch-action: manipulation; }
 </style>
 <style>
 /*
@@ -70178,6 +70198,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *
  * The Run Board (2026-12-12, the owner): beside the buttons, the list of the option the menu's run option (how the formation grows) sets, switching with
  * it (ui/runboard.js L1RunBoard: its markup last in .hm-btns, mount() after; never holds the buttons up).
+ *
+ * 2026-12-19 (owner): once the entrance has played, the small note on The Banner II for a player who has not played it
+ * (ui/b2note.js L1B2Note.maybe; a timer of this screen, cleared by destroy()).
  */
 (function () {
   'use strict';
@@ -70664,6 +70687,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     // a frame after the first paint, so the sky, the logo and the buttons are never held up by the figures
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => timers.push(setTimeout(() => draw(W), 0)));
+    // 2026-12-19 (owner): once the entrance has played, the note for a player who has not played The Banner II (ui/b2note.js;
+    // the timer goes with this screen, so it never shows on another one)
+    if (G.L1B2Note && G.L1B2Note.wanted && G.L1B2Note.wanted()) timers.push(setTimeout(() => { try { G.L1B2Note.maybe(app, root); } catch (err) { /* a note only */ } }, still ? 500 : btnsAt + 1400));
     // the window changed the stage's width (app.js fit, a wide window): the field is laid out again for it
     const stg = app.stage || (root.closest ? root.closest('#stage') : null);
     const onShape = (ev) => { const w = Math.max(1180, Math.round((ev && ev.detail && ev.detail.w) || 1180)); if (w !== drawnW) draw(w); };
@@ -71405,6 +71431,123 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, plateHtml, ask, LINE_ASK, LINE_EDIT };
+})();
+</script>
+<!-- 2026-12-19: the title screen's note for players who have not played The Banner II (L1B2Note) -->
+<script>
+/*
+ * one001/ui/b2note.js - 2026-12-19 (owner: "add the little popup message inside banner 1 for players that haven't yet played
+ * banner 2"). Not a rule change (rules stay 37).
+ *
+ * A small plate on the title screen only (s-home.js asks for it once its entrance has played; the screen's destroy() drops
+ * the timer, so it never shows on any other screen), for a player who has not played The Banner II and has not said
+ * "Not now": the title "The Banner II" with a small New tag, one line, "Play The Banner II" (goes to the sibling page) and
+ * "Not now" (remembered under DISMISS_KEY: never shown again). An outside tap or Escape only closes it for this page load.
+ * At most once a page load; skipped when another plate is already up on the stage (the menu, help, a question, the name),
+ * and never shown while storage is blocked (private mode: Not now could not be kept).
+ *
+ * "Played The Banner II" (same origin, read only; nothing of one002's storage is ever written): any of PLAYED_KEYS stored,
+ * on either site (one002 keeps the dev site's under 'ttf-one002:dev:'). These are written only once a run or a daily was
+ * started there (the run, its battle, the records, the daily run, the daily records); one002's boot alone writes none of
+ * them (its epoch and settings keys are not read here).
+ *
+ * The link: the published pages sit side by side in one folder (one001.html, one002.html), so a page whose path ends in
+ * one001.html goes to one002.html; the source tree (one001/index.html, served locally) goes to ../one002/index.html.
+ *
+ * L1B2Note = {DISMISS_KEY, PLAYED_KEYS, played(), dismissed(), target(pathname), wanted(), plateHtml(), show(host, o),
+ *             maybe(app, root), reset()}
+ */
+(function () {
+  'use strict';
+  const G = globalThis;
+  const DISMISS_KEY = 'ttf-one001:b2NoteOff';
+  const PLAYED_KEYS = ['run', 'battle', 'records', 'daily', 'dailyRecords'].reduce((a, k) => a.concat(['ttf-one002:' + k, 'ttf-one002:dev:' + k]), []);
+  const LINE = 'Only one formation, stronger generals with no improve in store.';
+  const LS = () => { try { return G.localStorage || null; } catch (e) { return null; } };
+  const read = (k) => { const s = LS(); try { return s ? s.getItem(k) : null; } catch (e) { return null; } };
+  const write = (k, v) => { const s = LS(); try { if (s) s.setItem(k, v); } catch (e) { /* private mode */ } };
+
+  /** Has this browser played The Banner II (a run or a daily started there, either site)? */
+  const played = () => PLAYED_KEYS.some((k) => read(k) !== null);
+  const dismissed = () => read(DISMISS_KEY) !== null;
+  /** The Banner II's page from this page's path. */
+  function target(pathname) {
+    const p = String(pathname == null ? (G.location && G.location.pathname) || '' : pathname);
+    return /one001\.html$/i.test(p) ? 'one002.html' : '../one002/index.html';
+  }
+  let closedNow = false, shownNow = false;
+  /** Should the plate show now (storage only; the screen checks are maybe's)? */
+  // (storage blocked: never shown - "Not now" could not be remembered, so it would come back every visit)
+  const usable = () => { const s = LS(); try { if (!s) return false; s.getItem(DISMISS_KEY); return true; } catch (e) { return false; } };
+  const wanted = () => !closedNow && !shownNow && usable() && !dismissed() && !played();
+
+  function plateHtml() {
+    return '<div class="scrim" data-a="close"></div><div class="pnl dy-name b2-plate" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="b2-h" aria-describedby="b2-l">' +
+      '<div class="mh b2-h" id="b2-h">The Banner II<span class="b2-new">New</span></div>' +
+      '<div class="ms b2-l" id="b2-l">' + LINE + '</div>' +
+      '<div class="mbtns"><button class="btn ghost" data-a="later" data-sfx="none">Not now</button>' +
+      '<button class="btn b2-go" data-a="go">Play The Banner II</button></div></div>';
+  }
+
+  /** The plate over `host` (the stage). o = {go(url)} (tests; else the page goes there). -> its element. */
+  function show(host, o) {
+    const x = o || {};
+    if (!host || typeof document === 'undefined') return null;
+    shownNow = true;
+    const el = document.createElement('div');
+    el.className = 'l1ov dy-ask b2-ask';
+    el.innerHTML = plateHtml();
+    host.appendChild(el);
+    const pnl = el.querySelector('[data-r="pnl"]');
+    if (pnl && pnl.style) pnl.style.top = Math.max(24, Math.round((820 - (pnl.offsetHeight || 260)) / 2)) + 'px';
+    let done = false, onKey = null;
+    const sfx = (n) => { if (G.L1Sfx && G.L1Sfx.play) { try { G.L1Sfx.play(n); } catch (e) { /* sound only */ } } };
+    const finish = (how) => {
+      if (done) return;
+      done = true;
+      closedNow = true;
+      if (onKey && typeof removeEventListener === 'function') removeEventListener('keydown', onKey, true);
+      if (how === 'later') write(DISMISS_KEY, '1');
+      el.remove();
+      if (how === 'go') {
+        const url = target();
+        if (x.go) x.go(url); else { try { G.location.href = url; } catch (e) { /* stay */ } }
+      } else sfx('close');
+    };
+    // nothing under it is reached; the stage's press sound still plays for its buttons (capture phase)
+    ['click', 'pointerdown', 'pointerup', 'contextmenu'].forEach((t) => el.addEventListener(t, (e) => e.stopPropagation()));
+    el.addEventListener('click', (e) => {
+      const n = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
+      if (n && n.dataset && n.dataset.a === 'later') finish('later');
+      else if (n && n.dataset && n.dataset.a === 'go') finish('go');
+      else if (n && n.dataset && n.dataset.a === 'close') finish('close');
+    });
+    onKey = (e) => {
+      if (done || !el.isConnected) { removeEventListener('keydown', onKey, true); return; }
+      if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); finish('close'); }
+    };
+    if (typeof addEventListener === 'function') addEventListener('keydown', onKey, true);
+    sfx('open');
+    return el;
+  }
+
+  /** The title screen's ask (s-home.js, after its entrance): shown when wanted, the title screen (`root`) is still up and no
+   *  other plate is on the stage. -> the element or null. */
+  function maybe(app, root) {
+    if (!wanted()) return null;
+    const st = (app && app.stage) || (typeof document !== 'undefined' ? document.getElementById('stage') : null);
+    if (!st || (st.dataset && st.dataset.screen !== 'home')) return null;
+    if (root && root.isConnected === false) return null;
+    if (app && app.daily && app.daily.active && app.daily.active()) return null;
+    let busy = false;
+    try { busy = !!(st.querySelector && st.querySelector('.l1ov, .l1help, .l1detail')); } catch (e) { busy = true; }
+    if (busy) return null;
+    return show(st);
+  }
+  /** Tests: forget this page load's shown / closed marks. */
+  const reset = () => { closedNow = false; shownNow = false; };
+
+  G.L1B2Note = { DISMISS_KEY, PLAYED_KEYS, LINE, played, dismissed, target, wanted, plateHtml, show, maybe, reset };
 })();
 </script>
 <!-- 2026-12-13: the Run Board's battle replay (L1Replay: the best battle's snapshot, kept and drawn again) -->
@@ -72758,6 +72901,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *                            non-practice daily of each date (C.Daily.record); posted once its
  *                            leaderboard row went to the outbox (or sharing was off)
  *   ttf-one001:dailyName    the leaderboard name (asked the first time a daily counts)
+ *   ttf-one001:b2NoteOff    '1' once the title screen's note on The Banner II got "Not now" (ui/b2note.js; both sites; it
+ *                            only reads one002's run / battle / records / daily / dailyRecords keys, never writes them)
  * URL: ?seed=N a run with seed N (a saved run with that seed resumes, any other is replaced);
  *      ?new=1 discards the saved run (then dropped from the address, so a reload resumes);
  *      ?debugBattle=K (with ?seed only; a dev aid for the bosses and the Siege) a run set up at
