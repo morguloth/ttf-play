@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="37">
-<script>(function(){var B="5795eacba5";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="a49a0de809";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7202,6 +7202,10 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 #stage .so-one .so-own.solo .so-gg:is(.n1, .n2, .n3) { grid-auto-rows: auto; }
 #stage .so-one .so-imt:has(.im-l) { align-items: start; }
 #stage .so-one .so-imt:has(.im-l) > .so-oim { max-height: 100%; }
+/* 2026-12-19 (Gonzalo: "I got too many improvements and I can't see the latest one... And i can't click on it"): a long list scrolls inside
+   its panel instead of being cut off at the foot, and an improvement still waiting for its choice (the King's Own card) comes first. */
+#stage .so-one .so-oim .im-l { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-right: 2px; }
+#stage .so-one .so-oim .im-l > .im-r.wait { order: -1; }
 /* (polish 7: a Sale or Reward ribbon on a stall whose first ware has its price button at the top right - the Sappers'
    camp, the orders - no longer touches that button: the first ware's button steps in from the ribbon's band) */
 #stage .so-one .sa-cell:is(.sale, .spoils) .qm-orows > .qm-orow:first-child .qo-f > .qm-pill { margin-right: 22px; }
