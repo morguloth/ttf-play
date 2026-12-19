@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="91d2d3c87b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="7d141f6657";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17612,7 +17612,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       grades: [{ id: 'bronze', name: 'Bronze', min: 0, pack: 'perf_bronze' }, { id: 'silver', name: 'Silver', min: 1.25, pack: 'perf_silver' }, { id: 'gold', name: 'Gold', min: 3.5, pack: 'perf_gold' }],
       // one001 rules 11 (2026-12-07, the economy pass): campaigns VI and VII 18 / 20 -> 16 / 16
       // one002 rules 5 (2026-12-18, owner: "General promotion was the main gold sink before, if we don't change income, players will be absolutely flooded. we should tune down gold rewards massively"): 8 / 10 / 12 / 14 / 16 / 16 / 16 -> 6 / 8 / 9 / 10 / 12 / 12 / 12
-      gold: [6, 8, 9, 10, 12, 12, 12] },
+      // one002 rules 16, a later build (no bump; owner, 2026-12-19: "remove the option to take gold instead on chests. you
+      // take the chest contents or not, not gold. exception is a chest where a pile of gold is one of the options"): [] -
+      // a Gold chest offers no gold in place of its cards (was 6 / 8 / 9 / 10 / 12 / 12 / 12); a pile of gold that is one
+      // of a chest's contents (orders.chestGold) is untouched. Run.takeChestGold still serves an old save's open chest
+      gold: [] },
     // hlp001 rules 6 (Wave 5; js/aid.js, tasks/hlp001-plan.md "Wave 5"): Call for Aid, once a battle (never a boss battle).
     // The three companies aim at `aims` x the gap (the target less the score now); none supplies more than
     // `cap` x the battle's target. Price: round((base + per x share) x winPay x again ^ (earlier hires in the run)), share =
@@ -17761,7 +17765,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // str001 rules 11 (war050 rules 2): + 35 and 45 (campaigns IV and V), the same pool and factors.
       // wmp001 rules 8 (Wave 6): + 55 and 65 (campaigns VI and VII). Since the map (js/map.js) the clashes are its clash
       // nodes; this list only reads the saves made before it (Run.legacySchedule)
-      skirmishAt: [5, 15, 25, 35, 45, 55, 65], skirmishPay: 10,   // one002 rules 5 (the gold cut): 12 -> 10
+      skirmishAt: [5, 15, 25, 35, 45, 55, 65], skirmishPay: 8,   // one002 rules 5 (the gold cut): 12 -> 10; rules 16, a later build (no bump; owner: "reduce clash pay to 8; it's too easy"): 10 -> 8
         // ptl001 rules 5 (owner): 12 gold (6 before); rules 24 (owner: a harder battle must be worth taking): 6 gold (2 before)
       // str001 rules 16 (2026-11-15, user, play data; as war050 rules 13): open_ground, caught and scattered x0.8, rounded
       // down to 0.05: 0.65 -> 0.5, 0.65 -> 0.5, 0.85 -> 0.65. str001 rules 11 (war050 rules 6's values): Caught Unawares
@@ -18433,8 +18437,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // chest pays none of it: Run.chestPays)
       // one002 rules 16 (2026-12-19, owner: "we could inject a little more gold into the economy, it's a bit tight now"; "win 5
       // and boss 7, boost the margin pay too"): back to the numbers before rules 5 - a win 4 -> 5, a boss 6 -> 7, the margin
-      // 1 / 3 / 5 -> 2 / 4 / 6 (a battle that gives a chest still pays none of it)
-      pay: { win: 5, boss: 7, margin: [[2, 2], [3, 4], [4, 6]], warChest: [] },
+      // 1 / 3 / 5 -> 2 / 4 / 6 (a battle that gives a chest still pays none of it) ; 2026-12-19 later (owner: "trim the margin pay back to the previous level, it is a bit much early"; no rules bump): the margin back to 1 / 3 / 5, a win 5 and a boss 7 kept
+      pay: { win: 5, boss: 7, margin: [[2, 1], [3, 3], [4, 5]], warChest: [] },
       // str001 rules 2 (2026-11-13): unread since the themed slots (store.slots below) replaced the shelves;
       // kept so a saved tunables override that names them still merges
       recruits: 4,               // recruit cards on the shelf (+ the Herald of Victory's offerPlus)
@@ -33562,7 +33566,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_hero_king', 'The Hero-King', 'legendary', 10, 'Every hand holds a hero. Heroes gain ×{N}.', [12, 18, 30]],
     ['b2_captain_of_dawn', 'Captain of Dawn', 'common', 11, 'A unit gains ×{N} for each turn left when it is placed.', [1.2, 1.25, 1.35]],
     ['b2_captain_of_dusk', 'Captain of Dusk', 'common', 11, 'A unit gains ×{N} for each unit already on the board when it is placed.', [1.3, 1.4, 1.6]],
-    ['b2_vespers_captain', 'Vespers Captain', 'common', 11, 'On the last turn you place two cards, and both gain ×{N}.', [4, 6, 10]],
+    ['b2_vespers_captain', 'Vespers Captain', 'common', 11, 'On the last turn you place two cards, and both gain ×{N}.', [1, 1.5, 2]],
     ['b2_short_rations', 'Short Rations', 'uncommon', 11, 'Every hand has one card fewer. Battle total ×{N}.', [2, 3, 5]],
     ['b2_forced_marcher', 'Forced Marcher', 'rare', 11, 'Every battle is one turn shorter. Battle total ×{N}.', [2.5, 4, 6]],
     ['b2_hundred_handed', 'The Hundred-Handed', 'legendary', 11, 'Battles last 2 turns; each hand holds half the battle\'s cards and you place them all. Battle total ×{N}.', [6, 10, 16]],
@@ -37452,7 +37456,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const g = (chestTun(tunOf(run)).grades || []).find((x) => x && x.id === 'gold');
     return g && C.packDef(g.pack) ? g.pack : null;
   }
-  /** The gold a Gold chest offers instead of its pick: tun.chests.gold by the battle's campaign (I first). */
+  /** The gold a Gold chest offers instead of its pick: tun.chests.gold by the battle's campaign (I first). one002 rules 16
+   *  (a later build, owner: a chest gives its contents or nothing): the default [] - 0, no gold instead; kept for a tun
+   *  that turns it on. */
   function perfGoldOf(run, k) {
     const G = chestTun(tunOf(run)).gold, b = k || (run && run.battle) || 1;
     return Array.isArray(G) && G.length ? Math.max(0, Math.floor(G[Math.max(0, Math.min(G.length - 1, C.campaignOf(b) - 1))]) || 0) : 0;
@@ -41232,7 +41238,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (!(out.requisition > 0)) delete out.requisition;
       }
     }
-    // hlp001 rules 5: a Gold performance chest offers its gold instead of a pick (takeChestGold)
+    // hlp001 rules 5: a Gold performance chest offers its gold instead of a pick (takeChestGold). one002 rules 16 (a later
+    // build): tun.chests.gold [] by default, so none; an old save's open chest that holds o.gold still takes it
     if (s.perf === 'gold') { const g = perfGoldOf(run); if (g > 0) o.gold = g; }
     // (one002 rules 5 put a Promotion here besides the cards; rules 8 makes it the whole opening, above)
     out.store.open = o;
@@ -54051,7 +54058,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * rules 15 (2026-11-10, review; Wave C): a held card's tiles get one cue each through L1Board.cues
  *   (its best 1-2 tiles by predicted total, the tiles where it completes a formation, its legal and
  *   home tiles); once the target is met the score panel shows the next margin band (Run.payOf's
- *   tun.store.pay.margin: x2, x3, x4 of the target, 2 / 4 / 6 gold since one001 rules 23) as its total with the band's gold on a coin
+ *   tun.store.pay.margin: x2, x3, x4 of the target, 1 / 3 / 5 gold in one002 rules 16's later build) as its total with the band's gold on a coin
  *   (.sg-band), and three gold pips (.sg-pips) light in place as bands are reached (none in the walled
  *   Siege, battle 20's part 1 or the last battle); the score never under 64 px (condensed figures at
  *   four digits); the Victory plate (.vic-plate) says where its gold comes from ("Win +4 · margin
@@ -71909,7 +71916,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // countdown amber and red (the battle's own chips), the map's road card lines
     if (id === 'boards') return boardsArt(T);
     if (id === 'warnings') return warnArt();
-    if (id === 'map') return mapArt();
+    if (id === 'map') return mapArt(T);
     if (id === 'ground') return groundArt();
     return '';
   }
@@ -71946,9 +71953,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** A scouts' report's lines, as the map writes them (var001 polish pass: the ground, the target, the pay, the rumour; no
    *  formations' fit any more). */
-  function mapArt() {
+  function mapArt(T) {
+    // one002 rules 16, a later build: the clash pay read from tun.bosses.skirmishPay (it said +6, a stale number)
+    const pay = (T && T.bosses && T.bosses.skirmishPay) || (C && C.TUN_DEFAULT && C.TUN_DEFAULT.bosses && C.TUN_DEFAULT.bosses.skirmishPay) || 0;
     const line = (ic, t, cls) => '<div class="h-fl ' + cls + '">' + icon(ic) + '<span>' + esc(t) + '</span></div>';
-    return '<div class="pnl h-mapc">' + line('hills', 'Hilly terrain ahead', 'ok') + line('target', 'Target 55', 'ok') + line('gold', 'Clash pay: +6 gold on a win', 'ok') +
+    return '<div class="pnl h-mapc">' + line('hills', 'Hilly terrain ahead', 'ok') + line('target', 'Target 55', 'ok') + (pay > 0 ? line('gold', 'Clash pay: +' + pay + ' gold on a win', 'ok') : '') +
       line('eye', 'Beyond: a scenario', 'note') + '</div>';
   }
 
