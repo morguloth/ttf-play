@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="3e3f3ef21f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="3002900175";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17829,11 +17829,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // one002 rules 9 (2026-12-19): 30 The Breach, 40 Take that Hill, 50 The King's Champions (were siege, citadel, kings)
       kindAt: { 10: 'twist', 20: 'rival', 30: 'breach', 40: 'hill', 50: 'champions', 60: 'twoPart', 70: 'grandField' },
       // one002 rules 9: the three bosses on one board each (scenarios.js set pieces 'breach', 'hill', 'champions'). No objective,
-      // no twist, no lock, nothing that helps. Cards: a hand of 3 for 10 / 11 / 12 turns asks 30 / 33 / 36 (rules 11: the
+      // no twist, no lock, nothing that helps. Cards: a hand of 3 for 7 / 11 / 12 turns asks 21 / 33 / 36 (the Breach 10 turns, 30 cards, until 2026-12-20; rules 11: the
       // Champions' hand 4 -> 3; 48 cards was more than a deck holds): a 40-card deck finishes each (tun.cardTurns plays every turn from that many cards on, as the old three).
       // breach: a cols x rows board, the whole of grid row `wallRow` a wall (void: no card, no link) but one tile, the breach,
       // in a column drawn from the battle seed: an ordinary tile with its ordinary terrain; both halves open from turn 1.
-      breach: { cols: 5, rows: 5, wallRow: 2, turns: 10 },
+      // 2026-12-20 (owner: "10 turns on battle 30 is too much; also the wall in the middle is hardly a impediment at all"; no rules bump): 5 wide -> 4 wide (each side 4 x 2: the formation nearly fills it, its support crosses the wall), 10 turns -> 7
+      breach: { cols: 4, rows: 5, wallRow: 2, turns: 7 },
       // hill: a `cols` wide board, one grid row for each entry of `rows`, all open; a unit's score x its row's factor, `rows`
       // from the BOTTOM row (the player's side) up to the top (part 'scenario:hill').
       hill: { cols: 4, turns: 11, rows: [1, 0.85, 0.7, 0.55, 0.4, 0.25] },
@@ -18414,7 +18415,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // or a pack of generals (family generals / legendary) rolls (Run.promoFits), and a hit is the opening's whole content (no
     // cards, no gold, no extra take). odds 0.25 -> 0.28 for the same finds a run (measured, 16 builder runs each: the old
     // rule at 0.25 3.81 a run, the new at 0.25 3.50, at 0.4 4.88). `any: true` (tests only) brings back any chest or pack.
-    promo: { odds: 0.28, last: 9 },
+    // 2026-12-20 (owner, no rules bump: 4 promotions by battle 34, the cap every campaign, 6 of 6 across two runs): odds
+    // 0.28 -> 0.13. Real players open 5-6 chests and packs a campaign: 0.28 finds one in ~80% of campaigns (~5.5 a run), 0.13
+    // in about half (~3.5 a run, the rules 6 aim).
+    promo: { odds: 0.13, last: 9 },
     store: {
       // what a win pays (Run.endBattle; a loss ends the run): victory (win; a boss battle boss),
       // then the margin (total / target at or past each [x, gold] band: the best band met). No interest.
@@ -24508,8 +24512,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // battle 70 - one battle on one board (6 x 5), 14 turns, hands of 4; King's Hill and two Redoubts, fixed (grandLandmarks);
     // no objective, no twist: the target alone judges it. The centre (the centre generals') the middle 2 x 2 of rows 1-2, as
     // the Field of Kings'.
-    // one002 rules 9 (2026-12-19, owner: one board, one target, "bosses should be harder"): battle 30, The Breach - a 5 x 5
-    // board, a wall across its middle row but one tile (the breach, an ordinary tile in a seeded column). The wall is void: no
+    // one002 rules 9 (2026-12-19, owner: one board, one target, "bosses should be harder"): battle 30, The Breach - a 4 x 5
+    // board (5 x 5 until 2026-12-20; tun.bosses.breach), a wall across its middle row but one tile (the breach, an ordinary tile in a seeded column). The wall is void: no
     // card stands on it and nothing links across it but through the breach. No objective, no twist, no lock.
     { id: 'breach', name: 'The Breach', tier: 'setpiece', setPiece: true,
       turnsOf: (T) => breachTun(T).turns,
@@ -32926,7 +32930,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       pay: () => '×2', text: () => 'Use: every general’s boost counts twice this battle.' },
     { id: 'advance_pay', name: 'Advance Pay', rarity: 'common', glyph: 'gold', when: 'any', nums: { gold: 6 },
       pay: (n) => '+' + n.gold, text: (n) => 'Use: +' + n.gold + ' gold now.' },
-    { id: 'loot_baggage', name: 'Loot the Baggage', rarity: 'uncommon', glyph: 'gold', when: 'any', nums: { gold: 2 },
+    // 2026-12-20 (owner, no rules bump: "loot the baggage should probably give just 1g per empty slot not 2g"): gold 2 -> 1
+    { id: 'loot_baggage', name: 'Loot the Baggage', rarity: 'uncommon', glyph: 'gold', when: 'any', nums: { gold: 1 },
       pay: (n) => '+' + n.gold, text: (n) => 'Use: if you win this battle, every empty playable tile pays +' + n.gold + ' gold.' },
     { id: 'reconnaissance', name: 'Reconnaissance', rarity: 'common', glyph: 'eye', when: 'draft', nums: {},
       pay: () => 'fog', text: () => 'Use: the fog lifts from the whole board.' },
