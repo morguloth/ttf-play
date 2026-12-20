@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="3002900175";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="41a775217a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -30805,6 +30805,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (id === 'pay_mercs' && kitGold(st) < kitNum(st, id, 'cost')) return 'Not enough gold: it costs ' + kitNum(st, id, 'cost');
     // 2026-12-11 (bug; the owner at the walled Siege, battle 30: the Inside had met its target, the Outside had not, and the
     // order was refused): where a battle has two targets it is short while either side is (siegeOf / frontsOf .won)
+    // 2026-12-20 (owner, no rules bump: with the Herald of Dispatches it was a free ×18.9 on turn one, short of the target
+    // before anything stands): only in the battle's last two turns, as the cards allow (turnsCap: the Master of the Siege
+    // Park's "last two turns", lastTurnOf); each part of a two-part battle by its own turns; Signal Drums' card is the last turn's
+    if (id === 'desperate' && (st.turn || 0) + 2 < turnsCap(st)) return 'Opens in the last two turns: from turn ' + Math.max(1, turnsCap(st) - 1) + ' of ' + turnsCap(st);
     if (id === 'desperate' && (st.siege ? siegeOf(st).won : isKings(st) ? frontsOf(st).won : runningTotal(st) >= target(st) - 1e-9)) return 'Only while your total is short of the target';
     if (id === 'dress_ranks' && !liveOf(st).length) return 'No formation in this battle';
     if (id === 'general_advance' && !(st.generals || []).length && !(st.improvements || []).length) return 'No general in this battle';
@@ -32919,7 +32923,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     { id: 'pay_mercs', name: 'Pay the Mercenaries', rarity: 'common', glyph: 'gold', when: 'any', nums: { cost: 5, factor: 1.5 },
       pay: (n) => '×' + n.factor, text: (n) => 'Use: pay ' + n.cost + ' gold. This battle’s total is ×' + n.factor + '.' },
     { id: 'desperate', name: 'Desperate Measures', rarity: 'uncommon', glyph: 'target', when: 'any', nums: { factor: 1.8 },
-      pay: (n) => '×' + n.factor, text: (n) => 'Use while your total is short of the target: this battle’s total is ×' + n.factor + '.' },
+      pay: (n) => '×' + n.factor, text: (n) => 'Use in the last two turns while your total is short of the target: this battle’s total is ×' + n.factor + '.' },
     { id: 'double_time', name: 'Double Time', rarity: 'common', glyph: 'march', when: 'draft', nums: {},
       pay: () => '+1', text: () => 'Use: place one more card this turn.' },
     { id: 'night_march', name: 'Night March', rarity: 'rare', glyph: 'turn', when: 'draft', nums: {},
@@ -33511,17 +33515,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_bowyer_general', 'Bowyer General', 'common', 1, 'Archers on hills gain ×{N}.', [4, 6, 10]],
     ['b2_wind_reader', 'Wind Reader', 'common', 1, 'An Archers unit that is the only unit in its row gains ×{N}.', [8, 12, 20]],
     ['b2_captain_of_the_rear_rank', 'Captain of the Rear Rank', 'uncommon', 1, 'Archers in the back row gain ×{N}.', [5, 7.5, 12]],
-    ['b2_master_of_the_rolling_volley', 'Master of the Rolling Volley', 'uncommon', 1, 'An Archers unit gains ×{N} for each other Archers unit in its row.', [2, 2.5, 3.5]],
+    ['b2_master_of_the_rolling_volley', 'Master of the Rolling Volley', 'uncommon', 1, 'An Archers unit gains ×{N} for each other Archers unit in its row.', [1.3, 1.5, 1.8]],
     ['b2_arrow_storm', 'Arrow Storm', 'rare', 1, 'Three or more Archers in one row: each gains ×{N}.', [12, 18, 30]],
     ['b2_lady_of_arrows', 'The Lady of Arrows', 'legendary', 1, 'Archers gain ×{N}. Every other unit scores half.', [10, 15, 25]],
     ['b2_warden_of_the_flanks', 'Warden of the Flanks', 'common', 2, 'Cavalry in the left or right column gain ×{N}.', [4, 6, 10]],
-    ['b2_lancer_captain', 'Lancer Captain', 'common', 2, 'A Cavalry unit gains ×{N} for each empty tile in its column.', [2, 2.5, 3.5]],
+    ['b2_lancer_captain', 'Lancer Captain', 'common', 2, 'A Cavalry unit gains ×{N} for each empty tile in its column.', [1.3, 1.5, 1.8]],
     ['b2_master_of_the_stables', 'Master of the Stables', 'uncommon', 2, 'Cavalry on plains gain ×{N}.', [5, 7.5, 12]],
     ['b2_outriders', 'Outriders', 'uncommon', 2, 'A Cavalry unit that touches none of your units gains ×{N}.', [10, 15, 25]],
-    ['b2_captain_of_the_charge', 'Captain of the Charge', 'rare', 2, 'If the last unit you place is Cavalry, it gains ×{N} for each other Cavalry unit on the board.', [2, 2.5, 3.5]],
+    ['b2_captain_of_the_charge', 'Captain of the Charge', 'rare', 2, 'If the last unit you place is Cavalry, it gains ×{N} for each other Cavalry unit on the board.', [1.3, 1.5, 1.8]],
     ['b2_khan', 'The Khan', 'legendary', 2, 'Every battle has one more turn. Cavalry gain ×{N}.', [2, 3, 5]],
     ['b2_siege_marshal', 'Siege Marshal', 'common', 3, 'War Machines on fields gain ×{N}.', [4, 6, 10]],
-    ['b2_master_of_ordnance', 'Master of Ordnance', 'common', 3, 'A War Machines unit gains ×{N} for each other War Machines unit in its row or column.', [2, 2.5, 3.5]],
+    ['b2_master_of_ordnance', 'Master of Ordnance', 'common', 3, 'A War Machines unit gains ×{N} for each other War Machines unit in its row or column.', [1.3, 1.5, 1.8]],
     ['b2_black_powder_captain', 'Black Powder Captain', 'uncommon', 3, 'If you have only one War Machines unit on the board, it gains ×{N}.', [10, 15, 25]],
     ['b2_master_of_the_siege_park', 'Master of the Siege Park', 'uncommon', 3, 'War Machines placed on the last two turns gain ×{N}.', [8, 12, 20]],
     ['b2_laager_of_wagons', 'Laager of Wagons', 'rare', 3, 'Units touching a War Machines unit gain ×{N}.', [4, 6, 10]],
@@ -33530,7 +33534,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_drum_major', 'Drum-Major', 'common', 4, 'When you complete a group, your next hand has {N} more cards.', [2, 3, 4]],
     ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A group made of one unit type gains ×{N}.', [6, 9, 15]],
     ['b2_brigadier', 'Brigadier', 'rare', 4, 'A group of five or more units gains ×{N}.', [6, 9, 15]],
-    ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest group gains ×{N} for each different unit type in it.', [2, 2.5, 3.5]],
+    ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest group gains ×{N} for each different unit type in it.', [1.3, 1.5, 1.8]],
     ['b2_field_marshal', 'The Field Marshal', 'legendary', 4, 'Units in your largest group count as every unit type, and gain ×{N}.', [10, 15, 25]],
     ['b2_sergeant_of_skirmishers', 'Sergeant of Skirmishers', 'common', 5, 'A group of two or three units gains ×{N}.', [3, 5, 8]],
     ['b2_captain_of_supports', 'Captain of Supports', 'common', 5, 'Units that touch a group but are not in one gain ×{N}.', [4, 6, 10]],
@@ -33540,7 +33544,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_hydra_marshal', 'The Hydra Marshal', 'legendary', 5, 'Battle total ×{N} for each group on the board.', [2, 3, 4]],
     ['b2_herald', 'Herald', 'common', 6, 'The unit you place on the first turn gains ×{N}.', [6, 9, 15]],
     ['b2_quartermaster_general', 'Quartermaster-General', 'common', 6, 'Units in no group gain ×{N}.', [3, 5, 8]],
-    ['b2_master_of_the_gaps', 'Master of the Gaps', 'uncommon', 6, 'A unit gains ×{N} for each empty tile beside it.', [2, 2.5, 3.5]],
+    ['b2_master_of_the_gaps', 'Master of the Gaps', 'uncommon', 6, 'A unit gains ×{N} for each empty tile beside it.', [1.3, 1.5, 1.8]],
     ['b2_champions_patron', 'Champion\'s Patron', 'uncommon', 6, 'Units touching your strongest unit gain ×{N}.', [4, 6, 10]],
     ['b2_turnabout', 'The Turnabout', 'rare', 6, 'The weakest card in your hand gains ×{N}.', [4, 6, 10]],
     ['b2_free_company', 'The Free Company', 'legendary', 6, 'You have no formation. Battle total ×{N}.', [8, 12, 20]],
@@ -45298,15 +45302,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  one002 rules 15: Marshal of the Star re-measured on his new rule (the formation covering the shining tile ×2 at level I;
    *  the same cells and seeds: ×1.16 / ×1.41 / ×1.36): [56, 1.78] -> [27, 0.49].
    *  one002 rules 16: Champion's Patron re-measured on his new rule (the units touching the strongest ×4 at level I; the same
-   *  cells and seeds: ×1.36 / ×1.49 / ×1.30): [161, 2] -> [32, 1]. */
+   *  cells and seeds: ×1.36 / ×1.49 / ×1.30): [161, 2] -> [32, 1].
+   *  one002 rules 16 (2026-12-20, no bump): six per-count generals to ×1.3 / ×1.5 / ×1.8, re-measured at level I (cells l5 /
+   *  l25 / l45, 60 seeds, seed0 7000): the Rolling Volley ×1.01 / ×1.12 / ×1.08 [36, 1.01] -> [7, 0.04]; Lancer Captain
+   *  ×1.15 / ×1.21 / ×1.10 [53, 1.62] -> [14, 0.45]; the Charge ×1.00 / ×1.07 / ×1.04 [8, 0.22] -> [4, 0.01]; Ordnance
+   *  ×1.09 / ×1.18 / ×1.27 [44, 1.06] -> [16, 0.27]; the Gaps ×1.58 / ×1.70 / ×1.46 [117, 2] -> [46, 1.5]; Combined Arms
+   *  ×1.39 / ×1.74 / ×1.81 [138, 2] -> [49, 1.08] (Champion's Patron in the same run: worth 32 again, ease 1.28). */
   const B2_EV = {
     b2_levy_marshal: [39, 0.88], b2_captain_of_the_last_ditch: [48, 1.44], b2_shield_sergeant: [43, 1.52], b2_pike_square: [10, 0.34], b2_serried_ranks: [10, 0.17], b2_iron_king: [5, 0],
-    b2_bowyer_general: [41, 1.08], b2_wind_reader: [62, 1.9], b2_captain_of_the_rear_rank: [35, 0.94], b2_master_of_the_rolling_volley: [36, 1.01], b2_arrow_storm: [20, 0.27], b2_lady_of_arrows: [89, 2],
-    b2_warden_of_the_flanks: [32, 1.04], b2_lancer_captain: [53, 1.62], b2_master_of_the_stables: [50, 1.39], b2_outriders: [41, 1.35], b2_captain_of_the_charge: [8, 0.22], b2_khan: [39, 1],
-    b2_siege_marshal: [45, 1.1], b2_master_of_ordnance: [44, 1.06], b2_black_powder_captain: [42, 0.94], b2_master_of_the_siege_park: [25, 0.8], b2_laager_of_wagons: [94, 2], b2_siege_royal: [200, 2],
-    b2_captain_of_honour: [31, 0.88], b2_drum_major: [17, 0.33], b2_colour_sergeant: [5, 0.02], b2_brigadier: [60, 0], b2_master_of_combined_arms: [138, 2], b2_field_marshal: [233, 2],
+    b2_bowyer_general: [41, 1.08], b2_wind_reader: [62, 1.9], b2_captain_of_the_rear_rank: [35, 0.94], b2_master_of_the_rolling_volley: [7, 0.04], b2_arrow_storm: [20, 0.27], b2_lady_of_arrows: [89, 2],
+    b2_warden_of_the_flanks: [32, 1.04], b2_lancer_captain: [14, 0.45], b2_master_of_the_stables: [50, 1.39], b2_outriders: [41, 1.35], b2_captain_of_the_charge: [4, 0.01], b2_khan: [39, 1],
+    b2_siege_marshal: [45, 1.1], b2_master_of_ordnance: [16, 0.27], b2_black_powder_captain: [42, 0.94], b2_master_of_the_siege_park: [25, 0.8], b2_laager_of_wagons: [94, 2], b2_siege_royal: [200, 2],
+    b2_captain_of_honour: [31, 0.88], b2_drum_major: [17, 0.33], b2_colour_sergeant: [5, 0.02], b2_brigadier: [60, 0], b2_master_of_combined_arms: [49, 1.08], b2_field_marshal: [233, 2],
     b2_sergeant_of_skirmishers: [71, 2], b2_captain_of_supports: [19, 0.81], b2_disciplinarian: [52, 1.57], b2_rolling_thunder: [138, 2], b2_living_line: [82, 2], b2_hydra_marshal: [115, 2],
-    b2_herald: [89, 2], b2_quartermaster_general: [35, 1.25], b2_master_of_the_gaps: [117, 2], b2_champions_patron: [32, 1], b2_turnabout: [65, 2], b2_free_company: [89, 2],
+    b2_herald: [89, 2], b2_quartermaster_general: [35, 1.25], b2_master_of_the_gaps: [46, 1.5], b2_champions_patron: [32, 1], b2_turnabout: [65, 2], b2_free_company: [89, 2],
     b2_lord_of_the_hills: [26, 0.56], b2_marshal_of_the_star: [27, 0.49], b2_siege_master: [9, 0.12], b2_master_of_bridges: [68, 0.88], b2_scorched_earth: [64, 1.71], b2_lord_of_the_marches: [160, 2],
     b2_marshal_of_the_border: [36, 0.86], b2_marshal_of_the_centre: [33, 1.09], b2_captain_of_the_van: [38, 0.96], b2_keeper_of_the_corners: [146, 2], b2_lord_of_the_wall: [61, 2], b2_marshal_of_the_chosen_ground: [173, 2],
     b2_moneylender: [13, 0.47], b2_mercenary_general: [93, 2], b2_marshal_of_the_gold_field: [8, 0], b2_sovereign_of_coin: [13, 0], b2_paymaster: [47, 1.1], b2_squire_master: [51, 1.75],
