@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="41a775217a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="1a389e3e47";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18418,7 +18418,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // 2026-12-20 (owner, no rules bump: 4 promotions by battle 34, the cap every campaign, 6 of 6 across two runs): odds
     // 0.28 -> 0.13. Real players open 5-6 chests and packs a campaign: 0.28 finds one in ~80% of campaigns (~5.5 a run), 0.13
     // in about half (~3.5 a run, the rules 6 aim).
-    promo: { odds: 0.13, last: 9 },
+    // 2026-12-20 (owner, no rules bump: "general promotions shouldn't come up in legendary packs"): never: the pack ids that
+    // never roll (Run.promoRoll; the odds unchanged, the campaign's Promotion left for its next opening)
+    promo: { odds: 0.13, last: 9, never: ['legendary_pack'] },
     store: {
       // what a win pays (Run.endBattle; a loss ends the run): victory (win; a boss battle boss),
       // then the margin (total / target at or past each [x, gold] band: the best band met). No interest.
@@ -33560,7 +33562,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_keeper_of_the_corners', 'Keeper of the Corners', 'rare', 8, 'Units in the corners gain ×{N}.', [12, 18, 30]],
     ['b2_lord_of_the_wall', 'Lord of the Wall', 'rare', 8, 'Units in a row with every tile filled gain ×{N}.', [6, 9, 15]],
     ['b2_marshal_of_the_chosen_ground', 'The Marshal of the Chosen Ground', 'legendary', 8, 'Before each battle you choose one row. Units in it gain ×{N}.', [10, 15, 25]],
-    ['b2_lombard_banker', 'Lombard Banker', 'common', 9, 'At each store, gain 1 gold for every 5 you hold, up to {N} gold.', [2, 3, 5]],
+    ['b2_lombard_banker', 'Lombard Banker', 'common', 9, 'At each store, gain 1 gold for every {N} you hold.', [5, 4, 3]],
     ['b2_harvest_captain', 'Harvest Captain', 'common', 9, 'Each fields tile left empty in a battle you win pays {N} gold.', [1, 2, 3]],
     ['b2_herald_of_the_wager', 'Herald of the Wager', 'common', 9, 'A battle won with double its target pays {N} gold.', [4, 6, 10]],
     ['b2_moneylender', 'Moneylender', 'uncommon', 9, 'While you hold no gold, battle total ×{N}.', [2, 3, 5]],
@@ -33767,8 +33769,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // Lombard Banker up to 5 / 8 / 12 -> 2 / 3 / 5 a store, the Harvest Captain 3 / 5 / 8 -> 1 / 2 / 3 a fields tile, the
     // Herald of the Wager 10 / 16 / 25 -> 4 / 6 / 10, the Mercenary General's fee 3 -> 2, the Marshal of the Gold Field per 10
     // -> per 6 gold, the Sovereign of Coin's price 5 -> 3 (a bot keeps 6); the Moneylender unchanged (no gold number)
-    // paid at a store's opening (Run.bankerPay: 1 gold for every nums.per held, up to N); no score effect
-    b2_lombard_banker: { short: 'Store interest, up to +{N}', art: 'treasurer', step: 'run', nums: { per: 5 } },
+    // paid at a store's opening (Run.bankerPay: 1 gold for every N held, no cap); no score effect
+    // one002 rules 16 (later build, no bump; the owner: "interest generals shouldn't have a cap, the economy is tight enough and
+    // they take up a valuable slot"): 1 gold for every 5 held, up to 2 / 3 / 5 -> for every 5 / 4 / 3 held, no cap (his N the
+    // divisor: lower is better; the plaque's chip reads "1/5" -> "1/4" -> "1/3", cards.js GEN)
+    b2_lombard_banker: { short: 'Store interest, 1 gold per {N} held', art: 'treasurer', step: 'run' },
     // gold rules (Run.payOf reads them for a won battle only): no score effect
     b2_harvest_captain: { short: 'Empty fields, gold +{N}', art: 'master_forager', step: 'run',
       r: { gold: (S, me) => { let n = 0; for (const s of geo(S).real) if (S.terrain(s) === 'fields' && S.isEmpty(s)) n++; return me.N * n; } } },
@@ -39621,14 +39626,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return out;
   }
   /** one002 rules 3: the Lombard Banker at a store's opening (toStore: once a visit, never on a reload or a return to it) - 1
-   *  gold for every tun.generals.b2_lombard_banker.per (5) held, up to his N. Mutates `out`; logged {kind: 'banker', gold};
-   *  -> the gold paid (0 or none held: null). */
+   *  gold for every N held (his level's number, 5 / 4 / 3; one002 rules 16 later build: no cap, was up to 2 / 3 / 5 for every
+   *  5). A debt holds nothing. Mutates `out`; logged {kind: 'banker', gold}; -> the gold paid (0 or none held: null). */
   function bankerPay(out) {
     const g = (out.generals || []).find((x) => x && x.id === 'b2_lombard_banker');
     if (!g) return null;
-    const T = tunOf(out), e = ((T.generals || {}).b2_lombard_banker) || ((C.TUN_DEFAULT.generals || {}).b2_lombard_banker) || {};
-    const per = e.per > 0 ? e.per : 5, N = C.generalValue(T, g.id, g.level || 1);
-    const gold = Math.max(0, Math.min(Math.floor(N), Math.floor(Math.max(0, out.gold || 0) / per)));
+    const N = C.generalValue(tunOf(out), g.id, g.level || 1);
+    const gold = N > 0 ? Math.floor(Math.max(0, out.gold || 0) / N) : 0;
     if (!(gold > 0)) return null;
     earn(out, gold);   // (pays a debt first, like every other income)
     out.log.push({ battle: out.battle, kind: 'banker', gold });
@@ -41298,6 +41302,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one002 rules 8 (owner, 2026-12-19: "I just got a general promotion in a quartermaster's crate. It shouldn't be in literally
     // every chest, it has to make some sense. Rewards chests, battle rewards, general packs etc."): only a battle's reward chest
     // (a spoils slot: reward, boss, performance, objective, mission, Hard Road) or a pack of generals (family generals / legendary)
+    // one002 rules 16 (later build, no bump; the owner: "general promotions shouldn't come up in legendary packs"): a pack id in
+    // promo.never (the Legendary Pack) never rolls, `any` or not; the campaign's Promotion stays for its next opening
+    const never = promoTun(tunOf(run)).never;
+    if (Array.isArray(never) && never.indexOf(s.pack) >= 0) return null;
     if (!promoTun(tunOf(run)).any && !promoFits(s)) return null;
     const x = RNG().next(RNG().seedFrom(run.seed, 'promo', run.battle, slot, s.spoils ? 0 : (st.restocks || 0))).value;
     if (!(x < promoTun(tunOf(run)).odds)) return null;
@@ -45324,9 +45332,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     b2_master_mason: [54, 1.76], b2_gun_captain: [4, 0], b2_herald_of_dispatches: [4, 0], b2_great_engineer: [86, 2], b2_company_of_peers: [30, 1.35], b2_war_council: [61, 1.68],
     b2_vacant_chair: [30, 0.6], b2_marshal_of_veterans: [55, 1.22], b2_grand_council: [50, 0.35], b2_strategist: [157, 2]
   };
-  /** The run-side generals (no battle score to measure): rough worths on the same scale. The Lombard Banker up to 2 gold a
-   *  store, the Harvest Captain about 1-3 gold a battle won, the Herald of the Wager a few gold when a battle doubles its
-   *  target, the Herald of Dispatches the orders the run holds working again. */
+  /** The run-side generals (no battle score to measure): rough worths on the same scale. The Lombard Banker 1 gold a store
+   *  for every 5 held (no cap; a usual hoard of 10-20 pays 2-4), the Harvest Captain about 1-3 gold a battle won, the Herald
+   *  of the Wager a few gold when a battle doubles its target, the Herald of Dispatches the orders the run holds working again. */
   const B2_RUN = { b2_lombard_banker: 12, b2_harvest_captain: 12, b2_herald_of_the_wager: 10 };
   const b2Med = (() => { const xs = Object.keys(B2_EV).filter((id) => genDef(id).rarity === 'common').map((id) => B2_EV[id][0]).sort((a, b) => a - b); return xs.length ? xs[xs.length >> 1] : 0; })();
   /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a one-type formation, the
@@ -49379,8 +49387,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     var T = T0 || C.TUN_DEFAULT, d = genDef(g.id);
     if (!d || d.role === 'teach' || !C.generalShort) return [];
     var top = typeof d.maxLevel === 'number' && d.maxLevel >= 1 ? Math.floor(d.maxLevel) : 3, out = [], e = GEN[g.id];
+    // (one002 rules 16: a general with his own chip text, e[3] (T, L), lists that, as his plaque does: the Lombard Banker's "1/5")
+    var cf = e && typeof e[3] === 'function' ? e[3] : null;
     for (var l = 1; l <= top; l++) {
-      var ms = String(C.generalShort(T, g.id, l) || '').match(NUM_RE);
+      var ms = cf ? [cf(T, l)] : String(C.generalShort(T, g.id, l) || '').match(NUM_RE);
       if (!ms) return [];
       var v = e && e[2] === 'first' ? ms[0] : ms[ms.length - 1];
       // (two decimals at most, as every chip: an old-set general's ×1.075 reads ×1.08)
@@ -50246,7 +50256,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     re_equip: [function () { return gi('swap'); }, 'Change a type a visit'],
     royal_warrant: [function () { return gi('star', 'var(--ink-form, #b27bbb)'); }, 'Improvements always'],
     patent_nobility: [function () { return gi('hero', '#e7bf5c'); }, 'A unit becomes a hero'],
-    crown_treasury: [function () { return gi('crown', '#e7bf5c'); }, 'Gold for ×steps']
+    crown_treasury: [function () { return gi('crown', '#e7bf5c'); }, 'Gold for ×steps'],
+    // one002 rules 16 (later build, no bump): the Lombard Banker's N is a divisor (1 gold for every N held, no cap; lower is
+    // better): his chip is the rate, "1/5" -> "1/4" -> "1/3", so a level up reads as a rise (the default glyph kept)
+    b2_lombard_banker: [function () { return gi('general'); }, 'Store interest', null, function (T, L) { return '1/' + fmt(C.generalValue(T, 'b2_lombard_banker', L)); }]
   };
   /** The boosters whose chip is a formation's (violet): they act on formations only. */
   // (frm001 rules 9: + the new formation readers)
