@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="37">
-<script>(function(){var B="ac848bba8b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="c8abc276af";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -71247,6 +71247,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     raw.set('sent', JSON.stringify(sent.concat([it.key]).slice(-120)));
     raw.set('outbox', JSON.stringify(readList('outbox').concat([it]).slice(-40)));
     flush();
+    // 2026-12-21: a name this browser keeps from another version reaches the Run Board for this game's id too
+    if (globalThis.L1RunName && globalThis.L1RunName.resend) globalThis.L1RunName.resend();
   }
   // 2026-12-04 (the owner: about one battle in seven never reached the sheet): the post was sent 'no-cors', so its answer
   // could not be read: a post Google answered with an error page, or that hung, counted as delivered and was dropped, and a
@@ -71365,6 +71367,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (G.L1Share && G.L1Share.postName) { try { Promise.resolve(G.L1Share.postName(n, ids())).catch(() => {}); } catch (e) { /* play never waits on it */ } }
     return n;
   }
+  /** 2026-12-21 (owner: a partner with a name on one board played another version and was not listed): the name this
+   *  browser already keeps, sent again with its ids (this game's id may be new, and no plate asks when a name is kept).
+   *  L1Share.postName sends once per name and set of ids, so this is free to call after every battle. */
+  function resend() {
+    const n = get();
+    if (n && G.L1Share && G.L1Share.postName) { try { Promise.resolve(G.L1Share.postName(n, ids())).catch(() => {}); } catch (e) { /* play never waits on it */ } }
+  }
   const LINE_ASK = 'Your name for the Run Board. You type it once; this browser remembers it.';
   const LINE_EDIT = 'Your name for the Run Board. This browser remembers it.';
   /** The plate's markup: o = {edit, cur}. The button is inactive until a letter is typed. */
@@ -71430,7 +71439,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return el;
   }
 
-  G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, plateHtml, ask, LINE_ASK, LINE_EDIT };
+  G.L1RunName = { KEY, VERSIONS, clean, get, has, ids, save, resend, plateHtml, ask, LINE_ASK, LINE_EDIT };
 })();
 </script>
 <!-- 2026-12-19: the title screen's note for players who have not played The Banner II (L1B2Note) -->
