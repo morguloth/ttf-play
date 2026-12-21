@@ -296,11 +296,12 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     if (ver === 'one001') box.appendChild(growTog(g0, myName));
     var rows = g.rows || [];
     if (!rows.length) { box.appendChild(el('div', 'empty', 'No runs yet. Be the first.')); return; }
-    var show = open[ver] ? rows.length : Math.min(TOP, rows.length), mine = (myName || '').toLowerCase(), seen = false;
+    var top = ver === 'one002' ? 10 : TOP; // 2026-12-21 (user): The Banner II's list opens on its top ten
+    var show = open[ver] ? rows.length : Math.min(top, rows.length), mine = (myName || '').toLowerCase(), seen = false;
     for (var i = 0; i < show; i++) { var you = !!mine && rows[i].name.toLowerCase() === mine; if (you) seen = true; box.appendChild(row(i + 1, rows[i], ver, { you: you })); }
     if (g.me && !seen) box.appendChild(row(g.me.rank, g.me, ver, { you: true, mine: true }));
-    if (rows.length > TOP) {
-      var btn = el('button', 'more', open[ver] ? 'Show top ' + TOP : 'Show top ' + rows.length); btn.type = 'button';
+    if (rows.length > top) {
+      var btn = el('button', 'more', open[ver] ? 'Show top ' + top : 'Show top ' + rows.length); btn.type = 'button';
       btn.onclick = function () { open[ver] = !open[ver]; draw(ver, g0, myName); };
       box.appendChild(btn);
     }
