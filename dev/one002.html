@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="18">
-<script>(function(){var B="2a239b430b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="28fba17a5b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18457,7 +18457,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // in about half (~3.5 a run, the rules 6 aim).
     // 2026-12-20 (owner, no rules bump: "general promotions shouldn't come up in legendary packs"): never: the pack ids that
     // never roll (Run.promoRoll; the odds unchanged, the campaign's Promotion left for its next opening)
-    promo: { odds: 0.13, last: 9, never: ['legendary_pack', 'hard_road'] },   // 2026-12-20 (owner, no bump: "hard road prize should also no be a genral promotion"): the Hard Road's prize too
+    // 2026-12-21 (owner, no rules bump: "Tweak genral upgrades % to be minimum 4 per run for an average run (for 70 battles)"): odds
+    // 0.13 -> 0.36. The play data's five finished 70-battle runs (rules 16) open about 2 fitting chests and packs a campaign
+    // before its boss (the two performance chests, now and then a pack of generals), not 5-6: 0.13 found ~1.7 a run; 0.36
+    // finds one in ~59% of campaigns, ~4.1 a run (4.1 - 4.7 over those five runs), never more than one a campaign.
+    promo: { odds: 0.36, last: 9, never: ['legendary_pack', 'hard_road'] },   // 2026-12-20 (owner, no bump: "hard road prize should also no be a genral promotion"): the Hard Road's prize too
     store: {
       // what a win pays (Run.endBattle; a loss ends the run): victory (win; a boss battle boss),
       // then the margin (total / target at or past each [x, gold] band: the best band met). No interest.
