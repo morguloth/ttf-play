@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="18">
-<script>(function(){var B="be634f8b44";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="2a239b430b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=18;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11885,6 +11885,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .k-army .ar-ft { min-width: 0; }
 #stage[data-portrait] .k-army .ar-ft b { font-size: var(--pf-sm); }
 #stage[data-portrait] .k-army :is(.ar-k, .ar-fl, .ar-gl) { font-size: var(--pf-xs); }
+/* (2026-12-21, owner: "fix the cramped header plates on phone": side by side each slip had under 100 px for its words - the
+   label broke in two and the general's rose out of his slip. On a phone the two slips stack, each the full width: the label
+   on one line, the name whole, the rule's words beside its number; an upright tablet keeps them side by side) */
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mid" "form" "gen"; gap: 8px; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-form, #stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-gp { min-height: 68px; padding: 8px 14px; gap: 12px; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-gp.l1plaque { overflow: visible; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-fg { flex: none; width: 48px; display: flex; justify-content: center; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-ft { flex: 1 1 auto; gap: 2px; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-k { white-space: nowrap; letter-spacing: 1.2px; line-height: 1.2; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army .ar-ft b { font-size: var(--pf-md); line-height: 1.15; }
+#stage[data-portrait]:not([data-portrait="tablet"]) .k-army :is(.ar-fl, .ar-gl) { font-size: var(--pf-sm); }
 /* (one002 rules 18, display only, 2026-12-21: the deck as the approved A2 - the four types two by two, each its hero and officer
    side by side; the Sappers' works in rows under them, the Basic units table full width; the tap hint over March) */
 #stage[data-portrait] .k-army .ar-types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
