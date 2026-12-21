@@ -175,6 +175,7 @@ main.wide { max-width: 1140px; }
 .more { align-self: flex-start; margin-top: 4px; padding: 2px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; letter-spacing: .4px; color: var(--lab); text-decoration: underline; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
 .me-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 2px; min-height: 34px; font-size: 16px; color: rgba(185,171,143,.75); }
 .me-line b { color: #f1dfb2; font-weight: 600; }
+.me-line.reset { margin: 0 0 16px; padding: 10px 14px; border: 1px solid #6e5532; border-radius: 10px; background: rgba(20,17,13,.72); color: var(--ink-mid); text-align: center; line-height: 1.35; }
 .me-line button { border: 0; background: none; cursor: pointer; font: inherit; color: var(--lab); text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
 .me-line input { width: 190px; padding: 6px 10px; border-radius: 8px; border: 1px solid #6e5532; background: #14110d; color: #f2e7cf; font: inherit; font-size: 17px; }
 .me-line .save { text-decoration: none; padding: 6px 14px; border-radius: 8px; color: #fff4de; background: linear-gradient(180deg, #cfa857, #6c4c1d); }
@@ -348,6 +349,22 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   Array.prototype.forEach.call(document.querySelectorAll('.tog button'), function (b) {
     b.onclick = function () { mode = MODES[b.getAttribute('data-m')] ? b.getAttribute('data-m') : 'usual'; set(MODE, mode); open = {}; drawAll(); };
   });
+  // 2026-12-21 (owner): a rules change clears a version's Run Board. A browser that has played that version is told once,
+  // above its card (the game shows the same note on its title; both keep ttf-home:boardReset:<version> = the rules number).
+  var RESET = { one002: 17 };
+  function resetNote() {
+    Object.keys(RESET).forEach(function (v) {
+      var key = 'ttf-home:boardReset:' + v, box = document.querySelector('.rb[data-rb="' + v + '"]');
+      if (get(key) === String(RESET[v])) return;
+      if (!box || !box.previousElementSibling || !/^p[a-z0-9]{6,20}$/.test(get('ttf-' + v + ':player') || '')) { set(key, String(RESET[v])); return; }
+      var card = box.previousElementSibling, nm = card.querySelector('.nm'), title = nm && nm.firstChild ? String(nm.firstChild.textContent).trim() : 'this game';
+      var n = el('div', 'me-line reset'); n.setAttribute('role', 'status');
+      n.appendChild(el('span', '', 'The rules changed, so the Run Board of ' + title + ' has been cleared. Earlier runs no longer appear on it.'));
+      var ok = el('button', 'save', 'Understood'); ok.type = 'button'; ok.onclick = function () { set(key, String(RESET[v])); n.remove(); };
+      n.appendChild(ok); card.parentNode.insertBefore(n, card);
+    });
+  }
+  resetNote();
   meLine(false);
   drawAll();
   register(load);
