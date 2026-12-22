@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="789a297566";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="93b3157d1e";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1505,6 +1505,15 @@
 .fdraw .fclose:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { color: var(--ink-h); }
 .pnl .fbtn:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { box-shadow: inset 0 0 0 1.5px var(--ink-violet), 0 2px 4px rgba(60,36,14,.3); }
 .pnl .fbtn .ic:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { color: var(--ink-violet); }
+
+
+/* 2026-12-23 (the owner: "each version of the formation should show the upgrades"): on a small shape (the panel's rows,
+   the line's tiles) a Post of honour's tile is ringed in bright gold with a gold pip, a Staff post's ringed in the
+   officers' red - the same tiles the large shape marks with the star and the badge */
+.l1fex:not(.frbig) i.hon { position: relative; z-index: 1; box-shadow: 0 0 0 1.5px #ffd75a, 0 0 0 2.5px #2a1a0c; }
+.l1fex:not(.frbig) i.hon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 36%; height: 36%; transform: translate(-50%, -50%) rotate(45deg); background: #ffe58a; box-shadow: 0 0 0 1px #2a1a0c; }
+.l1fex:not(.frbig) i.stf { position: relative; z-index: 1; box-shadow: 0 0 0 1.5px #e0584e, 0 0 0 2.5px #2a1a0c; }
+.l1fex:not(.frbig) i.hon.stf { box-shadow: 0 0 0 1.5px #ffd75a, 0 0 0 3px #e0584e, 0 0 0 4px #2a1a0c; }
 </style>
 <style>
 /*
@@ -26973,6 +26982,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const t = off.type || (off.id && C.officerDef ? (C.officerDef(off.id) || {}).type : null);
     if (!t) return true;
     if (h.kind === 'unit' && hasTrait(h, 'versatile')) return true;
+    // 2026-12-23 (the owner, of The Juggernaut over a waiting Archers officer: 'I should be able to play my juggernaut there'):
+    // a legendary unit that is every type in formations (its def's everyType) rides any officer too
+    if (h.kind === 'unit' && h.legend && C.LIB && C.LIB.libUnit && (C.LIB.libUnit(h.legend) || {}).everyType) return true;
     if ((h.kind === 'hero' || isHero(h)) && (heroDef(h.id) || {}).allTypes) return true;
     const ht = h.kind === 'unit' ? h.type : (h.type || heroTypeOf(h));
     return ht === t;
@@ -34414,7 +34426,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return mine > 0 && best > 0 ? [{ slot: me.slot, factor: 1 + best / mine }] : [];
     }
   });
-  LIB.unit({ id: 'juggernaut', name: 'The Juggernaut', type: 'mac',
+  LIB.unit({ id: 'juggernaut', name: 'The Juggernaut', type: 'mac', everyType: true,   // (2026-12-23: every type - any officer may ride it, rules.js rideFits)
     short: 'Every type in formations', desc: 'A legendary War Machines unit of power {legend.power}. It never gains pips. In formations it counts as all four types at once.' },
   {}, {
     cty: (L, me) => ({ omni: [me.slot] })
@@ -52457,7 +52469,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function fexact(rows, up) {
     var h = '<span class="l1fex" style="grid-template-columns:repeat(' + rows[0].length + ',var(--fc))">', j = 0;
     rows.join('').split('').forEach(function (ch) {
-      if (up && SHAPE_T[ch] && (up.open || []).indexOf(j++) >= 0) { h += '<i class="any"></i>'; return; }
+      if (up && SHAPE_T[ch]) {
+        var k = j++, op = (up.open || []).indexOf(k) >= 0, um = (up.honour && up.honour[k] ? ' hon' : '') + ((up.staff || []).indexOf(k) >= 0 ? ' stf' : '');
+        if (op || um) { h += '<i class="' + (op ? 'any' : SHAPE_T[ch]) + um + '"></i>'; return; }
+      }
       if (ch === ' ') h += '<i class="o" style="visibility:hidden"></i>';
       else if (ch === 'f') h += '<i class="fr"></i>';
       else if (ch === 'o') h += '<i class="e pk" style="box-shadow:inset 0 0 0 1.5px rgba(243,213,142,.85)"></i>';
@@ -52938,11 +52953,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (one001 rules 13: o.on a size or a list of sizes - each front's group on a split field)
     var ons = (Array.isArray(o.on) ? o.on : o.on ? [o.on] : []).slice().sort(function (a, b) { return b - a; });
     var up = C.lineUpOf ? C.lineUpOf(x) || (run !== x && C.lineUpOf(run)) || null : null, dr = C.lineDrillOf ? C.lineDrillOf(up ? { formUp: up, formPath: { banner: p } } : x, T) : 1;
+    // (2026-12-23, the owner: 'it looks like it only applies to the full formation, each version of the formation should show
+    // the upgrades': every size carries the upgrades of the tiles it holds, as the rules score it - C.FV.lineMarkCodes; Drill is on all)
+    var codes = up && C.FV.lineMarkCodes && C.FV.lineMarkParse ? C.FV.lineMarkCodes(p, up) : [];
+    var upAt = function (i) {
+      if (!up) return null;
+      if (i === p.length - 1) return up;
+      var m = C.FV.lineMarkParse ? C.FV.lineMarkParse(codes[i] || '') : { open: {}, honour: {}, staff: {} }, nums = function (q) { return Object.keys(q).map(Number).sort(function (a, b) { return a - b; }); };
+      return { n: up.n, drill: up.drill, honour: m.honour, open: nums(m.open), staff: nums(m.staff), key: p[i] };
+    };
     var sizes = p.map(function (k, i) {
       // (one003 rules 4: off the battle, a size's × with the Drill upgrades in it - C.lineDrillOf)
       var v = C.FV.lineView(k), a = i && C.FV.lineAdded ? C.FV.lineAdded(p[i - 1], k) : null, lx = o.xs && typeof o.xs[i] === 'number' ? o.xs[i] : drillX(C.FV.lineX(k, T, p[0]), dr);
       var cur = i === p.length - 1;
-      return { size: v.size, key: k, rows: k.split('/'), x: lx, added: a, addType: a ? SHAPE_T[a.t] || null : null, cur: cur, on: ons.indexOf(v.size) >= 0, off: !!o.onlyTop && !cur };
+      return { size: v.size, key: k, rows: k.split('/'), x: lx, added: a, addType: a ? SHAPE_T[a.t] || null : null, cur: cur, on: ons.indexOf(v.size) >= 0, off: !!o.onlyTop && !cur, up: upAt(i) };
     });
     var top = sizes[sizes.length - 1];
     // (one003 rules 4: past its cap it is never full - each 6 experience an upgrade, R.lineUpNow)
@@ -52956,11 +52980,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       onSize: ons[0] || 0, onSizes: ons, onX: typeof o.onX === 'number' ? o.onX : null, onXs: o.onXs || null, onlyTop: !!o.onlyTop };
   }
   /** A line shape's rows as fexact's grid, the unit `ad` ({x, y}: the one its step added) ringed (.ad). */
-  function fexactAdd(rows, ad) {
+  function fexactAdd(rows, ad, up) {
     var w = rows[0].length, h = '<span class="l1fex" style="grid-template-columns:repeat(' + w + ',var(--fc))">';
+    var j = 0;
     rows.join('').split('').forEach(function (ch, i) {
       var t = SHAPE_T[ch], me = !!(ad && ad.x === i % w && ad.y === Math.floor(i / w));
-      h += '<i class="' + (t || 'e') + (me ? ' ad' : '') + '"></i>';
+      var k = t ? j++ : -1, op = !!(t && up && (up.open || []).indexOf(k) >= 0), um = t && up ? (up.honour && up.honour[k] ? ' hon' : '') + ((up.staff || []).indexOf(k) >= 0 ? ' stf' : '') : '';
+      h += '<i class="' + (op ? 'any' : t || 'e') + um + (me ? ' ad' : '') + '"></i>';
     });
     return h + '</span>';
   }
@@ -53005,7 +53031,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (o.pick, the reference card: each tile a button that shows its size large, the one shown marked)
       var btn = o.pick ? ' data-fr="size" tabindex="0" aria-current="' + (s.size === o.pick) + '"' : '';
       return '<span class="fbt' + (s.cur ? ' cur' : '') + (s.on ? ' on' : '') + (s.off ? ' off' : '') + (o.pick && s.size === o.pick ? ' sel' : '') + '" role="listitem" data-size="' + s.size + '"' + btn + ' aria-label="' + esc(say) + '">' +
-        '<span class="fbg">' + fexactAdd(s.rows, o.marks ? s.added : null) + '</span>' + ws + '<b class="fbx">×' + fmt(s.x) + '</b></span>';
+        '<span class="fbg">' + fexactAdd(s.rows, o.marks ? s.added : null, s.up) + '</span>' + ws + '<b class="fbx">×' + fmt(s.x) + '</b></span>';
     }).join('');
     // (one003 rules 4: past 8 units the next step is an upgrade: "+", "Upgrade")
     var nx = !v.full && o.next !== false ? '<span class="fbt nx" role="listitem" aria-label="' + esc('Next: ' + (v.past ? 'an upgrade' : v.next + ' units') + ', ' + bannerGrowWords(v)) + '"><span class="fbg fbq" aria-hidden="true">' + (v.past ? '+' : '+1') + '</span>' +
@@ -53052,14 +53078,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return v.sizes.map(function (s, i) {
       var ngs = per[s.size] > 1 ? per[s.size] + ' groups score' : '';
       var on = !!s.on, x = on && pv.b ? (typeof pv.onXs[s.size] === 'number' ? pv.onXs[s.size] : pv.b.x) : s.x, nm = v.name + ' · ' + s.size + ' units', rn = s.size + ' units', top = i === last;
-      var cnt = rv && top && on, wait = rv && s.off;
+      var cnt = rv && top && on, wait = rv && s.off, sv = { up: s.up, drill: v.drill };
       var bar = top && !v.full ? '<span class="fxpb chip" role="img" aria-label="' + esc(gw) + '"><i style="width:' + Math.round(v.frac * 100) + '%"></i></span>' : '';
-      var say = v.name + ', ' + s.size + ' units, ×' + fmt(x) + (ngs ? ', ' + ngs : on ? ', scoring now' : '') + (s.off ? ', counts for nothing this battle' : '') + (top ? '; ' + gw + (upMarks(v, tunOf(o)).length ? '; upgrades: ' + upMarks(v, tunOf(o)).map(function (q) { return q.say; }).join(', ') : '') : '');
+      var say = v.name + ', ' + s.size + ' units, ×' + fmt(x) + (ngs ? ', ' + ngs : on ? ', scoring now' : '') + (s.off ? ', counts for nothing this battle' : '') + (top ? '; ' + gw : '') + (upMarks(sv, tunOf(o)).length ? '; upgrades: ' + upMarks(sv, tunOf(o)).map(function (q) { return q.say; }).join(', ') : '');
       return '<div class="l1plaque s-chip teach form fchip fban fbsz' + (on ? ' lit' : '') + (cnt ? ' cnt' : wait ? ' wait' : '') + (top ? ' fbtop' : '') + (o.tapped === 'banner' ? ' ftap' : '') + '" data-fid="banner" data-size="' + s.size + '" role="button" tabindex="0" aria-label="' + esc(say) + '">' +
-        '<div class="gp gform">' + fexact(s.rows, top ? v.up : null) + (cnt ? '<span class="fck on-gp" aria-hidden="true">' + I('check') + '</span>' : '') + '</div>' +
+        '<div class="gp gform">' + fexact(s.rows, s.up) + (cnt ? '<span class="fck on-gp" aria-hidden="true">' + I('check') + '</span>' : '') + '</div>' +
         // 2026-12-11 (owner: with seven sizes held the rows' two-line names ran into the line under them): the row says
         // its size alone - the panel's head carries the formation's name (the spoken label keeps it)
-        '<div class="gt"><div class="gn ' + nameCls(rn) + '">' + esc(rn) + '</div>' + (top ? (upMarks(v, tunOf(o)).length && !ngs
+        '<div class="gt"><div class="gn ' + nameCls(rn) + '">' + esc(rn) + '</div>' + (upMarks(sv, tunOf(o)).length && !ngs ? upMarksHtml(sv, tunOf(o), 'chip') : top ? (false
           // (one003 rules 4: past 8 units with upgrades, the row shows them in place of the bar's words - the plaque keeps its
           // height; the words stay in its spoken label, the bar under it)
           ? upMarksHtml(v, tunOf(o), 'chip') : '<div class="gw fbgw">' + esc((ngs ? ngs + ' · ' : '') + gw) + '</div>') : ngs ? '<div class="gw fbgw">' + esc(ngs) + '</div>' : '') + '</div>' + chip('×' + fmt(x), true) + bar + '</div>';
@@ -53076,10 +53102,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     var v = pick ? Object.assign({}, v0, { size: pick.size, rows: pick.rows, x: pick.x, words: shapeWords(pick.rows) }) : v0;
     return '<div class="pnl fref fban" data-fid="banner" data-level="1" role="dialog" aria-label="' + esc(v.name + ', ' + v.size + ' units of ' + v.cap + ', ×' + fmt(v.x)) + '">' +
       '<div class="frh"><span class="lab">' + esc(v.name) + '</span><button type="button" class="frx" data-fr="close">Close</button></div>' +
-      '<div class="frmain"><div class="frm" role="img" aria-label="' + esc('Its shape: ' + v.size + ' units, ' + v.words) + '">' + fbig(v.rows, !pick || pick.size === v0.size ? v0.up : null) + '</div>' +
+      '<div class="frmain"><div class="frm" role="img" aria-label="' + esc('Its shape: ' + v.size + ' units, ' + v.words) + '">' + fbig(v.rows, pick ? pick.up : v0.up) + '</div>' +
       '<div class="frst"><span class="frlv">' + v.size + ' units<small> of ' + v.cap + '</small></span><b class="frxx">×' + fmt(v.x) + '</b>' +
-      '<span class="frw">' + esc(v.words) + '</span>' + upMarksHtml(v0, o && o.T, 'ref') + '<span class="frb">' + esc(bannerBoardWords(v.onSizes && v.onSizes.length ? v.onSizes : v.onSize)) + '</span></div></div>' +
-      '<div class="fline"><span class="fline-c">Every size still scores, each at its own ×</span>' + bannerLineHtml(v0, { cls: 'ref', marks: true, words: 'short', pick: v.size }) + '</div>' +
+      '<span class="frw">' + esc(v.words) + '</span>' + upMarksHtml(pick ? { up: pick.up, drill: v0.drill } : v0, o && o.T, 'ref') + '<span class="frb">' + esc(bannerBoardWords(v.onSizes && v.onSizes.length ? v.onSizes : v.onSize)) + '</span></div></div>' +
+      '<div class="fline"><span class="fline-c">' + (v0.up && upMarks(v0, o && o.T).length ? 'Every size still scores at its own ×, with the upgrades on the tiles it holds' : 'Every size still scores, each at its own ×') + '</span>' + bannerLineHtml(v0, { cls: 'ref', marks: true, words: 'short', pick: v.size }) + '</div>' +
       bannerGrowHtml(v, { cls: 'ref' }) + '</div>';
   }
   /** one001 rules 15 (wave 10 review S3): on a split field (the walled Siege, the Field of Kings) each front's scoring Banner
