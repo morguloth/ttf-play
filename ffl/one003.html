@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="4f07b484d7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="e4e42c77e3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -65490,7 +65490,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const lone = reps.length === 1;
     const view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
     let sel = cs.some((u) => u.id === best) ? best : (reps[0] || {}).id || null;
-    const draw = () => (m && TW ? TW.svg(m, { sel, view: view || undefined, big: !!view, id: 'tws' }).svg : '');
+    const draw = () => (m && TW ? TW.svg(m, { sel, view: view || undefined, big: !!view, id: 'tws', box: tall ? undefined : { w: sz.w, h: Math.max(300, sz.h - 64) } }).svg : '');
     root.innerHTML = (app.topbar ? app.topbar({ title: 'Battle ' + b + ' of ' + N, battle: b }) : '') +
       '<div class="wm wmr tw-screen' + (tall ? ' tall' : '') + (start ? ' start' : '') + (cs.some((u) => u.type === 'boss') ? ' boss' : '') + '" data-r="map">' +
       '<div class="tw-map" data-r="sheet"' + (view ? ' style="aspect-ratio:' + view.w + ' / ' + view.h + '"' : '') + '>' + draw() + '</div>' +
@@ -65715,7 +65715,27 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const ptOf = (m, id) => (id === 'home' ? m.sheet.home : id === m.sheet.capital.id ? m.sheet.capital : m.byId[id]);
 
   // ---- geometry ----
-  function coastX(y) { return 872 + Math.sin(y / 70) * 10 + Math.sin(y / 23) * 4; }
+  // (2026-12-23, the owner on a PC and an iPad: "much of the screen is wasted and all the towns look tiny") the frame the
+  // sheet is drawn in. The engine's sheet is 872 x 820 of land; the landscape screen hands its box (o.box) and the land is
+  // laid over all of it left of the report, the towns' places scaled (ax, ay) while their marks and names keep their size
+  // in a smaller viewBox - so they are drawn larger (Z). The phone's crop and the tests keep the plain frame.
+  const FR0 = { ax: 1, ay: 1, W: 1180, H: 820, cx: 872 };
+  let FR = FR0;
+  function frameOf(box) {
+    const kx = Math.max(0.5, (box.w - 384) / 872), ky = Math.max(0.5, box.h / 820);
+    const Z = Math.max(1.1, Math.min(1.6, 1.35 * Math.sqrt(kx * ky)));
+    return { ax: kx / Z, ay: ky / Z, W: box.w / Z, H: box.h / Z, cx: 872 * kx / Z, Z };
+  }
+  /** The model on frame F: the towns, the home town and the capital at their places in it. */
+  function framed(m, F) {
+    const S = m.sheet, mv = (t) => Object.assign({}, t, { x: Math.round(t.x * F.ax * 10) / 10, y: Math.round(t.y * F.ay * 10) / 10 });
+    const nl = Math.hypot(S.nrm.x * F.ax, S.nrm.y * F.ay) || 1;
+    const sheet = Object.assign({}, S, { towns: S.towns.map(mv), home: mv(S.home), capital: mv(S.capital), nrm: { x: S.nrm.x * F.ax / nl, y: S.nrm.y * F.ay / nl } });
+    const byId = {};
+    for (const t of sheet.towns) byId[t.id] = t;
+    return Object.assign({}, m, { sheet, byId });
+  }
+  function coastX(y) { const v = y / FR.ay; return FR.cx + Math.sin(v / 70) * 10 + Math.sin(v / 23) * 4; }
   function catmull(P, k) {
     const o = [];
     for (let i = 0; i < P.length - 1; i++) {
@@ -65747,7 +65767,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const ts = S.towns.filter((t) => t.step === s).sort((a, b) => (a.x * S.nrm.x + a.y * S.nrm.y) - (b.x * S.nrm.x + b.y * S.nrm.y));
       if (!ts.length) continue;
       const P = ts.map((t) => ({ x: t.x, y: t.y + 9 }));
-      const out1 = (p, dir) => { let q = { x: p.x, y: p.y }; for (let k = 0; k < 400; k++) { const nx = q.x + dir * S.nrm.x * 6, ny = q.y + dir * S.nrm.y * 6; q = { x: nx, y: ny }; if (nx < -10 || ny < -10 || ny > 830 || nx > coastX(ny) + 6) break; } return q; };
+      const out1 = (p, dir) => { let q = { x: p.x, y: p.y }; for (let k = 0; k < 400; k++) { const nx = q.x + dir * S.nrm.x * 6, ny = q.y + dir * S.nrm.y * 6; q = { x: nx, y: ny }; if (nx < -10 || ny < -10 || ny > FR.H + 10 || nx > coastX(ny) + 6) break; } return q; };
       const a = out1(P[0], -1), z = out1(P[P.length - 1], 1);
       const mid = (p, q, k) => ({ x: (p.x + q.x) / 2 + (h2(s, k) - 0.5) * 40, y: (p.y + q.y) / 2 + (h2(k, s) - 0.5) * 40 });
       const ctrl = [a, mid(a, P[0], 1)];
@@ -65791,7 +65811,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function groundInk(m, keep) {
     const S = m.sheet, all = S.towns.concat([{ x: S.home.x, y: S.home.y, region: (S.towns.find((t) => t.step === 1) || {}).region || 'mixed' }, { x: S.capital.x, y: S.capital.y, region: 'mixed' }]);
     const f = { hills: '', forest: '', plains: '', fields: '', mixed: '' }, salt = m.n * 31 + (m.run.seed || 0) % 997;
-    for (let gy = 22; gy < 806; gy += 26) for (let gx = 20; gx < 872; gx += 28) {
+    for (let gy = 22; gy < FR.H - 14; gy += 26) for (let gx = 20; gx < FR.cx; gx += 28) {
       const x = gx + (h2(gx + salt, gy) - 0.5) * 16, y = gy + (h2(gy, gx + salt) - 0.5) * 14;
       if (x > coastX(y) - 14) continue;
       let near = null, nd = 1e9;
@@ -65824,8 +65844,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   /** The sheet's svg (see the header). */
-  function svg(m, o0) {
-    const o = o0 || {}, S = m.sheet, big = o.big ? 1.3 : 1, view = o.view || { x: 0, y: 0, w: 1180, h: 820 };
+  function svg(m0, o0) {
+    const o = o0 || {}, F = o.box && !o.view ? frameOf(o.box) : FR0;
+    FR = F;
+    try { return svgOn(F === FR0 ? m0 : framed(m0, F), o); } finally { FR = FR0; }
+  }
+  function svgOn(m, o) {
+    const S = m.sheet, big = o.big ? 1.3 : 1, view = o.view || { x: 0, y: 0, w: Math.round(FR.W * 10) / 10, h: Math.round(FR.H * 10) / 10 };
     const open = m.open, a = ptOf(m, m.army), sel = o.sel || null;
     const route = ['home'].concat(m.trail);
     // the trail and the marches open today
@@ -65878,7 +65903,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const boxes = S.towns.map((t) => glyphBox(t.id)).concat([glyphBox(S.capital.id), glyphBox('home')], marks.map((k) => ({ x: k.x - 12, y: k.y - 12, w: 24, h: 24 })));
     const lines = trailPts.concat(probeAll);
     const LR = [];
-    const XMAX = Math.min(view.x + view.w, coastX(400) - 8), YMAX = Math.min(view.y + view.h, 812);
+    const XMAX = Math.min(view.x + view.w, coastX(FR.H / 2) - 8), YMAX = Math.min(view.y + view.h, FR.H - 8);
     const order = [S.capital.id, m.army].concat(open, m.trail.slice().reverse(), ['home'], S.towns.map((t) => t.id));
     const done = {};
     let labelSvg = '';
@@ -65953,19 +65978,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const ground = groundInk(m, keep);
     // the sea and its coast
     const coast = [];
-    for (let y = -6; y <= 826; y += 6) coast.push({ x: coastX(y), y });
+    for (let y = -6; y <= FR.H + 6; y += 6) coast.push({ x: coastX(y), y });
     let hd = '';
     for (let k = 0; k < coast.length; k += 2) hd += 'M' + f1(coast[k].x + 1.6) + ' ' + f1(coast[k].y) + 'h' + f1(4 + h2(k, 3 + m.n) * 3);
-    const sea = '<path d="' + pts(coast) + 'L1200 826L1200 -6Z" fill="' + SEA + '"/>' + line(pts(coast), INK, 1.8) + line(hd, INK, 0.7, ' stroke-opacity=".55"');
+    const sea = '<path d="' + pts(coast) + 'L' + f1(FR.W + 20) + ' ' + f1(FR.H + 6) + 'L' + f1(FR.W + 20) + ' -6Z" fill="' + SEA + '"/>' + line(pts(coast), INK, 1.8) + line(hd, INK, 0.7, ' stroke-opacity=".55"');
     // the taps
     const hit = S.towns.map((t) => '<circle class="tw-hit" data-town="' + esc(t.id) + '" cx="' + t.x + '" cy="' + (t.y - 2) + '" r="28" fill="#fff" fill-opacity="0"/>').join('') +
       '<circle class="tw-hit" data-town="' + esc(S.capital.id) + '" cx="' + S.capital.x + '" cy="' + (S.capital.y - 6) + '" r="36" fill="#fff" fill-opacity="0"/>' +
       '<circle class="tw-hit" data-town="home" cx="' + H.x + '" cy="' + (H.y - 2) + '" r="28" fill="#fff" fill-opacity="0"/>';
     const out = '<svg class="tw-sheet" id="' + esc(o.id || 'tws') + '" viewBox="' + view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h + '" preserveAspectRatio="' + (o.fit || 'xMinYMid meet') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The campaign map">' +
-      '<rect x="-400" y="-400" width="2000" height="1620" fill="' + SEA + '"/><rect x="0" y="0" width="1180" height="820" fill="' + PAPER + '"/>' + sea +
+      '<rect x="-400" y="-400" width="2000" height="1620" fill="' + SEA + '"/><rect x="0" y="0" width="' + f1(FR.W) + '" height="' + f1(FR.H) + '" fill="' + PAPER + '"/>' + sea +
       '<g class="tw-ground">' + ground + '</g><g class="tw-rivers">' + riverSvg + '</g><g class="tw-trail">' + trailSvg + '</g><g class="tw-probe">' + probeSvg + '</g>' +
       '<g class="tw-towns">' + townSvg + '</g><g class="tw-marks">' + markSvg + '</g><g class="tw-labels">' + labelSvg + '</g>' +
-      '<rect x="4.5" y="4.5" width="1171" height="811" fill="none" stroke="' + INK + '" stroke-width="1.2"/><g class="tw-hits">' + hit + '</g></svg>';
+      '<rect x="4.5" y="4.5" width="' + f1(FR.W - 9) + '" height="' + f1(FR.H - 9) + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/><g class="tw-hits">' + hit + '</g></svg>';
     return { svg: out, view, labels: LR, trail: trailPts, marks, probes: probes.map((p) => ({ id: p.id, n: p.P.length })) };
   }
   /** A town's target for the report and its label (Run.nodePreview's; the boss's from its battle). */
