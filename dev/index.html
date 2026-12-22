@@ -193,7 +193,7 @@ main.wide { max-width: 1140px; }
 <main class="wide">
   <div class="kick">Development</div>
   <h1>Take the Field</h1>
-  <p class="invite">The Banner, and the new Banner II.</p>
+  <p class="invite">The Banner, The Banner II, and the new Banner III.</p>
   <div class="rows">
   <div class="lead"></div><div class="rbh"><span>Run Board</span></div>
   <!-- 2026-12-16 (user: "remove everything except banner from the dev page. That includes the other leaderboards"; and the
@@ -201,11 +201,17 @@ main.wide { max-width: 1140px; }
        Before: 2026-12-10 (user): four cards to compare the formation models, all plain, each with one sentence: one001 (The Banner),
        grw001 (The Field Manual), drm002 (Drill Master 2: The War College with the Drill Master's evolved shapes), mix001 (The War College) -->
   <!-- 2026-12-19 (user): The Banner II (one002) first, in the legendary look with the New tag; The Banner stays below it. -->
-  <a class="opt lg" href="one002.html">
+  <!-- 2026-12-22 (user): The Banner III (one003) first, in the legendary look with the New tag; the others plain. -->
+  <a class="opt lg" href="one003.html">
     <span class="lgaura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="lgcrown" aria-hidden="true"><svg viewBox="0 0 40 28" focusable="false"><path d="M3 24 L1 7 L11 15 L20 2 L29 15 L39 7 L37 24Z" fill="#f3c95a" stroke="#5a3608" stroke-width="2" stroke-linejoin="round"/><path d="M5 20 L35 20" stroke="#b97c1c" stroke-width="2"/><path d="M6 12 L11 16.5 L20 4.5" stroke="#fff3c0" stroke-width="1.4" fill="none" opacity=".75"/><circle cx="20" cy="15" r="3" fill="#c8321e" stroke="#5a1408" stroke-width="1"/><circle cx="11" cy="19" r="1.9" fill="#3f74c2"/><circle cx="29" cy="19" r="1.9" fill="#3f74c2"/><circle cx="1.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="20" cy="2" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/><circle cx="38.5" cy="6.5" r="2" fill="#fff0b0" stroke="#5a3608" stroke-width="1"/></svg></span>
+    <div class="txt"><div class="nm">The Banner III <span class="new">New</span></div><div class="ln">Officers ride a unit and boost its formation. The formation keeps growing past 8 units, ground can be heightened, units have no top level, and there is more gold with higher targets.</div>
+      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="one003"></span></div></div>
+    <span class="go">Play</span></a>
+  <div class="rb" data-rb="one003" aria-live="polite"><div class="empty">…</div></div>
+  <a class="opt" href="one002.html">
+    <div class="txt"><div class="nm">The Banner II</div><div class="ln">Only one formation, stronger generals with no improve in store.</div>
     <div class="txt"><div class="nm">The Banner II <span class="new">New</span></div><div class="ln">Only one formation, stronger generals with no improve in store.</div>
-      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="one002"></span></div></div>
     <span class="go">Play</span></a>
   <div class="rb" data-rb="one002" aria-live="polite"><div class="empty">…</div></div>
   <a class="opt" href="one001.html">
@@ -232,7 +238,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
 // four games made in this browser: ttf-<version>:player), and reads the board back. Quiet when offline or not deployed.
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbzrzPXwodAuYL_OyNq2V-V2yJ-esqiYEYEFQnoXSEJvnfcbTvZdOA1eA9_P0XtU443_Bw/exec';
-  var VERS = ['one002', 'one001'], USUAL = {};   // 2026-12-16: The Banner only (was the four versions and their usual modes)
+  var VERS = ['one003', 'one002', 'one001'], USUAL = {};   // 2026-12-16: The Banner only (was the four versions and their usual modes)
   var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', GROW = 'ttf-home:runBoardGrow', TOP = 3;
   // 2026-12-11 (user): The Banner has its own switch - how its formation grows (the run's option, "grow" in each battle's
   // record): by type (its usual way) or one of three drawn shapes. The Usual / Multiply / Add buttons do not touch its list.
@@ -281,7 +287,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   }
   var open = {};
   // a version's list for the chosen mode; The Banner has one formation, so one list whatever the mode
-  function pick(ver, g) { if (!g) return null; var m = g.modes || {}; var md = mode === 'usual' ? USUAL[ver] : mode; return (ver === 'one001' || ver === 'one002' ? (m[grow] || m['']) : USUAL[ver] ? m[md] : (m[''] || m[md])) || { rows: [] }; }
+  function pick(ver, g) { if (!g) return null; var m = g.modes || {}; var md = mode === 'usual' ? USUAL[ver] : mode; return (ver === 'one001' || ver === 'one002' || ver === 'one003' ? (m[grow] || m['']) : USUAL[ver] ? m[md] : (m[''] || m[md])) || { rows: [] }; }
   function growTog(g0, myName) {
     var t = el('span', 'tog2'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'How the formation grows');
     [['type', 'Choose the type'], ['shape', 'Drawn shapes']].forEach(function (o) {
@@ -298,7 +304,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     if (!g) { box.appendChild(el('div', 'empty', 'The Run Board is not available right now.')); return; }
     var rows = g.rows || [];
     if (!rows.length) { box.appendChild(el('div', 'empty', 'No runs yet. Be the first.')); return; }
-    var top = ver === 'one002' ? 10 : TOP; // 2026-12-21 (user): The Banner II's list opens on its top ten
+    var top = ver === 'one002' || ver === 'one003' ? 10 : TOP; // 2026-12-21 (user): The Banner II's list opens on its top ten
     var show = open[ver] ? rows.length : Math.min(top, rows.length), mine = (myName || '').toLowerCase(), seen = false;
     for (var i = 0; i < show; i++) { var you = !!mine && rows[i].name.toLowerCase() === mine; if (you) seen = true; box.appendChild(row(i + 1, rows[i], ver, { you: you })); }
     if (g.me && !seen) box.appendChild(row(g.me.rank, g.me, ver, { you: true, mine: true }));
@@ -353,7 +359,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   // 2026-12-21 (owner): every rules change clears a version's Run Board (its number comes from the version file, so each
   // bump tells again with nothing to edit here). A browser that has played that version is told once,
   // above its card (the game shows the same note on its title; both keep ttf-home:boardReset:<version> = the rules number).
-  var RESET = {}, NOTE_VERS = { one002: 1 };   // RESET: each noted version's live rules number, filled by load()
+  var RESET = {}, NOTE_VERS = { one002: 1, one003: 1 };   // RESET: each noted version's live rules number, filled by load()
   function resetNote() {
     Object.keys(RESET).forEach(function (v) {
       var key = 'ttf-home:boardReset:' + v, box = document.querySelector('.rb[data-rb="' + v + '"]');

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="37">
-<script>(function(){var B="c8abc276af";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="6788335833";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=37;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -70687,7 +70687,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     // a frame after the first paint, so the sky, the logo and the buttons are never held up by the figures
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => timers.push(setTimeout(() => draw(W), 0)));
-    // 2026-12-19 (owner): once the entrance has played, the note for a player who has not played The Banner II (ui/b2note.js;
+    // 2026-12-19 (owner): once the entrance has played, the note for a player who has not played The Banner III (ui/b2note.js; The Banner II until 2026-12-22;
     // the timer goes with this screen, so it never shows on another one)
     if (G.L1B2Note && G.L1B2Note.wanted && G.L1B2Note.wanted()) timers.push(setTimeout(() => { try { G.L1B2Note.maybe(app, root); } catch (err) { /* a note only */ } }, still ? 500 : btnsAt + 1400));
     // the window changed the stage's width (app.js fit, a wide window): the field is laid out again for it
@@ -71447,6 +71447,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /*
  * one001/ui/b2note.js - 2026-12-19 (owner: "add the little popup message inside banner 1 for players that haven't yet played
  * banner 2"). Not a rule change (rules stay 37).
+ * 2026-12-22 (owner: "give players linking directly to other version the popup to offer playing banner 3"): the note now
+ * offers The Banner III (one003): its own dismiss key (b3NoteOff, so a "Not now" given to The Banner II's note does not hide
+ * it), one003's storage keys and page. Below, read "The Banner II" / one002 as "The Banner III" / one003.
  *
  * A small plate on the title screen only (s-home.js asks for it once its entrance has played; the screen's destroy() drops
  * the timer, so it never shows on any other screen), for a player who has not played The Banner II and has not said
@@ -71469,9 +71472,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 (function () {
   'use strict';
   const G = globalThis;
-  const DISMISS_KEY = 'ttf-one001:b2NoteOff';
-  const PLAYED_KEYS = ['run', 'battle', 'records', 'daily', 'dailyRecords'].reduce((a, k) => a.concat(['ttf-one002:' + k, 'ttf-one002:dev:' + k]), []);
-  const LINE = 'Only one formation, stronger generals with no improve in store.';
+  const DISMISS_KEY = 'ttf-one001:b3NoteOff';
+  const PLAYED_KEYS = ['run', 'battle', 'records', 'daily', 'dailyRecords'].reduce((a, k) => a.concat(['ttf-one003:' + k, 'ttf-one003:dev:' + k]), []);
+  const LINE = 'Officers ride a unit and boost its formation, which keeps growing past 8 units. More gold, higher targets.';
   const LS = () => { try { return G.localStorage || null; } catch (e) { return null; } };
   const read = (k) => { const s = LS(); try { return s ? s.getItem(k) : null; } catch (e) { return null; } };
   const write = (k, v) => { const s = LS(); try { if (s) s.setItem(k, v); } catch (e) { /* private mode */ } };
@@ -71482,7 +71485,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The Banner II's page from this page's path. */
   function target(pathname) {
     const p = String(pathname == null ? (G.location && G.location.pathname) || '' : pathname);
-    return /one001\.html$/i.test(p) ? 'one002.html' : '../one002/index.html';
+    return /one001\.html$/i.test(p) ? 'one003.html' : '../one003/index.html';
   }
   let closedNow = false, shownNow = false;
   /** Should the plate show now (storage only; the screen checks are maybe's)? */
@@ -71492,10 +71495,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   function plateHtml() {
     return '<div class="scrim" data-a="close"></div><div class="pnl dy-name b2-plate" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="b2-h" aria-describedby="b2-l">' +
-      '<div class="mh b2-h" id="b2-h">The Banner II<span class="b2-new">New</span></div>' +
+      '<div class="mh b2-h" id="b2-h">The Banner III<span class="b2-new">New</span></div>' +
       '<div class="ms b2-l" id="b2-l">' + LINE + '</div>' +
       '<div class="mbtns"><button class="btn ghost" data-a="later" data-sfx="none">Not now</button>' +
-      '<button class="btn b2-go" data-a="go">Play The Banner II</button></div></div>';
+      '<button class="btn b2-go" data-a="go">Play The Banner III</button></div></div>';
   }
 
   /** The plate over `host` (the stage). o = {go(url)} (tests; else the page goes there). -> its element. */
@@ -72910,8 +72913,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *                            non-practice daily of each date (C.Daily.record); posted once its
  *                            leaderboard row went to the outbox (or sharing was off)
  *   ttf-one001:dailyName    the leaderboard name (asked the first time a daily counts)
- *   ttf-one001:b2NoteOff    '1' once the title screen's note on The Banner II got "Not now" (ui/b2note.js; both sites; it
- *                            only reads one002's run / battle / records / daily / dailyRecords keys, never writes them)
+ *   ttf-one001:b3NoteOff    '1' once the title screen's note on The Banner III got "Not now" (ui/b2note.js; both sites; it
+ *                            only reads one003's run / battle / records / daily / dailyRecords keys, never writes them;
+ *                            ttf-one001:b2NoteOff was the same for The Banner II's note until 2026-12-22, no longer read)
  * URL: ?seed=N a run with seed N (a saved run with that seed resumes, any other is replaced);
  *      ?new=1 discards the saved run (then dropped from the address, so a reload resumes);
  *      ?debugBattle=K (with ?seed only; a dev aid for the bosses and the Siege) a run set up at
