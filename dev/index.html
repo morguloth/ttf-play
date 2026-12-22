@@ -193,7 +193,7 @@ main.wide { max-width: 1140px; }
 <main class="wide">
   <div class="kick">Development</div>
   <h1>Take the Field</h1>
-  <p class="invite">The Banner, The Banner II, and the new Banner III.</p>
+  <p class="invite">The Banner II, and the new Banner III.</p>
   <div class="rows">
   <div class="lead"></div><div class="rbh"><span>Run Board</span></div>
   <!-- 2026-12-16 (user: "remove everything except banner from the dev page. That includes the other leaderboards"; and the
@@ -214,11 +214,7 @@ main.wide { max-width: 1140px; }
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="one002"></span></div></div>
     <span class="go">Play</span></a>
   <div class="rb" data-rb="one002" aria-live="polite"><div class="empty">…</div></div>
-  <a class="opt" href="one001.html">
-    <div class="txt"><div class="nm">The Banner</div><div class="ln">Only one formation.</div>
-      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="one001"></span></div></div>
-    <span class="go">Play</span></a>
-  <div class="rb" data-rb="one001" aria-live="polite"><div class="empty">…</div></div>
+  <!-- 2026-12-22 (user): The Banner (one001) off the page; its file stays for direct links. -->
   <div class="me-line" id="rbMe"></div>
   <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle.</div>
   </div>
@@ -238,7 +234,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
 // four games made in this browser: ttf-<version>:player), and reads the board back. Quiet when offline or not deployed.
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbzrzPXwodAuYL_OyNq2V-V2yJ-esqiYEYEFQnoXSEJvnfcbTvZdOA1eA9_P0XtU443_Bw/exec';
-  var VERS = ['one003', 'one002', 'one001'], USUAL = {};   // 2026-12-16: The Banner only (was the four versions and their usual modes)
+  var VERS = ['one003', 'one002'], USUAL = {};   // 2026-12-16: The Banner only (was the four versions and their usual modes)
   var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', GROW = 'ttf-home:runBoardGrow', TOP = 3;
   // 2026-12-11 (user): The Banner has its own switch - how its formation grows (the run's option, "grow" in each battle's
   // record): by type (its usual way) or one of three drawn shapes. The Usual / Multiply / Add buttons do not touch its list.
