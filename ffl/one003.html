@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="af1c236cc8";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="8e02121dd9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11062,6 +11062,9 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .tw-sheet .tw-beat { transform-box: fill-box; transform-origin: center; animation: twBeat 1.7s ease-out infinite; }
 @keyframes twBeat { 0% { transform: scale(1); opacity: .9; } 80%, 100% { transform: scale(1.45); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tw-sheet .tw-beat { animation: none; opacity: 0; } }
+/* 2026-12-23 (the owner: "only the selected town's report should show"): the towns not picked out have no slip - a town
+   is chosen on the map (its gold disc), and its report alone is read */
+#stage .wm.tw-screen .tw-side .wr-cards > .tw-card:not(.sel) { display: none; }
 </style>
 <!-- 2026-12-12 (tasks/phone-plan.md): the portrait layout, every rule under #stage[data-portrait] (ui/phone.js) -->
 <style>
@@ -65759,7 +65762,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (2026-12-23: every place kept inside the sheet with room for its mark - the home keep's flag ran off the top)
     const S = m.sheet, cl = (v, a, b) => Math.max(a, Math.min(b, v));
     const mvIn = (t, top, bot) => Object.assign({}, t, { x: Math.round(cl(t.x * F.ax, 34, F.cx - 46) * 10) / 10, y: Math.round(cl(t.y * F.ay, top, F.H - bot) * 10) / 10 });
-    const mv = (t) => mvIn(t, 48, 30), mvKeep = (t) => mvIn(t, 62, 36);
+    const mv = (t) => mvIn(t, 48, 62), mvKeep = (t) => mvIn(t, 62, 94);
     const nl = Math.hypot(S.nrm.x * F.ax, S.nrm.y * F.ay) || 1;
     // the places eased apart: no two towns closer than a mark and its name need (the home town and the capital stay put)
     const towns = S.towns.map(mv), home = mvKeep(S.home), capital = mvKeep(S.capital), fixed = [home, capital];
@@ -65768,14 +65771,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       for (let i = 0; i < towns.length; i++) {
         const a = towns[i];
         for (const q of fixed) {
-          const dx = a.x - q.x, dy = a.y - q.y, d = Math.hypot(dx, dy) || 0.01, D = 124;
+          const dx = a.x - q.x, dy = a.y - q.y, d = Math.hypot(dx, dy) || 0.01, D = q === home ? 168 : 132;
           if (d < D) { a.x += dx / d * (D - d); a.y += dy / d * (D - d); moved = true; }
         }
         for (let j = i + 1; j < towns.length; j++) {
           const b = towns[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, D = 94;
           if (d < D) { const k = (D - d) / 2; a.x -= dx / d * k; a.y -= dy / d * k; b.x += dx / d * k; b.y += dy / d * k; moved = true; }
         }
-        a.x = cl(a.x, 34, F.cx - 46); a.y = cl(a.y, 48, F.H - 30);
+        a.x = cl(a.x, 34, F.cx - 46); a.y = cl(a.y, 48, F.H - 62);
       }
       if (!moved) break;
     }
@@ -65987,8 +65990,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const S0 = [{ x: cx - w / 2, y: gb.y - 3 - h - e }, { x: cx - w / 2, y: gb.y + gb.h + 3 + e }, { x: gb.x + gb.w + 4 + e, y: cy - h / 2 }, { x: gb.x - 4 - w - e, y: cy - h / 2 },
           { x: cx - 12, y: gb.y - 3 - h - e }, { x: cx + 12 - w, y: gb.y - 3 - h - e }, { x: cx - 12, y: gb.y + gb.h + 3 + e }, { x: cx + 12 - w, y: gb.y + gb.h + 3 + e },
           { x: gb.x + gb.w + 4 + e, y: cy - h + 4 }, { x: gb.x + gb.w + 4 + e, y: cy - 4 }, { x: gb.x - 4 - w - e, y: cy - h + 4 }, { x: gb.x - 4 - w - e, y: cy - 4 }];
-        S0.forEach((s, k) => {
-          const Rr = { x: s.x, y: s.y, w, h };
+        (st === 'open' ? (e ? [] : S0.slice(0, 2).reverse()) : S0).forEach((s, k) => {
+          // (a name that would run off the sheet slides back onto it)
+          const Rr = { x: Math.max(view.x + 11, Math.min(XMAX - w - 1, s.x)), y: Math.max(view.y + 9, Math.min(YMAX - h - 1, s.y)), w, h };
           let c = k * 8 + e * 6;
           if (Rr.x < view.x + 10 || Rr.y < view.y + 8 || Rr.x + Rr.w > XMAX || Rr.y + Rr.h > YMAX) c += 1e6;
           for (const q of lines) if (q.x > Rr.x - 5 && q.x < Rr.x + Rr.w + 5 && q.y > Rr.y - 5 && q.y < Rr.y + Rr.h + 5) c += 400;
@@ -66003,7 +66007,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const col = isCap ? '#8e2a1d' : st === 'open' ? '#2a1606' : st === 'taken' || st === 'here' || isHome ? GREEN : '#4a3220';
       const op = st === 'behind' ? 0.38 : st === 'ahead' ? 0.66 : 1;
       const x1 = (w - w1) / 2;
-      let s = '<text x="' + f1(x1) + '" y="' + f1(14 * big) + '" class="tw-nm" font-size="' + f1(size) + '" fill="' + col + '" stroke="' + PAPER + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke">' + esc(name) + '</text>';
+      let s = (st === 'open' && !o.view ? '<rect x="-7" y="-4" width="' + f1(w + 14) + '" height="' + f1(h + 9) + '" rx="7" fill="#fbefcb" stroke="' + GOLDR + '" stroke-width="1.6"/>' : '') + '<text x="' + f1(x1) + '" y="' + f1(14 * big) + '" class="tw-nm" font-size="' + f1(size) + '" fill="' + col + '" stroke="' + PAPER + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke">' + esc(name) + '</text>';
       icons.forEach((ic, k) => { s += g(x1 + nw + 3 + k * 21 * big + 10 * big, 8.5 * big, MARK[ic](), ' scale(' + f1(0.85 * big) + ')'); });
       if (l2 && l2.k === 't') {
         const tw = textW(l2.text, 13 * big) * 0.85, x2 = (w - (19 * big + tw)) / 2;
