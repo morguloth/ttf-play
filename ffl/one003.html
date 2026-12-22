@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="93b3157d1e";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="00497bbee5";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -65815,6 +65815,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (a long name's tag is wider, and slides left off the coast: the room kept follows it)
     const capW = textW(String(m.capName || 'The Capital').toUpperCase(), 16 * kk) + 22;
     const fixed = [home, capital, { x: home.x, y: home.y + 62, D: 66 }, { x: Math.min(capital.x, F.cx - 30 - capW / 2), y: capital.y + 70, D: Math.max(94, (capW / 2 + 24) / 1.6) }];
+    const isOpen = {}; for (const id of m.open || []) isOpen[id] = 1;
     for (let it = 0; it < 80; it++) {
       let moved = false;
       for (let i = 0; i < towns.length; i++) {
@@ -65825,7 +65826,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         }
         for (let j = i + 1; j < towns.length; j++) {
           // (wider apart side by side than one above the other: a name is long and low, and sits under its town)
-          const b = towns[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx / 1.25, dy / 0.78) || 0.01, D = 94 * kk;
+          const b = towns[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx / 1.25, dy / 0.78) || 0.01,
+            // (2026-12-23, the owner's Stowe and Birch: a town open today carries its name and target in a tag - more room round it)
+            D = (isOpen[a.id] && isOpen[b.id] ? 150 : isOpen[a.id] || isOpen[b.id] ? 122 : 94) * kk;
           if (d < D) { const k = (D - d) / 2; a.x -= dx / d * k; a.y -= dy / d * k; b.x += dx / d * k; b.y += dy / d * k; moved = true; }
         }
         a.x = cl(a.x, 34, F.cx - 46); a.y = cl(a.y, 48, F.H - 62);
@@ -66044,12 +66047,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const S0 = [{ x: cx - w / 2, y: gb.y + gb.h + 3 + e }, { x: cx - w / 2, y: gb.y - 3 - h - e }, { x: gb.x + gb.w + 4 + e, y: cy - h / 2 }, { x: gb.x - 4 - w - e, y: cy - h / 2 },
           { x: cx - 12, y: gb.y + gb.h + 3 + e }, { x: cx + 12 - w, y: gb.y + gb.h + 3 + e }, { x: cx - 12, y: gb.y - 3 - h - e }, { x: cx + 12 - w, y: gb.y - 3 - h - e },
           { x: gb.x + gb.w + 4 + e, y: cy - h + 4 }, { x: gb.x + gb.w + 4 + e, y: cy - 4 }, { x: gb.x - 4 - w - e, y: cy - h + 4 }, { x: gb.x - 4 - w - e, y: cy - 4 }];
-        (st === 'open' ? (e ? [] : S0.slice(0, 2)) : S0).forEach((s, k) => {
+        (st === 'open' ? (e ? [] : S0.slice(0, 4)) : S0).forEach((s, k) => {
           // (a name that would run off the sheet slides back onto it)
           const Rr = { x: Math.max(view.x + 11, Math.min(XMAX - w - 1, s.x)), y: Math.max(view.y + 9, Math.min(YMAX - h - 1, s.y)), w, h };
           let c = (k < 2 ? k * 8 : 60 + k * 14) + e * 9;
           if (Rr.x < view.x + 10 || Rr.y < view.y + 8 || Rr.x + Rr.w > XMAX || Rr.y + Rr.h > YMAX) c += 1e6;
-          for (const q of (id === m.army ? trailPts : lines)) if (q.x > Rr.x - 5 && q.x < Rr.x + Rr.w + 5 && q.y > Rr.y - 5 && q.y < Rr.y + Rr.h + 5) c += 400;
+          for (const q of (id === m.army || st === 'open' ? trailPts : lines)) if (q.x > Rr.x - 5 && q.x < Rr.x + Rr.w + 5 && q.y > Rr.y - 5 && q.y < Rr.y + Rr.h + 5) c += 400;
           for (let qi = 0; qi < riverPts.length; qi += 2) { const q = riverPts[qi]; if (q.x > Rr.x - 2 && q.x < Rr.x + Rr.w + 2 && q.y > Rr.y - 2 && q.y < Rr.y + Rr.h + 2) c += 40; }
           for (const bx of boxes) c += ovl(Rr, bx) * 150;
           for (const bx of LR) c += ovl({ x: Rr.x - 10, y: Rr.y - 8, w: Rr.w + 20, h: Rr.h + 16 }, bx) * 400;   // (2026-12-23, the owner: "everything overlaps": a name over a name costs most)
