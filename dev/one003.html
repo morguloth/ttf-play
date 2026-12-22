@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="e0abf40e3f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="4f07b484d7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -40548,7 +40548,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!B.unblock) for (const x of C.blockedOf(s)) shut[x] = 1;
     const banned = (t, x) => !!(t && sc.ban && sc.ban.some((b) => b.type === t && b.slots.indexOf(x) >= 0));
     const heroOnly = (x) => !!(sc.heroOnly && sc.heroOnly.indexOf(x) >= 0);
-    const canTake = (x, t, hero) => G.isReal(x) && !P[x] && !shut[x] && !banned(t, x) && (!heroOnly(x) || !!hero);
+    // (held: the tile's own piece aside - an officer waiting alone there, whom a unit may still join)
+    const canTake = (x, t, hero, held) => G.isReal(x) && (held || !P[x]) && !shut[x] && !banned(t, x) && (!heroOnly(x) || !!hero);
     return { G, P, sc, canTake };
   }
   /** 0-1 search: the fewest new pieces that join the tiles `from` (an array; pieces cost 0, empty tiles 1) to any of `to`
@@ -40611,10 +40612,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       else if (ob.kind === 'hold' || ob.kind === 'seize') {
         const counts = (p) => (ob.hero ? p.kind === 'hero' : ob.type ? C.scoredTypeOf(p) === ob.type : true);
         const early = (p) => ob.kind !== 'seize' || !(typeof p.placed === 'number' && p.placed >= (ob.by || 1));
+        const postType = (p) => { const d = p.officer && (p.officer.type ? p.officer : C.officerDef && p.officer.id ? C.officerDef(p.officer.id) : null); return d ? d.type : null; };
+        const shutAt = (x) => !canTake(x, ob.type || null, ob.hero, true);
         let empty = 0, wrong = 0;
         for (const x of slots) {
           const p = P[x];
           if (p && counts(p) && early(p)) continue;
+          // (2026-12-23, Gonzalo's Defend the Town: an officer waiting alone on the tile is no wrong piece - a unit or
+          // hero of his type still joins him there (rules.js legalSlots0, rideFits), so the tile counts as still to take
+          // when the piece asked for may ride with him; an officer of another type does stand in the way)
+          if (p && p.kind === 'post' && p.wait && !shutAt(x) && (!ob.type || postType(p) === ob.type)) { empty++; continue; }
           if (p) wrong++;
           else if (canTake(x, ob.type || null, ob.hero)) empty++;
           else { o.closed = true; o.why = 'tiles'; }
