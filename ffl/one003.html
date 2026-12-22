@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="e4e42c77e3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="c5bcfea799";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11050,6 +11050,14 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .tw-side .tw-card .wm-ck > span:first-child { visibility: hidden; }
 .tw-side .sr.bs.tw-card { padding-top: 24px; }
 .tw-side .tw-story { display: block; margin: 0 0 4px; font-family: Georgia, 'Times New Roman', serif; font-size: var(--fs-sm); font-style: italic; color: #5a4026; line-height: 1.25; }
+
+/* 2026-12-23 (the owner: "i don't need all the other stuff just [the slip] for a scout report"): the report is its slips alone -
+   no heading, day marks, story or note, and on a landscape stage no paper under them and no formation / generals buttons
+   (the top bar has both) */
+.tw-side .tw-head { display: none; }
+#stage .wm.tw-screen:not(.tall) .tw-side { background: none; box-shadow: none; padding: 0; top: 18px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .wm-tools { display: none; }
+.tw-side .sr .wm-cl.rw.k-pay { font-size: var(--fs-md); font-weight: 700; padding-top: 5px; margin-top: 3px; border-top: 1px dashed rgba(74, 48, 22, .5); }
 </style>
 <!-- 2026-12-12 (tasks/phone-plan.md): the portrait layout, every rule under #stage[data-portrait] (ui/phone.js) -->
 <style>
@@ -64883,6 +64891,22 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     out.reward = rewardRow(pv.reward);
     // gnd001 rules 8: the side road's first battles name the prize its last one gives
     if (u.type === 'hard' && !out.reward && R.hardLine) out.reward = { kind: 'hardChest', mark: 'crown', text: 'After its last battle: ' + R.hardLine(run).replace(/^P/, 'p') };
+    // 2026-12-23 (display only; the owner on the towns report: "a clearly listed reward"): one Reward row for every battle -
+    // the gold a win pays (its win pay, the war chest, the ground's and a clash's pay; the margin's gold comes on top and
+    // is not promised) and the chest it gives, if any, in the chest's own words. The Hard Road keeps its prize line.
+    if (u.type !== 'hard') {
+      const P = (T.store && T.store.pay) || {}, rw = pv.reward || null;
+      let gold = (u.type === 'boss' ? P.boss : P.win) || 0;
+      let wc = 0;
+      for (const bd of P.warChest || []) if (u.battle >= bd[0]) wc = bd[1];
+      gold += wc;
+      if (out.ground && out.ground.pay > 0) gold += out.ground.pay;
+      if (rw && rw.kind === 'gold') { const k = /(\d+)/.exec(rw.line || ''); if (k) gold += +k[1]; }
+      const perf = u.type !== 'boss' && R.perfChestAt && R.perfChestAt(run, u.battle);
+      const chest = rw && rw.kind !== 'gold' && rw.line ? (rw.kind === 'bossChest' ? 'the boss chest' : 'a reward chest') + ' (' + rw.line.charAt(0).toLowerCase() + rw.line.slice(1) + ')' : perf ? 'a chest' : '';
+      out.reward = { kind: 'pay', mark: 'coin', text: 'Reward: ' + gold + ' gold' + (chest ? ' and ' + chest : '') };
+      out.lines = out.lines.filter((l) => l.text !== 'Normal target and pay' && l.text !== 'Normal target and pay, and a chest' && l.text !== 'Normal target');
+    }
     // hlp001 rules 5 (Wave 4): a performance chest battle says so (never its grade: that comes on the Victory plate)
     // (review: the battles it reads in the plate's words, L1Battle.perfSpan: battle 3 "your first three battles")
     if (u.type !== 'boss' && R.perfChestAt && R.perfChestAt(run, u.battle)) out.lines.push({ icon: 'pchest', text: 'Performance chest on a win, graded on ' + perfSpanAt(run, u.battle), cls: 'pc' });
@@ -65778,7 +65802,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return out;
   }
   // a label's width in sheet units (Cinzel capitals at a little letter-spacing; measured once in the browser: about .74 em)
-  const textW = (s, size) => String(s).length * size * 0.74 + 2;
+  // (2026-12-23: by letter - a wide W or M ran a name under its chest or crossed swords: the owner's GARROW)
+  const CW = { W: 1.08, M: 0.98, O: 0.86, Q: 0.86, G: 0.84, C: 0.8, D: 0.84, N: 0.84, H: 0.84, U: 0.82, A: 0.8, V: 0.78, I: 0.4, J: 0.5, ' ': 0.36, 1: 0.5 };
+  const textW = (s, size) => { let w = 0; for (const ch of String(s)) w += (CW[ch] !== undefined ? CW[ch] : 0.72) * size + 0.8; return w + 3; };
   const ovl = (a, b) => { const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); return w > 0 && h > 0 ? w * h : 0; };
 
   // ---- the marks ----
