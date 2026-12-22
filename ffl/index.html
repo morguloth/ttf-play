@@ -212,6 +212,12 @@ main.wide { max-width: 1140px; }
       <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="one002"></span></div></div>
     <span class="go">Play</span></a>
   <div class="rb" data-rb="one002" aria-live="polite"><div class="empty">…</div></div>
+  <!-- ffl, 2026-12-22 (owner: "You can go ahead and publish to ffl when done"): The Banner III (one003), the 2026-12-21 meeting's changes. -->
+  <a class="opt" href="one003.html">
+    <div class="txt"><div class="nm">The Banner III</div><div class="ln">Officers ride a unit and boost its formation. The formation keeps growing past 8 units, ground can be heightened, units have no top level, and there is more gold with higher targets.</div>
+      <div class="meta"><span class="pips" aria-hidden="true"><span class="pip inf"></span><span class="pip arc"></span><span class="pip cav"></span><span class="pip mac"></span></span><span class="ver" data-v="one003"></span></div></div>
+    <span class="go">Play</span></a>
+  <div class="rb" data-rb="one003" aria-live="polite"><div class="empty">…</div></div>
   <div class="me-line" id="rbMe"></div>
   <div class="rbnote">Run Board: the furthest battle reached and the best score in one battle.</div>
   </div>
@@ -230,7 +236,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
 // four games made in this browser: ttf-<version>:player), and reads the board back. Quiet when offline or not deployed.
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbzrzPXwodAuYL_OyNq2V-V2yJ-esqiYEYEFQnoXSEJvnfcbTvZdOA1eA9_P0XtU443_Bw/exec';
-  var VERS = ['smp001', 'smp002', 'one002'], USUAL = {};
+  var VERS = ['smp001', 'smp002', 'one002', 'one003'], USUAL = {};
   var NAME = 'ttf-home:runBoardName', SENT = 'ttf-home:runBoardSent', MODE = 'ttf-home:runBoardMode2', GROW = 'ttf-home:runBoardGrow', TOP = 3;
   // 2026-12-11 (user): The Banner has its own switch - how its formation grows (the run's option, "grow" in each battle's
   // record): by type (its usual way) or one of three drawn shapes. The Usual / Multiply / Add buttons do not touch its list.
@@ -297,7 +303,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     if (ver === 'one001') box.appendChild(growTog(g0, myName));
     var rows = g.rows || [];
     if (!rows.length) { box.appendChild(el('div', 'empty', 'No runs yet. Be the first.')); return; }
-    var top = ver === 'one002' ? 10 : TOP; // 2026-12-21 (user): The Banner II's list opens on its top ten
+    var top = ver === 'one002' || ver === 'one003' ? 10 : TOP; // 2026-12-21 (user): The Banner II's list opens on its top ten
     var show = open[ver] ? rows.length : Math.min(top, rows.length), mine = (myName || '').toLowerCase(), seen = false;
     for (var i = 0; i < show; i++) { var you = !!mine && rows[i].name.toLowerCase() === mine; if (you) seen = true; box.appendChild(row(i + 1, rows[i], ver, { you: you })); }
     if (g.me && !seen) box.appendChild(row(g.me.rank, g.me, ver, { you: true, mine: true }));
@@ -352,7 +358,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
   // 2026-12-21 (owner): every rules change clears a version's Run Board (its number comes from the version file, so each
   // bump tells again with nothing to edit here). A browser that has played that version is told once,
   // above its card (the game shows the same note on its title; both keep ttf-home:boardReset:<version> = the rules number).
-  var RESET = {}, NOTE_VERS = { one002: 1 };   // RESET: each noted version's live rules number, filled by load()
+  var RESET = {}, NOTE_VERS = { one002: 1, one003: 1 };   // RESET: each noted version's live rules number, filled by load()
   function resetNote() {
     Object.keys(RESET).forEach(function (v) {
       var key = 'ttf-home:boardReset:' + v, box = document.querySelector('.rb[data-rb="' + v + '"]');
