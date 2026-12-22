@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="11">
-<script>(function(){var B="bffeae4f96";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="789a297566";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=11;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11065,6 +11065,24 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 /* 2026-12-23 (the owner: "only the selected town's report should show"): the towns not picked out have no slip - a town
    is chosen on the map (its gold disc), and its report alone is read */
 #stage .wm.tw-screen .tw-side .wr-cards > .tw-card:not(.sel) { display: none; }
+/* 2026-12-23 (the owner, of the boss report beside the map: "scroll sucks"): on a landscape screen the summons is set
+   close so the whole of it and its button stand on the screen at once - no castle (the capital is on the map beside it),
+   the heading, the target and the lines a size down, the gaps drawn in */
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs.tw-card { padding: 14px 12px 8px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-left { display: none; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-head { padding: 0 34px 4px 4px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-boss { font-size: var(--fs-md); letter-spacing: 3px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-kick { font-size: var(--fs-2xs, 10px); line-height: 1.15; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-name { font-size: var(--fs-lg); line-height: 1.05; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-at { font-size: var(--fs-sm); line-height: 1.1; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-body { gap: 3px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-tg b { font-size: var(--fs-2xl); }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-tg span:nth-child(2) { font-size: var(--fs-md); }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-rule { padding: 4px 8px; margin: 2px 0; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .bs-rule b { font-size: var(--fs-sm); line-height: 1.1; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .wm-cl { font-size: var(--fs-sm); line-height: 1.15; margin-top: 2px; padding-top: 2px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .wm-cl.rw.k-pay { font-size: var(--fs-sm); padding-top: 4px; }
+#stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .wm-go.assault { margin-top: 4px; min-height: 40px; }
 </style>
 <!-- 2026-12-12 (tasks/phone-plan.md): the portrait layout, every rule under #stage[data-portrait] (ui/phone.js) -->
 <style>
