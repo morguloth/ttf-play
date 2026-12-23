@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="2b96e79694";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="f1e9727df5";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -59785,24 +59785,31 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
      *  unwinnable" with the condition's own words, the same buttons. Placed anyway, that condition never asks again this
      *  battle (S.doorsGone). It replaces the 2026-11-16 objectives guard (C.objectivesLostBy: a count that could miss a long
      *  link and could ask where a move would still save the tile). `o` is no longer read (kept for the callers). */
-    /** 2026-12-23 (the owner: "if you have an order that can be played, the battle shouldn't end unless you say ok"; UI only,
-     *  no rule): the orders that can be used now (C.kitWhy says nothing against them) when the play to `nx` is the battle's
-     *  last - it ends the battle, or opens a choice on the last turn (orders are used before the last play: rules 18) - else
-     *  []. Not the Crown Treasury or the Eye: he named orders. */
-    function ordersUnused(nx) {
+    /** 2026-12-23 (the owner: "if you have an order that can be played, the battle shouldn't end unless you say ok", then
+     *  "Any effect you could use, improvements too"; UI only, no rule): what can be used now - the orders C.kitWhy says
+     *  nothing against, the Crown Treasury and the Eye of the Marshal (kitExtras), a redraw, a survey - when the play to
+     *  `nx` is the battle's last: it ends the battle, or opens a choice on the last turn (all of them are used before the
+     *  last play: rules 18). -> their names, else []. */
+    function effectsUnused(nx) {
       const st = S.st;
-      if (RP || !st || !nx || st.phase !== 'draft' || !Array.isArray(st.kit) || nx.signal) return [];
+      if (RP || !st || !nx || st.phase !== 'draft' || nx.signal) return [];
       let over = false;
       try { over = nx.phase === 'done' || R.battleOver(nx) || (nx.phase === 'choose' && (st.turn || 0) + 1 >= C.turnsOf(st)); } catch (e) { over = false; }
       if (!over) return [];
-      try { return (C.kitLeft(st) || []).filter((x) => !C.kitWhy(st, x.k)).map((x) => (C.slotOrderDef(st.kit[x.k].id) || { name: st.kit[x.k].id }).name); } catch (e) { return []; }
+      const out = [];
+      try { if (Array.isArray(st.kit)) (C.kitLeft(st) || []).filter((x) => !C.kitWhy(st, x.k)).forEach((x) => out.push((C.slotOrderDef(st.kit[x.k].id) || { name: st.kit[x.k].id }).name)); } catch (e) { /* none */ }
+      try { kitExtras().filter((x) => !x.why && !x.used).forEach((x) => out.push(x.name)); } catch (e) { /* none */ }
+      try { if (C.canRedraw(st)) out.push('a redraw'); } catch (e) { /* none */ }
+      try { if (C.canSurvey(st)) out.push('a survey'); } catch (e) { /* none */ }
+      return out;
     }
-    /** The question of ordersUnused: Go back (the default) leaves the battle as it was; `verb` makes the play. */
-    function guardOrders(names, verb, go) {
+    /** The question of effectsUnused: Go back (the default) leaves the battle as it was; `verb` makes the play. */
+    function guardEffects(names, verb, go) {
       const before = S.st;
+      const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
       const m = L1Screens.modal(app.stage, {
-        w: 560, top: 190, title: names.length > 1 ? 'You still have orders to use' : 'You still have an order to use',
-        line: (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + ' can still be used. This play ends the battle, and orders are used before your last play.',
+        w: 560, top: 190, title: 'You can still use something',
+        line: list.charAt(0).toUpperCase() + list.slice(1) + ' can still be used. This play ends the battle: anything you want to use comes before your last play.',
         buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'ok', label: verb, cls: 'ghost' }],
         on: { ok: (b) => { b.closest('.l1-modal').remove(); S.guard = null; if (S.st !== before || S.destroyed) return; go(); } }
       });
@@ -59813,9 +59820,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (gb && gb.focus) { try { gb.focus({ preventScroll: true }); } catch (e) { /* focus only */ } }
     }
     function guardLoss(nx, verb, go0, o) {
-      // (2026-12-23: a last play with an order still usable asks too, after any other question of this guard)
-      const ord = globalThis.L1Screens && L1Screens.modal ? ordersUnused(nx) : [];
-      const go = ord.length ? () => guardOrders(ord, verb, go0) : go0;
+      // (2026-12-23: a last play with something still usable asks too, after any other question of this guard)
+      const eff = globalThis.L1Screens && L1Screens.modal ? effectsUnused(nx) : [];
+      const go = eff.length ? () => guardEffects(eff, verb, go0) : go0;
       // (2026-11-29: a play that takes a met front, side or target below its mark asks too - Run.marksDropped; every time,
       // never memoised: each such play is its own loss)
       const last = lastPlayLost(nx), drop = last ? null : marksLost(nx), door = last || drop ? null : doorShut(nx);
