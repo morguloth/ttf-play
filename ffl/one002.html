@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="19">
-<script>(function(){var B="3d22e29dfd";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="436ac24a68";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2030,7 +2030,7 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .kbar .kh { display: flex; align-items: center; gap: 6px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); letter-spacing: 1px; text-transform: uppercase; color: var(--lab, #c9a764); }
 .kbar .kh { color: #e7c27a; }
 .kbar .kh .ic { color: #d9564e; }
-/* (one001 rules 18: the last turn with an order, the Treasury or the Eye still usable - a soft glow, no wait) */
+/* (the last turn with an order only a play to come can use, and the wait after the last play: a soft glow) */
 .kbar.pnl.klast { box-shadow: inset 0 0 0 1.5px #e7c27a, 0 0 14px 2px rgba(231,194,122,.45), 0 8px 18px rgba(0,0,0,.6); }
 .kbar.klast .kh small { color: #f1dfb2; }
 .kbar .kh small { margin-left: auto; font-family: var(--body, inherit); font-weight: 600; font-size: var(--fs-xs, 13px); letter-spacing: .2px; text-transform: none; color: #c9b894; }
@@ -2071,6 +2071,9 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .kcount .kct { flex: 1; font-size: 18px; color: var(--ink-hi, #f1dfb2); line-height: 1.15; }
 .kcount .kct b { display: block; font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-sm, 15px); letter-spacing: 1px; text-transform: uppercase; color: var(--lab, #c9a764); }
 .kcount .btn { min-height: 52px; padding: 0 18px; font-size: var(--fs-sm, 15px); }
+/* (2026-12-23: the question before a last play - its third, quieter button on a line of its own) */
+.l1-modal.ordleft .mbtns { flex-wrap: wrap; }
+.l1-modal.ordleft .mbtns .btn.quiet { flex: 1 1 100%; min-height: 44px; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; font-size: var(--fs-sm, 15px); }
 /* one001 rules 6: Signal Drums' prompt; one001 rules 8 (review: it covered the board's top row while a tile is picked): in
    the left column's foot, the order bar's width, above it (battle.js placeSig sets its bottom); under an order's open card */
 .kcount.ksig { left: 20px; width: 268px; top: auto; bottom: 12px; z-index: 4; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 10px 10px 12px; box-sizing: border-box; }
@@ -10968,6 +10971,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .prompt .pt { font-size: var(--pf-md); }
 /* (board pass 2: they follow the strip where it is dropped, --pb-st) */
 #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .prompt, #stage[data-portrait] > .screen.pb-on > [data-r="over"] > .kcount { top: calc(58px + var(--pb-st, 0px)); }
+/* (2026-12-23: "Count the battle" after the last play, at the screen's foot - the hand's place, empty then;
+   one low row, so the Orders chip over it stays free on a short screen: its longer words left out) */
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .kcount.kcend { top: calc(var(--pb-sh, 844px) - 8px); transform: translateY(-100%); padding: 8px 8px 8px 14px; }
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .kcount.kcend .kcw { display: none; }
 /* one002 wave 5 (UI): the pre-battle sheet at the screen's foot (the hand's place), the board above it left to see and tap */
 /* one002 rules 19 (from one003 rules 6): a hero's choice when played and General Advance's generals, at the screen's foot over
    the hand, the options one under the other */
@@ -11385,6 +11392,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .l1-modal.lastplay > .pnl > .mbtns, #stage[data-portrait] > .l1-modal.aidm > .pnl > .mbtns { flex: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 #stage[data-portrait] > .l1-modal.lastplay > .pnl > .mbtns > .btn, #stage[data-portrait] > .l1-modal.aidm > .pnl > .mbtns > .btn { flex: 1 1 140px; min-width: 0; height: auto; min-height: 52px; padding: 6px 12px; justify-content: center; font-size: var(--pf-md);
   letter-spacing: 1px; line-height: 1.15; white-space: normal; touch-action: manipulation; }
+#stage[data-portrait] > .l1-modal.ordleft > .pnl > .mbtns > .btn.quiet { flex: 1 1 100%; min-height: 44px; }
 #stage[data-portrait="tablet"] > .l1-modal.lastplay > .pnl, #stage[data-portrait="tablet"] > .l1-modal.aidm > .pnl { left: 50% !important; right: auto; top: 50% !important; bottom: auto; translate: -50% -50%; width: 500px !important;
   max-height: calc(100% - 120px); border-radius: 18px; padding: 26px 24px 22px; }
 #stage[data-portrait="tablet"] > .l1-modal.lastplay > .pnl::before, #stage[data-portrait="tablet"] > .l1-modal.aidm > .pnl::before { inset: 6px; border-bottom: 1px solid var(--rule); border-radius: 12px; }
@@ -17369,7 +17377,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // change, the Patent of Nobility's hero); the Covered Wagon's card `wagon` + `wagonUp` a campaign (campaign I 8, VII 20);
       // the Day-Labour Captains' rent a share (`rent`) of the general's price, rounded up; the Royal Warrant adds `warrant` to
       // every Improvement's price while owned
-      services: { copyist: 20, re_equip: 6, patent: 15, wagon: 6, wagonUp: 2, rent: 0.5, warrant: 6,
+      // (2026-12-23, the owner: the Copyist's `copyistUp` more for each copy it has made this run)
+      services: { copyist: 20, copyistUp: 5, re_equip: 6, patent: 15, wagon: 6, wagonUp: 2, rent: 0.5, warrant: 6,
         // the Covered Wagon's card by rarity (weights): a common basic unit or Sappers card, an uncommon or rare hero or
         // officer, a legendary card the run does not hold
         wagonOdds: { common: 50, uncommon: 30, rare: 15, legendary: 5 } }
@@ -21875,7 +21884,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // Patent of Nobility (a use, as the five) and the Crown Treasury (def `treasury`: a battle control, rules.js treasuryUse).
   // Prices tun.improvements.prices / tun.legend.prices; the uses' gold tun.improvements.services. Numbers: first guesses.
   LIB.general(Object.assign({ id: 'copyist', name: "Copyist's Office", rarity: 'rare', service: 'copy',
-    short: 'Each visit: copy a card', desc: 'Once each store visit, pay {improvements.services.copyist} gold: pick one of 6 cards from your deck, and a copy of it joins your deck, at the same power, with its marks. At the deck cap the copy takes the place of a card.' }, IMP6), { base: 1, up: 0, levels: [1] });
+    short: 'Each visit: copy a card', desc: 'Once each store visit, pay gold: pick one of 6 cards from your deck, and a copy of it joins your deck, at the same power, with its marks. It costs {improvements.services.copyist} gold the first time and {improvements.services.copyistUp} more each time you use it. At the deck cap the copy takes the place of a card.' }, IMP6), { base: 1, up: 0, levels: [1] });
   LIB.general(Object.assign({ id: 'covered_wagon', name: 'Covered Wagon', rarity: 'uncommon', service: 'wagon',
     short: 'Each visit: a covered card for sale', desc: 'Every store visit sells a covered wagon: one random card of any rarity, a legendary one too, seen only once bought. It costs {improvements.services.wagon} gold + {improvements.services.wagonUp} a campaign.' }, IMP6), { base: 1, up: 0, levels: [1] });
   LIB.general(Object.assign({ id: 'day_labour', name: 'Day-Labour Captains', rarity: 'uncommon', service: 'rent',
@@ -21887,7 +21896,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   LIB.general(Object.assign({ id: 'patent_nobility', name: 'Patent of Nobility', rarity: 'legendary', legendary: true, service: 'patent',
     short: 'Each visit: a basic unit becomes a hero', desc: 'Once each store visit, pay {improvements.services.patent} gold: one of 6 basic units from your deck, your pick, becomes a random hero of its type, same power.' }, IMP6), { base: 1, up: 0, levels: [1] });
   LIB.general(Object.assign({ id: 'crown_treasury', name: 'Crown Treasury', rarity: 'legendary', legendary: true, treasury: true,
-    short: 'In battle: gold for ×{treasury.f} steps', desc: "During a battle, before your last play, buy steps with gold: each makes the total ×{treasury.f}; the first costs {treasury.cost} gold, each next {treasury.cost} more." }, IMP6), { base: 1, up: 0, levels: [1] });
+    short: 'In battle: gold for ×{treasury.f} steps', desc: "In a battle, even after your last play, buy steps with gold: each makes the total ×{treasury.f}; the first costs {treasury.cost} gold, each next {treasury.cost} more." }, IMP6), { base: 1, up: 0, levels: [1] });
   // the Marshal of the Gold Field (gen-40, a rare general; named Gold Field Marshal: the proposal's name is wider than a plaque's
   // name line, test/one002-fit.test.js): the battle total ×N for every 10 gold held (the gold carried into
   // the battle less what the battle has spent: rules.js kitGold), multiplied together; ×1.1 at level 1, +0.05 a level
@@ -23651,7 +23660,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // High points or boosts around them, nothing general-like. Numbers are the sheet's first guesses. The engine reads three of
   // them by their ability (rules.js): the Caracole Rider (rules 30, grw001 rules 11: his biggest × twice, was every ×:
   // prepare's u.sq, sqPick), the Castellan (a fort's × half again beside him, rules 30 - was twice: prepare's fort part) and
-  // Master Gunner Hale (def.gunHero: placed and scored as a gun, his N his bonus).
+  // Master Gunner Hale (def.gunHero: scored as a gun, his N his bonus; since 2026-12-23 a unit of the formation too).
   // A card's art: its type's hero figure (the board and the cards draw a hero by type).
   // one001 rules 30 (grw001 rules 11, 2026-12-10, the owner: the Caracole Rider is "an outlier, it needs to be brought in
   // line"; "Biggest × twice")
@@ -23676,7 +23685,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     gold: (S, me) => (challenged(S.st, me) ? me.num('gold') : 0)
   });
   LIB.hero({ id: 'gunner_hale', name: 'Master Gunner Hale', type: 'mac', rarity: 'uncommon', step: 'formation', gunHero: true,
-    short: 'Joins your formation as a gun: +{heroes.gunner_hale.N}', desc: 'A War Machines hero. Place him like a gun, on an empty tile touching a scoring group of your formation: he scores his power, joins that group and adds +{heroes.gunner_hale.N} to its ×.' },
+    short: 'Joins your formation as a unit or a gun', desc: 'Place him in your formation as a War Machines unit, or like a gun on an empty tile touching a scoring group: he scores his power and adds +{heroes.gunner_hale.N} to that group\'s ×.' },
   { N: 0.5 }, {});
   LIB.hero({ id: 'endless_day', name: 'The Endless Day', type: 'inf', rarity: 'legendary', legendary: true, step: 'place',
     short: 'Beside your formation with Infantry: +{heroes.endless_day.N} turn', desc: 'A legendary Infantry hero. Played touching your complete formation when it already holds another Infantry unit, the battle gains {heroes.endless_day.N} more turn.' },
@@ -27582,7 +27591,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // hlp001 rules 3 (Wave 2): light[i] a light hero (his power is his rank), decoy[i] the copied unit's power (the Decoy's
     // flat part), stdCopy[i] a Squire on a standard hero's kind (his parts named via him, as a Mirror Knight's)
     const light = new Array(S).fill(0), decoy = new Array(S).fill(0), stdCopy = new Array(S).fill(0);
-    let units = 0, occupied = 0;
+    let units = 0, occupied = 0, hale = null;
     for (let i = 0; i < S; i++) {
       const p = P[i];
       if (!p) continue;
@@ -27606,7 +27615,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (hc === 'left') { const j = leftUnitSource(P, i, G); if (j >= 0) { t = scoredTypeOf(P[j]); decoy[i] = copiedPower(T, P[j]); } }
         else if (hc === 'prev') { const j = prevHeroSource(P, i, X.st && X.st.played); if (j >= 0 && !C.LIB.libHero(P[j].id)) { ab = (heroAbility(P[j]) || {}).kind || ab; stdCopy[i] = 1; } }
         // one001 rules 6: Master Gunner Hale is placed and scored as a gun (the guns' loop below), never a typed unit
-        if (hd && hd.gunHero) t = null;
+        // (2026-12-23, the owner: "you should also be able to play this as a unit in a formation": in his unit reading -
+        // X.haleUnit, evaluateGen - a War Machines hero like any other, his N on the group he is a member of: haleIn)
+        if (hd && hd.gunHero) { if (X.haleUnit && X.haleUnit[i]) (hale = hale || {})[i] = C.heroValue ? C.heroValue(T, p.id, heroRankOf(p, T)) : 0.5; else t = null; }
         if (t) { ty[i] = TI[t]; tc[i] = {}; hero[i] = ab; pkind[i] = 'hero'; }
       }
       if (ty[i] >= 0) units |= 1 << i;
@@ -27864,7 +27875,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     for (let i = 0; i < S; i++) {
       const p = P[i];
       // one001 rules 6: Master Gunner Hale - a hero placed and scored as a gun (his power at his rank, his N his bonus)
-      const gh = !!p && p.kind === 'hero' && !!(heroDef(p.id) || {}).gunHero;
+      const gh = !!p && p.kind === 'hero' && !!(heroDef(p.id) || {}).gunHero && !(hale && hale[i] !== undefined);
       if (!p || (p.kind !== 'artillery' && !gh)) continue;
       const pw = gh ? rankPower(T, heroRankOf(p, T)) : C.gunPower ? C.gunPower(T, p) : 3;
       const baseP = [part('base', 'rank', 'set', pw, { rank: p.rank || 1 })], multA = [];
@@ -27929,7 +27940,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const lace = ORTH[i].some((j) => P[j] && P[j].kind === 'unit' && hasMark(P[j], 'colonel_lace'));
       if (hasMark(p.kind === 'post' ? p.officer : p, 'silver') || lace) (silver = silver || new Array(S).fill(1))[i] = 2;
     }
-    return { X, TR, ty, tc, hero, dbl, units, U, weight, qm, qmc: cv('quartermaster'), L, guns, silver };
+    return { X, TR, ty, tc, hero, dbl, units, U, weight, qm, qmc: cv('quartermaster'), L, guns, silver, hale };
   }
 
   /** An instance's pct and its parts: base, Drillmaster, the formation traits, the library's adds.
@@ -28508,7 +28519,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // slot order, each its best with the earlier ones fixed; the first on a tie, each gun's lowest group index first). A gun
   // touching one group joins it, as before; one touching none joins none.
   const GUN_JOINT = 64;
-  function gunsBest(R, cty, chosen, lean) {
+  /** 2026-12-23: `chosen` with Master Gunner Hale's N on the group he is a member of (his unit reading, R.hale {slot: N}; once). */
+  function haleIn(R, chosen, lean) {
+    if (!R.hale || !chosen.length) return chosen;
+    const out = chosen.slice();
+    for (const s of Object.keys(R.hale)) {
+      const k = out.findIndex((c) => c.slots.indexOf(+s) >= 0), n = R.hale[s];
+      if (k < 0) continue;
+      out[k] = Object.assign({}, out[k], { pct: out[k].pct + n }, lean ? null : { pparts: out[k].pparts.concat([{ src: 'artillery:' + R.U[s].id, v: n }]) });
+    }
+    return out;
+  }
+  function gunsBest(R, cty, chosen0, lean) {
+    const chosen = haleIn(R, chosen0, lean);
     if (!R.guns || !R.guns.length || !chosen.length) return { chosen };
     const opts = R.guns.map((g) => { const o = gunOpts(R, chosen, g); return o.length ? o : [-1]; });
     if (opts.every((o) => o.length === 1)) return { chosen: opts.every((o) => o[0] < 0) ? chosen : withGuns(R, chosen, opts.map((o) => o[0]), lean) };
@@ -29500,7 +29523,30 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function drain(g) { let r = g.next(); while (!r.done) r = g.next(); return r.value; }
   /** fix001 rules 9: evaluate as steps (a generator: it yields after each copy choice's search, so a caller may spread an
    *  evaluation over several slices of time; drained in one go it is evaluate itself - the same code, the same answer). */
+  // 2026-12-23 (the owner, of Master Gunner Hale: "you should also be able to play this as a unit in a formation"): a board
+  // with him is scored in each reading of his tile - the gun he always was, or a War Machines hero (X.haleUnit) - and keeps
+  // the one where he is in a group (a member, or a gun joined to it), the higher total where both are, the gun on a tie; in
+  // no group either way he is a plain War Machines hero. With an officer riding him he is always the unit.
   function* evaluateGen(board, F, P, X) {
+    const hs = [], rode = {};
+    for (let i = 0; i < P.length; i++) if (P[i] && P[i].kind === 'hero' && (heroDef(P[i].id) || {}).gunHero) hs.push(i);
+    if (!hs.length || X.haleUnit) return yield* evalCopiesGen(board, F, P, X);
+    for (const r of X.riders || []) rode[r.slot] = true;
+    const free = hs.filter((s) => !rode[s]).slice(0, 3);
+    let best = null, ba = -1, bg = 0;
+    for (let c = 0; c < 1 << free.length; c++) {
+      const as = {};
+      for (const s of hs) if (rode[s] || (free.indexOf(s) >= 0 && c & (1 << free.indexOf(s)))) as[s] = true;
+      const rec = yield* evalCopiesGen(board, F, P, Object.assign({}, X, { haleUnit: as }));
+      // a: how many of him are in a group; g: how many are lone guns (a plain hero instead)
+      let a = 0, g = 0;
+      for (const s of free) { const u = rec.units.find((x) => x.slot === s); if (u && u.formations.length) a++; else if (!as[s]) g++; }
+      if (!best || a > ba || (a === ba && (g < bg || (g === bg && rec.total > best.total)))) { best = rec; ba = a; bg = g; }
+      yield;
+    }
+    return best;
+  }
+  function* evalCopiesGen(board, F, P, X) {
     const opts = X.copyAs ? null : copyOptions(P, X);
     if (!opts) { const s = yield* searchGen(board, F, P, X); return finish(s.R, s.best, true); }
     const n = Math.min(COPY_CAP, opts.reduce((a, o) => a * o.options.length, 1));
@@ -29702,11 +29748,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (wd && !wd.free) return workGuard(st, out);
     // frm001 rules 6: a gun only on a tile orthogonally touching a unit of a complete formation group (any version, any
     // level) as the board stands now (gunTiles)
-    // (one001 rules 6: Master Gunner Hale too, placed like a gun)
+    // (one001 rules 6: Master Gunner Hale too, placed like a gun; since 2026-12-23 on any tile a hero may take - the board
+    // says whether he is a unit of the formation or a gun beside it: evaluateGen)
     // (one001 rules 10: The Great Bombard of Mons only on the last turn)
     if (card.kind === 'artillery' && (C.artilleryDef(card.id) || {}).lastTurn && st.turn + 1 < turnsOf(st)) return [];
     // (one001 rules 22: or an empty Gun Platform's tile, wherever it stands - the gun joins your scoring group from there)
-    const out2 = card.kind === 'artillery' || (isHero(card) && (heroDef(card.id) || {}).gunHero) ? gunPlatformsIn(st, out, gunTiles(st, out)) : out;
+    const out2 = card.kind === 'artillery' ? gunPlatformsIn(st, out, gunTiles(st, out)) : out;
     // war050 rules 4 (scenarios.js): a scenario's restrictions (a tile ban by type, Advance)
     return st.scenario && C.scenarioFilter ? C.scenarioFilter(st, cardTypeOf(card), out2, card) : out2;
   }
@@ -30917,11 +30964,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if ((st.kitUsed || []).indexOf(k) >= 0) return 'That order is spent';
     const id = st.kit[k].id, d = C.slotOrderDef ? C.slotOrderDef(id) : null;
     if (!d) return 'Unknown order';
-    // one001 rules 18 (the owner: "orders have to be used before battle end and that is it"): before the last play only
-    if (st.phase === 'done') return 'Too late: orders are used before your last play';
-    if (st.phase !== 'draft') return 'Finish the choice first';
-    if (d.when === 'draft' && st.phase !== 'draft') return 'Only while you still have a play to make';
-    if ((id === 'double_time' || id === 'night_march') && !anyPlayable(st)) return 'No card left to play';
+    // 2026-12-23 (the owner: "i want to be able to use an order AFTER i place my last unit (and all other abilities for that
+    // matter)"; no rules bump; one001 rules 18 shut them there): on the finished board too, until the battle is counted (the
+    // screen waits: ui/battle.js kitPause); an order that needs a play still to come (when 'draft') only before the last play
+    if (st.phase !== 'draft' && st.phase !== 'done') return 'Finish the choice first';
+    if (d.when === 'draft' && (st.phase === 'done' || !anyPlayable(st))) return 'Use it before your last play';
     if (id === 'pay_mercs' && kitGold(st) < kitNum(st, id, 'cost')) return 'Not enough gold: it costs ' + kitNum(st, id, 'cost');
     // 2026-12-11 (bug; the owner at the walled Siege, battle 30: the Inside had met its target, the Outside had not, and the
     // order was refused): where a battle has two targets it is short while either side is (siegeOf / frontsOf .won)
@@ -31033,7 +31080,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return out;
   }
   // ---- one001 rules 15 (2026-12-07, the late purchases): the Crown Treasury and Eye of the Marshal in a battle -----------
-  // The Crown Treasury (a legendary Improvement; st.treasury): before the last play (one001 rules 18; was: before the count), buy steps with gold - each the battle total
+  // The Crown Treasury (a legendary Improvement; st.treasury): at any time until the battle is counted (2026-12-23; one001 rules 18: before the last play), buy steps with gold - each the battle total
   // ×tun.treasury.f (1.2), the n-th of the battle tun.treasury.cost x n gold (5, 10, 15 ...), paid as an order's gold
   // (kitFx.gold, so the pay and the Marshal of the Gold Field read it) and its × in kitFx.factor; st.treasurySteps counts them.
   // Eye of the Marshal (a legendary ware; st.eye): once each turn one placed unit moves to an empty tile it may stand on -
@@ -31044,8 +31091,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** Why the Crown Treasury cannot take a step on st now ('' when it can). */
   function treasuryWhy(st) {
     if (!st || !st.treasury) return 'No Crown Treasury';
-    if (st.phase === 'done') return 'Too late: buy steps before your last play';   // (one001 rules 18)
-    if (st.phase !== 'draft') return 'Finish the choice first';
+    if (st.phase !== 'draft' && st.phase !== 'done') return 'Finish the choice first';
     if (kitGold(st) < treasuryCost(st)) return 'Not enough gold: the next step costs ' + treasuryCost(st);
     return '';
   }
@@ -31090,8 +31136,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** Why Eye of the Marshal cannot move now (with answer a {from, to}: that move) - '' when it can. */
   function eyeWhy(st, a) {
     if (!st || !st.eye) return 'No Eye of the Marshal';
-    if (st.phase === 'done') return 'Too late: the battle is over';   // (one001 rules 18)
-    if (st.phase !== 'draft') return 'Finish the choice first';
+    // (2026-12-23: on the finished board too - the turn has moved on, so one move more after the last turn's own)
+    if (st.phase !== 'draft' && st.phase !== 'done') return 'Finish the choice first';
     if (st.eyeTurn === (st.turn || 0)) return 'Once a turn: used this turn';
     const q = eyeAsk(st);
     if (!q.from.length) return 'No piece can move';
@@ -31129,10 +31175,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** A bot's use of its orders (the sims): every gold order, then the score orders one at a time while the battle is short of
    *  its target (the strongest first). one001 rules 18 (orders before the last play): on st BEFORE its last play (phase
    *  'draft'), `look` (st -> the state after the bot's intended last play) reading the battle as it will end; rules 5-17
-   *  used them on the finished board (phase 'done', no `look`: now nothing can be used there). -> the state after. */
+   *  used them on the finished board (phase 'done', no `look`: a bot uses nothing there, though a player may since
+   *  2026-12-23). -> the state after. */
   function kitAuto(st0, look) {
     let st = st0;
-    if (!st || (look ? st.phase !== 'draft' : st.phase !== 'done')) return st;
+    if (!st || !look || st.phase !== 'draft') return st;
     // (one001 rules 15: no orders carried - the Eye and the Crown Treasury still)
     if (!Array.isArray(st.kit)) return treasuryAuto(eyeAuto(st, look), undefined, look);
     const tryUse = (id, a) => { const x = kitLeftOf(st).find((o) => o.id === id); if (!x || !kitCan(st, x.k, a)) return false; try { st = kitUse(st, x.k, a); return true; } catch (e) { return false; } };
@@ -38198,11 +38245,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // (copy a deck card), the Re-Equip Depot (a basic unit changes type), the Patent of Nobility (a basic unit becomes a hero),
   // the Covered Wagon (the visit's covered card, run.store.wagon) and the Day-Labour Captains (rent a general for hire for the
   // next battle, run.rented). The card picks are the Quartermaster's (quartermaster.js svc_* effects: check, apply).
-  const svcTun = (run) => Object.assign({ copyist: 20, re_equip: 6, patent: 15, wagon: 6, wagonUp: 2, rent: 0.5, warrant: 6, wagonOdds: { common: 50, uncommon: 30, rare: 15, legendary: 5 } },
+  const svcTun = (run) => Object.assign({ copyist: 20, copyistUp: 5, re_equip: 6, patent: 15, wagon: 6, wagonUp: 2, rent: 0.5, warrant: 6, wagonOdds: { common: 50, uncommon: 30, rare: 15, legendary: 5 } },
     (C.TUN_DEFAULT.improvements || {}).services || {}, (impTun(tunOf(run)) || {}).services || {});
   /** The Improvement that gives each use, and the ware effect that picks and applies it. */
   const SERVICES = { copy: { imp: 'copyist', eff: 'svc_copy', price: 'copyist' }, reequip: { imp: 're_equip', eff: 'svc_reequip', price: 're_equip' },
     patent: { imp: 'patent_nobility', eff: 'svc_patent', price: 'patent' }, wagon: { imp: 'covered_wagon', eff: 'svc_wagon' }, rent: { imp: 'day_labour' } };
+  /** 2026-12-23 (the owner: "copyist is too good, I'd make it cost more every time you use it. 5g more each time"): the Copyist's
+   *  Office's price now: copyist + copyistUp for each copy it has made this run (the log's service rows, so a saved run counts
+   *  the ones it made before too). */
+  const copyPrice = (run) => { const S = svcTun(run), n = ((run && run.log) || []).filter((e) => e && e.kind === 'store' && e.what === 'service' && e.svc === 'copy').length; return Math.max(0, Math.round((S.copyist || 0) + (S.copyistUp || 0) * n)); };
   /** The Covered Wagon's price on run's visit: wagon + wagonUp x the store's campaign. */
   const wagonPrice = (run) => { const S = svcTun(run); return Math.max(0, Math.round((S.wagon || 0) + (S.wagonUp || 0) * storeCampaign(run))); };
   /** The Covered Wagon's card for the visit after run.battle: a rarity by wagonOdds on its own stream (seedFrom(run seed,
@@ -38248,7 +38299,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!impTier(run, S.imp)) return { ok: false, why: 'Not owned' };
     const used = !!((run.store.used || {})[svc]) || (svc === 'wagon' && !!(run.store.wagon && run.store.wagon.sold));
     if (svc === 'wagon' && !run.store.wagon) return { ok: false, why: 'From your next store visit' };
-    const price = svc === 'wagon' ? run.store.wagon.price : svc === 'rent' ? null : svcTun(run)[S.price];
+    const price = svc === 'wagon' ? run.store.wagon.price : svc === 'rent' ? null : svc === 'copy' ? copyPrice(run) : svcTun(run)[S.price];
     if (used) return { ok: false, used: true, why: 'Used this visit', price };
     if (run.store.open) return { ok: false, why: 'Close the open chest or pack first', price };
     if (pickNow(run)) return { ok: false, why: 'Make the waiting pick first', price };
@@ -39586,7 +39637,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** 2026-12-11 (owner, a run lost at battle 60 to the reload bug foldState had: "is there any way you can restore my run so
    *  I can keep playing?"): a lost run back in the battle it lost (the address's ?revive=1, ui/app.js) - phase 'battle', the
    *  lost result taken off its record, the battle dealt again from its first part (run.retry, as the Reprieve's re-fight);
-   *  logged ('revive'). Its deck, generals, formation, gold and orders stand as the loss left them. A copy; any other run
+   *  logged ('revive'). Its deck, generals, formation and gold stand as the loss left them; the orders the lost battle used come back. A copy; any other run
    *  as it is. */
   function revive(run) {
     if (!run || run.phase !== 'lost' || !(run.battle >= 1)) return run;
@@ -39598,6 +39649,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     out.retry = { battle: out.battle, part: partOf(out), n: ((run.retry && run.retry.battle === run.battle && run.retry.n) || 0) + 1 };
     out.levelUps = [];
     if (!Array.isArray(out.log)) out.log = [];
+    // 2026-12-23 (the owner: "revive doesn't return orders i used apparently"): the orders the lost battle used (the log's
+    // 'orders' rows of this battle since its last revive: both parts of a two-part battle) are back in hand
+    let from = 0;
+    out.log.forEach((e, i) => { if (e && e.kind === 'revive' && e.battle === out.battle) from = i + 1; });
+    const back = [];
+    out.log.slice(from).forEach((e) => { if (e && e.kind === 'orders' && e.battle === out.battle) (e.used || []).forEach((id) => back.push({ id })); });
+    if (back.length) out.orders = (out.orders || []).concat(back);
     out.log.push({ battle: out.battle, kind: 'revive' });
     return out;
   }
@@ -42451,7 +42509,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // frm001 rules 12: dismissing an improvement
     impPaid, improvementRefund, canDismissImprovement, dismissImprovement, impOwned, qmRareIn,
     // one001 rules 15: the late purchases (the repeatable Improvements, the Covered Wagon, the rent) and the Powder Store's line
-    serviceOf, useService, rentOptions, wagonStock, wagonPrice, svcTun, SERVICES, powderShown,
+    serviceOf, useService, rentOptions, wagonStock, wagonPrice, copyPrice, svcTun, SERVICES, powderShown,
     worksAfter, blockhousesFor, foragingOn
   };
   if (typeof module !== 'undefined') module.exports = C.Run;
@@ -50003,7 +50061,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     caracole: ['if', function () { return ['×²', false]; }, function (t) { return pg(1, 1, [['fort', 0, 0], ['mefort', 0, 0]], t); }, 'his biggest × twice'],
     condottiere: [null, 'x', function () { return picIcon('gold', NEU2, 26); }, function (T) { return 'pay ' + fmt(hNum(T, 'condottiere', 'upkeep', 4)) + ' gold each store'; }],
     challenge_herald: ['if', 'x', function () { return picIcon('target', NEU2, 26); }, 'if he raises the target'],
-    gunner_hale: [null, function (T, c, N) { return ['+' + fmt(N), true]; }, function (t) { return pg(3, 3, [['form', [[0, 0], [0, 1], [0, 2]]], ['me', 1, 1]], t); }, 'joins your formation as a gun'],
+    gunner_hale: [null, function (T, c, N) { return ['+' + fmt(N), true]; }, function (t) { return pg(3, 3, [['form', [[0, 0], [0, 1], [0, 2]]], ['me', 1, 1]], t); }, 'joins as a unit or a gun'],
     endless_day: [null, function (T, c, N) { return ['+' + fmt(N), false]; }, function () { return picTurn('+1'); }, 'by a formation with Infantry'],   // (one001 rules 30: 1 turn, was 2; the badge says +1)
     kettle_drummer: ['per', function () { return ['+1 +2', false]; }, function () { return picTurn('…'); }, 'units placed after him'],
     // (one001 rules 30, grw001 rules 13: the fort's × half again - was squared)
@@ -52001,7 +52059,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (one002 rules 19: an order's further line, C.slotOrderMore - Sound the General Advance's ×5 becomes ×9)
     var more = C.slotOrderMore ? C.slotOrderMore(x.id, T) : '';
     return h + '<div class="blk"><div class="lab">One use, free</div><p>' + emph(C.slotOrderText(x.id, T)) + '</p>' + (more ? '<p>' + emph(more) + '</p>' : '') +
-      '<p>' + esc('It waits in one of your order slots. Use it from the order bar in any battle, any time before your last play. Using it never takes your play; then it is gone.' + (d.when === 'draft' ? ' This one needs a play still to come.' : '')) + '</p></div></div>';
+      '<p>' + esc('It waits in one of your order slots. Use it from the order bar in any battle, any time ' + (d.when === 'draft' ? 'before your last play' : 'you like, even after your last play') + '. Using it never takes your play; then it is gone.') + '</p></div></div>';
   }
   /** 2026-12-11 (owner: "i can't hold for the full info like other cards", Signal Drums in a pack): the long-press view of an
    *  Improvement or a Quartermaster ware drawn as a card (legendItemFace): its card large, its kind and rarity, its whole text. */
@@ -54961,6 +55019,28 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (n < 2) return false;
     return wh || st.vespTurn !== st.turn;
   }
+  /** 2026-12-23: what can be used now on battle state st, its last play made or not: [{id (an order's id, 'tr' the Crown
+   *  Treasury, 'eye' the Eye of the Marshal), name, k? (an order's place in st.kit)}]. */
+  function openUses(st) {
+    const out = (Array.isArray(st.kit) ? C.kitLeft(st) || [] : []).filter((x) => !C.kitWhy(st, x.k)).map((x) => ({ id: x.id, k: x.k, name: C.slotOrderDef(x.id).name }));
+    if (st.treasury && !C.treasuryWhy(st)) out.push({ id: 'tr', name: 'the Crown Treasury' });
+    if (st.eye && !C.eyeWhy(st)) out.push({ id: 'eye', name: 'the Eye of the Marshal' });
+    return out;
+  }
+  /** 2026-12-23: what the play from st to `nx` takes away when it is the battle's last (it ends the battle, or opens a choice
+   *  on the last turn): usable now and not on the finished board - an order that needs a play to come (when 'draft'), one the
+   *  play itself shuts (no tile left to move to; never Desperate Measures: a target met is no loss), a redraw, a survey -
+   *  less the ids of `muted`. -> [{id, name}], [] when nothing is lost. */
+  function lastUses(st, nx, muted) {
+    if (!st || !nx || st.phase !== 'draft' || nx.signal) return [];
+    const ask = nx.phase === 'choose';
+    if (!(ask ? (st.turn || 0) + 1 >= C.turnsOf(st) : C.Run.battleOver(nx))) return [];
+    const shut = (x) => (x.id === 'tr' ? C.treasuryWhy(nx) : x.id === 'eye' ? C.eyeWhy(nx) : x.id !== 'desperate' && C.kitWhy(nx, x.k));
+    const out = openUses(st).filter((x) => (C.slotOrderDef(x.id) || {}).when === 'draft' || (!ask && shut(x)));
+    if (C.canRedraw(st)) out.push({ id: 'redraw', name: 'a redraw' });
+    if (C.canSurvey(st)) out.push({ id: 'survey', name: 'a survey' });
+    return out.filter((x) => (muted || []).indexOf(x.id) < 0);
+  }
   /** one002 rules 4 (pure; tests): the pre-battle sheet's markup for choice c with picks `pk` ({key: v}): a block a question (its
    *  title, the general who asks, its options as buttons, the picked one lit), then Skip (the bots' choice) and Begin the
    *  battle (off until every question has its answer). */
@@ -57270,6 +57350,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (zOpened.length) { sfx('breach'); if (!app.reducedMotion() && L1Board.tierOpen) L1Board.tierOpen(el.board, zOpened[zOpened.length - 1].id); }
       flushChime(beats.target);
       dealFx(oo, beats.deal);
+      if (!R.battleOver(S.st)) S.waiting = false;
       if (R.battleOver(S.st)) endSoon();
       else if (!oo.undo) { coachChain(sc, forms, oo.land); coachAid(); }
       if (reshuf) reshuffleCall();
@@ -57329,33 +57410,29 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
      *  unwinnable" with the condition's own words, the same buttons. Placed anyway, that condition never asks again this
      *  battle (S.doorsGone). It replaces the 2026-11-16 objectives guard (C.objectivesLostBy: a count that could miss a long
      *  link and could ask where a move would still save the tile). `o` is no longer read (kept for the callers). */
-    /** 2026-12-23 (the owner: "if you have an order that can be played, the battle shouldn't end unless you say ok", then
-     *  "Any effect you could use, improvements too"; UI only, no rule): what can be used now - the orders C.kitWhy says
-     *  nothing against, the Crown Treasury and the Eye of the Marshal (kitExtras), a redraw, a survey - when the play to
-     *  `nx` is the battle's last: it ends the battle, or opens a choice on the last turn (all of them are used before the
-     *  last play: rules 18). -> their names, else []. */
+    /** 2026-12-23 (the owner: "if you have an order that can be played, the battle shouldn't end unless you say ok"; then
+     *  orders, the Crown Treasury and the Eye usable after the last play): what the play to `nx` takes away (lastUses), less
+     *  what the player asked not to be warned of again this run (app.uiSeen 'noWarn' {seed, ids}: gone with a new run). */
+    function mutedUses() { const u = app.uiSeen ? app.uiSeen('noWarn') : null; return u && u.seed === S.run.seed && Array.isArray(u.ids) ? u.ids : []; }
     function effectsUnused(nx) {
-      const st = S.st;
-      if (RP || !st || !nx || st.phase !== 'draft' || nx.signal) return [];
-      let over = false;
-      try { over = nx.phase === 'done' || R.battleOver(nx) || (nx.phase === 'choose' && (st.turn || 0) + 1 >= C.turnsOf(st)); } catch (e) { over = false; }
-      if (!over) return [];
-      const out = [];
-      try { if (Array.isArray(st.kit)) (C.kitLeft(st) || []).filter((x) => !C.kitWhy(st, x.k)).forEach((x) => out.push((C.slotOrderDef(st.kit[x.k].id) || { name: st.kit[x.k].id }).name)); } catch (e) { /* none */ }
-      try { kitExtras().filter((x) => !x.why && !x.used).forEach((x) => out.push(x.name)); } catch (e) { /* none */ }
-      try { if (C.canRedraw(st)) out.push('a redraw'); } catch (e) { /* none */ }
-      try { if (C.canSurvey(st)) out.push('a survey'); } catch (e) { /* none */ }
-      return out;
+      if (RP) return [];
+      try { return lastUses(S.st, nx, mutedUses()); } catch (e) { return []; }
     }
-    /** The question of effectsUnused: Go back (the default) leaves the battle as it was; `verb` makes the play. */
-    function guardEffects(names, verb, go) {
-      const before = S.st;
+    /** The question of effectsUnused: Go back (the default) leaves the battle as it was; `verb` makes the play; the third
+     *  button makes it too and asks about these no more this run. */
+    function guardEffects(uses, verb, go) {
+      const before = S.st, names = uses.map((x) => x.name);
       const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+      const ok = (b) => { b.closest('.l1-modal').remove(); S.guard = null; if (S.st !== before || S.destroyed) return false; return true; };
       const m = L1Screens.modal(app.stage, {
         w: 560, top: 190, title: 'You can still use something',
-        line: list.charAt(0).toUpperCase() + list.slice(1) + ' can still be used. This play ends the battle: anything you want to use comes before your last play.',
-        buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'ok', label: verb, cls: 'ghost' }],
-        on: { ok: (b) => { b.closest('.l1-modal').remove(); S.guard = null; if (S.st !== before || S.destroyed) return; go(); } }
+        line: list.charAt(0).toUpperCase() + list.slice(1) + ' can be used now, but not after this play.',
+        buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'ok', label: verb, cls: 'ghost' },
+          { a: 'mute', label: 'Don\u2019t warn me again for ' + (uses.length > 1 ? 'these' : /^(redraw|survey|tr|eye)$/.test(uses[0].id) ? 'this' : 'this order'), cls: 'ghost quiet' }],
+        on: {
+          ok: (b) => { if (ok(b)) go(); },
+          mute: (b) => { if (!ok(b)) return; if (app.uiSeen) app.uiSeen('noWarn', { seed: S.run.seed, ids: mutedUses().concat(uses.map((x) => x.id)) }); go(); }
+        }
       });
       if (!m) return go();
       S.guard = m;
@@ -57364,7 +57441,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (gb && gb.focus) { try { gb.focus({ preventScroll: true }); } catch (e) { /* focus only */ } }
     }
     function guardLoss(nx, verb, go0, o) {
-      // (2026-12-23: a last play with something still usable asks too, after any other question of this guard)
+      // (2026-12-23: a last play that takes away something usable asks too, after any other question of this guard)
       const eff = globalThis.L1Screens && L1Screens.modal ? effectsUnused(nx) : [];
       const go = eff.length ? () => guardEffects(eff, verb, go0) : go0;
       // (2026-11-29: a play that takes a met front, side or target below its mark asks too - Run.marksDropped; every time,
@@ -57372,8 +57449,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const last = lastPlayLost(nx), drop = last ? null : marksLost(nx), door = last || drop ? null : doorShut(nx);
       if ((!last && !door && !drop) || !globalThis.L1Screens || !L1Screens.modal) return go();
       const before = S.st;
+      // (2026-12-23: an order still usable after it may yet win the battle: the title says no more than is sure)
+      let later = false;
+      try { later = !!last && openUses(nx).length > 0; } catch (e) { later = false; }
       const m = L1Screens.modal(app.stage, {
-        w: 560, top: 190, title: last ? 'This loses the battle' : drop ? 'This loses ground you have won' : 'This makes the battle unwinnable', line: last ? 'Another play would win it.' : drop ? drop.map((d) => d.line).join(' ') : door.line,
+        w: 560, top: 190, title: later ? 'This play does not win the battle' : last ? 'This loses the battle' : drop ? 'This loses ground you have won' : 'This makes the battle unwinnable', line: last ? 'Another play would win it.' : drop ? drop.map((d) => d.line).join(' ') : door.line,
         buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'ok', label: verb, cls: 'ghost' }],
         on: { ok: (b) => {
           b.closest('.l1-modal').remove(); S.guard = null;
@@ -57813,11 +57893,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // The slot orders carried in (st.kit) as wax seals beside the hand: a tap opens the order's card above the bar with Use
     // (free: never the turn's play; spent on use) or why it cannot be used now. An order that aims (Redeploy, Change of Arms,
     // Brevet Command, Rolling Volley) is aimed on the board (S.mode kind 'kit': the tiles it may take lit, the prompt over
-    // the board). one001 rules 18 (the owner: "orders have to be used before battle end and that is it"): orders, the Crown
-    // Treasury and the Eye are used before the last play; after it the battle counts at once (rules 5-17 waited: "Count the
-    // battle"). On the last turn, while one can still be used, the bar glows and says so (no wait, no tap added).
+    // the board). 2026-12-23 (the owner: "i want to be able to use an order AFTER i place my last unit (and all other
+    // abilities for that matter)"; no rules bump): after the last play the count waits while an order, the Crown Treasury or the
+    // Eye can still be used (kitPause: "Count the battle"). On the last turn the bar glows while an order that needs a play to
+    // come can still be used (kitLast).
     S.kitSel = null;
-    S.kitDone = null;
+    S.waiting = false;   // the count waits (kitPause)
+    S.counted = false;   // "Count the battle" pressed
     /** The order bar's markup ('' without a kit). */
     /** one001 rules 15: the battle controls beside the orders - the Crown Treasury (gold for a ×step) and Eye of the Marshal
      *  (a free move a turn): [{k: 'tr' | 'eye', name, glyph, why, used?, sub}]. */
@@ -57861,7 +57943,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const TR = Object.assign({ f: 1.2, cost: 5 }, (T && T.treasury) || {}), n = trBought(S.st);
         const text = xs.k === 'tr' ? 'Each step makes this battle\u2019s total ×' + TR.f + '. The next step costs ' + C.treasuryCost(S.st) + ' gold; each step after it ' + TR.cost + ' more. You have ' + C.kitGold(S.st) + ' gold.' +
             (n ? ' Bought so far: ' + n + ', the total ×' + Math.round(Math.pow(TR.f, n) * 100) / 100 + '.' : '')
-          : 'Once each turn, move one of your pieces to any empty playable tile. It is free: not your play.';
+          : 'Once each turn, and once after your last play, move one of your pieces to any empty playable tile. It is free: not your play.';
         const btn = xs.k === 'tr' ? icon('gold') + 'Pay ' + C.treasuryCost(S.st) + ' gold' : icon('swap') + 'Move a piece · free';
         pop = '<div class="kpop kxpop" role="dialog" aria-label="' + esc(xs.name) + '"><div class="kxc"><b>' + esc(xs.name) + '</b><p>' + esc(text) + '</p></div>' +
           (xs.why ? '<div class="kwhy">' + esc(xs.why) + '</div>' : '') +
@@ -57874,9 +57956,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           '<div class="kbtns"><button class="btn ghost" data-a="kclose" data-sfx="none">Close</button><button class="btn' + (why ? ' off' : '') + '" data-a="kuse" data-sfx="none">' + icon('order') + 'Use · free</button></div></div>';
       }
       const hd = kit.length ? 'Orders' : ex.length > 1 ? 'Treasury and Eye' : ex[0].name;
-      // one001 rules 18: the last turn's cue while one can still be used (kitLast)
-      const last = !done && kitLast();
-      return '<div class="kh">' + icon(kit.length ? 'order' : ex[0].glyph) + hd + '<small>' + (done ? 'the battle is over' : last ? 'last play: use first' : kit.length ? 'free · one use' : ex[0].k === 'tr' ? 'before your last play' : 'once a turn') + '</small></div><div class="krow n' + (kit.length + ex.length) + (dense ? ' dense' : '') + '">' + items + exItems + '</div>' + pop;
+      // the last turn's cue while an order that needs a play to come can still be used (kitLast)
+      const last = !done && kitLast(), first = last ? openUses(S.st).filter((x) => (C.slotOrderDef(x.id) || {}).when === 'draft') : [];
+      return '<div class="kh">' + icon(kit.length ? 'order' : ex[0].glyph) + hd + '<small>' + (done ? (canWait() ? 'use now, or count' : 'the battle is over') : last ? esc(first.length === 1 ? first[0].name : 'last play') + ': use first' : kit.length ? 'free · one use' : ex[0].k === 'tr' ? 'any time in a battle' : 'once a turn') + '</small></div><div class="krow n' + (kit.length + ex.length) + (dense ? ' dense' : '') + '">' + items + exItems + '</div>' + pop;
     }
     function renderKit() {
       // one001 rules 6: Signal Drums - the last turn's second card waits; the player may end the battle instead
@@ -57884,6 +57966,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (one001 rules 8, review: off the board - the left column's foot, above the order bar: placeSig)
       if (sig && !sn && el.over) el.over.insertAdjacentHTML('beforeend', '<div class="kcount ksig" role="status"><div class="ksh"><b>Signal Drums</b><button class="btn" data-a="sigskip" data-sfx="none">End the battle</button></div><span class="kct">Place one more card that makes your formation bigger, or end the battle.</span></div>');
       else if (!sig && sn) sn.remove();
+      // (2026-12-23: the wait after the last play; away while an order is aimed - its prompt takes the place)
+      const wt = waitHtml(), wn = el.over && el.over.querySelector('.kcend');
+      if (wn && wn._h !== wt) wn.remove();
+      if (wt && el.over && !(wn && wn._h === wt)) { el.over.insertAdjacentHTML('beforeend', wt); const n3 = el.over.querySelector('.kcend'); if (n3) n3._h = wt; }
       // one002 rules 4: a turn that stays for more cards (st.multi) - Vespers Captain's second card (the player may end the turn),
       // The Hundred-Handed's whole hand ("place N more")
       const mt = multiHtml(S.st), mn = el.over && el.over.querySelector('.kmulti');
@@ -57896,7 +57982,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           el.kbar._h = h;
           el.kbar.innerHTML = h;
           el.kbar.classList.toggle('pnl', !!h);
-          el.kbar.classList.toggle('klast', !!h && kitLast());
+          el.kbar.classList.toggle('klast', !!h && (kitLast() || canWait()));
           if (!!h !== had) S.lane = null;
           fitKit();
         }
@@ -57980,7 +58066,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const why = C.treasuryWhy(S.st);
         if (why) { sfx('refuse'); app.toast(why, el.kbar.querySelector('.kpop') || undefined); return; }
         const cost = C.treasuryCost(S.st), nx = C.treasuryUse(S.st), f = (Object.assign({ f: 1.2 }, (T && T.treasury) || {})).f;
-        S.kitDone = null;
         sfx('target');
         commit(nx, { refill: true });
         legendCall('Crown Treasury: paid ' + cost + ' gold, this battle\u2019s total ×' + f);
@@ -58021,9 +58106,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       L1Board.mark(el.board, 'cand', []);
       L1Board.mark(el.board, 'picked', []);
       el.over.querySelectorAll('.prompt').forEach((n) => n.remove());
-      // (a used order may end what waited: the count asks again from the new state)
-      S.kitDone = null;
-      el.over.querySelectorAll('.kcount').forEach((n) => n.remove());
       sfx('target');
       commit(nx, { deal: handChanged(S.st, nx), land: land && land.length ? land : null, refill: true });
       legendCall(d.name + ': ' + (eye ? 'the unit moves' : kitSaid(id, nx)));
@@ -58110,15 +58192,47 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       renderKit();
       if (R.battleOver(S.st)) endSoon();
     }
-    /** one001 rules 18: the battle's last turn (its last play to make; not Signal Drums' extra card) while an order, the Crown
-     *  Treasury or the Eye can still be used: the order bar's cue (kitBarHtml, .klast). Never a wait. */
+    /** 2026-12-23: may the count wait on this board - the last play made, "Count the battle" not pressed yet, and an order, the
+     *  Crown Treasury or the Eye still usable (never a replay, nor once a last stand's company has won it)? */
+    function canWait() {
+      const st = S.st;
+      if (RP || S.ending || S.counted || !st || st.signal || (st.aid && st.aid.last) || !R.battleOver(st)) return false;
+      return openUses(st).length > 0;
+    }
+    /** The wait's banner ('' when the count does not wait). */
+    function waitHtml() {
+      if (!S.waiting || S.mode || !canWait()) return '';
+      const u = openUses(S.st), what = (u.some((x) => x.k !== undefined) ? ['an order'] : []).concat(u.filter((x) => x.k === undefined).map((x) => x.name)).join(', ').replace(/, ([^,]*)$/, ' or $1');
+      return '<div class="kcount kcend" role="status"><span class="kct"><b>Your last play is made</b><span class="kcw">' + esc('Use ' + what + ' now, or count the battle.') + '</span></span><button class="btn" data-a="kcount" data-sfx="none">Count the battle</button></div>';
+    }
+    /** The count waits (S.waiting) while something can still be used. -> true while it waits. */
+    function kitPause() {
+      const was = S.waiting;
+      S.waiting = canWait();
+      if (!S.waiting) return false;
+      S.endPending = false;
+      clearTimeout(S.endT);
+      if (!was) sfx('open');
+      renderKit();
+      return true;
+    }
+    /** "Count the battle": the wait is over. */
+    function kitCount() {
+      if (!S.waiting) return;
+      S.waiting = false;
+      S.counted = true;
+      S.kitSel = null;
+      renderKit();
+      startEnd();
+    }
+    /** The battle's last turn (its last play to make; not Signal Drums' extra card) while an order that needs a play to come
+     *  can still be used: the order bar's cue (kitBarHtml, .klast). Never a wait. */
     function kitLast() {
       const st = S.st;
       if (!st || st.phase !== 'draft' || st.signal || S.ending || R.battleOver(st) || (st.turn || 0) + 1 < C.turnsOf(st)) return false;
       // one002 wave 5 (UI): a turn that stays for more cards (The Hundred-Handed, Vespers Captain) - not yet the last play
       if (turnStays(st)) return false;
-      const left = (Array.isArray(st.kit) ? C.kitLeft(st) || [] : []).filter((x) => !C.kitWhy(st, x.k));
-      return left.length > 0 || kitExtras().some((x) => !x.why);
+      return openUses(st).some((x) => (C.slotOrderDef(x.id) || {}).when === 'draft');
     }
     function renderPrompt() {
       if (!S.mode || S.ending) { el.over.querySelectorAll('.prompt').forEach((n) => n.remove()); return; }
@@ -58332,6 +58446,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
      *  waits while an overlay is up. */
     function endSoon() {
       if (S.ending || S.endPending) return;
+      // (something used during the wait: it goes on at once while anything is left)
+      if (S.waiting && kitPause()) return;
       clearTimeout(S.idleT);
       el.hand.classList.remove('bob');
       coachHide();
@@ -58342,8 +58458,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     function startEnd() {
       if (S.ending) return;
-      // (one001 rules 18: no wait for orders after the last play - the wait of rules 5-17 is gone; a
-      // battle saved at that wait simply counts)
+      // 2026-12-23: something can still be used - the count waits for "Count the battle" (a battle reopened there too)
+      if (kitPause()) return;
       // hlp001 rules 22: a lost battle a company could still win asks first (the answer comes back here)
       if (!RP && S.lastUp !== S.st && (S.lastUp = S.st) && lastStandOpen()) return;
       S.ending = true;
@@ -59379,7 +59495,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
     // ---- input ------------------------------------------------------------------------------------
     /** The board tile under an event (null off the board, or on a panel or card over it). */
-    const OVER = '.hand, .pnl, .acts, .gens, .top2, .prompt, .peek, .scrim, .modal, .endveil, .dragcard, .toast, .bchain';
+    const OVER = '.hand, .pnl, .acts, .gens, .top2, .prompt, .kcend, .peek, .scrim, .modal, .endveil, .dragcard, .toast, .bchain';
     const boardSlot = (e) => (e.target && e.target.closest && e.target.closest(OVER) ? null : L1Board.tileAt(el.board, e.clientX, e.clientY));
     const handIndex = (t) => { const h = t && t.closest ? t.closest('.hc[data-i]') : null; return h && el.hand.contains(h) ? +h.dataset.i : null; };
     function onDown(e) {
@@ -59520,6 +59636,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (act === 'kord') { kitSelect(+a.dataset.k); return; }
       if (act === 'kx') { kitSelect(a.dataset.k); return; }
       if (act === 'kuse') { kitGo(S.kitSel); return; }
+      if (act === 'kcount') { kitCount(); return; }
       if (act === 'kclose') { S.kitSel = null; renderKit(); return; }
       if (act === 'kcancel') { kitCancel(); return; }
       // one002 rules 19: General Advance's general, picked on the prompt
@@ -60006,7 +60123,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** wmp001 rules 15 (task D): the callout when the Rearguard Marshal's reshuffle fires (once a battle). */
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
-  globalThis.L1Battle = { turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, routeOf,
+  globalThis.L1Battle = { openUses, lastUses, turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, routeOf,
     bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, orderChips, orderBeats, isOrder, sovLine, multiHtml, preSheet };
 })();
 </script>
@@ -74727,10 +74844,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   // ---- words --------------------------------------------------------------------------------------------------------
-  /** The line between Undo and Aid: o = {held, pv, order, mode, mouse}. */
+  /** The line between Undo and Aid: o = {held, pv, order, mode, mouse, done (the count waits after the last play)}. */
   function hintOf(o) {
     const t = o.mouse ? 'Click' : 'Tap';
     if (o.mode) return 'Answer on the board';
+    if (o.done) return t + ' Orders to use one more';
     if (o.held && o.order) return t + ' Take order to use it';
     if (o.held) return t + ' a tile to see its score';
     return t + ' a card to hold it';
@@ -75290,7 +75408,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const after = +String(tot.getAttribute('title') || '').replace(/[^\d.-]/g, '');
       const w = previewWords(B.before || 0, isFinite(after) ? after : B.before || 0);
       h = '<span class="pb-pv' + (w.down ? ' down' : '') + '"><b>' + esc(w.big) + '</b><span><span>' + esc(w.line) + '</span><span>Tap the tile again to place</span></span></span>';
-    } else h = '<span class="pb-hint">' + esc(hintOf({ held, order: isOrd })) + '</span>';   // (wave 3: portrait always says Tap)
+    } else h = '<span class="pb-hint">' + esc(hintOf({ held, order: isOrd, done: !!B.el.over.querySelector('.kcend') })) + '</span>';   // (wave 3: portrait always says Tap)
     if (msg._h !== h) { msg._h = h; msg.innerHTML = h; }
     B.bar.classList.toggle('held', held);
     B.bar.classList.toggle('pv', !!(held && ctl.pv));
