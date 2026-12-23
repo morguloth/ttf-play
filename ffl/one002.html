@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="19">
-<script>(function(){var B="8a7690ddb7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="985e8ad61c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -66778,9 +66778,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!ids.length) return;
       const best = C.Advice && C.Advice.promoteChoice ? C.Advice.promoteChoice(run, ids) : null, order = best ? [best].concat(ids.filter((x) => x !== best)) : ids;
       const gen = (id) => run.generals.find((g) => g.id === id) || { id };
-      const n = order.length, z = n >= 6 ? 0.82 : 1, per = n >= 7 ? Math.ceil(n / 2) : n, rowW = per * 196 + (per - 1) * 26;
+      // 2026-12-23 (the owner's screenshot: five generals ran off both sides): a plaque that shows its next level is 250 px
+      // wide (cards.css .up2.s-m), not 196 - up to five stand in one row, a step smaller when the stage asks (never under
+      // the chest's own pick, .78); six or more in two rows, the longer first. The 820 px stage wraps by itself (store.css)
+      const n = order.length, per = n > 5 ? Math.ceil(n / 2) : n, rowW = per * 250 + (per - 1) * 26, sw = stageW(), tall = sw < 1000;
+      const z = tall ? 1 : Math.max(0.78, Math.min(1, Math.floor((sw - 32 - 60) / (rowW + 8) * 100) / 100)), many = !tall && (z < 1 || per < n);
       openPop({
-        w: Math.max(640, Math.ceil(rowW * z) + 54 + (n >= 6 ? 24 : 140)), cls: 'qm-pro' + (n >= 6 ? ' qm-many' + (n >= 7 ? ' rows2' : '') : ''), itsStyle: n >= 6 ? 'zoom:' + z + ';max-width:' + (rowW + 8) + 'px' : '',
+        w: Math.max(640, Math.ceil((rowW + 8) * z) + 62 + (many ? 0 : 120)), cls: 'qm-pro' + (many ? ' qm-many' + (per < n ? ' rows2' : '') : ''), itsStyle: many ? 'zoom:' + z + ';max-width:' + (rowW + 8) + 'px' : '',
         title: 'Promotion', line: 'Choose the general who rises one level. It is free.',
         // (wave 5 UI: under each plaque the step he takes, "Level I → II": L1Chests.proStep)
         items: order.map((id) => ({ key: id, html: (sel) => plaque(gen(id), { T, run, size: 'm', mark: sel ? 'pick' : null, next: true }) + (Ch() && Ch().proStep ? Ch().proStep(gen(id)) : '') })),
