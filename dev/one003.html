@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="70b78cb02b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="555d14bb41";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -57471,14 +57471,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  on the last turn): usable now and not on the finished board - an order that needs a play to come (when 'draft'), one the
    *  play itself shuts (no tile left to move to; never Desperate Measures: a target met is no loss), a redraw, a survey -
    *  less the ids of `muted`. -> [{id, name}], [] when nothing is lost. */
-  function lastUses(st, nx, muted) {
+  // (2026-12-23, the owner, winning with a redraw left: "that shouldn't count unless i'm going to lose": a redraw and a
+  // survey are named only when the play ends the battle lost, `lost`)
+  function lastUses(st, nx, muted, lost) {
     if (!st || !nx || st.phase !== 'draft' || nx.signal) return [];
     const ask = nx.phase === 'choose';
     if (!(ask ? (st.turn || 0) + 1 >= C.turnsOf(st) : C.Run.battleOver(nx))) return [];
     const shut = (x) => (x.id === 'tr' ? C.treasuryWhy(nx) : x.id === 'eye' ? C.eyeWhy(nx) : x.id !== 'desperate' && C.kitWhy(nx, x.k));
     const out = openUses(st).filter((x) => (C.slotOrderDef(x.id) || {}).when === 'draft' || (!ask && shut(x)));
-    if (C.canRedraw(st)) out.push({ id: 'redraw', name: 'a redraw' });
-    if (C.canSurvey(st)) out.push({ id: 'survey', name: 'a survey' });
+    if (lost && C.canRedraw(st)) out.push({ id: 'redraw', name: 'a redraw' });
+    if (lost && C.canSurvey(st)) out.push({ id: 'survey', name: 'a survey' });
     return out.filter((x) => (muted || []).indexOf(x.id) < 0);
   }
   /** one002 rules 4 (pure; tests): the pre-battle sheet's markup for choice c with picks `pk` ({key: v}): a block a question (its
@@ -59892,7 +59894,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     function mutedUses() { const u = app.uiSeen ? app.uiSeen('noWarn') : null; return u && u.seed === S.run.seed && Array.isArray(u.ids) ? u.ids : []; }
     function effectsUnused(nx) {
       if (RP) return [];
-      try { return lastUses(S.st, nx, mutedUses()); } catch (e) { return []; }
+      try { let lost = false; try { lost = !!R.endsLost(S.run, nx); } catch (e) { lost = false; } return lastUses(S.st, nx, mutedUses(), lost); } catch (e) { return []; }
     }
     /** The question of effectsUnused: Go back (the default) leaves the battle as it was; `verb` makes the play; the third
      *  button makes it too and asks about these no more this run. */
@@ -79141,19 +79143,89 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const retryNow = (run) => !!(run && run.retry && run.retry.battle === run.battle && (run.retry.part || 0) === (R.partOf(run) || 0));
   const saveKey = (run) => battleKey(run) + (retryNow(run) ? ':r' + (run.retry.n || 1) : '');
   A.saveKey = saveKey;
-  A.saveBattle = (st) => { if (A.run && st) store.set(battleStore(), { key: saveKey(A.run), st }); };
+  // 2026-12-23 (the owner: "I refreshed to get updates and my battle was reset to the 2nd turn"): a battle's state carries its
+  // whole undo chain (st.prev ... : the play record reads the hands from it), every link a full copy of the board and the
+  // deck, so the save grew with every play and, with the browser's storage near its limit, stopped being written - silently:
+  // the reload found the last save that had fitted. The save is now packed (packSt: the first state whole, then only what
+  // each play changed; unpackSt gives the same states back); a save that still does not fit is tried with the last two
+  // states only (undo and the reload keep working; the record loses that battle's earlier hands), and one that fails even so
+  // says it on the screen, once a battle. A save of the old kind ({key, st}) still loads.
+  function packSt(st) {
+    const chain = [], J = JSON.stringify;
+    for (let x = st; x; x = x.prev) chain.unshift(x);
+    let old = null, was = null;
+    // a changed value: ['v', it] whole; a list ['a', p, q, mid]: the old one's first p and last q items around mid (a deck
+    // drawn from, a discard added to); a map ['o', set, del]: the old one with these keys set and those gone (the pieces)
+    const delta = (o, n) => {
+      if (Array.isArray(o) && Array.isArray(n)) {
+        const jo = o.map((x) => J(x)), jn = n.map((x) => J(x)), m = Math.min(jo.length, jn.length);
+        let p = 0, q = 0;
+        while (p < m && jo[p] === jn[p]) p++;
+        while (q < m - p && jo[jo.length - 1 - q] === jn[jn.length - 1 - q]) q++;
+        if (p + q > 0) return ['a', p, q, n.slice(p, n.length - q)];
+      } else if (o && n && typeof o === 'object' && typeof n === 'object' && !Array.isArray(o) && !Array.isArray(n)) {
+        const set = {}, del = [];
+        for (const k of Object.keys(n)) if (n[k] !== undefined && J(o[k]) !== J(n[k])) set[k] = n[k];
+        for (const k of Object.keys(o)) if (o[k] !== undefined && (!(k in n) || n[k] === undefined)) del.push(k);
+        return ['o', set, del];
+      }
+      return ['v', n];
+    };
+    return chain.map((x) => {
+      const cur = {}, set = {}, del = [];
+      for (const k of Object.keys(x)) if (k !== 'prev' && x[k] !== undefined) cur[k] = J(x[k]);
+      for (const k of Object.keys(cur)) if (!old || old[k] !== cur[k]) set[k] = old && k in old ? delta(was[k], x[k]) : ['v', x[k]];
+      if (old) for (const k of Object.keys(old)) if (!(k in cur)) del.push(k);
+      old = cur;
+      was = x;
+      return del.length ? { s: set, d: del } : { s: set };
+    });
+  }
+  function unpackSt(pk) {
+    if (!Array.isArray(pk) || !pk.length) return null;
+    const cp = (x) => JSON.parse(JSON.stringify(x));
+    let prev = null, flat = {};
+    for (const e of pk) {
+      if (!e || !e.s) return null;
+      flat = Object.assign({}, flat);
+      for (const k of Object.keys(e.s)) {
+        const d = e.s[k], o = flat[k];
+        if (!Array.isArray(d)) return null;
+        if (d[0] === 'a' && Array.isArray(o)) flat[k] = o.slice(0, d[1]).concat(d[3], d[2] ? o.slice(o.length - d[2]) : []);
+        else if (d[0] === 'o' && o && typeof o === 'object') { const n = Object.assign({}, o, d[1]); for (const x of d[2] || []) delete n[x]; flat[k] = n; }
+        else if (d[0] === 'v') flat[k] = d[1];
+        else return null;
+      }
+      for (const k of e.d || []) delete flat[k];
+      // (each state its own copies: two states never share one object)
+      prev = Object.assign(cp(flat), { prev });
+    }
+    return prev;
+  }
+  A.packSt = packSt;
+  A.unpackSt = unpackSt;
+  let saveWarned = null;
+  function putBattle(run, st) {
+    const key = saveKey(run);
+    if (store.set(battleStore(), { key, pk: packSt(st) })) return true;
+    const short = st.prev ? Object.assign({}, st, { prev: Object.assign({}, st.prev, { prev: null }) }) : st;
+    if (store.set(battleStore(), { key, pk: packSt(short) })) return true;
+    if (saveWarned !== key) { saveWarned = key; try { A.toast('This browser\u2019s storage is full: the battle cannot be saved. Do not reload until it is over.', null, { ms: 9000, cls: 'note' }); } catch (e) { /* a notice only */ } }
+    return false;
+  }
+  A.saveBattle = (st) => { if (A.run && st) putBattle(A.run, st); };
   /** hlp001 rules 6 (Wave 5, Call for Aid): a hire changes the run (its gold) and the battle (the company's card) at
    *  once: both are kept together, the battle under the run's own key (the run's battle is not left, so it stays). */
   A.saveRunBattle = (run, st) => {
     if (!run) return;
     A.run = run;
     store.set(runKey(), run);
-    if (st) store.set(battleStore(), { key: saveKey(run), st });
+    if (st) putBattle(run, st);
   };
   /** str001 rules 11: the saved battle of the run's current battle (its state), or null. */
   function savedSt(run) {
     const saved = store.get(battleStore());
-    let st = saved && saved.key === saveKey(run) && saved.st ? saved.st : null;
+    let st = saved && saved.key === saveKey(run) ? (saved.pk ? unpackSt(saved.pk) : saved.st || null) : null;
     if (st && st.seed !== R.battleSeed(run.seed, run.battle, R.partOf(run))) st = null;
     // one002 rules 9: a battle saved inside the Siege, the Citadel or the Field of Kings (rules 8 and before) is fought again
     // from its start as the boss that now stands there (The Breach, Take that Hill, The King's Champions)
@@ -79169,7 +79241,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   A.savedSt = (run) => savedSt(run || A.run);
   A.setRun = (run) => {
     A.run = run;
-    store.set(runKey(), run);
+    // (2026-12-23: a run that cannot be saved says so, as a battle does: putBattle)
+    if (!store.set(runKey(), run)) { try { A.toast('This browser\u2019s storage is full: your run cannot be saved. Do not reload or close the game.', null, { ms: 9000, cls: 'note' }); } catch (e) { /* a notice only */ } }
     store.del(battleStore());
     keepRecords(run);
   };
