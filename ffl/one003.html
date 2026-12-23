@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="6190624f10";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="82237acd68";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -75595,7 +75595,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const num = (x) => (typeof x === 'number' && isFinite(x) && x > 0 ? Math.floor(x) : 0);
 
   // ---- the records (pure) ---------------------------------------------------------------------------
-  const empty = () => ({ v: 1, furthest: 0, runs: 0, wins: 0, bosses: 0, best: null, seen: null, ended: null });
+  const empty = () => ({ v: 1, furthest: 0, runs: 0, wins: 0, bosses: 0, best: null, seen: null, ended: null, endedWon: false });
   /** A stored record made whole (missing or broken fields to their empty values). */
   function norm(rec) {
     const r = rec && typeof rec === 'object' ? rec : {};
@@ -75603,7 +75603,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     out.furthest = num(r.furthest); out.runs = num(r.runs); out.wins = num(r.wins); out.bosses = num(r.bosses);
     if (r.best && num(r.best.total)) out.best = { total: num(r.best.total), battle: num(r.best.battle) };
     if (r.seen && typeof r.seen === 'object') out.seen = { seed: r.seen.seed, n: num(r.seen.n) };
-    if (r.ended !== undefined && r.ended !== null) out.ended = r.ended;
+    if (r.ended !== undefined && r.ended !== null) {
+      out.ended = r.ended;
+      // (2026-12-23) how that run ended; a record kept before this was stored: won if any win is counted at all
+      out.endedWon = r.endedWon === undefined ? out.wins > 0 : !!r.endedWon;
+    }
     return out;
   }
   /** The furthest battle run `run` reached (see the header). */
@@ -75635,6 +75639,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       out.runs++;
       if (run.phase === 'won') out.wins++;
       out.ended = run.seed;
+      out.endedWon = run.phase === 'won';
+    } else if (run.phase === 'won' && out.ended === run.seed && !out.endedWon) {
+      // (2026-12-23, the owner: "i did win battle 70 on that phone") a run counted when it was lost, then revived and won:
+      // the win is counted, the run not a second time
+      out.wins++;
+      out.endedWon = true;
     }
     return out;
   }
@@ -75643,6 +75653,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (run && out.ended !== run.seed && (run.results || []).length) out.runs++;
     out.seen = null;
     out.ended = null;
+    out.endedWon = false;
     return out;
   }
   /** What the title screen shows of the records. */
@@ -79438,6 +79449,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (run && dbg && devQ.skirm && !(run.devSkirmish && run.devSkirmish[dbg] === devQ.skirm)) run = null;
     if (run && dbg && (devQ.reprieve || devQ.martyr) && !(run.generals || []).some((g) => g.id === (devQ.martyr ? 'martyr' : 'reprieve'))) run = null;
     if (saved && !run) keepRecords(saved, true);
+    // (2026-12-23) a won run still stored: its win is on the records before the title shows them
+    else if (run && run.phase === 'won') keepRecords(run);
     if (!run && direct) {
       store.del(KEY.battle);
       ui = {};
