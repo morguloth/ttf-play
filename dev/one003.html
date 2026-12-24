@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="2a1a034229";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="f46a242d74";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37793,8 +37793,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const pathLen = (id) => { const p = (st && st.formPath && st.formPath[id]) || (run && run.formPath && run.formPath[id]); return Array.isArray(p) ? p.length : 0; };
     for (const f of (sc && sc.formations) || []) {
       if (((run && run.formations) || []).indexOf(f.id) < 0) continue;
-      out[f.id] = 1;
+      // 2026-12-24 (no bump; the owner: "you could just spam 2 unit versions and power level. i think only the top 2 levels
+      // should score starting at lvl3. lvl 1 only scores until you reach lvl 2. the lvl 2 is the only scoring formation until
+      // you hit 3, where 3 & 2 score. then when you hit 5, only 4 and 5 score and so on"): a group earns experience at the
+      // formation's full shape, or from level 3 (4 units) on at the shape one unit smaller; anything smaller earns nothing
+      // (tun.formations.xpTop false: any scoring shape, as before)
       const pl = pathLen(f.id);
+      // (a group's stage is its size less one; `top` the full shape's - the path's length for a line begun at 2 units)
+      const p0 = pl > 0 ? ((st && st.formPath && st.formPath[f.id]) || run.formPath[f.id])[0] : '', top = pl + Math.max(0, String(p0).replace(/[^a-z]/gi, '').length - 2);
+      if (pl > 0 && ((tunOf(run).formations || {}).xpTop !== false) && !(f.stage === top || (top >= 3 && f.stage === top - 1))) continue;
+      out[f.id] = 1;
       if (pl > 0 && f.stage === pl) out['full:' + f.id] = (out['full:' + f.id] || 0) + 1;
       // (one001 rules 32: the yard reads your scoring group - a main group; experience stays once a battle however many score)
       if (W && f.main && (f.slots || []).some((s) => G.ORTH[s].some((j) => W[j] === 'training_yard'))) out['yard:' + f.id] = 1;
@@ -53257,7 +53265,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (v.past && um.length) h += '<div class="blk flad"><div class="lab">Its upgrades</div>' + upMarksHtml(v, T, 'big') + '<p>' + esc(um.map(function (q) { return q.say; }).join('. ') + '.') + '</p></div>';
     h += '<div class="blk flad"><div class="lab">' + (v.full ? 'Fully grown' : v.past ? 'Its next upgrade' : 'Growing to ' + v.next + ' units') + '</div>' +
       (v.full ? '<p>' + esc(v.size + ' units: the most it grows.') + '</p>'
-        : '<p class="fxpl">' + bannerGrowHtml(v, { cls: 'big', words: false }) + '<span>Experience <b>' + v.xp + ' of ' + v.need + '</b>. ' + esc(v.past ? 'A won battle in which a group of it scores gives 1, or 1 for each complete group of its full shape. A full bar: you choose one of three upgrades - another unit, Drill, a Post of honour, an Open file or a Staff post. A rare Improve stall in the store sells one for gold.' : 'A won battle in which a group of it scores gives 1, or 1 for each complete group of its full shape. A full bar: you pick its next shape, one unit bigger. A rare Improve stall in the store sells that pick for gold.') + '</span></p>') + '</div>';
+        : '<p class="fxpl">' + bannerGrowHtml(v, { cls: 'big', words: false }) + '<span>Experience <b>' + v.xp + ' of ' + v.need + '</b>. ' + esc(v.past ? 'A won battle in which it scores at full size gives 1 for each complete group; from 4 units on, a group one unit smaller gives 1 too. Smaller groups give none. A full bar: you choose one of three upgrades - another unit, Drill, a Post of honour, an Open file or a Staff post. A rare Improve stall in the store sells one for gold.' : 'A won battle in which it scores at full size gives 1 for each complete group; from 4 units on, a group one unit smaller gives 1 too. Smaller groups give none. A full bar: you pick its next shape, one unit bigger. A rare Improve stall in the store sells that pick for gold.') + '</span></p>') + '</div>';
     return h + close;
   }
   /** "2/4 xp" (or "Top level") for xp view `xv`. */
@@ -74456,7 +74464,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         : 'Every formation starts at ×' + fmt(F1.lineStart) + '. Each growth raises it by the same step.')
         : 'Your start shape sets its ×: harder to fill starts higher. Each growth raises it by the same step.',
       // one003 rules 10 (2026-12-22): a point a complete group of its full shape (was a point a battle)
-      'Win a battle where it scores: +1 experience, or +1 for each complete group of its full shape.',
+      // 2026-12-24: the full shape, or from 4 units on the shape one unit smaller (was any scoring shape)
+      'Win with it complete: +1 experience a group. From 4 units on, one unit short gives +1 too.',
       // one001 rules 34: the run's way of growing (Run.growOf; a run on the title screen: the box's)
       run && C.Run && C.Run.growOf && C.Run.growOf(run) === 'type' ? 'A full bar: choose the type of its next unit; its role sets its place. Improve sells that pick too.'
         : 'A full bar: pick its next shape, one unit bigger. A rare Improve stall sells that pick for gold.',
