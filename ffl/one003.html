@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="55fca7abb0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="36ddb4be79";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -75782,7 +75782,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const out = empty();
     out.furthest = num(r.furthest); out.runs = num(r.runs); out.wins = num(r.wins); out.bosses = num(r.bosses);
     if (r.best && num(r.best.total)) out.best = { total: num(r.best.total), battle: num(r.best.battle) };
-    if (r.seen && typeof r.seen === 'object') out.seen = { seed: r.seen.seed, n: num(r.seen.n) };
+    if (r.seen && typeof r.seen === 'object') { out.seen = { seed: r.seen.seed, n: num(r.seen.n) }; if (r.seen.b !== undefined) out.seen.b = num(r.seen.b); }
     if (r.ended !== undefined && r.ended !== null) {
       out.ended = r.ended;
       // (2026-12-23) how that run ended; a record kept before this was stored: won if any win is counted at all
@@ -75803,18 +75803,25 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const out = norm(rec);
     if (!run) return out;
     const res = Array.isArray(run.results) ? run.results : [];
-    let from = out.seen && out.seen.seed === run.seed ? out.seen.n : 0;
+    const same = !!out.seen && out.seen.seed === run.seed;
+    let from = same ? out.seen.n : 0;
     if (from > res.length) from = 0;
-    for (let i = from; i < res.length; i++) {
-      const r = res[i];
-      if (!r) continue;
-      if (r.won && r.boss) out.bosses++;
+    // (2026-12-24, the owner's phone: the title's best 1.35Qa, his Run Board row 693Qa) a revived battle's lost result
+    // leaves the run and its win takes the same place, one this record had already read: the best score is read from
+    // the whole run every time, and the bosses are counted against what this run has already given (seen.b; a record
+    // kept before this: the boss wins among the results it had read)
+    let boss = 0, had = 0;
+    res.forEach((r, i) => {
+      if (!r || !r.won) return;
+      if (r.boss) { boss++; if (i < from) had++; }
       // 2026-11-07: only a won battle's score is a record (a losing 10 of 20 never is)
-      const t = r.won ? num(r.total) : 0;
+      const t = num(r.total);
       if (t && (!out.best || t > out.best.total)) out.best = { total: t, battle: num(r.battle) };
-    }
+    });
+    const given = same && out.seen.b !== undefined ? out.seen.b : had;
+    if (boss > given) out.bosses += boss - given;
     out.furthest = Math.max(out.furthest, reached(run));
-    out.seen = { seed: run.seed, n: res.length };
+    out.seen = { seed: run.seed, n: res.length, b: Math.max(boss, given) };
     if ((run.phase === 'won' || run.phase === 'lost') && out.ended !== run.seed) {
       out.runs++;
       if (run.phase === 'won') out.wins++;
