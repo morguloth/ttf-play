@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="42fdb1c9db";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="89a740c0bc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1629,6 +1629,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
      too, under the bar, so the stage no longer shows as a dark box between two lighter bands) */
   body:has(#stage .bintro)::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--l1-top, 0px) + var(--l1-bar-h, 0px)); z-index: -1;
     pointer-events: none; background: rgba(6,5,4,.86); animation: l1-dim .35s ease-out both; }
+  /* (2026-12-24: a boss beaten - flair.css .bw-veil - carries on past the stage's edge as the boss's opening plate does) */
+  body:has(#stage .bwon)::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--l1-top, 0px) + var(--l1-bar-h, 0px)); z-index: -1;
+    pointer-events: none; background: rgba(6,5,4,.86); animation: l1-dim .3s ease-out both; }
+  /* (2026-12-24: the formation grows and a legendary joins - flair.css .fg-veil, .lj-veil, over the whole stage, bar included) */
+  body:has(#stage :is(.fgrow, .flegend:not(.go)))::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: rgba(6,5,4,.94); animation: l1-dim .25s ease-out both; }
   /* (polish 8: the level-up and Evolved moment - moments.css .mo-lv, an opaque ground that ends near #050403 at the
      stage's edge - darkens the window around the stage alike, bar band included, so the stage no longer shows as a box) */
   body:has(#stage .mo-lv)::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #050403;
@@ -2360,8 +2365,9 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 
 /* ---------- boss battles: an ember rim, a red-tinted target; the Siege a stone wall ---------- */
 /* (P1, PERF-04: the ember breathes by opacity alone, on its own layer: will-change) */
-.dio.boss::before { background: radial-gradient(closest-side, rgba(224,80,58,.16), rgba(0,0,0,0)); will-change: opacity; animation: l1-ember 3.2s ease-in-out infinite alternate; }
-@keyframes l1-ember { from { opacity: .7; } to { opacity: 1; } }
+.dio.boss::before { background: radial-gradient(closest-side, rgba(224,80,58,.16), rgba(0,0,0,0)); will-change: opacity; animation: l1-bossglow 3.2s ease-in-out infinite alternate; }
+/* (2026-12-24: was named l1-ember too, as cards.css's rising embers: this one, loaded later, won, so a legendary card's embers only flickered) */
+@keyframes l1-bossglow { from { opacity: .7; } to { opacity: 1; } }
 .dio.boss .plane { background: #2a1712; box-shadow: 0 0 0 3px #7a2c1e, 0 0 0 5px #1a0c08, 0 0 26px 4px var(--boss-ember-glow, rgba(224,80,58,.55)), 0 40px 60px -10px rgba(0,0,0,.9); }
 .dio.boss.siege .plane { background: #3b3833;
   box-shadow: 0 0 0 4px #77726a, 0 0 0 7px #3f3b35, 0 0 0 9px #1a1714, 0 0 30px 8px var(--boss-ember-glow, rgba(224,80,58,.55)), 0 40px 60px -10px rgba(0,0,0,.9); }
@@ -4044,6 +4050,199 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
   background: linear-gradient(180deg, #f6dfa0, #d3a84c); box-shadow: inset 0 0 0 1.5px #8a6420, 0 2px 6px rgba(0,0,0,.55); }
 /* 2026-12-13 (owner): with Count speed Fast the Hold to speed up tag does not show */
 .cnt.fast:not(.exam) .cnt-hold { display: none; }
+</style>
+<!-- 2026-12-24 (tasks/one003-moments-plan.md): the run's important moments -->
+<style>
+/* one003/css/flair.css - the run's important moments (2026-12-24, tasks/one003-moments-plan.md, the owner: "Build all ten"; look
+   only): the shared effects of ui/flair.js, the seal on the Victory plate (battle.js finishReveal: the best battle ever) and a
+   boss beaten (battle.js bossWon). Colours and type from tokens.css; flat grounds, no texture. Motion: transform and opacity
+   only, nothing loops; under reduced motion everything stands where it ends. */
+.fl-stamp { position: absolute; z-index: 4; pointer-events: none; padding: .1em .42em .06em; white-space: nowrap; line-height: 1.1; border-radius: 6px; border: 3px solid var(--gold2);
+  font-family: var(--label, 'Cinzel', serif); font-weight: 700; letter-spacing: .04em; color: var(--gold1); background: var(--table1); box-shadow: 0 0 0 1px var(--table2), 0 8px 20px rgba(0,0,0,.55); }
+.fl-ring { position: absolute; z-index: 3; pointer-events: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--gold1); opacity: 0; }
+.fl-flecks { position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; }
+.fl-fleck { position: absolute; width: 7px; height: 11px; border-radius: 1px; opacity: 0; background: var(--gold2); }
+.fl-fleck.f1 { background: var(--gold1); } .fl-fleck.f2 { background: var(--brass2); }
+.fl-rays { position: absolute; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 62%); mask-image: radial-gradient(circle, #000 10%, transparent 62%); }
+.fl-rays > i { position: absolute; inset: 0; border-radius: 50%; opacity: .16; background: repeating-conic-gradient(var(--brass1) 0 7deg, transparent 7deg 20deg); }
+
+/* ---------- the best battle ever: a brass seal on the Victory plate's corner, the old best under the score ---------- */
+.endplate .ebest { margin-top: 8px; font-size: var(--fs-md, 17px); color: var(--ink2); }
+.endplate .ebest b { font-family: var(--label, 'Cinzel', serif); font-weight: 700; color: var(--ink); }
+.endplate .ebseal { position: absolute; right: -48px; top: -50px; z-index: 3; width: 118px; height: 118px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  transform: rotate(12deg); border: 4px solid var(--gold3); background: radial-gradient(circle at 35% 30%, var(--gold1), var(--gold2) 46%, var(--brass2)); box-shadow: inset 0 0 0 2px var(--gold1), 0 8px 18px rgba(0,0,0,.5);
+  font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 16px; line-height: 1.12; letter-spacing: .5px; text-transform: uppercase; text-align: center; color: var(--ink); }
+/* (the phone's plate is a sheet as wide as the screen: the seal inside its edge, over the sheet's top) */
+#stage[data-portrait] .endplate .ebseal { right: 6px; top: -46px; width: 78px; height: 78px; border-width: 3px; font-size: 11px; letter-spacing: 0; }
+#stage[data-portrait="tablet"] .endplate .ebseal { right: -22px; top: -48px; width: 100px; height: 100px; font-size: 14px; }
+#stage[data-portrait] .endplate .ebest { font-size: var(--pf-md); }
+
+/* ---------- a boss beaten: his crest splits and falls, his name, the campaign's pennant goes up (about 2.5 s) ---------- */
+.bwon { position: absolute; inset: 64px 0 0 0; z-index: 46; display: grid; place-items: center; cursor: pointer; }
+.bwon .bw-veil { position: absolute; inset: 0; background: rgba(6,5,4,.86); animation: fl-in .3s ease-out backwards; }
+.bwon .bw-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 92%; }
+.bwon .bw-crest { position: relative; width: 168px; height: 168px; margin-bottom: 26px; animation: bw-crest .34s cubic-bezier(.3,1.4,.5,1) .12s backwards; }
+.bwon .bw-half { position: absolute; inset: 0; }
+/* (cut along one crack, the cut's outer edges wide of the disc so its rim and shadow stay whole) */
+.bwon .bw-half.l { clip-path: polygon(-30% -30%, 52% -30%, 45% 30%, 55% 56%, 47% 130%, -30% 130%); animation: bw-left .8s cubic-bezier(.5,0,.9,.6) .8s both; }
+.bwon .bw-half.r { clip-path: polygon(52% -30%, 130% -30%, 130% 130%, 47% 130%, 55% 56%, 45% 30%); animation: bw-right .8s cubic-bezier(.5,0,.9,.6) .8s both; }
+.bwon .bw-half .mo-emb.big { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; font-size: 94px; animation: none; }
+.bwon .bw-half .mo-emb.crest .ic { font-size: 90px; }
+.bwon .bw-crack { position: absolute; left: 50%; top: -8%; width: 5px; height: 116%; margin-left: -2px; background: var(--gold1); opacity: 0; animation: bw-crack .34s ease-out .6s; }
+.bwon .bw-kick { color: var(--brass1); animation: fl-rise .34s ease-out 1.15s backwards; }
+.bwon .bw-name { margin-top: 6px; font-size: 46px; line-height: 1.1; color: var(--gold1); animation: fl-rise .4s ease-out 1.3s backwards; }
+.bwon .bw-pens { display: flex; justify-content: center; gap: 14px; margin-top: 34px; animation: fl-in .3s ease-out 1.55s backwards; }
+.bwon .bw-pw { position: relative; width: 46px; height: 66px; }
+.bw-pens .bw-pen { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); background: var(--iron2); }
+.bw-pens .bw-pen > i { position: absolute; inset: 0; display: none; background: linear-gradient(180deg, var(--gold2), var(--gold3)); }
+.bw-pens .bw-pw:is(.got, .new) .bw-pen > i { display: block; }
+.bw-pens .bw-pen > b { position: absolute; left: 0; right: 0; top: 14px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 17px; line-height: 1; color: var(--ink-lo); }
+.bw-pens .bw-pw:is(.got, .new) .bw-pen > b { color: var(--ink); }
+.bwon .bw-pw.new .bw-pen > i { animation: bw-raise .5s cubic-bezier(.2,.9,.3,1) 1.85s backwards; }
+.bwon .bw-pw.new { animation: bw-lift .5s cubic-bezier(.3,1.4,.5,1) 1.85s backwards; }
+.bwon .bw-go { margin-top: 36px; animation: fl-rise .3s ease-out 2.2s backwards; }
+@keyframes fl-in { from { opacity: 0; } }
+@keyframes fl-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes bw-crest { from { opacity: 0; transform: scale(1.5); } }
+@keyframes bw-crack { 0% { opacity: 0; transform: scaleY(0); } 45% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleX(7); } }
+@keyframes bw-left { 0% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(-74px, 230px) rotate(-26deg); } }
+@keyframes bw-right { 0% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(74px, 230px) rotate(26deg); } }
+@keyframes bw-raise { from { transform: translateY(100%); } }
+@keyframes bw-lift { from { transform: translateY(12px); } }
+/* the motion over (its time, or a tap): all of it where it ends, the crest gone */
+.bwon.done, .bwon.done * { animation: none !important; }
+.bwon.done .bw-half { opacity: 0; }
+/* reduced motion: the crest stands split in place, nothing travels */
+.bwon.still .bw-half { opacity: 1; }
+.bwon.still .bw-half.l { transform: translate(-9px, 3px) rotate(-5deg); }
+.bwon.still .bw-half.r { transform: translate(9px, 3px) rotate(5deg); }
+@media (prefers-reduced-motion: reduce) { .bwon, .bwon * { animation: none !important; } }
+/* the portrait stage: under its slim top bar, over the stage's own size (the over layer has none there) */
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .bwon { left: 0; top: 52px; right: auto; bottom: auto; width: var(--pb-sw, 390px); height: calc(var(--pb-sh, 844px) - 52px);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+#stage[data-portrait] .bwon .bw-crest { width: 132px; height: 132px; }
+#stage[data-portrait] .bwon .bw-half .mo-emb.big { font-size: 74px; }
+#stage[data-portrait] .bwon .bw-half .mo-emb.crest .ic { font-size: 70px; }
+#stage[data-portrait] .bwon .bw-kick { font-size: var(--pf-sm); }
+#stage[data-portrait] .bwon .bw-name { font-size: var(--pf-2xl); }
+#stage[data-portrait] .bwon .bw-pens { gap: 8px; }
+#stage[data-portrait] .bwon .bw-pw { width: 38px; height: 56px; }
+#stage[data-portrait] .bwon .bw-pen > b { top: 12px; font-size: var(--pf-sm); }
+
+/* ---------- wave 3 (2026-12-24): shared by the two that take the screen ---------- */
+.fl-ring.top { z-index: 51; }
+.fl-embers { position: absolute; width: 0; height: 0; pointer-events: none; }
+.fl-ember { position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; background: var(--gold1); }
+.fgrow, .flegend { position: absolute; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.fg-veil, .lj-veil { position: absolute; inset: 0; background: rgba(6,5,4,.94); animation: fl-in .25s ease-out backwards; }
+
+/* ---------- the formation grows (s-moments.js growMoment): its own drawing, the new tile dropping in, the count and the × ---------- */
+.fg-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 92%; }
+.fg-kick { color: var(--form-hi); animation: fl-rise .3s ease-out .05s backwards; }
+.fg-name { margin-top: 6px; font-size: 46px; line-height: 1.1; color: var(--gold1); animation: fl-rise .3s ease-out .1s backwards; }
+.fg-shape { margin-top: 38px; animation: fl-in .25s ease-out .18s backwards; }
+.fgrow .up-grid { --vt: 84px; gap: 9px; padding: 0; background: none; box-shadow: none; }
+.fgrow .up-grid i.e { box-shadow: none; }
+.fgrow .up-grid i { border-radius: 11px; }
+.fgrow .up-grid i .up-m { font-size: 15px; padding: 2px 7px 2px 4px; }
+.fgrow .up-grid i .up-m .ic { width: 15px; height: 15px; }
+.fgrow .up-grid i.nw { animation: none; }
+.fgrow .k-grow .up-grid i.nw, .fgrow .k-add .up-grid i.nw { animation: fg-drop .42s cubic-bezier(.4,0,.7,1) .32s backwards; }
+.fgrow .fg-shape:not(.k-grow):not(.k-add) .up-grid i.nw { animation: fg-knock .34s ease-out .6s backwards; }
+.fgrow .k-drill .up-grid { animation: fg-knock .34s ease-out .6s backwards; }
+.fg-text { margin-top: 26px; max-width: 620px; font-size: var(--fs-lg, 20px); line-height: 1.3; color: var(--ink-top, #f6e6c0); animation: fl-in .3s ease-out .4s backwards; }
+.fg-foot { margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 26px; font-size: 26px; color: var(--ink-top, #f6e6c0); animation: fl-in .25s ease-out .2s backwards; }
+.fg-text + .fg-foot { margin-top: 20px; }
+.fg-foot b { font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 40px; color: var(--gold1); }
+.fgrow .fg-x { height: 58px; padding: 0 24px; border-radius: 29px; font-size: 38px; }
+.fg-go { margin-top: 34px; animation: fl-rise .25s ease-out 1.15s backwards; }
+@keyframes fg-drop { 0% { opacity: 0; transform: translateY(-190px) scale(1.25); } 30% { opacity: 1; } 78% { transform: translateY(5px) scale(.97); } 100% { opacity: 1; transform: none; } }
+@keyframes fg-knock { 0% { transform: none; } 40% { transform: scale(1.1); } 100% { transform: none; } }
+.fgrow.done, .fgrow.done * { animation: none !important; }
+#stage[data-portrait] .fg-name { font-size: var(--pf-2xl); }
+#stage[data-portrait] .fg-kick { font-size: var(--pf-sm); }
+#stage[data-portrait] .fgrow .up-grid { --vt: min(64px, calc((330px - (var(--vw) - 1) * 7px) / var(--vw))); gap: 7px; }
+#stage[data-portrait] .fg-text { font-size: var(--pf-md); max-width: 330px; }
+
+/* ---------- a legendary joins (flair.js joins): rays, sparks, the crown dropping onto its card, then it flies to its place ---------- */
+.lj-fx { position: absolute; inset: 0; pointer-events: none; }
+.lj-in { position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.lj-t { margin-bottom: 74px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 38px; line-height: 1.1; letter-spacing: .06em; text-align: center; color: var(--gold1); animation: fl-rise .34s ease-out .72s backwards; }
+.lj-c { position: relative; }
+.lj-card { animation: lj-pop .4s cubic-bezier(.3,1.35,.5,1) .06s backwards; }
+.lj-card > .l1card, .lj-card > .l1plaque { zoom: 1.4; margin: 0; }
+.lj-card > .l1plaque { zoom: 1.25; }
+/* (the card's own small crown gives way to the one that lands) */
+.flegend .lj-card :is(.lgcrown, .lgpc, .crest.lgc) { visibility: hidden; }
+.lj-crown { position: absolute; left: 50%; top: -50px; width: 92px; height: 64px; margin-left: -46px; animation: lj-crown .34s cubic-bezier(.5,0,.8,.6) .26s backwards; }
+@keyframes lj-pop { from { opacity: 0; transform: scale(.72); } }
+@keyframes lj-crown { from { opacity: 0; transform: translateY(-210px) scale(1.7); } 30% { opacity: 1; } }
+/* leaving for its place: the rest fades where it is */
+.flegend.go .lj-veil, .flegend.go .lj-fx, .flegend.go .lj-t { opacity: 0; transition: opacity .3s ease-out; animation: none; }
+.flegend.still, .flegend.still * { animation: none !important; transition: none !important; }
+#stage[data-portrait] .lj-card > .l1plaque { zoom: 1.12; }
+#stage[data-portrait] .lj-t { font-size: var(--pf-xl); letter-spacing: .03em; }
+@media (prefers-reduced-motion: reduce) { .fgrow *, .flegend * { animation: none !important; transition: none !important; } }
+
+/* ---------- a general promoted (flair.js raised): on his plaque, over the store or the chest; never in the way ---------- */
+.fl-pro { position: absolute; z-index: 51; pointer-events: none; transform: translate(-50%, -50%); }
+.fl-prob { position: relative; border-radius: 12px; }
+.fl-sheen { position: absolute; inset: 0; z-index: 5; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.fl-sheen > i { position: absolute; left: 0; top: -10%; width: 36%; height: 120%; opacity: .6; background: linear-gradient(90deg, transparent, var(--gold1), transparent); }
+.fl-prot { position: absolute; z-index: 52; display: flex; align-items: baseline; gap: 10px; pointer-events: none; white-space: nowrap; padding: 5px 14px 6px; border-radius: 10px; background: var(--table1); box-shadow: 0 0 0 1.5px var(--gold2), 0 8px 18px rgba(0,0,0,.5);
+  font-family: var(--label, 'Cinzel', serif); font-weight: 700; line-height: 1.1; }
+.fl-prot.s-r { transform: translateY(-50%); }
+.fl-prot.s-l { transform: translate(-100%, -50%); }
+.fl-prot.s-u { transform: translate(-50%, -100%); }
+.fl-prot s { font-size: 20px; color: var(--ink-lo); text-decoration-thickness: 2px; }
+.fl-prot b { display: inline-block; font-size: 32px; color: var(--gold1); }
+
+/* ---------- wave 4 (2026-12-24): the war won (s-moments.js wonChart): the light behind the chart, the gold falling once with the
+   crown, the campaign pennants raised one by one, the honours stamped after the crown, one each .5 s. The light and the gold
+   had been off this screen since the campaign table replaced the old layout (2026-12-02) ---------- */
+.mo.mo-table.tl > .mo-fxb { position: absolute; inset: 0; overflow: hidden; pointer-events: none; animation: fl-in 1.2s ease-out 1.5s backwards; }
+.mo-fxb .fl-rays > i { opacity: .2; }
+.screen > .fl-flecks { z-index: 45; }
+.mo.mo-table.tl > .mo-hon { position: absolute; left: 24px; top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.mo-hon .bw-pens { display: flex; justify-content: center; gap: 9px; text-align: center; }
+.mo-hon .bw-pw { position: relative; width: 32px; height: 45px; animation: bw-lift .4s cubic-bezier(.3,1.4,.5,1) calc(.7s + var(--i) * .12s) backwards; }
+.mo-hon .bw-pen > i { animation: bw-raise .4s cubic-bezier(.2,.9,.3,1) calc(.7s + var(--i) * .12s) backwards; }
+.mo-hon .bw-pen > b { top: 9px; font-size: var(--fs-xs, 13px); }
+.mo-hs { display: flex; justify-content: center; gap: 10px; }
+.mo-h { flex: 1 1 0; min-width: 0; max-width: 250px; box-sizing: border-box; padding: 7px 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; border-radius: 6px;
+  border: 2px solid var(--brass2); background: var(--table1); box-shadow: 0 0 0 1px var(--table2), 0 6px 14px rgba(0,0,0,.4); animation: mo-honour .3s ease-in calc(2.5s + var(--i) * .5s) backwards; }
+.mo-h .k { font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-xs, 13px); line-height: 1.15; letter-spacing: .6px; color: var(--brass1); white-space: nowrap; }
+.mo-h b { font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-lg, 20px); line-height: 1.15; color: var(--gold1); }
+.mo-h .s { font-size: var(--fs-sm, 15px); line-height: 1.15; color: var(--ink-hi); }
+.mo-hon.beside { gap: 14px; }
+.mo-hon.beside .bw-pens { gap: 5px; }
+.mo-hon.beside .bw-pw { width: 27px; height: 39px; }
+.mo-hon.beside .bw-pen > b { top: 7px; }
+.mo-hon.beside .mo-hs { flex-direction: column; }
+.mo-hon.beside .mo-h { flex: none; max-width: none; min-height: 48px; }
+@keyframes mo-honour { 0% { opacity: 0; transform: scale(2.2); } 70% { opacity: 1; transform: scale(.95); } 100% { opacity: 1; transform: none; } }
+/* the run lost, quiet: the furthest march before, a flag on the chart's key map and its words on the dispatch; passed, one stamp */
+.ch-was { position: absolute; width: clamp(11px, 2cqw, 17px); line-height: 0; color: var(--brass2); pointer-events: none; transform: translate(-19%, -97%); animation: fl-in .4s ease-out 1.5s backwards; }
+.ch-was svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mo-furb { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: var(--fs-md, 17px); line-height: 1.2; text-align: center; color: var(--ink2); }
+.mo-furb i { flex: none; width: 14px; line-height: 0; color: var(--brass2); }
+.mo-furb i svg { width: 100%; height: auto; overflow: visible; }
+.mo-yet { margin-top: 10px; text-align: center; animation: mo-honour .3s ease-in 2.4s backwards; }
+.mo-yet > span { display: inline-block; padding: 5px 12px 4px; border-radius: 6px; border: 2px solid var(--brass2); background: var(--table1); transform: rotate(-2deg); font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); line-height: 1.15; color: var(--brass1); }
+/* finished by a tap, reduced motion: all of it where it ends */
+.mo-table.settled :is(.mo-h, .bw-pw, .bw-pen > i, .mo-yet, .ch-was), .mo-table.settled .mo-fxb,
+:is(.mo.still, .calm-motion) :is(.mo-h, .bw-pw, .bw-pen > i, .mo-yet, .ch-was, .mo-fxb) { animation: none; }
+@media (prefers-reduced-motion: reduce) { :is(.mo-hon, .mo-hon *, .mo-yet, .ch-was, .mo-fxb) { animation: none !important; } }
+/* the portrait column: the honours under the chart, two a line on a phone (Continue stays in sight) */
+#stage[data-portrait] .mo.mo-table.tl[data-lay="port"] > .mo-hon { position: relative; left: auto; top: auto; width: 100%; max-width: 420px; align-self: center; flex: none; }
+#stage[data-portrait="phone"] .mo-hon { gap: 8px; }
+#stage[data-portrait="phone"] .mo-hon .bw-pw { width: 27px; height: 38px; }
+#stage[data-portrait="phone"] .mo-hon .bw-pen > b { top: 7px; }
+#stage[data-portrait="phone"] .mo-hs { flex-wrap: wrap; gap: 6px; }
+#stage[data-portrait="phone"] .mo-h { max-width: none; padding: 4px 6px 3px; }
+#stage[data-portrait="phone"] .mo-h:nth-child(3) { flex-basis: 100%; }
+#stage[data-portrait="phone"] .mo-h b { font-size: var(--pf-md); }
+#stage[data-portrait="phone"] .mo-h .s { font-size: var(--pf-sm); }
 </style>
 <!-- war050 rules 4 (2026-11-14): the Military Scenarios on screen -->
 <style>
@@ -11111,6 +11310,17 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 #stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .wm-cl { font-size: var(--fs-sm); line-height: 1.15; margin-top: 2px; padding-top: 2px; }
 #stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .wm-cl.rw.k-pay { font-size: var(--fs-sm); padding-top: 4px; }
 #stage .wm.tw-screen:not(.tall) .tw-side .sr.bs .wm-go.assault { margin-top: 4px; min-height: 40px; }
+/* 2026-12-24 (tasks/one003-moments-plan.md items 4 and 5, the owner: "Build all ten"; look only): a new campaign's name while
+   its sheet draws itself (towns.js drawIn), in the free corner on the home town's side; unseen but while it plays, takes no
+   taps. The ring at the capital, and at the town the army marches to */
+/* (on the sheet's own plain paper: a road or a name under it waits for it to fade) */
+.tw-chead { position: absolute; left: 14px; top: 14px; z-index: 2; box-sizing: border-box; width: max-content; max-width: 400px; padding: 6px 12px 8px; background: #e4cf9f; box-shadow: 0 0 12px 10px #e4cf9f; opacity: 0; pointer-events: none; color: var(--ink); }
+.tw-chead.low { top: auto; bottom: 14px; }
+.tw-chead b { display: block; font-family: var(--label); font-weight: 700; font-size: var(--fs-md); letter-spacing: 3px; text-transform: uppercase; color: var(--wax); }
+.tw-chead span { display: block; margin-top: 2px; font-family: var(--label); font-weight: 700; font-size: var(--fs-2xl); line-height: 1.1; }
+.tw-chead span i { font-style: normal; }
+.tw-chead em { display: block; margin-top: 6px; font-family: var(--body); font-size: var(--fs-sm); font-style: italic; line-height: 1.3; color: var(--ink2); }
+.fl-ring.tw-ring { border-color: var(--wax-hi); }
 </style>
 <!-- 2026-12-12 (tasks/phone-plan.md): the portrait layout, every rule under #stage[data-portrait] (ui/phone.js) -->
 <style>
@@ -12515,6 +12725,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .wm.tw-screen :is(.tw-day, .tw-ch b) { font-size: var(--pf-lg); }
 #stage[data-portrait] .wm.tw-screen :is(.tw-camp, .tw-story, .tw-note, .tw-ch span) { font-size: var(--pf-sm); }
 #stage[data-portrait] .wm.tw-screen .tw-side .wm-tool span { display: inline; font-size: var(--pf-xs); }
+/* 2026-12-24: a new campaign's name over the day's stretch of the sheet, while it draws itself; at its right, off the first towns */
+#stage[data-portrait] .tw-chead { left: auto; right: 8px; top: 8px; max-width: 56%; padding: 4px 8px 6px; text-align: right; }
+#stage[data-portrait] .tw-chead.low { top: auto; bottom: 8px; }
+#stage[data-portrait] .tw-chead b { font-size: var(--pf-sm); letter-spacing: 2px; }
+#stage[data-portrait] .tw-chead span { font-size: var(--pf-lg); }
+#stage[data-portrait] .tw-chead em { font-size: var(--pf-xs); }
 </style>
 <!-- 2026-12-12 (phone wave 6): the help pages on an upright phone; the iPhone pass (the Home Screen hint) -->
 <style>
@@ -49138,7 +49354,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   pulse()    a longer one: the Victory plate, a boss's plate
  *   count()    the count's ticks, one a tile (Android only: see below)
  *   cue(name, opts)  from L1Sfx.play (sfx.js): the sounds' names say which (place, buy -> tick; victory, boss -> pulse; the
- *              count's tick -> count); app.js's press listener adds a pick's Confirm (.mo-ok). Works with Sound off.
+ *              count's tick -> count; 2026-12-24: the target passed and each tier after it a tick, a boss beaten a pulse); app.js's press listener adds a pick's Confirm (.mo-ok). Works with Sound off.
  * Android (Chrome): navigator.vibrate. iPhone: Safari has no vibrate; iOS 17.4 and later gives the system tick when a
  * switch control is toggled by a tap, so iosTick() toggles a hidden <input type="checkbox" switch> through its label - only
  * inside a real touch (navigator.userActivation, where known): never during the count. THE IPHONE ROUTE IS UNPROVEN (no
@@ -49200,7 +49416,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The count's tick: Android only (the iPhone's route needs a touch, and the count is not one). */
   const count = () => (ready() && canVibrate() ? buzz(6) : false);
   /** The sounds that carry a buzz (L1Sfx.play's names). */
-  const CUES = { place: 'tick', buy: 'tick', victory: 'pulse', boss: 'pulse' };
+  const CUES = { place: 'tick', buy: 'tick', victory: 'pulse', boss: 'pulse', targetBroken: 'tick', scoreTier: 'tick', bossBeaten: 'pulse' };
   function cue(name, opts) {
     try {
       if (name === 'tick') return opts && typeof opts === 'object' && typeof opts.step === 'number' ? count() : false;   // (the count's own ticks carry their step)
@@ -49249,6 +49465,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * felt, a soft relative of 'signet', and one small hand bell for each tier past Victory; Moments component), and the
  * count held to speed up: L1Sfx.hold(on) (battle.js rvPress / rvRelease) - while held the count's 'tick' rings a touch
  * brighter and shorter ({held: true}, quieter by about 1 dB; the same notes, no drone, nothing that plays on its own).
+ * The important moments (2026-12-24, tasks/one003-moments-plan.md): 'scoreTier' the count passing ×2, ×5, ×10 of the target
+ * ({step: 1..3}: one bell higher each; Score component) and 'bossBeaten' a boss's crest split (Moments component; the boss
+ * battle's own sequence is untouched).
  * The Sound settings (PLAN 63 S7; user, 2026-11-07: "i'm not a huge fan of sounds, so have a sound
  * settings section where i can enable/disable different components of sound", and "Off by
  * default"), read from L1App.setting on every play: `sound` === true is the master switch (missing
@@ -49264,7 +49483,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * 60 ms, any other name repeated within 25 ms is dropped (L1Sfx._gate); at most 24 voices at once (a 20-tile count held
  * at x4 asks a tick every 25 ms or less: about every other one plays, never more than three ringing).
  * The mix (PLAN 63 fix wave, 2026-11-07): a big sound (formation, target, targetBroken, victory, defeat, boss, breach,
- * rankup, runWon) asked within 300 ms of the last big one's start is scheduled 350 ms after it on the audio clock
+ * rankup, runWon, bossBeaten) asked within 300 ms of the last big one's start is scheduled 350 ms after it on the audio clock
  * (L1Sfx._plan; play() stays synchronous), and from each big sound's start the small ones (tick, pop, preview, deal,
  * goldTick: their own gain, the duck bus) drop to x0.3 for 250 ms. `deal` takes {n: 1} for a refill's single flick
  * (missing: a hand's three).
@@ -49287,7 +49506,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   'use strict';
   const NAMES = ['ui', 'open', 'close', 'page', 'pick', 'preview', 'place', 'pop', 'tick', 'target', 'formation', 'refuse',
     'undo', 'deal', 'victory', 'defeat', 'coin', 'buy', 'rankup-charge', 'rankup', 'boss', 'march', 'breach', 'pow',
-    'signet', 'targetBroken', 'goldTick', 'purse', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal'];
+    'signet', 'targetBroken', 'goldTick', 'purse', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal',
+    'scoreTier', 'bossBeaten'];
   const MASTER = 0.55;
   const MAX_VOICES = 24;
   const GAP = { tick: 35, pop: 40, goldTick: 45, signet: 60 };
@@ -49297,11 +49517,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const GROUP_NAMES = {
     buttons: ['ui', 'open', 'close', 'page'],
     board: ['pick', 'preview', 'place', 'deal', 'undo', 'refuse'],
-    score: ['pop', 'tick', 'target', 'formation', 'signet', 'targetBroken'],
+    score: ['pop', 'tick', 'target', 'formation', 'signet', 'targetBroken', 'scoreTier'],
     // var001 display notes (2026-12-02): the formation completed moment's hit, its own switch
     formations: ['pow'],
     gold: ['coin', 'buy', 'goldTick', 'purse'],
-    moments: ['victory', 'defeat', 'boss', 'march', 'breach', 'rankup-charge', 'rankup', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal']
+    moments: ['victory', 'defeat', 'boss', 'march', 'breach', 'rankup-charge', 'rankup', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal', 'bossBeaten']
   };
   const GROUPS = {};
   Object.keys(GROUP_NAMES).forEach((g) => GROUP_NAMES[g].forEach((n) => { GROUPS[n] = g; }));
@@ -50112,6 +50332,28 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         modal(k, k.o, t + 0.004, n(31), 0.18, [[1, 1, 1], [2.4, 0.4, 0.5]], 0.1);
         [n(19), n(24), n(28)].slice(0, nb).forEach((f, i) => bell(k, k.o, t + 0.06 + i * 0.08, f, 0.32 - 0.04 * i, 0.7));
         return nb ? 0.06 + (nb - 1) * 0.08 + 0.7 : 0.3;
+      },
+      // ---- the important moments (2026-12-24) ------------------------------------------------------
+      /** The count passes ×2, ×5, ×10 of the target (step 1..3): a stamp on the wood and one hand bell, higher each time
+       *  (D5, A5, D6: targetBroken's own notes going on up); from ×5 the drum under it, for the board's knock. */
+      scoreTier(k, p, t) {
+        const s = Math.round(num(p.step, 1, 1, 3));
+        knock(k, k.o, t, 300 - 40 * s, 0.6 + 0.1 * s, { d: 0.05, tex: 0.6, click: 0.5 });
+        felt(k, k.o, t, 0.4 + 0.1 * s, 0.06, 500);
+        if (s > 1) timp(k, k.o, t, D2, 0.2 * s, 0.4, { nz: 0.3 });
+        bell(k, k.o, t + 0.02, n([12, 19, 24][s - 1]), 0.6 + 0.08 * s, 0.8);
+        return 0.85;
+      },
+      /** A boss beaten: his crest cracks (a dry split, the drum), its two halves clatter down, and two bugle notes rise. */
+      bossBeaten(k, p, t) {
+        burst(k, k.o, t, 0.9, 1800, 0.012, 0.7, 'highpass', 'crk');
+        knock(k, k.o, t, 420, 0.8, { d: 0.05, tex: 1, click: 1 });
+        timp(k, k.o, t + 0.02, D2, 1, 0.9, { nz: 0.6 });
+        [0.34, 0.45, 0.58].forEach((d, i) => knock(k, k.o, t + d, 240 + 60 * i, 0.5 - 0.12 * i, { d: 0.05, tex: 1, click: 0.6 }));
+        horn(k, k.o, t + 0.55, bug(4), 0.14, 0.4, { bright: 1 });
+        horn(k, k.o, t + 0.72, bug(6), 0.6, 0.45, { bright: 1.05 });
+        horn(k, k.o, t + 0.72, bug(4), 0.6, 0.25);
+        return 1.5;
       }
     };
 
@@ -50124,14 +50366,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       ui: 0.0584, open: 0.178, close: 0.157, page: 0.145, pick: 0.563, preview: 0.0971, place: 0.135, deal: 0.272, undo: 0.251, refuse: 0.124,
       pop: 0.123, tick: 0.132, target: 0.124, formation: 0.214, pow: 0.125, coin: 0.0882, buy: 0.125, victory: 0.119, defeat: 0.235,
       march: 0.178, breach: 0.236, 'rankup-charge': 0.298, rankup: 0.16, signet: 0.176, goldTick: 0.0534, purse: 0.146, chestPresent: 0.149,
-      chestOpen: 0.215, legendary: 0.189, targetBroken: 0.121, runWon: 0.107, tierSeal: 0.19
+      chestOpen: 0.215, legendary: 0.189, targetBroken: 0.121, runWon: 0.107, tierSeal: 0.19,
+      // (2026-12-24: set by ear of their relatives - signet, targetBroken, breach -, not yet rendered offline)
+      scoreTier: 0.15, bossBeaten: 0.16
     };
     /** Each cue's send to the room (0 dry .. 0.5 a horn in a hall). */
     const SEND = {
       ui: 0.04, open: 0.08, close: 0.08, page: 0.08, pick: 0.06, preview: 0.04, place: 0.14, deal: 0.08, undo: 0.08, refuse: 0.08,
       pop: 0.18, tick: 0.1, target: 0.35, formation: 0.32, pow: 0.25, coin: 0.15, buy: 0.15, victory: 0.4, defeat: 0.42,
       march: 0.3, breach: 0.35, 'rankup-charge': 0.3, rankup: 0.38, signet: 0.15, goldTick: 0.08, purse: 0.15, chestPresent: 0.18,
-      chestOpen: 0.25, legendary: 0.4, targetBroken: 0.33, runWon: 0.42, tierSeal: 0.25
+      chestOpen: 0.25, legendary: 0.4, targetBroken: 0.33, runWon: 0.42, tierSeal: 0.25, scoreTier: 0.28, bossBeaten: 0.36
     };
 
     /** A small timber room, its impulse made in code (once per context): six early reflections and a short dark tail. */
@@ -50265,7 +50509,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // 350 ms after it (scheduled on the audio clock: play() stays synchronous), and from each big
   // sound's start the small ones (they pass through their own gain, the duck bus) drop to x0.3 for
   // 250 ms, then come back over about 100 ms.
-  const BIG = { formation: 1, target: 1, targetBroken: 1, victory: 1, defeat: 1, boss: 1, breach: 1, rankup: 1, runWon: 1 };
+  const BIG = { formation: 1, target: 1, targetBroken: 1, victory: 1, defeat: 1, boss: 1, breach: 1, rankup: 1, runWon: 1, bossBeaten: 1 };
   const SMALL = { tick: 1, pop: 1, preview: 1, deal: 1, goldTick: 1 };
   const BIG_NEAR = 300, BIG_AFTER = 350, DUCK_MS = 250, DUCK = 0.3;
   const MIX = { big: null };
@@ -50499,6 +50743,391 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     _duck: () => duck, _big: Object.freeze(Object.keys(BIG)), _small: Object.freeze(Object.keys(SMALL)), _formLevel: formLevel,
     _today: (name, opts) => isToday(name, opts && typeof opts === 'object' ? opts : {}), _send: RW.SEND
   };
+})();
+</script>
+<!-- 2026-12-24 (tasks/one003-moments-plan.md): the important moments' shared effects (window.L1Flair) -->
+<script>
+/*
+ * one003/ui/flair.js - L1Flair: the run's important moments, their shared effects (2026-12-24, tasks/one003-moments-plan.md; look
+ * only, no rule, number or saved thing changes). The owner on the mock-ups (tasks/moments-mock): "Build all ten". Used by
+ * battle.js: the count's tier stamps (cntTier), the Victory plate's seal (plateFx), a boss beaten (bossWon); wave 3:
+ * s-moments.js (the formation grows: growMoment), s-store.js and chests.js (a legendary joins, a general promoted); wave 4:
+ * s-moments.js (the run won and lost: wonChart, lost). css/flair.css.
+ *
+ * Every effect moves by transform and opacity only (Web Animations), removes its own nodes and clears its own timers, and
+ * never throws: a missing host, a missing node or a browser without Web Animations gives null, or a still one that goes on time.
+ * o.calm (missing: the game's Reduced motion, L1App.reducedMotion): things appear in place without travel; what is only
+ * travel (ring, flecks, nudge) does not play. x, y: numbers are px in the host, strings as they are ('50%'). o.rate: every
+ * time divided by it (the count held to speed up).
+ *   stamp(host, {x, y, text, size (px), tilt (deg), hold (ms; 0: stays), rate, cls})  -> {node, fade(), end()}
+ *   ring(host, {x, y, scale, ms, rate, cls})        a ring opening from a point -> {node, end()}
+ *   flecks(host, {w, h, n, ms})                     gold flecks falling over a w x h box -> {end()}
+ *   rays(host, {x, y, size, ms (0: stays)})         a slow fan of rays behind something -> {node, end()}
+ *   nudge(node, amp (px), rate)                     a short knock
+ *   countUp(node, {from, to, ms, fmt, done})        a number counting; done always runs, once -> {end() (at `to` now)}
+ *   flyTo(host, node, from, to, {ms, scale, done})  a node (in the host, at its 0, 0) from a point to a point; done always runs, once -> {end()}
+ *   moment(host, {cls, html, ms, cues: [[ms, fn]], done})  a rare moment that takes the screen: the caller hands it the taps
+ *                     (tap()): the first finishes its motion at once (class .done: css shows its end), the next goes on; it
+ *                     never goes on by itself. Under reduced motion it stands at its end (.still .done) and only the cues at 0
+ *                     run. done runs once, whatever its effects do; end() removes it without done (the screen goes).
+ *                     -> {node, tap(), end(), moving}, or null when it could not be built (the caller goes on itself).
+ *   embers(host, {x, y, w, rise, n, ms})             sparks rising from a line -> {end()}
+ *   screenTaps(m)     a moment that takes the screen hears every press and key (m {node, tap()}); nothing under it does
+ *                     -> off() (stops hearing the keys)
+ *   pennants(run, now)                               the run's campaign pennants (html): before campaign `now` raised, `now` new
+ * Wave 3, the cards' moments:
+ *   newLegends(before, after)                        the legendaries run `after` holds and run `before` did not:
+ *                     [{kind, card}] (the deck's cards, the generals, the improvements, the slot orders)
+ *   joins(host, {list, T, run, to(item) -> node, calm, done})  each of `list` in turn takes the screen ("A legend joins
+ *                     you"), then flies to its place; it goes on by itself; a tap ends it at once. done runs once, when the
+ *                     last one leaves for its place (or was tapped, or failed): the flow waits for no more than that.
+ *                     -> {tap(), destroy() (gone, no done)}, or null (nothing to play: the caller goes on itself)
+ *   spot(host, el)    where `el` stands in the host, {x, y (its middle), w, h}, or null when it is not on screen
+ *   raised(host, {at | node, html0, html1, num, from, to, nums, calm})  a general promoted: a sheen over his plaque (a copy of
+ *                     it at `at`, html0 -> html1; or `node` itself), his level (num: its selector in it; numFrom, numTo: its words there) turned over, the old number struck and the new
+ *                     one beside it (nums [old, new], else "Level N"). Never takes a tap. -> {node, end()}, or null
+ *   levelNums(T, id, a, b)                           general id's one number that differs between levels a and b, [old, new], from
+ *                     the game's own line (C.generalShort); null when none, more than one, or his words change too
+ */
+(function () {
+  'use strict';
+  const G = globalThis;
+  const calmOf = (o) => {
+    if (o && typeof o.calm === 'boolean') return o.calm;
+    try { return !!(G.L1App && L1App.reducedMotion && L1App.reducedMotion()); } catch (e) { return false; }
+  };
+  const safe = (fn) => { try { return fn(); } catch (e) { return null; } };
+  const px = (v) => (typeof v === 'number' ? v.toFixed(1) + 'px' : v || '0px');
+  const rateOf = (o) => (o && o.rate > 0 ? o.rate : 1);
+  /** fn once, however often it is called; a throw in it never reaches the caller. */
+  const once = (fn) => { let did = false; return () => { if (did) return; did = true; if (fn) safe(fn); }; };
+  const anim = (n, frames, o) => (n && n.animate ? safe(() => n.animate(frames, o)) : null);
+  function put(host, cls, o) {
+    const n = document.createElement('div');
+    n.className = cls + (o && o.cls ? ' ' + o.cls : '');
+    n.setAttribute('aria-hidden', 'true');
+    if (o) { n.style.left = px(o.x); n.style.top = px(o.y); }
+    host.appendChild(n);
+    return n;
+  }
+
+  function stamp(host, o) {
+    return safe(() => {
+      const r = rateOf(o), calm = calmOf(o), n = put(host, 'fl-stamp', o), at = 'translate(-50%,-50%) rotate(' + (o.tilt || 0) + 'deg)';
+      let t = 0;
+      n.textContent = o.text;
+      n.style.fontSize = px(o.size || 30);
+      n.style.transform = at;
+      const end = () => { clearTimeout(t); n.remove(); };
+      const fade = () => {
+        clearTimeout(t);
+        if (!anim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 / r, easing: 'ease-in', fill: 'forwards' })) { end(); return; }
+        t = setTimeout(end, 200 / r);
+      };
+      anim(n, calm ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ opacity: 0, transform: at + ' scale(2.4)' }, { opacity: 1, transform: at + ' scale(.94)', offset: 0.7 }, { opacity: 1, transform: at }], { duration: (calm ? 120 : 240) / r, easing: 'ease-in' });
+      if (o.hold > 0) t = setTimeout(fade, o.hold / r);
+      return { node: n, fade, end };
+    });
+  }
+
+  function ring(host, o) {
+    if (calmOf(o)) return null;
+    return safe(() => {
+      const ms = ((o && o.ms) || 640) / rateOf(o), n = put(host, 'fl-ring', o), at = 'translate(-50%,-50%) scale(';
+      const t = setTimeout(() => n.remove(), ms + 40);
+      anim(n, [{ opacity: 0.9, transform: at + '.4)' }, { opacity: 0, transform: at + ((o && o.scale) || 5) + ')' }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
+      return { node: n, end() { clearTimeout(t); n.remove(); } };
+    });
+  }
+
+  function flecks(host, o) {
+    if (calmOf(o)) return null;
+    return safe(() => {
+      const w = o.w, h = o.h, ms = o.ms || 3200, box = put(host, 'fl-flecks');
+      box.style.width = px(w);
+      box.style.height = px(h);
+      for (let i = 0; i < (o.n || 40); i++) {
+        const f = put(box, 'fl-fleck f' + (i % 3), { x: Math.random() * w, y: -14 });
+        const dur = ms * (0.55 + Math.random() * 0.3);
+        anim(f, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: 0.1 }, { opacity: 0, transform: 'translateY(' + Math.round(h * 0.95) + 'px) rotate(540deg)' }], { duration: dur, delay: Math.random() * (ms - dur), easing: 'linear', fill: 'both' });
+      }
+      const t = setTimeout(() => box.remove(), ms + 60);
+      return { node: box, end() { clearTimeout(t); box.remove(); } };
+    });
+  }
+
+  function rays(host, o) {
+    return safe(() => {
+      const n = put(host, 'fl-rays', o), s = (o && o.size) || 1100;
+      n.style.width = n.style.height = px(s);
+      n.style.margin = px(-s / 2) + ' 0 0 ' + px(-s / 2);
+      const fan = document.createElement('i');
+      n.appendChild(fan);
+      anim(n, [{ opacity: 0 }, { opacity: 1 }], { duration: calmOf(o) ? 1 : 600 });
+      if (!calmOf(o)) anim(fan, [{ transform: 'none' }, { transform: 'rotate(40deg)' }], { duration: (o && o.ms) || 12000, easing: 'linear', fill: 'forwards' });
+      const t = o && o.ms > 0 ? setTimeout(() => n.remove(), o.ms) : 0;
+      return { node: n, end() { clearTimeout(t); n.remove(); } };
+    });
+  }
+
+  function nudge(node, amp, rate, calm) {
+    if (calmOf({ calm })) return;
+    const a = amp || 3, to = (x, y) => ({ transform: 'translate(' + (x * a).toFixed(1) + 'px,' + (y * a).toFixed(1) + 'px)' });
+    anim(node, [{ transform: 'none' }, to(-1, 0.6), to(0.8, -0.6), to(-0.4, 0.4), { transform: 'none' }], { duration: 240 / (rate > 0 ? rate : 1), easing: 'ease-out' });
+  }
+
+  function countUp(node, o) {
+    const fmt = o.fmt || ((v) => String(Math.round(v))), done = once(o.done);
+    let over = false;
+    const end = () => { if (!over) { over = true; safe(() => { node.textContent = fmt(o.to); }); } done(); };
+    if (calmOf(o) || !(o.ms > 0) || typeof requestAnimationFrame !== 'function') { end(); return { end }; }
+    const t0 = performance.now();
+    const step = (t) => {
+      if (over) return;
+      const f = Math.max(0, Math.min(1, (t - t0) / o.ms));
+      if (f >= 1 || !node || !node.isConnected) { end(); return; }
+      safe(() => { node.textContent = fmt(o.from + (o.to - o.from) * f); });
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    return { end };
+  }
+
+  function flyTo(host, node, from, to, o) {
+    const x = o || {}, ms = x.ms || 500, s = x.scale || 1, done = once(x.done);
+    let t = 0;
+    const end = () => { clearTimeout(t); done(); };
+    const p = (q, k) => 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px) scale(' + k + ')';
+    safe(() => {
+      if (node.parentNode !== host) host.appendChild(node);
+      node.style.transform = p(to, s);
+      if (!calmOf(x)) anim(node, [{ transform: p(from, 1) }, { transform: p(to, s) }], { duration: ms, easing: 'cubic-bezier(.5,0,.2,1)' });
+    });
+    if (calmOf(x)) end(); else t = setTimeout(end, ms);
+    return { end };
+  }
+
+  /** The motion finished by a tap: the next tap goes on this long after it (a double tap never goes through). */
+  const READY = 250, READY_CALM = 450;
+  function moment(host, o) {
+    const calm = calmOf(o);
+    let n = null, ts = [], moving = !calm, at = 0, gone = false;
+    const stop = () => { ts.forEach(clearTimeout); ts = []; };
+    const still = () => { moving = false; stop(); safe(() => n.classList.add('done')); };
+    const end = () => { gone = true; stop(); safe(() => n.remove()); };
+    try {
+      n = document.createElement('div');
+      n.className = 'fl-moment' + (o.cls ? ' ' + o.cls : '') + (calm ? ' still done' : '');
+      n.innerHTML = o.html;
+      host.appendChild(n);
+    } catch (e) { end(); return null; }
+    at = Date.now() + (calm ? READY_CALM : 0);
+    for (const [ms, fn] of o.cues || []) {
+      if (!ms) safe(() => fn(n));
+      else if (!calm) ts.push(setTimeout(() => { if (!gone) safe(() => fn(n)); }, ms));
+    }
+    if (!calm) ts.push(setTimeout(still, o.ms || 2500));
+    return {
+      node: n, end,
+      get moving() { return moving; },
+      tap() {
+        if (gone) return;
+        if (moving) { still(); at = Date.now() + READY; return; }
+        if (Date.now() < at) return;
+        gone = true;
+        stop();
+        safe(() => {
+          n.style.pointerEvents = 'none';
+          if (calm || !anim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' })) n.remove();
+          else setTimeout(() => n.remove(), 220);
+        });
+        // (last, and in the open: `gone` keeps it to once, and what it brings throws where it can be seen)
+        if (o.done) o.done();
+      }
+    };
+  }
+
+  function embers(host, o) {
+    if (calmOf(o)) return null;
+    return safe(() => {
+      const ms = o.ms || 2200, box = put(host, 'fl-embers', { x: o.x, y: o.y });
+      for (let i = 0; i < (o.n || 16); i++) {
+        const e = put(box, 'fl-ember', { x: (Math.random() - 0.5) * (o.w || 260), y: 0 }), dur = ms * (0.45 + Math.random() * 0.3);
+        anim(e, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: 0.15 }, { opacity: 0, transform: 'translate(' + Math.round((Math.random() - 0.5) * 60) + 'px,' + -Math.round((o.rise || 380) * (0.7 + Math.random() * 0.3)) + 'px)' }],
+          { duration: dur, delay: Math.random() * (ms - dur), easing: 'ease-out', fill: 'both' });
+      }
+      const t = setTimeout(() => box.remove(), ms + 60);
+      return { node: box, end() { clearTimeout(t); box.remove(); } };
+    });
+  }
+
+  /** The run's campaign pennants (battle.js a boss beaten; s-moments.js the war won): one for each campaign of the run (the
+   *  map's; a run without one: C.CAMPAIGNS within its battles), those before campaign `now` raised, `now` itself new. */
+  function pennants(run, now) {
+    const C = G.TTFCore4 || {}, K = G.L1Cards, rn = (n) => (K && K.roman ? K.roman(n) : String(n));
+    const mc = run.map && Array.isArray(run.map.campaigns) && run.map.campaigns.length ? run.map.campaigns : (C.CAMPAIGNS || []).filter((c) => c.first <= (run.battles || 70));
+    return '<div class="bw-pens" aria-hidden="true">' + mc.map((c, i) => '<span class="bw-pw' + (c.n < now ? ' got' : c.n === now ? ' new' : '') + '" style="--i:' + i + '"><span class="bw-pen"><i></i><b>' + rn(c.n) + '</b></span></span>').join('') + '</div>';
+  }
+
+  const cue = (name) => { safe(() => { if (G.L1Sfx && L1Sfx.play) L1Sfx.play(name); }); };
+  const pulse = () => { safe(() => { if (G.L1Haptics) L1Haptics.pulse(); }); };
+  function screenTaps(m) {
+    const key = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /^(Shift|Tab|CapsLock)$/.test(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) m.tap();
+    };
+    const hush = (e) => e.stopPropagation();
+    safe(() => {
+      ['pointerdown', 'pointerup', 'contextmenu'].forEach((t) => m.node.addEventListener(t, hush));
+      m.node.addEventListener('click', (e) => { e.stopPropagation(); m.tap(); });
+      if (typeof addEventListener === 'function') addEventListener('keydown', key, true);
+    });
+    return () => { safe(() => { if (typeof removeEventListener === 'function') removeEventListener('keydown', key, true); }); };
+  }
+
+  // ---- a legendary joins (2026-12-24, wave 3) ----------------------------------------------------------------------------
+  /** Its card stands LG_STAY ms (the crown lands at LG_CROWN), then flies for LG_FLY; a tap in the first LG_DEAF ms is the
+   *  buying press's own second click: not heard. */
+  const LG_STAY = 1600, LG_CROWN = 560, LG_FLY = 480, LG_DEAF = 250;
+  const E = () => G.TTFCore4;
+  function newLegends(before, after) {
+    return safe(() => {
+      const C = E(), out = [], had = {}, a = before || {}, b = after || {};
+      (a.deck || []).forEach((c) => { had[c.uid] = C.legendIdOf(c) || ''; });
+      const card = (c) => { if (C.isLegendary(c)) out.push({ kind: c.kind, card: c }); };
+      (b.deck || []).forEach((c) => { if (had[c.uid] !== (C.legendIdOf(c) || '')) card(c); });
+      (b.generals || []).forEach((g) => { if (!(a.generals || []).some((x) => x.id === g.id)) card(Object.assign({ kind: 'general' }, g)); });
+      Object.keys(b.improvements || {}).forEach((id) => { if (b.improvements[id] > 0 && !((a.improvements || {})[id] > 0)) card({ kind: 'improvement', id }); });
+      const n = (r, id) => (r.orders || []).filter((o) => o && o.id === id).length;
+      [...new Set((b.orders || []).map((o) => o && o.id))].forEach((id) => { if (id && n(b, id) > n(a, id) && (C.slotOrderDef(id) || {}).rarity === 'legendary') out.push({ kind: 'sorder', card: { kind: 'sorder', id } }); });
+      return out;
+    }) || [];
+  }
+  const LG_WORDS = { improvement: 'A legendary improvement', sorder: 'A legendary order' };
+  function legendHtml(it, o) {
+    const K = G.L1Cards, words = LG_WORDS[it.kind] || 'A legend joins you';
+    const face = it.kind === 'general' ? K.plaque(it.card, { T: o.T, run: o.run, size: 'big', long: true }) : K.html(it.card, { T: o.T, run: o.run });
+    return '<div class="lj-veil"></div><div class="lj-fx" aria-hidden="true"></div><div class="lj-in" role="status"><div class="lj-t">' + words + '</div>' +
+      '<div class="lj-c k-' + it.kind + '"><div class="lj-card">' + face + '</div><span class="lj-crown" aria-hidden="true">' + K.CROWN_SVG + '</span></div></div>';
+  }
+  function legend(host, it, o) {
+    const calm = calmOf(o), leave = once(o.done);
+    let n = null, ts = [], left = false, gone = false, off = null, at0 = 0;
+    const at = (ms, fn) => ts.push(setTimeout(fn, ms));
+    const end = () => { if (gone) return; gone = true; ts.forEach(clearTimeout); if (off) off(); safe(() => n.remove()); };
+    /** The flow goes on; the screen under takes the presses again. */
+    const go = () => { if (left) return; left = true; if (off) off(); safe(() => { n.style.pointerEvents = 'none'; }); leave(); };
+    const fade = (ms) => { if (gone) return; ts.forEach(clearTimeout); ts = []; if (!calm && anim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' })) at(ms, end); else end(); };
+    const fly = () => {
+      const w = safe(() => {
+        const c = n.querySelector('.lj-c'), a = spot(host, c), to = o.to ? o.to(it) : null, b = to ? spot(host, to) : null, s = b ? Math.max(0.14, Math.min(0.4, b.h / a.h)) : 0.3;
+        n.classList.add('go');
+        anim(c, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: (b ? 'translate(' + (b.x - a.x).toFixed(1) + 'px,' + (b.y - a.y).toFixed(1) + 'px) ' : '') + 'scale(' + s.toFixed(3) + ')', opacity: 0 }], { duration: LG_FLY, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+        return { b };
+      });
+      go();
+      if (gone) return;
+      if (!w) { end(); return; }
+      at(LG_FLY, () => { end(); if (w.b) ring(host, { x: w.b.x, y: w.b.y, scale: 4, cls: 'top', calm }); });
+    };
+    try {
+      n = document.createElement('div');
+      n.className = 'fl-moment flegend' + (calm ? ' still' : '');
+      n.innerHTML = legendHtml(it, o);
+      safe(() => host.querySelectorAll('.l1lgflash').forEach((x) => x.remove()));   // (the "Legendary!" of the card seen: over once it is taken)
+      host.appendChild(n);
+    } catch (e) { safe(() => n.remove()); return null; }
+    at0 = Date.now();
+    const m = { node: n, end, tap() { if (gone || left || Date.now() - at0 < LG_DEAF) return; go(); fade(150); } };
+    off = screenTaps(m);
+    if (!calm) safe(() => { const fx = n.querySelector('.lj-fx'); rays(fx, { x: '50%', y: '50%', size: 1000, calm }); embers(fx, { x: '50%', y: '76%', w: 330, rise: 420, n: 18, ms: LG_STAY + LG_FLY, calm }); });
+    if (calm) { cue('legendary'); pulse(); at(LG_STAY, () => { go(); end(); }); } else {
+      at(LG_CROWN - 180, () => { cue('legendary'); });
+      at(LG_CROWN, () => { pulse(); safe(() => { const c = spot(n, n.querySelector('.lj-crown')); if (c) ring(n, { x: c.x, y: c.y, scale: 9, cls: 'top', calm }); }); });
+      at(LG_STAY, fly);
+    }
+    return m;
+  }
+  function joins(host, o) {
+    const list = (o.list || []).slice(), done = once(o.done);
+    let cur = null, dead = false;
+    const next = () => {
+      if (dead) return false;
+      while (list.length) {
+        const m = legend(host, list.shift(), Object.assign({}, o, { done: () => { if (!next()) done(); } }));
+        if (m) { cur = m; return true; }
+      }
+      return false;
+    };
+    if (!host || !next()) return null;
+    return { tap: () => cur.tap(), destroy() { dead = true; cur.end(); } };
+  }
+
+  // ---- a general is promoted (2026-12-24, wave 3) ------------------------------------------------------------------------
+  function spot(host, el) {
+    return safe(() => {
+      const h = host.getBoundingClientRect(), r = el.getBoundingClientRect(), k = h.width / host.offsetWidth || 1;
+      return r.width > 0 && r.height > 0 ? { x: (r.left + r.width / 2 - h.left) / k, y: (r.top + r.height / 2 - h.top) / k, w: r.width / k, h: r.height / k } : null;
+    });
+  }
+  const NUM = /[×+]?\d+(?:\.\d+)?/g;
+  function levelNums(T, id, a, b) {
+    return safe(() => {
+      const s = [a, b].map((L) => String(E().generalShort(T, id, L) || '')), n = s.map((x) => x.match(NUM) || []);
+      if (s[0].replace(NUM, '#') !== s[1].replace(NUM, '#')) return null;
+      const d = n[0].map((x, i) => [x, n[1][i]]).filter((p) => p[0] !== p[1]);
+      // (a bare number - "1 per 4" - says nothing without its sentence: his level instead)
+      return d.length === 1 && /^[×+]/.test(d[0][0]) && /^[×+]/.test(d[0][1]) ? d[0] : null;
+    });
+  }
+  function raised(host, o) {
+    const calm = calmOf(o), at = o.at || (o.node ? spot(host, o.node) : null), own = [];
+    if (!host || !at || typeof Element === 'undefined' || !Element.prototype.animate) return null;
+    return safe(() => {
+      const ts = [], later = (ms, fn) => ts.push(setTimeout(() => safe(fn), ms));
+      let box = o.node || null;
+      const mk = (cls, html, p) => { const x = put(host, cls, p); x.innerHTML = html; own.push(x); return x; };
+      if (!box) {
+        const g = mk('fl-pro', '<div class="fl-prob">' + (calm ? o.html1 : o.html0) + '</div>', { x: at.x, y: at.y });
+        box = g.firstElementChild;
+        const h = box.offsetHeight, z = h ? at.h / h : 1;
+        box.style.transform = 'scale(' + z.toFixed(3) + ')';
+      }
+      const num = () => box.querySelector(o.num || '.lvl b'), end = () => { ts.forEach(clearTimeout); own.forEach((x) => x.remove()); };
+      const say = o.nums ? '<s>' + o.nums[0] + '</s><b>' + o.nums[1] + '</b>' : '<b>Level ' + o.to + '</b>';
+      const W = host.offsetWidth || 1180, room = o.nums ? 170 : 130, side = at.x + at.w / 2 + room < W ? 'r' : at.x - at.w / 2 - room > 0 ? 'l' : 'u';
+      const tag = mk('fl-prot s-' + side, say, side === 'u' ? { x: at.x, y: at.y - at.h / 2 - 6 } : { x: at.x + (side === 'r' ? 1 : -1) * (at.w / 2 + 14), y: at.y });
+      const s = tag.querySelector('s'), b = tag.querySelector('b');
+      if (!calm) {
+        const sh = document.createElement('span');
+        sh.className = 'fl-sheen';
+        sh.innerHTML = '<i></i>';
+        box.appendChild(sh);
+        own.push(sh);
+        const sheen = () => anim(sh.firstElementChild, [{ transform: 'translateX(-130%) skewX(-18deg)' }, { transform: 'translateX(330%) skewX(-18deg)' }], { duration: 560, easing: 'ease-in-out', fill: 'both' });
+        sheen();
+        let q = num();
+        if (o.node && q) q.textContent = o.numFrom || o.from;
+        anim(q, [{ transform: 'none' }, { transform: 'none', offset: 0.6 }, { transform: 'rotateX(90deg)' }], { duration: 380, fill: 'forwards' });
+        later(380, () => {
+          // (the copy becomes his plaque at the new level: its own number with it; the sheen goes on over it)
+          if (o.node) { if (q) q.textContent = o.numTo || o.to; } else { box.innerHTML = o.html1; box.appendChild(sh); q = num(); }
+          anim(q, [{ transform: 'rotateX(-90deg)' }, { transform: 'none' }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
+        });
+        if (s) anim(s, [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.6 }, { opacity: 0.55 }], { duration: 620, fill: 'both' });
+        anim(b, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.18)', offset: 0.65 }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 420, easing: 'ease-out', fill: 'both' });
+        if (own[0] && !o.node) later(1150, () => anim(own[0], [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }));
+        later(1150, () => anim(tag, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }));
+      }
+      ts.push(setTimeout(end, 1360));
+      return { node: own[0], end };
+    });
+  }
+
+  G.L1Flair = { stamp, ring, flecks, rays, embers, nudge, countUp, flyTo, moment, screenTaps, newLegends, joins, spot, levelNums, raised, pennants, READY, READY_CALM, LG_STAY, LG_FLY };
 })();
 </script>
 <script>
@@ -57231,6 +57860,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     for (let k = 0; k < VIC_WORDS.length; k++) if (r >= VIC_WORDS[k][0] - 1e-9) return { tier: 3 - k, word: VIC_WORDS[k][1], label: VIC_WORDS[k][1] + ' victory' };
     return { tier: 0, word: '', label: 'Victory' };
   }
+  /** The boss's red disc with his own crest (bossFor's record b): the opening plate's, and the one that splits when he is
+   *  beaten (bossWonHtml). */
+  function bossCrest(b, cls) {
+    const Mo = globalThis.L1Moments || {};
+    const sp = Mo.SP_CREST && Mo.SP_CREST[b.kind], own = (b.kind === 'rival' || b.kind === 'threeFields' || !!(Mo.OWN_CREST && Mo.OWN_CREST[b.kind] && b.kind !== 'grandField')) && Mo.FIN_CREST && Mo.FIN_CREST[b.kind];
+    let crest = icon('boss');
+    try { crest = own ? Mo.FIN_CREST[b.kind]() : sp ? icon(sp) : b.kind === 'siege' && Mo.siegeCrest ? Mo.siegeCrest() : icon('boss'); } catch (e) { crest = icon('boss'); }
+    return '<span class="mo-emb red big' + (cls ? ' ' + cls : '') + (own || sp || b.kind === 'siege' ? ' crest' : '') + '">' + crest + '</span>';
+  }
   /** polish wave 3 (display): the boss's opening plate (mock 07) - "Campaign boss · Battle N" ("The final battle" at the
    *  run's last), the boss's name, its rule and length as the map's seal words them (L1Map.bossFacts; a twist boss: each
    *  twist's name and line, L1Moments), the battle's target (the Field of Kings: each front's, under its name)
@@ -57252,21 +57890,66 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       try { nm = Mo.twistName ? Mo.twistName(t.id) : t.id; ln = Mo.twistLine ? Mo.twistLine(t, T, 0) : ''; } catch (e) { /* its name alone */ }
       return '<div class="bi-tw">' + (Mo.twistIcon ? Mo.twistIcon(t.id) : '') + '<b>' + esc(nm) + '</b>' + (ln ? '<span>' + esc(ln) + '</span>' : '') + '</div>';
     }).join('');
-    const sp = Mo.SP_CREST && Mo.SP_CREST[b.kind], own = (b.kind === 'rival' || b.kind === 'threeFields' || !!(Mo.OWN_CREST && Mo.OWN_CREST[b.kind] && b.kind !== 'grandField')) && Mo.FIN_CREST && Mo.FIN_CREST[b.kind];
-    let crest = icon('boss');
-    try { crest = own ? Mo.FIN_CREST[b.kind]() : sp ? icon(sp) : b.kind === 'siege' && Mo.siegeCrest ? Mo.siegeCrest() : icon('boss'); } catch (e) { crest = icon('boss'); }
     const tgt = sd && !sd.fronts ? sd.target : 0;
     // (polish wave 4, the wave 3 review: the Field of Kings shows each front's target under the front's name, as its score
     // panel names them)
     const fts = sd && Array.isArray(sd.fronts) ? sd.fronts.filter((x) => x && x.target > 0) : [];
     const ftH = fts.length ? '<div class="bi-fts">' + fts.map((x) => '<div class="mo-target bi-tg bi-ft"><span class="v">' + icon('target') + '<b>' + big(x.target) + '</b></span><span class="k">' + esc(x.name) + '</span></div>').join('') + '</div>' : '';
     return '<div class="bi-veil"></div><div class="pnl bi-plate" role="dialog" aria-label="' + esc(name) + '">' +
-      '<span class="mo-emb red big bi-emb' + (own || sp || b.kind === 'siege' ? ' crest' : '') + '">' + crest + '</span>' +
+      bossCrest(b, 'bi-emb') +
       '<div class="mo-kick red bi-kick">' + esc(kick) + '</div><div class="mo-title bi-name">' + esc(name) + '</div>' +
       (rule ? '<div class="bi-rule">' + esc(rule) + '</div>' : '') + (twl ? '<div class="bi-tws">' + twl + '</div>' : '') +
       (tgt ? '<div class="mo-target bi-tg"><span class="v">' + icon('target') + '<b>' + big(tgt) + '</b></span><span class="k">Target</span></div>' : ftH) +
       '<button class="btn-go mo-go red bi-go" data-a="bi-go">To battle ' + icon('march') + '</button></div>';
   }
+  // ---- 2026-12-24 (tasks/one003-moments-plan.md, look only; the owner on the mock-ups: "Build all ten"): the important moments ----
+  /** The tiers a count can still stamp (the track's own marks: L1Count.trackMarks on VIC_WORDS and marginBasis), past the
+   *  target only: [{x (2 | 5 | 10), at (the shown total that reaches it), p (its place on the track)}], in order. Pure. */
+  function tierMarks(run, sd) {
+    const LC = globalThis.L1Count, mb = sd ? marginBasis(run, sd) : null;
+    if (!LC || !mb || sd.siege || (sd.fronts && sd.fronts.length)) return [];
+    return LC.trackMarks({ target: sd.target, basis: mb, bands: [], words: VIC_WORDS.slice().reverse() }).map((m) => ({ x: m.x, at: m.at, p: m.p }));
+  }
+  /** How many of `marks` total v has passed. Pure. */
+  const tiersPassed = (marks, v) => (marks || []).filter((m) => v >= m.at).length;
+  /** What a tier's stamp says ("Double", then its ×). */
+  const tierStamp = (x) => (x === 2 ? 'Double' : '×' + x);
+  /** The player's best battle score before this one ({total, battle}: L1Records' `best`, which this battle joins only once
+   *  its plate is tapped: app.js keepRecords), when this won battle beats it; null when it does not, when there was none (a
+   *  first battle), and in the Daily (its scores are no record). The battle's score is the one its result keeps (a split
+   *  battle: both parts, marginBasis' offset). Pure. */
+  function bestBefore(run, sd, rec) {
+    const b = rec && rec.best, was = b ? +b.total || 0 : 0;
+    if (!run || run.daily || !sd || sd.won !== true || sd.part === 1 || !(was > 0)) return null;
+    const mb = marginBasis(run, sd);
+    return sd.sum + (mb ? mb.offset || 0 : 0) > was ? { total: was, battle: +b.battle || 0 } : null;
+  }
+  const bestLine = (b) => '<div class="ebest">Your best before: <b title="' + exactNum(b.total) + '">' + big(b.total) + '</b>' + (b.battle ? ', at battle ' + b.battle : '') + '</div>';
+  /** Is it a boss's last part, won? Pure. */
+  function bossBeaten(run, sd) {
+    try { return !!(sd && sd.won === true && sd.part !== 1 && R.isBoss && R.isBoss(run)); } catch (e) { return false; }
+  }
+  // (the bosses whose name does not go with "is beaten")
+  const BEATEN = { champions: (n) => n + ' are beaten', threeFields: (n) => n + ' are won', hill: () => 'The hill is taken' };
+  /** A boss beaten: his crest in two halves, the campaign won, his name, a pennant for each campaign of the run (the map's;
+   *  a run without one: C.CAMPAIGNS within its battles), the ones before raised, this one rising. '' without a boss. */
+  function bossWonHtml(run) {
+    let b = null, f = null;
+    try { b = R.bossFor(run); } catch (e) { b = null; }
+    if (!b) return '';
+    try { f = globalThis.L1Map && globalThis.L1Map.bossFacts ? globalThis.L1Map.bossFacts(run, run.battle) : null; } catch (e) { f = null; }
+    const name = (f && f.name) || b.name || 'The campaign boss', words = BEATEN[b.kind] ? BEATEN[b.kind](name) : name + ' is beaten';
+    const K = globalThis.L1Cards, rn = (n) => (K && K.roman ? K.roman(n) : String(n));
+    const now = C.campaignOf(run.battle), last = run.battle >= (run.battles || 70);
+    const half = (s) => '<span class="bw-half ' + s + '">' + bossCrest(b) + '</span>';
+    return '<div class="bw-veil"></div><div class="bw-in" role="dialog" aria-label="' + esc(words) + '"><div class="bw-crest" aria-hidden="true">' + half('l') + half('r') + '<i class="bw-crack"></i></div>' +
+      '<div class="mo-kick bw-kick">' + (last ? 'The final battle is won' : 'Campaign ' + rn(now) + ' is won') + '</div><div class="mo-title bw-name">' + esc(words) + '</div>' +
+      (globalThis.L1Flair ? globalThis.L1Flair.pennants(run, now) : '') +
+      '<button type="button" class="btn-go mo-go red bw-go">Continue</button></div>';
+  }
+  /** The bosses whose moment has played in this page (seed:battle; nothing is saved: a reload counts the battle again, and
+   *  the moment with it). A boss battle opened anew is forgotten (mount). */
+  const BOSS_WON = {};
   /** polish wave 3 (display): the Victory plate's tier ladder - Victory ×1 and victoryTier's words at their × (Strong ×2,
    *  Crushing ×5, Total ×10), the tier reached lit, the ones under it passed. Pure (tests). */
   function tierLadder(tier) {
@@ -61147,6 +61830,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // the running total passes the target: the target flips to gold, as in play
         if (!S.metSeen && S.sd && S.shown >= S.sd.target) { S.metSeen = true; markMet(); cntMet(); }
         markBands(S.shown);
+        cntTier(S.shown);
         if (f < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -61245,6 +61929,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         rail: node.querySelector('.ct-rail'), fill: node.querySelector('.ct-fill'), run: node.querySelector('.ct-run'), rv: node.querySelector('.ct-rv'),
         go: node.querySelector('.ct-go'), tg: node.querySelector('.ct-tg'), bds: [...node.querySelectorAll('.ct-bd')], met: false
       };
+      // (2026-12-24: the tiers its stamps land at - cntTier -, the ones the recount starts past already behind it)
+      try { S.cnt.tiers = S.cnt.track ? tierMarks(S.run, sd) : []; } catch (e) { S.cnt.tiers = []; }
+      S.cnt.tier = tiersPassed(S.cnt.tiers, sd.part >= 2 && !sd.split ? sd.part1 || 0 : 0);
       // (the runner starts where the recount starts: 0, or part 1's total when both parts add up)
       cntTotal(sd.part >= 2 && !sd.split ? sd.part1 || 0 : 0);
       // (polish wave 7: what the count reads, measured now, before the band moves)
@@ -61450,6 +62137,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       S.rvHold = false;
       clearTimeout(S.rvHoldT);
       el.over.querySelectorAll('.spark, .rv-ord, .cpop, .cpx, .cnt-glow, .endveil').forEach((n) => n.remove());
+      el.over.querySelectorAll('.cnt .fl-stamp, .cnt .fl-ring').forEach((n) => n.remove());
       el.board.querySelectorAll('.num.rv0').forEach((n) => n.classList.remove('rv0'));
       const sd = S.sd;
       S.shown = sd.sum;
@@ -61521,6 +62209,27 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         fxLater(() => { if (sm.isConnected && sm.animate) sm.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }); }, (P.freeze + 900) / rate);
       }
       fxLater(() => sm.remove(), (P.freeze + 900) / rate + 300);
+    }
+    /**
+     * 2026-12-24 (tasks/one003-moments-plan.md 1): the running total passes ×2, ×5, ×10 of the target (tierMarks: the track's
+     * own marks): a stamp lands on the track at that mark, bigger each time, with a ring off the rail and its bell
+     * ('scoreTier'); the one before fades; at ×5 and ×10 the board takes a small knock. It waits for nothing and nothing
+     * waits for it; all of it is inside the band, so it goes with it (a tap that skips the count leaves no stamp).
+     */
+    function cntTier(v) {
+      const c = S.cnt, F = globalThis.L1Flair;
+      if (!c || !c.tiers || !c.tiers.length || !F || S.exam || S.revealed || v < c.target) return;
+      const n = tiersPassed(c.tiers, v);
+      if (n <= c.tier) return;
+      c.tier = n;
+      try {
+        const m = c.tiers[n - 1], step = m.x >= 10 ? 3 : m.x >= 5 ? 2 : 1, rate = rvRate(), x = m.p * 0.92 * c.tw;
+        if (c.stamp) c.stamp.fade();
+        c.stamp = F.stamp(c.track, { x, y: 6, text: tierStamp(m.x), size: (c.port ? [17, 23, 30] : [26, 38, 52])[step - 1], tilt: -3 - 2 * step, hold: 1100, rate });
+        F.ring(c.track, { x, y: c.port ? 23 : 32, scale: 2 + 2 * step, rate });
+        if (step > 1) F.nudge(el.board, step === 3 ? 5 : 3, rate);
+        sfx('scoreTier', { step });
+      } catch (e) { /* the count goes on */ }
     }
     /** The band and everything it sent flying leave (the plate is up, or the screen goes). */
     function cntClose() {
@@ -61597,7 +62306,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** The plate takes a tap (to continue) once it has been up 450 ms (PLAN 63, bug 5). */
     const plateReady = () => S.revealed && Date.now() - S.plateAt >= 450;
     function finishReveal() {
-      if (S.revealed) return;
+      // (2026-12-24: asked again while a boss's moment stands: on to the plate)
+      if (S.revealed) { if (S.bwon) bossWonGo(); return; }
       // (the replay has no plate: its end is the examine state, whose button - Continue's place - watches it again)
       if (RP) { if (S.exam) RP.again(); else if (S.ending && !S.destroyed) enterExamine(); return; }
       S.revealed = true;
@@ -61615,6 +62325,47 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (the bands the reveal lit stay lit: no stamp, no pop again)
       S.bandN = null;
       renderScore();
+      // 2026-12-24 (tasks/one003-moments-plan.md 3): a boss beaten has his moment first; its last tap brings the plate
+      if (!bossWon()) plateUp();
+    }
+    /**
+     * A boss beaten (bossWonHtml; css/flair.css): over the board, his crest splits in two and falls, his name, the campaign's
+     * pennant goes up; about 2.5 s, a tap or a key finishes it at once, the next one brings the Victory plate (bossWonGo).
+     * Once a boss. -> false when there is none to show, or it could not be built: the plate comes at once.
+     */
+    function bossWon() {
+      const key = S.run.seed + ':' + S.run.battle, F = globalThis.L1Flair;
+      try {
+        if (!F || BOSS_WON[key] || !bossBeaten(S.run, S.sd)) return false;
+        const html = bossWonHtml(S.run), calm = app.reducedMotion();
+        if (!html) return false;
+        // (its cue as the crest splits; under reduced motion it stands split: at once)
+        S.bwon = F.moment(el.over, { cls: 'bwon', html, ms: 2500, calm, done: bossWonGo, cues: [
+          [calm ? 0 : 800, () => whenClear(() => { if (S.bwon || calm) sfx('bossBeaten'); })],
+          [820, (n) => F.ring(n.querySelector('.bw-crest'), { x: '50%', y: '50%', scale: 9 })],
+          [2150, (n) => F.ring(n.querySelector('.bw-pw.new'), { x: '50%', y: '45%', scale: 3.4 })]
+        ] });
+        if (!S.bwon) return false;
+        BOSS_WON[key] = 1;
+        return true;
+      } catch (e) {
+        if (S.bwon) S.bwon.end();
+        S.bwon = null;
+        return false;
+      }
+    }
+    /** On from the boss's moment to the plate, once (its last tap, or the plate asked for again: finishReveal). */
+    function bossWonGo() {
+      const m = S.bwon;
+      if (!m) return;
+      S.bwon = null;
+      // (a tap fades it over the plate by itself: L1Flair.moment; any other way it is still up)
+      if (m.node && m.node.style.pointerEvents !== 'none') m.end();
+      if (!S.destroyed && !S.chests) plateUp();
+    }
+    /** The end plate (Victory, Defeat, a part done), over the finished board. */
+    function plateUp() {
+      const sd = S.sd;
       // 2026-11-27 (owner: the plate had "gotten a bit crowded and ugly"): four parts in one row style (ledgerRow) - the
       // verdict (the head, then the score against the target and by how much: scoreBlock; a Siege's sides, the Field of
       // Kings' fronts), the notes on how it went (the fields, the orders, a dry deck, a hired company, the run's end),
@@ -61623,6 +62374,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // the continue prompt. Gold beside the rest in two columns when both are there (the plate stays under 768 px tall).
       let head, line, cls = '', pay = null, vt = null, repCls = '', dp = null, og = 0, goldSec = '', grew = '', notes = '', ends = '', ladder = '', short = '', headEnd = '';
       S.plateXp = null;
+      // 2026-12-24 (tasks/one003-moments-plan.md 2): the player's best battle ever, beaten (null: not, or a first battle)
+      let best = null;
+      try { best = bestBefore(S.run, sd, app.records ? app.records() : null); } catch (e) { best = null; }
       const rewards = [], rows = [];
       // rules 8: the walled Siege names both sides (a check where the target is met; the lock if the
       // gate never fell)
@@ -61649,6 +62403,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         head = 'Victory';
         cls = ' won';
         line = sd.siege ? sideLine(sd.siege) : kfs ? frontLine(kfs) : scoreBlock(sd.sum, sd.target);
+        if (best) line += bestLine(best);
         // rules 15 (2026-11-10, review): a second word and stronger rays at x2, x5 and x10 of the
         // target (on the basis the margin is judged on: battle 20's split part 2, both parts)
         const mb = marginBasis(S.run, sd) || { target: sd.target, offset: 0 };
@@ -61748,6 +62503,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         : '<div class="et">' + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' to continue</div>';
       el.over.insertAdjacentHTML('beforeend', '<div class="pnl endplate' + cls + repCls + (two ? ' two' : '') + (cls === ' won' ? ' vic-plate' + (tier ? ' t' + tier : '') : '') + (crest ? ' crest' : '') + (rib ? ' erib' : '') + '" data-a="continue">' +
         (crest && !rib ? '<div class="ecrest">' + icon(crest) + '</div>' : '') + (port ? '<div class="pp-scr">' + ev + '</div>' : ev) + et + '</div>');
+      // (2026-12-24: the best battle's seal on the plate's corner; its stamp: plateFx)
+      if (best) el.over.querySelector('.endplate').insertAdjacentHTML('beforeend', '<div class="ebseal" role="img" aria-label="Your best battle">Your<br>best<br>battle</div>');
       S.plateAt = Date.now();
       // (polish wave 4, the wave 3 review: the pennants behind the plate's top corners read as stray red bars - gone; the
       // ribbon's own forked ends carry Crushing and Total)
@@ -61807,6 +62564,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const pip = calm ? null : rung.querySelector('.epip');
         if (pip && pip.animate) pip.animate([{ opacity: 0, transform: 'scale(1.8)' }, { opacity: 1, transform: 'scale(.9)', offset: 0.75 }, { opacity: 1, transform: 'none' }], { duration: 240, delay: LAND - 180, easing: 'ease-in', fill: 'backwards' });
       }
+      // 2026-12-24: the best battle's seal stamps onto the plate's corner once the tier has landed (the brass seal's own cue,
+      // 'signet'); it delays nothing
+      const seal = pl.querySelector('.ebseal');
+      if (seal) {
+        const LAND = 1250;
+        fxLater(() => whenClear(() => {
+          if (tok !== S.plateTok) return;
+          sfx('signet', { v: 1 });
+          if (globalThis.L1Flair) L1Flair.ring(seal, { x: '50%', y: '50%', scale: 5 });
+        }), LAND);
+        if (!calm && seal.animate) seal.animate([{ opacity: 0, transform: 'rotate(12deg) scale(2.4)' }, { opacity: 1, transform: 'rotate(12deg) scale(.95)', offset: 0.75 }, { opacity: 1, transform: 'rotate(12deg)' }], { duration: 300, delay: LAND - 225, easing: 'ease-in', fill: 'backwards' });
+      }
       if (calm) return 0;
       let end = 0;
       const anim = (n, kf, o) => { if (n && n.animate) n.animate(kf, Object.assign({ easing: 'ease-out', fill: 'backwards' }, o)); };
@@ -61862,6 +62631,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       } else S.plateFin = null;
       // (the coins to the chip fly ~1.4 s after the purse is full: payOut)
       S.plateFxUntil = end ? Date.now() + end + (cls === ' won' && kept > 0 ? 1400 : 0) : 0;
+      // (2026-12-24: a tap before the seal has landed finishes it with the rest)
+      if (seal) S.plateFxUntil = Math.max(S.plateFxUntil, Date.now() + 1350);
       return end ? end + 120 : 0;
     }
     /** A tap while the plate's motion plays: all of it at its end at once (the coins landed, the totals and the chip
@@ -61976,7 +62747,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
     // ---- input ------------------------------------------------------------------------------------
     /** The board tile under an event (null off the board, or on a panel or card over it). */
-    const OVER = '.hand, .pnl, .acts, .gens, .top2, .prompt, .kcend, .peek, .scrim, .modal, .endveil, .dragcard, .toast, .bchain';
+    const OVER = '.hand, .pnl, .acts, .gens, .top2, .prompt, .kcend, .peek, .scrim, .modal, .endveil, .bwon, .dragcard, .toast, .bchain';
     const boardSlot = (e) => (e.target && e.target.closest && e.target.closest(OVER) ? null : L1Board.tileAt(el.board, e.clientX, e.clientY));
     const handIndex = (t) => { const h = t && t.closest ? t.closest('.hc[data-i]') : null; return h && el.hand.contains(h) ? +h.dataset.i : null; };
     function onDown(e) {
@@ -62080,6 +62851,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const a = e.target.closest ? e.target.closest('[data-a]') : null;
       const act = a ? a.dataset.a : null;
       if (S.ending) {
+        // 2026-12-24: a boss's moment takes every tap: it finishes, then the plate (even had its own node gone)
+        if (S.bwon) { S.bwon.tap(); return; }
         // 2026-12-12 (Examine the board): a unit's score on a tap, Continue brings the plate
         if (S.exam && !S.revealed) { examTap(e, act); return; }
         if (act === 'skip-reveal') revealEnd();
@@ -62236,6 +63009,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const k = keyAct(e.key);
       // polish wave 3: the boss's opening plate answers Enter, Space and Escape first
       if (S.bintro && (k === 'go' || k === 'esc') && !S.destroyed) { e.preventDefault(); bossClose(); return; }
+      // 2026-12-24: a boss beaten: any key finishes his moment, the next brings the plate
+      if (S.bwon && !S.destroyed && !overlayUp() && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(Shift|Tab|CapsLock)$/.test(e.key)) { e.preventDefault(); if (!e.repeat) S.bwon.tap(); return; }
       // 2026-11-29: Escape answers the last-play check's Go back (guardLoss)
       if (k === 'esc' && S.guard && S.guard.isConnected) { S.guard.remove(); S.guard = null; return; }
       // 2026-12-04 (formation reference): Escape closes the reference card first (a view over it answers its own Escape)
@@ -62481,6 +63256,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       S.ending = true;
       S.revealed = true;
       S.done = true;
+      if (S.bwon) { S.bwon.end(); S.bwon = null; }
       // 2026-12-12 (phone wave 5): on the portrait stage the chests open over the portrait battle as they do over the
       // landscape one (css/phone-chests.css); the battle keeps its portrait layout under them
       const still = app.reducedMotion();
@@ -62566,6 +63342,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!app.reducedMotion()) S.stampT = performance.now();
     // (the tab first: the hand's lane reads it)
     renderTab();
+    // (2026-12-24: a boss battle begun anew - the same seed again - will have its moment)
+    if (!S.st.turn) delete BOSS_WON[S.run.seed + ':' + S.run.battle];
     render({ deal: true, dd: 300 });
     // (polish wave 5: a boss battle's opening deal - under its plate, or after the plate between its parts - keeps today's sound)
     let bossDeal = false;
@@ -62586,6 +63364,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (S.refMO) { S.refMO.disconnect(); S.refMO = null; }
         if (S.chestCtl && S.chestCtl.destroy) { try { S.chestCtl.destroy(); } catch (e) { /* the panel goes with the screen */ } }
         S.chestCtl = null;
+        if (S.bwon) { S.bwon.end(); S.bwon = null; }
         S.timers.forEach(clearTimeout);
         S.dtimers.forEach(clearTimeout);
         S.fxT.forEach(clearTimeout);
@@ -62641,7 +63420,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
   globalThis.L1Battle = { openUses, lastUses, scoredAt, riderRow, turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
-    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, orderChips, orderBeats, isOrder, sovLine, multiHtml, preSheet };
+    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, orderChips, orderBeats, isOrder, sovLine, multiHtml, preSheet };
 })();
 </script>
 <script>
@@ -65323,6 +66102,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const ch = CH.svg(run, rec, Object.assign({ mode: 'map', id: 'chm', grain: paintGrain() }, o || {}));
     return { html: ch.svg, chart: ch };
   }
+  /** The brass flag of the furthest march before (the defeat's key map, and beside its words on the dispatch). */
+  const WAS_FLAG = '<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M3 19.5V1.5h11.5l-3.6 4 3.6 4H3" fill="currentColor" stroke="#2e1c0c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   /** The record of the march on the Victory and defeat screens: the finished chart (ui/chart.js, mode 'record'), the
    *  screen's own words laid in its cartouche (o.cart, html). '' with no battle fought. */
   function recordHtml(run, rec0, o) {
@@ -65339,6 +66120,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const f = ch.cartBox || ch.frame, pc = (v, of) => (Math.round(v / of * 10000) / 100) + '%';
     const lost = run && run.phase === 'lost' && rec.length && !lastE.won, won = run && run.phase === 'won';
     const lp = ch.pos[lastE.battle] || ch.army, at = (px, py) => 'left:' + pc(px - V.x, V.w) + ';top:' + pc(py - V.y, V.h);
+    // (2026-12-24, the important moments, wave 4: x.was - a brass flag where the furthest march before this one stood, on the
+    // key map "The war so far", where the whole road is in sight; on the sheet itself when there is no key map)
+    const wp = x.was > 0 ? ch.pos[Math.min(x.was, run.battles || 70)] : null, I = ch.inset;
+    const wasAt = wp ? (I ? at(I.x + wp.x * I.w / ch.W, I.y + wp.y * I.h / ch.H) : at(wp.x, wp.y)) : '';
     return '<div class="ch-rec' + (lost ? ' fell' : '') + (zoom ? ' zoom' : '') + (settle ? ' settling' : '') + '" data-r="record" data-n="' + rec.length + '" style="aspect-ratio:' + ch.W + ' / ' + ch.H + '">' + ch.svg +
       (x.cart ? '<div class="ch-slot" style="left:' + pc(f.x - V.x, V.w) + ';top:' + pc(f.y - V.y, V.h) + ';width:' + pc(f.w, V.w) + ';height:' + pc(f.h, V.h) + '">' + x.cart + '</div>' : '') +
       // the inked note at the X: the battle and how short it fell, on the ground chart.js keeps for it (2026-12-02, owner:
@@ -65346,6 +66131,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // ground by the X is clear)
       (x.note && lost && ch.fell && ch.fell.at ? '<div class="ch-fnote at' + (ch.fell.lead ? ' lead' : '') + '" style="' + at(ch.fell.nx, ch.fell.ny) + '"' +
         (ch.fell.box ? ' data-room="' + [ch.fell.box.x - V.x, ch.fell.box.y - V.y].map((v, i) => (Math.round(v / (i ? V.h : V.w) * 10000) / 100)).concat([Math.round(ch.fell.box.w / V.w * 10000) / 100, Math.round(ch.fell.box.h / V.h * 10000) / 100]).join(',') + '"' : '') + '>' + x.note + '</div>' : '') +
+      (wp ? '<span class="ch-was" data-b="' + x.was + '" aria-hidden="true" style="' + wasAt + '">' + WAS_FLAG + '</span>' : '') +
       // (where the X stands: the layout check's probe)
       (lost ? '<span class="ch-xat" aria-hidden="true" style="' + at(lp.x, lp.y) + '"></span>' : '') +
       (settle && (lost || won) ? '<span class="ch-stamp ' + (lost ? 'x' : 'crown') + '" aria-hidden="true" style="' + at(lp.x, won ? lp.y - 40 : lp.y) + '"></span>' : '') + '</div>';
@@ -65792,7 +66578,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const lone = reps.length === 1;
     const view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
     let sel = cs.some((u) => u.id === best) ? best : (reps[0] || {}).id || null;
-    const draw = () => (m && TW ? TW.svg(m, { sel, view: view || undefined, big: !!view, id: 'tws', box: tall ? undefined : { w: sz.w, h: Math.max(300, sz.h - 64) } }).svg : '');
+    const box = tall ? undefined : { w: sz.w, h: Math.max(300, sz.h - 64) }, calm = !!(app.reducedMotion && app.reducedMotion());
+    // 2026-12-24 (tasks/one003-moments-plan.md items 4 and 5; the owner on the mock-ups: "Build all ten"; look only): a new
+    // campaign's sheet draws itself, on its first day, the first time it is shown (uiSeen: the run's seed and the campaign,
+    // so never again after a reload); the army marches its road before the battle opens. A map saved before the roads
+    // (sheet.roads empty: a run in progress) has neither.
+    const roads = !!(m && m.sheet.roads && m.sheet.roads.length), drawKey = roads ? run.seed + ':' + m.n : '';
+    let drawing = null, fresh = false, labels = [], pxOf = 1;   // (pxOf: the screen's px a unit of the sheet)
+    if (roads && m.day === 1 && m.army === 'home' && app.uiSeen && app.uiSeen('campDrawn') !== drawKey) { app.uiSeen('campDrawn', drawKey); fresh = !calm; }
+    const draw = () => { if (!m || !TW) return ''; const d = TW.svg(m, { sel, view: view || undefined, big: !!view, id: 'tws', box, draw: fresh }); fresh = false; labels = d.labels; pxOf = sz.w / d.view.w; return d.svg; };
     root.innerHTML = (app.topbar ? app.topbar({ title: 'Battle ' + b + ' of ' + N, battle: b }) : '') +
       '<div class="wm wmr tw-screen' + (tall ? ' tall' : '') + (start ? ' start' : '') + (cs.some((u) => u.type === 'boss') ? ' boss' : '') + '" data-r="map">' +
       '<div class="tw-map" data-r="sheet"' + (view ? ' style="aspect-ratio:' + view.w + ' / ' + view.h + '"' : '') + '>' + draw() + '</div>' +
@@ -65811,7 +66605,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // tri001 rules 15 (2026-11-30, owner): back to the store visit just left, at the top bar's end
     if (R.canBackToStore && R.canBackToStore(run)) { const res = root.querySelector('.top2 .res'); if (res) res.insertAdjacentHTML('beforeend', '<button class="chip2 wm-store" data-a="store" data-sfx="open" aria-label="Back to the store">' + icon('march') + '<span class="n">Back to the store</span></button>'); }
     const sheetEl = root.querySelector('[data-r="sheet"]'), noteEl = root.querySelector('[data-r="note"]');
-    let gone = false, marching = false;
+    let gone = false, marching = false, marchGo = null;
+    // (the map's March plays the march, once: the sound of the press, app.js onPress)
+    const goSfx = (v) => { if (roads) root.querySelectorAll('[data-a="march"]').forEach((n) => { n.dataset.sfx = v; }); };
+    goSfx('march');
+    // the sheet's draw-in: nothing waits for it; any press or key shows the whole map at once and does its own work too
+    const WAKE = ['pointerdown', 'click', 'keydown'];
+    const drawn = () => { if (!drawing) return; WAKE.forEach((k) => G.removeEventListener(k, drawn, true)); const d = drawing; drawing = null; d.end(); };
+    if (roads && !calm && sheetEl && TW.drawIn && root.querySelector('.tw-dr')) {
+      drawing = TW.drawIn(sheetEl, m, { view, k: pxOf, title: 'Campaign ' + (ROMAN[m.n - 1] || m.n), line: camp.name || '', line2: storyLine });
+      if (drawing && G.addEventListener) WAKE.forEach((k) => G.addEventListener(k, drawn, true));
+    }
     const repEl = (id) => root.querySelector('.sr[data-id="' + id + '"]');
     const mark = () => { root.querySelectorAll('.sr.sel').forEach((n) => n.classList.remove('sel')); const el = sel && repEl(sel); if (el) el.classList.add('sel'); };
     mark();
@@ -65859,6 +66663,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!cs.some((u) => u.id === id)) { if (noteEl) noteEl.textContent = townNote(id) || baseNote; return; }
       sel = id;
       if (noteEl) noteEl.textContent = baseNote;
+      drawn();
       if (sheetEl) sheetEl.innerHTML = draw();
       mark();
       const el = repEl(id);
@@ -65873,8 +66678,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (G.L1Coach && G.L1Coach.done) { try { G.L1Coach.done('map'); } catch (e) { /* tips only */ } }
       const el = repEl(id);
       if (el) el.classList.add('go');
-      const go = () => { if (!gone) app.mapPick(id); };
-      if (app.reducedMotion && app.reducedMotion()) go(); else setTimeout(go, 260);
+      goSfx('none');
+      drawn();
+      let did = false;
+      const go = marchGo = () => { if (gone || did) return; did = true; app.mapPick(id); };
+      if (app.reducedMotion && app.reducedMotion()) { go(); return; }
+      // the army marches its road, then a ring and the battle's number at the town; no road to march: as before
+      const mv = roads && TW.marchIn ? TW.marchIn(sheetEl, m, id, { view, box, big: !!view, k: pxOf, labels }) : null;
+      setTimeout(go, mv ? mv.ms + 240 : 260);
+      if (mv) setTimeout(() => {
+        if (gone) return;
+        try { if (G.L1Flair) G.L1Flair.ring(sheetEl, { x: mv.x, y: mv.y, scale: 3.4, ms: 420, cls: 'tw-ring' }); if (G.L1Haptics) G.L1Haptics.tick(); } catch (e) { /* look and feel only */ }
+      }, mv.ms);
     }
     root.addEventListener('click', (e) => {
       const a = e.target.closest ? e.target.closest('[data-a]') : null;
@@ -65909,10 +66724,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (app.bindTop) app.bindTop(root);
     // a turn of the window redraws the screen for its shape
     const stage = app.stage;
-    const onShape = () => { if (!gone && app.route) app.route(); };
+    // (turned while the army marches: the march is over, its battle opens)
+    const onShape = () => { if (gone) return; if (marching && marchGo) marchGo(); else if (app.route) app.route(); };
     if (stage && stage.addEventListener) stage.addEventListener('l1:shape', onShape);
     return {
-      destroy() { gone = true; if (stage && stage.removeEventListener) stage.removeEventListener('l1:shape', onShape); },
+      destroy() { gone = true; drawn(); if (stage && stage.removeEventListener) stage.removeEventListener('l1:shape', onShape); },
       select, march, cards: () => reps.map((u) => u.id), note: () => (noteEl ? noteEl.textContent : ''), selected: () => sel, model: () => m
     };
   }
@@ -65944,7 +66760,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   G.L1Map = { paper: paperSvg, homeView, CLOSE, slips: slipInfos, nameSlips, conceptsOf, CONCEPT, bossHtml, bossExtra, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
-    trailHtml, recordHtml, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, chartDefs, landLine, landOfState, landHtml, mount: mapScreen, TIP_MAP, MAP_TIPS };
+    trailHtml, recordHtml, WAS_FLAG, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, chartDefs, landLine, landOfState, landHtml, mount: mapScreen, TIP_MAP, MAP_TIPS };
   if (G.L1Screens) G.L1Screens.map = mapScreen;
   else G.L1Screens = { map: mapScreen };
 })();
@@ -65977,6 +66793,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *                                    o.sel: the town picked out; o.view: the part of the sheet shown (the phone's crop);
  *                                    o.big: labels a size up (the phone); o.id: the svg's id
  *   L1Towns.phoneView(model, w, h) -> the crop of the day's stretch for a w x h box
+ *   L1Towns.drawIn(host, model, {draw, view, k, title, line}) -> {end()}: a new campaign's sheet draws itself (svg with
+ *                                    o.draw in the host); L1Towns.marchIn(host, model, id, {view, box, big, k, labels, ms}) -> {ms}:
+ *                                    the army marches the road to town `id`; null where there is nothing to play
  *   L1Towns.stateOf(model, id)    -> 'here' | 'taken' | 'open' | 'ahead' | 'behind' | 'off' (ahead, but no road leads there
  *                                    from where the army stands) | 'capital' | 'home'
  */
@@ -66048,6 +66867,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const Z = Math.max(1.1, Math.min(1.6, 1.35 * Math.sqrt(kx * ky)));
     return { ax: kx / Z, ay: ky / Z, W: box.w / Z, H: box.h / Z, cx: 872 * kx / Z, Z };
   }
+  const legLen = (P) => { let n = 0; for (let k = 1; k < P.length; k++) n += Math.hypot(P[k].x - P[k - 1].x, P[k].y - P[k - 1].y); return n; };
   /** The model on frame F: the towns, the home town and the capital at their places in it. */
   function framed(m, F, k0) {
     const kk = k0 || 1;   // (the phone draws its names a size up: the places a little further apart)
@@ -66432,34 +67252,45 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   /** The sheet's svg (see the header). */
   function svg(m0, o0) {
-    const o = o0 || {}, F = o.box && !o.view ? frameOf(o.box) : FR0;
-    FR = F;
-    try { return svgOn(F === FR0 && !o.view ? m0 : framed(m0, F, o.view ? 1.3 : 1), o); } finally { FR = FR0; }
+    const o = o0 || {};
+    return onFrame(m0, o, (m) => svgOn(m, o));
   }
+  /** fn(the model at its places on the sheet drawn for o.box / o.view). */
+  function onFrame(m0, o, fn) {
+    const F = o.box && !o.view ? frameOf(o.box) : FR0;
+    FR = F;
+    try { return fn(F === FR0 && !o.view ? m0 : framed(m0, F, o.view ? 1.3 : 1), F); } finally { FR = FR0; }
+  }
+  // the places a trail's ink stops short of its towns: the home town, a town taken, the town the army stands at, the capital
+  const CUT = { home: 24, taken: 18, army: 24, capital: 30 };
+  const inkLeg = (P, wide, extra) => ['#efe0b8" stroke-width="' + 7.5 * wide + '" stroke-opacity="0.9"', BLUE + '" stroke-width="' + 3.6 * wide + '" stroke-opacity="1"'].map((c) => '<path d="' + pts(P) + '" fill="none" stroke="' + c + ' stroke-linecap="round"' + (extra || '') + '/>').join('');
   function svgOn(m, o) {
     const S = m.sheet, big = o.big ? 1.3 : 1, wide = o.big ? 1.15 : 1, view = o.view || { x: 0, y: 0, w: Math.round(FR.W * 10) / 10, h: Math.round(FR.H * 10) / 10 };
     const open = m.open, a = ptOf(m, m.army), sel = o.sel || null;
     const route = ['home'].concat(m.trail), capId = S.capital.id;
-    const cutOf = (id) => (id === capId ? (open.indexOf(id) >= 0 ? 42 : 30) : id === 'home' ? 24 : id === m.army ? 24 : open.indexOf(id) >= 0 ? 30 : 18);
+    const cutOf = (id) => (id === capId ? (open.indexOf(id) >= 0 ? 42 : CUT.capital) : id === 'home' ? CUT.home : id === m.army ? CUT.army : open.indexOf(id) >= 0 ? 30 : CUT.taken);
+    // (o.draw, a new campaign's sheet that draws itself, 2026-12-24: each piece marked with the stage of the march it arrives
+    // with, for drawIn; the marks are left off every other sheet)
+    const stepOf = (id) => (id === 'home' ? 0 : id === capId ? 10 : (m.byId[id] || {}).step || 0), by = (st, s, p) => (o.draw ? '<g class="tw-d" data-d="' + st + '"' + (p ? ' data-x="' + f1(p.x) + '" data-y="' + f1(p.y) + '"' : '') + '>' + s + '</g>' : s);
     // the roads: each on the sheet, the great ones a double line, the lanes a single one; out of the army's reach paler
     const RD = roadsOf(m), legOf = (x, y) => (RD.legs[x + '>' + y] ? cutLeg(RD.legs[x + '>' + y], [cutOf(x), cutOf(y)]) : []);
     const walked = {}, roads = [];
     for (let k = 1; k < route.length; k++) walked[route[k - 1] + '>' + route[k]] = 1;
     for (const key of Object.keys(RD.legs)) {
       const at = key.split('>'), live = !!(m.reach[at[0]] || (at[0] === m.army && m.reach[at[1]] === 1));
-      roads.push({ a: at[0], b: at[1], great: !!RD.great[key], live, walked: !!walked[key], P: legOf(at[0], at[1]) });
+      roads.push({ a: at[0], b: at[1], step: stepOf(at[1]), great: !!RD.great[key], live, walked: !!walked[key], P: legOf(at[0], at[1]) });
     }
-    const RINK = '#5a3d20', roadLine = (P, col, w, op) => '<path d="' + pts(P) + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-opacity="' + op + '" stroke-linecap="round"/>';
+    const RINK = '#5a3d20', roadLine = (P, col, w, op, r) => '<path' + (o.draw && r ? ' class="tw-dr" data-d="' + r.step + '" data-l="' + f1(legLen(P)) + '"' : '') + ' d="' + pts(P) + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-opacity="' + op + '" stroke-linecap="round"/>';
     const drawn = roads.filter((r) => !r.walked && r.P.length > 1);
-    const roadSvg = drawn.filter((r) => !r.great).map((r) => roadLine(r.P, RINK, 1.7 * wide, r.live ? 0.6 : 0.24)).join('') +
-      drawn.filter((r) => r.great).map((r) => roadLine(r.P, RINK, 4.8 * wide, r.live ? 0.66 : 0.26) + roadLine(r.P, '#ead9ad', 2.4 * wide, r.live ? 1 : 0.8)).join('');
+    const roadSvg = drawn.filter((r) => !r.great).map((r) => roadLine(r.P, RINK, 1.7 * wide, r.live ? 0.6 : 0.24, r)).join('') +
+      drawn.filter((r) => r.great).map((r) => roadLine(r.P, RINK, 4.8 * wide, r.live ? 0.66 : 0.26, r) + roadLine(r.P, '#ead9ad', 2.4 * wide, r.live ? 1 : 0.8, r)).join('');
     // the trail: the road the army took, inked over it
     let trailPts = [], trailSvg = '';
     for (let k = 1; k < route.length; k++) {
       const P = legOf(route[k - 1], route[k]);
       if (P.length < 2) continue;
       trailPts = trailPts.concat(P);
-      trailSvg += roadLine(P, '#efe0b8', 7.5 * wide, 0.9) + roadLine(P, BLUE, 3.6 * wide, 1);
+      trailSvg += inkLeg(P, wide);
     }
     // the marches open today over their roads, and the picked town's roads on, lighter
     const dots = (P, on, op) => '<path d="' + pts(P) + '" fill="none" stroke="' + RED + '" stroke-width="' + (on ? 2.6 : 2) * wide + '" stroke-dasharray="1 6" stroke-linecap="round" stroke-opacity="' + op + '"/>';
@@ -66475,7 +67306,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }).join('');
     // the rivers
     const rivers = riversOf(m), riverPts = rivers.reduce((x, r) => x.concat(r), []);
-    const riverSvg = rivers.map((r) => '<path d="' + pts(r) + '" fill="none" stroke="' + INK + '" stroke-width="6.4" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pts(r) + '" fill="none" stroke="#a9c4c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+    const rivAt = (S.rivers || []).filter((s) => S.towns.some((t) => t.step === s));
+    const riverSvg = rivers.map((r, i) => by(rivAt[i] || 0, '<path d="' + pts(r) + '" fill="none" stroke="' + INK + '" stroke-width="6.4" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pts(r) + '" fill="none" stroke="#a9c4c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')).join('');
     // the towns
     const glyphBox = (id) => {
       const p = ptOf(m, id), st = stateOf(m, id);
@@ -66488,18 +67320,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let townSvg = '';
     for (const t of S.towns) {
       const st = stateOf(m, t.id);
-      if (st === 'open') townSvg += '<circle class="tw-beat" cx="' + t.x + '" cy="' + t.y + '" r="24" fill="none" stroke="' + RED + '" stroke-width="2.2"/><circle cx="' + t.x + '" cy="' + t.y + '" r="24" fill="#fbe9b4" stroke="' + GOLDR + '" stroke-width="3"/>';
-      townSvg += townGlyph(t, st === 'open' || st === 'taken' || st === 'here' ? 1 : st === 'behind' || st === 'off' ? 0.3 : m.reach[t.id] === 2 ? 0.92 : 0.78, st === 'open' ? 1.2 : 1);
-      if (st === 'taken') townSvg += flagSmall(t);
+      let s = '';
+      if (st === 'open') s += '<circle class="tw-beat" cx="' + t.x + '" cy="' + t.y + '" r="24" fill="none" stroke="' + RED + '" stroke-width="2.2"/><circle cx="' + t.x + '" cy="' + t.y + '" r="24" fill="#fbe9b4" stroke="' + GOLDR + '" stroke-width="3"/>';
+      s += townGlyph(t, st === 'open' || st === 'taken' || st === 'here' ? 1 : st === 'behind' || st === 'off' ? 0.3 : m.reach[t.id] === 2 ? 0.92 : 0.78, st === 'open' ? 1.2 : 1);
+      if (st === 'taken') s += flagSmall(t);
+      townSvg += by(t.step, s, t);
     }
     // home: the army set out from here (the town taken last campaign on a later sheet)
     const H = S.home;
-    townSvg += m.n > 1 ? keepGlyph(H, BLUE) : townGlyph({ x: H.x, y: H.y, type: 'ordinary' }, 1) + (m.army !== 'home' ? flagSmall(H) : '');
+    townSvg += by(0, m.n > 1 ? keepGlyph(H, BLUE) : townGlyph({ x: H.x, y: H.y, type: 'ordinary' }, 1) + (m.army !== 'home' ? flagSmall(H) : ''), H);
     const capOpen = open.indexOf(S.capital.id) >= 0;
     if (capOpen) townSvg += '<circle class="tw-beat" cx="' + S.capital.x + '" cy="' + (S.capital.y - 6) + '" r="36" fill="none" stroke="' + RED + '" stroke-width="2.2"/><circle cx="' + S.capital.x + '" cy="' + (S.capital.y - 6) + '" r="36" fill="#fbe9b4" fill-opacity=".85" stroke="' + GOLDR + '" stroke-width="3"/>';
-    townSvg += keepGlyph(S.capital, RED);
-    townSvg += banner(a);
-    if (sel) { const ps = ptOf(m, sel); if (ps) townSvg += '<circle cx="' + ps.x + '" cy="' + (ps.y - (sel === S.capital.id ? 6 : 0)) + '" r="' + (sel === S.capital.id ? 40 : 28) + '" fill="none" stroke="' + RED + '" stroke-width="3.4"/>'; }
+    townSvg += by(10, keepGlyph(S.capital, RED), S.capital);
+    townSvg += by(stepOf(m.army), banner(a), a);
+    if (sel) { const ps = ptOf(m, sel); if (ps) townSvg += by(stepOf(sel), '<circle cx="' + ps.x + '" cy="' + (ps.y - (sel === S.capital.id ? 6 : 0)) + '" r="' + (sel === S.capital.id ? 40 : 28) + '" fill="none" stroke="' + RED + '" stroke-width="3.4"/>', ps); }
     const lineAll = roads.reduce((x, r) => x.concat(r.P), []);
     // the labels (2026-12-24): what each says and how large, then its place - the best round its town, settled in a few passes
     // so an early label can still make room for a later one
@@ -66696,7 +67530,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const sw = textW(l2.text, 13 * big) * 0.8 + 14, x3 = tight ? x1 + nw + 6 : (w - sw) / 2, dy = tight ? 16 * big : 0, cc = l2.lost ? RED : GREEN;
         s += '<rect x="' + f1(x3) + '" y="' + f1(18 * big - dy) + '" width="' + f1(sw) + '" height="' + f1(16 * big) + '" rx="' + f1(8 * big) + '" fill="#eef0dc" stroke="' + cc + '" stroke-width="1"/><text x="' + f1(x3 + sw / 2) + '" y="' + f1(31 * big - dy) + '" text-anchor="middle" class="tw-num" font-size="' + f1(14 * big) + '" fill="' + cc + '">' + esc(l2.text) + '</text>';
       }
-      labelSvg += '<g class="tw-lbl" data-l="' + esc(id) + '" transform="translate(' + f1(best.x) + ' ' + f1(best.y) + ')"' + (op < 1 ? ' opacity="' + op + '"' : '') + '>' + s + '</g>';
+      labelSvg += '<g class="tw-lbl" data-l="' + esc(id) + '"' + (o.draw ? ' data-d="' + stepOf(id) + '"' : '') + ' transform="translate(' + f1(best.x) + ' ' + f1(best.y) + ')"' + (op < 1 ? ' opacity="' + op + '"' : '') + '>' + s + '</g>';
     }
     // the battle numbers by the towns taken
     const markSvg = marks.map((k) => g(k.x, k.y, '<circle r="' + f1(k.r) + '" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1"/><text y="' + f1(4.6 * big) + '" text-anchor="middle" class="tw-num" font-size="' + f1(13 * big) + '" fill="#f6ecd0">' + k.b + '</text>')).join('');
@@ -66736,7 +67570,97 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return pv && typeof pv.target === 'number' ? pv.target : null;
   }
 
-  G.L1Towns = { model, svg, stateOf, phoneView, coastX, riversOf, textW, reachOf, nextOf, roadsOf };
+  // ---- the sheet's two moments (2026-12-24, tasks/one003-moments-plan.md items 4 and 5; the owner: "Build all ten"; look only) ----
+  // Web Animations over the sheet as drawn, `fill: backwards`: a piece waits for its turn and ends in its own plain state, so
+  // an animation cancelled, lost or refused leaves the whole sheet there. A road is inked by its stroke's dash; all else
+  // moves by transform and opacity.
+  const DRAW = { t0: 250, step: 270, stepMax: 420, ms: 3500 }, MARCH = { ms: 620 };
+  const play = (n, frames, o) => { try { return n && n.animate ? n.animate(frames, o) : null; } catch (e) { return null; } };
+  const inked = (L, u) => ({ strokeDasharray: f1(L) + 'px ' + f1(2 * L + 40) + 'px', strokeDashoffset: f1(u * (L + 12)) + 'px' });   // (u 1: none of it, its round ends out of sight too)
+  const popAt = (x, y, k) => 'translate(' + x + 'px,' + y + 'px) scale(' + k + ') translate(' + -x + 'px,' + -y + 'px)';
+  /** A new campaign's sheet draws itself (svg() with o.draw): the home town, then the roads stage by stage to the capital,
+   *  each town as its road reaches it, the campaign's name written in the free corner on the home town's side. It takes no
+   *  taps and holds nothing up; end() (a tap, a redraw, its own time) leaves the plain sheet. o: {view (the phone's crop),
+   *  k (the screen's px a unit), title, line, line2}. */
+  function drawIn(host, m, o) {
+    const sv = host && host.querySelector ? host.querySelector('svg.tw-sheet') : null;
+    if (!sv || !sv.animate) return null;
+    const as = [], F = G.L1Flair, v = o.view, k = o.k || 1;
+    let ts = [], head = null, over = false;
+    const end = () => { if (over) return; over = true; ts.forEach(clearTimeout); ts = []; for (const a of as) { try { a.cancel(); } catch (e) { /* plain already */ } } if (head) head.remove(); };
+    try {
+      const go = (n, frames, delay, ms, easing) => { const a = play(n, frames, { duration: ms, delay, easing: easing || 'ease-out', fill: 'backwards' }); if (a) as.push(a); };
+      const all = (q) => Array.from(sv.querySelectorAll(q)), d = (n) => +n.getAttribute('data-d') || 0;
+      // (the phone shows a stretch of the sheet: its few stages, a little slower, not a wait for towns out of view)
+      const seen = (n) => { const x = +n.getAttribute('data-x'), y = +n.getAttribute('data-y'); return !v || (x > v.x && x < v.x + v.w && y > v.y && y < v.y + v.h); };
+      const towns = all('.tw-towns > .tw-d'), last = Math.min(10, v ? 1 + Math.max(1, ...towns.filter(seen).map(d)) : 10);
+      const step = Math.min(DRAW.stepMax, DRAW.step * 10 / last), at = (s) => (s ? DRAW.t0 + (s - 1) * step : 0), come = (s) => (s ? at(s) + step * 0.8 : 0);
+      for (const n of all('.tw-dr')) { const L = +n.getAttribute('data-l') || 0; go(n, [inked(L, 1), inked(L, 0)], at(d(n)), step * 1.05, 'linear'); }
+      for (const n of towns) {
+        const x = +n.getAttribute('data-x'), y = +n.getAttribute('data-y');
+        go(n, [{ opacity: 0, transform: popAt(x, y, 0.4) }, { opacity: 1, transform: popAt(x, y, 1.14), offset: 0.65 }, { opacity: 1, transform: popAt(x, y, 1) }], come(d(n)), 260);
+      }
+      for (const n of all('.tw-labels > .tw-lbl')) go(n, [{ opacity: 0 }, { opacity: +n.getAttribute('opacity') || 1 }], come(d(n)) + 80, 240);
+      for (const n of all('.tw-rivers > .tw-d')) go(n, [{ opacity: 0 }, { opacity: 1 }], at(d(n)), 420);
+      go(sv.querySelector('.tw-ground'), [{ opacity: 0 }, { opacity: 1 }], 0, 1400, 'linear');
+      go(sv.querySelector('.tw-probe'), [{ opacity: 0 }, { opacity: 1 }], come(1), 300);
+      go(sv.querySelector('.tw-names'), [{ opacity: 0 }, { opacity: 1 }], come(last), 400);
+      const cap = towns.find((n) => d(n) === 10);
+      if (F && cap && seen(cap)) ts.push(setTimeout(() => { F.ring(host, { x: (+cap.getAttribute('data-x') - (v ? v.x : 0)) * k, y: (+cap.getAttribute('data-y') - (v ? v.y : 0)) * k, scale: 4, cls: 'tw-ring', calm: false }); }, come(10) + 120));
+      if (o.title) {
+        // (its plain state is unseen: the name shows only while it is written)
+        head = document.createElement('div');
+        head.className = 'tw-chead' + (m.sheet.home.y > m.sheet.h / 2 ? '' : ' low');
+        head.setAttribute('aria-hidden', 'true');
+        head.innerHTML = '<b>' + esc(o.title) + '</b><span>' + Array.from(String(o.line || '')).map((c) => '<i>' + esc(c) + '</i>').join('') + '</span>' + (o.line2 ? '<em>' + esc(o.line2) + '</em>' : '');
+        host.appendChild(head);
+        go(head, [{ opacity: 0 }, { opacity: 1, offset: 0.05 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], 0, DRAW.ms, 'linear');
+        Array.from(head.querySelectorAll('span > i')).forEach((n, i) => go(n, [{ opacity: 0 }, { opacity: 1 }], 250 + i * 32, 160));
+        go(head.querySelector('em'), [{ opacity: 0 }, { opacity: 1 }], 900, 360);
+      }
+    } catch (e) { end(); return null; }
+    ts.push(setTimeout(end, DRAW.ms + 60));
+    return { end };
+  }
+  /** The army marches the road to town `id`: its banner along the road, the trail inked in behind it (the ink the sheet has
+   *  when it is next drawn), then the battle's number lands on a disc by the town. -> {ms: the march's time, x, y: the town in
+   *  the host's px}, or null where no road is drawn from here (the caller goes on as without it). */
+  function marchIn(host, m0, id, o) {
+    const sv = host && host.querySelector ? host.querySelector('svg.tw-sheet') : null;
+    if (!sv || !sv.animate) return null;
+    try {
+      return onFrame(m0, o, (m) => {
+        const P = roadsOf(m).legs[m.army + '>' + id], isCap = id === m.sheet.capital.id, big = o.big ? 1.3 : 1, v = o.view || { x: 0, y: 0, w: FR.W, h: FR.H }, k = o.k || 1, ms = o.ms || MARCH.ms;
+        if (!P || P.length < 2) return null;
+        const cut = [m.army === 'home' ? CUT.home : CUT.taken, isCap ? CUT.capital : CUT.army], ink = cutLeg(P, cut), full = legLen(P), L = legLen(ink), Z = P[P.length - 1];
+        const army = sv.querySelector('.tw-army'), trail = sv.querySelector('.tw-trail'), hits = sv.querySelector('.tw-hits');
+        if (!army || !trail || !hits || ink.length < 2) return null;
+        const ease = 'cubic-bezier(.45,0,.35,1)', opt = { duration: ms, easing: ease, fill: 'both' };
+        play(sv.querySelector('.tw-probe'), [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+        trail.insertAdjacentHTML('beforeend', '<g class="tw-ink">' + inkLeg(ink, o.big ? 1.15 : 1) + '</g>');
+        const u0 = Math.min(0.45, cut[0] / full), u1 = Math.max(0.55, 1 - cut[1] / full);
+        for (const n of Array.from(trail.querySelectorAll('.tw-ink > path'))) play(n, [inked(L, 1), Object.assign({ offset: u0 }, inked(L, 1)), Object.assign({ offset: u1 }, inked(L, 0)), inked(L, 0)], opt);
+        // (the banner over the names on its way, under the taps)
+        sv.insertBefore(army, hits);
+        let run = 0;
+        play(army, P.map((p, i) => { if (i) run += dist(p, P[i - 1]); return { offset: i === P.length - 1 ? 1 : Math.min(1, run / full), transform: 'translate(' + f1(p.x) + 'px,' + f1(p.y) + 'px)' }; }), opt);
+        // the number's disc: by the town, off its name and its banner
+        const r = 9.5 * big;
+        let best = null, bv = 1e9;
+        for (let a = 0; a < 24; a++) {
+          const an = (180 + (a % 2 ? -1 : 1) * Math.ceil(a / 2) * 15) * Math.PI / 180, R0 = (isCap ? 44 : 32) + r - 9.5, x = Z.x + Math.cos(an) * R0, y = Z.y - (isCap ? 6 : 0) + Math.sin(an) * R0, bx = { x: x - r - 1, y: y - r - 1, w: 2 * r + 2, h: 2 * r + 2 };
+          let c = a + (bx.x < v.x + 6 || bx.y < v.y + 6 || bx.x + bx.w > v.x + v.w - 6 || bx.y + bx.h > v.y + v.h - 6 ? 1e5 : 0) + ovl(bx, { x: Z.x - 13, y: Z.y - 42, w: 28, h: 46 }) * 10;
+          for (const l of o.labels || []) c += ovl(bx, l) * 10;
+          if (c < bv) { bv = c; best = { x, y }; }
+        }
+        hits.insertAdjacentHTML('beforebegin', g(best.x, best.y, '<g class="tw-num1"><circle r="' + f1(r) + '" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1"/><text y="' + f1(4.6 * big) + '" text-anchor="middle" class="tw-num" font-size="' + f1(13 * big) + '" fill="#f6ecd0">' + m.b + '</text></g>'));
+        play(sv.querySelector('.tw-num1'), [{ opacity: 0, transform: 'scale(2.2)' }, { opacity: 1, transform: 'scale(.92)', offset: 0.7 }, { opacity: 1, transform: 'scale(1)' }], { duration: 180, delay: ms, easing: 'ease-in', fill: 'both' });
+        return { ms, x: (Z.x - v.x) * k, y: (Z.y - (isCap ? 6 : 0) - v.y) * k };
+      });
+    } catch (e) { return null; }
+  }
+
+  G.L1Towns = { drawIn, marchIn, DRAW, MARCH, model, svg, stateOf, phoneView, coastX, riversOf, textW, reachOf, nextOf, roadsOf };
 })();
 </script>
 <script>
@@ -68214,8 +69138,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       sfx('buy');
       set(r, { goldFrom: g0 });
       const row = layer.querySelector('.sa-g[data-k="' + (globalThis.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
-      bump(row && row.querySelector('.lv'));
       const now2 = (r.generals || []).find((x) => x.id === id);
+      // 2026-12-24: on his box - the sheen, his level turning over, his number old and new (raisedOn); else as before
+      if (now2 && raisedOn(row, g, now2, '.lv', (x) => lvWords(genFacts(shown(), x, T)))) return;
+      bump(row && row.querySelector('.lv'));
       app.toast(gName(g) + ' is now level ' + ((now2 && now2.level) || (g.level || 1) + 1), row || undefined);
     }
     // 2026-11-27 (owner: selling a formation "needs the button"): Sell on a formation's row (var001 rules 8: one press;
@@ -69562,7 +70488,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       let r;
       try { r = R.buySlot(run, slot, p ? leave : undefined, buyPick(slot, pick)); } catch (err) { if (p) closePop(); sfx('refuse'); app.toast('That card cannot be bought now'); return; }
       // frm002 rules 3: The King's Own joins your Improvements (no card flies to the deck); its card is chosen in its panel
-      if ((itemAt(slot, pick) || {}).kind === 'improvement') { sfx('buy'); tab = 3; set(r, { goldFrom: g0 }); app.toast("The King's Own is yours: choose its card", layer.querySelector('.so-ib.ko [data-a="kopick"]') || undefined); return; }
+      if ((itemAt(slot, pick) || {}).kind === 'improvement') { sfx('buy'); tab = 3; set(r, { goldFrom: g0 }); afterMoment(() => app.toast("The King's Own is yours: choose its card", layer.querySelector('.so-ib.ko [data-a="kopick"]') || undefined)); return; }
       // (layout A: a Recruit bought from the stack's front: the next one unbought comes forward)
       if (slot === stackAt) stackAt = null;
       sfx('buy');
@@ -69570,7 +70496,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (p) backToast(r);
       if (p) settle(p, 'qm-out', 420);
       const dv = deckDv();
-      fly(html, from, 170, 250, dv ? rectOf(dv) : null, () => bump(deckDv()));
+      if (!moment) fly(html, from, 170, 250, dv ? rectOf(dv) : null, () => bump(deckDv()));
       if (p && !calm() && src && src !== el) (src.closest('.qm-in') || src).style.visibility = 'hidden';
       if (!p && R.swapsOf(run)) wait(calm() ? 0 : 700, () => { fullDue = true; deckFull(); });
     }
@@ -69782,7 +70708,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         try { r = R.buySlot(run, slot, leave, pick); } catch (err) { sfx('refuse'); app.toast('That order cannot be bought now'); return; }
         sfx('buy');
         set(r, { goldFrom: g0 });
-        app.toast(((C.slotOrderDef(it.id) || {}).name || 'The order') + ' is in your order slots: use it in any battle');
+        afterMoment(() => app.toast(((C.slotOrderDef(it.id) || {}).name || 'The order') + ' is in your order slots: use it in any battle'));
       };
       if (R.orderSlotsFree(run) > 0) { go(undefined); return; }
       if (!globalThis.L1Screens || !L1Screens.orderSwap) return;
@@ -69822,9 +70748,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       sfx('target');
       const was = run;
       set(r, { goldFrom: g0 });
-      slideToGens(html, from);
+      if (!moment) slideToGens(html, from);   // (a legendary flies there from his own moment)
       // wmp001 rules 15 (task D): who left with a replaced Chief of Staff or Headmaster
-      if (withIds !== undefined && withIds !== null) app.toast(partnerNames(was, [leaveId].concat(withIds)) + ' sold for ' + ((r.gold || 0) - g0 + (was.store ? R.slotPrice(was, slot, pick) : 0)) + ' gold');
+      if (withIds !== undefined && withIds !== null) afterMoment(() => app.toast(partnerNames(was, [leaveId].concat(withIds)) + ' sold for ' + ((r.gold || 0) - g0 + (was.store ? R.slotPrice(was, slot, pick) : 0)) + ' gold'));
     }
     /** A plaque slides toward Your generals with a brass flash. */
     function slideToGens(html, from) {
@@ -69866,6 +70792,33 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       });
       if (out.length) wait(delay || 0, () => legendMoment({ name: legendName(out[0]), sub: out.length > 1 ? 'Lucky finds in the store' : 'A lucky find in the store' }));
     }
+
+    // ---- 2026-12-24 (tasks/one003-moments-plan.md items 7 and 8; look only): a legendary joins, a general is promoted ----
+    const Fl = () => globalThis.L1Flair || null;
+    let waiting = [];   // what waits for a legendary's moment to be over (a toast, the next pop-up)
+    const afterMoment = (fn) => { if (moment) waiting.push(fn); else fn(); };
+    /** The legendaries `list` (L1Flair.newLegends) each take the screen, then fly to the store's generals, improvements or
+     *  deck. The flow goes on when the last one leaves; a moment that cannot play lets it go on at once. */
+    function legendJoins(list) {
+      const over = () => {
+        moment = null;
+        const w = waiting;
+        waiting = [];
+        w.forEach((fn) => fn());
+        wait(calm() ? 0 : 560, () => { bump(list[0].kind === 'general' ? gensList() : list[0].kind === 'improvement' ? null : deckDv()); deckFull(); armTip(); });
+      };
+      const to = (it) => (it.kind === 'general' ? layer.querySelector('.so-ogs .so-h, .so-tab[data-t="2"], .qm-gens') : it.kind === 'improvement' ? layer.querySelector('.so-tab[data-t="3"]') : it.kind === 'sorder' ? null : deckDv());
+      hideTip();
+      moment = Fl().joins(root, { list, T, run, calm: calm(), to, done: () => { if (!dead) over(); } });
+      if (!moment) Promise.resolve().then(() => { if (!dead) over(); });
+    }
+    const spotOf = (el) => (el && Fl() && Fl().spot ? Fl().spot(root, el) : null);
+    const roman = (L) => (Cards().roman ? Cards().roman(L) : String(L));
+    const raise = (g0, g1, o) => (g0 && g1 && Fl() && Fl().raised ? Fl().raised(root, Object.assign({ from: roman(g0.level || 1), to: roman(g1.level || 1), nums: Fl().levelNums(T, g1.id, g0.level || 1, g1.level || 1), calm: calm() }, o)) : null);
+    /** General g0 now g1 on a copy of his plaque at spot `at` (his pick is closed); null: not shown (the toast then). */
+    const raisedAt = (at, g0, g1) => (at ? raise(g0, g1, { at, html0: plaque(g0, { T, run, size: 'm' }), html1: plaque(g1, { T, run, size: 'm' }) }) : null);
+    /** The same on `node` itself (his box, his plaque in an open pick): `num` finds his level, words(g) says it. */
+    const raisedOn = (node, g0, g1, num, words) => (node ? raise(g0, g1, { node, num, numFrom: words(g0), numTo: words(g1) }) : null);
 
     // ---- the pack ----
     function openPackAt(slot, n) {
@@ -69960,6 +70913,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         verb: () => 'Raise', price: null,
         ok: (id) => {
           let r;
+          const g0 = gen(id), itp = pop && pop.item ? pop.item(id) : null, at = spotOf(itp && itp.querySelector('.l1plaque'));
           try { r = R.takePromotion(run, id); } catch (e) { sfx('refuse'); app.toast('He cannot rise now'); return; }
           closePop(true);
           sfx('target');
@@ -69970,7 +70924,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           paintPromo();
           const e0 = (r.log || [])[(r.log || []).length - 1] || {};
           const w = Ch() && Ch().promoWords ? Ch().promoWords(r.store.open || { promo: { taken: e0.id, to: e0.to } }, r) : null;
-          if (w) app.toast(w.line);
+          // 2026-12-24: on his plaque, where he was chosen; it says his level, so no toast says it again
+          if (!raisedAt(at, g0, (r.generals || []).find((x) => x.id === id)) && w) app.toast(w.line);
         }
       });
     }
@@ -70211,7 +71166,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const back = (((r.log || [])[(r.log || []).length - 1]) || {}).back || 0;
       set(r, back ? { goldFrom: run.gold || 0 } : {});
       backToast(r);
-      if (gen) slideToGens(html, from);
+      if (moment) { /* a legendary: its card flies from its own moment */ }
+      else if (gen) slideToGens(html, from);
       else if (first.kind !== 'order' && first.kind !== 'improvement' && first.kind !== 'ware') { const dv = deckDv(); fly(html, from, 170, 250, dv ? rectOf(dv) : null, () => bump(deckDv())); }
       if (!wasFull && R.swapsOf(r)) wait(calm() ? 0 : 700, () => { fullDue = true; deckFull(); });
     }
@@ -70317,7 +71273,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const e = r && r.log && r.log[r.log.length - 1], n = (e && e.back) || 0;
       // (ptl001 rules 3: a debt's share is not claimed: set's toast names it)
       const k = n - ((e && e.toDebt) || 0);
-      if (k > 0) app.toast('+' + k + ' gold back for ' + ((e.removed || []).length > 1 ? 'the cards that left' : 'the card that left'));
+      if (k > 0) afterMoment(() => app.toast('+' + k + ' gold back for ' + ((e.removed || []).length > 1 ? 'the cards that left' : 'the card that left')));
     }
     /** one003/str002 (2026-11-18, user: "when you promote a general, an order, or train a unit, you should stay in that
      *  window, not drop back to the shop"): after a Promotion settles, its window opens again (quietly, fresh choices and
@@ -70607,11 +71563,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         verb: () => 'Improve', price: (sel) => (sel === null ? from : cost(sel)), again: quiet,
         refuse: (id) => (gold >= cost(id) ? '' : 'Not enough gold'),
         ok: (id, p) => {
-          const g0 = run.gold || 0, r = R.promoteGeneral(run, id);
+          const g0 = run.gold || 0, was = gen(id), r = R.promoteGeneral(run, id);
           sfx('buy');
           set(r, { goldFrom: g0 });
           const it = p.item(id), g = gen(id);
-          if (it && g && !calm()) { it.innerHTML = plaque(g, { T, run, size: 'm', mark: 'pick' }); it.classList.add('qm-roll'); }
+          if (it && g && !calm()) { it.innerHTML = plaque(g, { T, run, size: 'm', mark: 'pick' }); if (!raisedOn(it.querySelector('.l1plaque'), was, g, '.lvl b', (x) => roman(x.level))) it.classList.add('qm-roll'); }
           settle(p, 'qm-glow', 560, () => again('promote'));
         }
       });
@@ -70692,7 +71648,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     function set(r, o) {
       // ptl001 rules 3: a store action whose gold went to the debt (its log row's toDebt) says so, after its own toast
       const n0 = ((run && run.log) || []).length, rows = ((r && r.log) || []).slice(n0), td = rows.reduce((a, e) => a + ((e && e.toDebt) || 0), 0);
+      const was = run, lg = Fl() && Fl().newLegends ? Fl().newLegends(was, r) : [];
+      // 2026-12-24 (item 7): a legendary that joins takes the screen, then flies to its place. Every buy and take of the
+      // store comes through here, so no path is missed and none plays twice; held first, so nothing else opens over it
+      if (lg.length) moment = { destroy() {} };
       run = r; app.setRun(r); draw(o);
+      if (lg.length) legendJoins(lg);
       if (td > 0) wait(calm() ? 0 : 900, () => app.toast(td + ' gold to the debt · ' + ((r.debt || 0) > 0 ? r.debt + ' still owed' : 'Debt paid'), layer.querySelector('.top2 [data-act="debt"]') || layer.querySelector('.top2 [data-act="gold"]') || undefined));
     }
     /** wmp001 rules 11: the first unopened chest's stall index, or -1 (a chest left behind is gone). */
@@ -71170,6 +72131,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const T = (run && run.tun) || ctx.T || C.TUN_DEFAULT;
     const calm = () => !!(app.reducedMotion && app.reducedMotion());
     let dead = false, pk = null, pop = null, finished = false, forfeitUp = false, sticky = false;
+    let lgm = null;   // (2026-12-24: a legendary taken - its moment showing, legendThen)
+    const Fl = () => globalThis.L1Flair || null, host = () => app.stage || root;
     const later = [];
     const wait = (ms, fn) => { if (!ms) { fn(); return; } const id = setTimeout(() => { if (!dead) fn(); }, ms); later.push(id); };
     const layer = document.createElement('div');
@@ -71340,18 +72303,36 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         verb: (sel) => (sel === null ? 'Raise' : 'Raise ' + shortN(sel)),
         ok: (id) => {
           let r;
+          const g0 = gen(id), itp = pop ? [...pop.el.querySelectorAll('.chx-it')].find((x) => x.dataset.k === id) : null, at = itp && Fl() && Fl().spot ? Fl().spot(host(), itp.querySelector('.l1plaque')) : null;
           try { r = R.takePromotion(run, id); } catch (e) { sfx('refuse'); app.toast('He cannot rise now'); return; }
           closePop();
           sfx('target');
           pk.promoAsk = false;
           set(r);
+          // 2026-12-24 (tasks/one003-moments-plan.md item 8): on his plaque, where he was chosen - a sheen, his level turned
+          // over, his number old and new; it says his level, so no toast says it again. Nothing waits for it
+          const shown = risen(at, g0, (r.generals || []).find((x) => x.id === id));
           // one002 rules 8: a Promotion-only chest closes with it (Run.takePromotion): the next chest, or the end
-          if (!r.store.open) { pk.busy = true; const e0 = (r.log || [])[(r.log || []).length - 1] || {}, w0 = promoWords({ promo: { taken: e0.id, to: e0.to } }, r); if (w0) app.toast(w0.line); wait(calm() ? 0 : 380, leave); return; }
+          if (!r.store.open) { pk.busy = true; const e0 = (r.log || [])[(r.log || []).length - 1] || {}, w0 = promoWords({ promo: { taken: e0.id, to: e0.to } }, r); if (w0 && !shown) app.toast(w0.line); wait(calm() ? 0 : 380, leave); return; }
           paintPromo();
           const w = promoWords(r.store.open, r);
-          if (w) app.toast(w.line);
+          if (w && !shown) app.toast(w.line);
         }
       });
+    }
+    /** General g0 now g1, on a copy of his plaque at `at` over the stage (L1Flair.raised); null: not shown. */
+    function risen(at, g0, g1) {
+      const F = Fl(), K = Cards(), rn = (g) => (K.roman ? K.roman(g.level || 1) : String(g.level || 1));
+      if (!at || !g1 || !F || !F.raised) return null;
+      return F.raised(host(), { at, html0: plaque(g0, { T, run, size: 'm' }), html1: plaque(g1, { T, run, size: 'm' }), from: rn(g0), to: rn(g1), nums: F.levelNums(T, g1.id, g0.level || 1, g1.level || 1), calm: calm() });
+    }
+    /** 2026-12-24 (item 7): the legendaries the take brought (`was` -> the run now) take the screen, then fly to the
+     *  generals or the deck; then `then`, once - at once with none, or when it cannot play. */
+    function legendThen(was, then) {
+      const F = Fl(), list = F && F.newLegends ? F.newLegends(was, run) : [];
+      const to = (it) => (it.kind === 'general' ? root.querySelector('.gens') || root.querySelector('.top2 [data-act="gens"]') : root.querySelector('.top2 [data-act="deck"]'));
+      if (list.length) lgm = F.joins(host(), { list, T, run, calm: calm(), to, done: () => { lgm = null; if (!dead) then(); } });
+      if (!lgm) then();
     }
     /** one002 rules 5: a Promotion still unused when the chest is about to close asks once (true: asked now, wait). */
     function promoHold() {
@@ -71569,12 +72550,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       L1Screens.orderSwap(app.stage || root, { incoming: op.cards[i], held: R.ordersHeld(run), T, onSwap: (k) => fn(k), onSkip: () => sfx('close') });
     }
     function doTake(picks, leaves, withIds, orderLeave) {
-      const op = run.store.open;
+      const op = run.store.open, was = run;
       let r;
       try { r = R.takeFromPack(run, picks, leaves.length ? leaves : undefined, withIds, undefined, orderLeave); } catch (err) { sfx('refuse'); app.toast('That pick cannot be taken now'); return; }
       // one001 rules 5: a pile of gold or an order taken says where it went
       const tk = picks.map((i) => op.cards[i]).filter(Boolean);
-      for (const c of tk) if (c.kind === 'gold') app.toast('+' + c.gold + ' gold'); else if (C.isSlotOrder && C.isSlotOrder(c)) app.toast(((C.slotOrderDef(c.id) || {}).name || 'The order') + ' is in your order slots: use it in any battle');
+      const says = [];
+      for (const c of tk) if (c.kind === 'gold') says.push('+' + c.gold + ' gold'); else if (C.isSlotOrder && C.isSlotOrder(c)) says.push(((C.slotOrderDef(c.id) || {}).name || 'The order') + ' is in your order slots: use it in any battle');
       closePop();
       pk.busy = true;
       const first = op.cards[picks[0]] || {};
@@ -71582,8 +72564,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (pk.el) pk.el.querySelectorAll('.chx-c.sel').forEach((x) => x.classList.add('taken'));
       set(r);
       const e = ((r.log || [])[(r.log || []).length - 1]) || {}, back = (e.back || 0) - (e.toDebt || 0);
-      if (back > 0) app.toast('+' + back + ' gold back for ' + ((e.removed || []).length > 1 ? 'the cards that left' : 'the card that left'));
-      wait(calm() ? 0 : 380, leave);
+      if (back > 0) says.push('+' + back + ' gold back for ' + ((e.removed || []).length > 1 ? 'the cards that left' : 'the card that left'));
+      legendThen(was, () => { says.forEach((x) => app.toast(x)); wait(calm() ? 0 : 380, leave); });
     }
 
     // ---- the picks over the panel: who leaves a full deck, who leaves a full staff ----
@@ -71728,6 +72710,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       get state() { return { open: !!(pk && !pk.forf), forfeit: !!(pk && pk.forf), picks: pk ? pk.picks.slice() : [], ask: !!(pk && pk.ask), finished }; },
       destroy() {
         dead = true;
+        if (lgm) lgm.destroy();
         later.forEach(clearTimeout);
         removeEventListener('pointerup', onUp, true);
         removeEventListener('pointercancel', onUp, true);
@@ -72748,6 +73731,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const best = (rated || []).find((x) => x.best) || null;
     let stage = 'kind', kind = null, slot = null, add = null;
     const timers = [];
+    let grown = null;   // (2026-12-24: taken - the moment showing, growOn; nothing here acts again)
     const sub = paid ? 'Improve, in the store' : run.store && run.store.picksOnly ? 'Then on to battle ' + (p.battle + 1) : 'Before the store';
     const okLabel = () => (paid ? 'Improve · ' + icon('gold') + '<span class="n">' + p.price + '</span>' : 'Confirm');
     const ready = () => (stage === 'kind' ? !!kind : stage === 'slot' ? slot !== null : !!add);
@@ -72792,8 +73776,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const id = kind === 'drill' ? 'drill' : kind === 'add' ? 'add:' + add : kind + ':' + slot;
       let next;
       try { next = R.choosePick(run, id); } catch (e) { if (app.toast) app.toast('That choice cannot be taken now'); return; }
-      app.setRun(next);
-      app.route();
+      grown = growOn(app, root, { a: run, T, opts }, next);
     };
     const handlers = {
       nok: () => {
@@ -72810,7 +73793,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       back: () => { stage = 'kind'; slot = null; add = null; draw('[data-a="kind"][data-k="' + kind + '"]'); },
       store: () => { let next; try { next = R.cancelPick(run); } catch (e) { return; } app.setRun(next); app.route(); },
       ok: () => {
-        if (!ready()) return;
+        if (grown || !ready()) return;
         const o = opts.find((x) => x.up === kind);
         if (stage === 'kind' && o.up !== 'drill') {
           stage = o.up === 'add' ? 'add' : 'slot';
@@ -72825,13 +73808,86 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     on(root, handlers);
     // keyboard: Enter / Space on a card or slot takes it (as a tap); Escape goes back a step
     const onKey = (e) => {
+      if (grown) return;
       const t = e.target && e.target.closest ? e.target.closest('[data-a="kind"],[data-a="slot"],[data-a="add"]') : null;
       if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handlers[t.dataset.a](t); return; }
       if (e.key === 'Escape' && stage !== 'kind') { e.preventDefault(); handlers.back(); }
     };
     root.addEventListener('keydown', onKey);
     draw(null);
-    return { destroy: () => { clearAll(timers); root.removeEventListener('keydown', onKey); } };
+    return { destroy: () => { clearAll(timers); if (grown && grown.end) grown.end(); root.removeEventListener('keydown', onKey); } };
+  }
+
+  // ---- 2026-12-24 (tasks/one003-moments-plan.md item 6, the owner on the mock-ups: "Build all ten"; look only): THE
+  // FORMATION GROWS - after Confirm, over the pick: the formation's own drawing (upGrid), the new unit dropping into its
+  // place with a ring, its units and its × ticking from what they were to what they are (K.bannerView, the formation card's
+  // reading, of the run before and after); past 8 units the upgrade's name and line, its slot ringed, a Drill's × ticking.
+  // The run is already taken and saved when it shows: a reload simply goes on.
+  /** What the growth from run `a` to run `b` shows: {kind ('grow', or the upgrade's), name, kick, text, u0, u1, x0, x1 (the
+   *  game's own), hit (the tile's place in the shape, -1 none), shape}, or null. Pure (tests). */
+  function growFacts(a, b, T, opts) {
+    const K = Cards(), v0 = K.bannerView ? K.bannerView(a, { T }) : null, v1 = K.bannerView ? K.bannerView(b, { T }) : null;
+    if (!v0 || !v1) return null;
+    const e = (b.log || []).filter((x) => x && x.kind === 'pick' && x.what === 'grow').pop() || {}, up = e.up || null;
+    const o = up ? (opts || []).find((x) => x.up === up) || {} : {}, ad = v1.size > v0.size ? v1.sizes[v1.sizes.length - 1].added : null;
+    let hit = typeof e.slot === 'number' ? e.slot : -1;
+    if (ad) { let j = 0; v1.rows.forEach((r, y) => r.split('').forEach((ch, x) => { if (!VP_T[ch]) return; if (x === ad.x && y === ad.y) hit = j; j++; })); }
+    const u = v1.up || {};
+    return { kind: up || 'grow', name: v1.name, kick: up && up !== 'add' ? o.name || 'An upgrade' : 'Your formation', text: up && up !== 'add' ? o.text || '' : '',
+      u0: v0.size, u1: v1.size, x0: v0.x, x1: v1.x, hit, shape: { shape: v1.rows, honour: u.honour || {}, open: u.open || [], staff: u.staff || [] } };
+  }
+  function growHtml(f, T) {
+    const fmt = Cards().fmt || ((x) => x);
+    ctxT = T;
+    return '<div class="fg-veil"></div><div class="fg-in" role="dialog" aria-label="' + esc(f.name + ' grows: ' + (f.u1 > f.u0 ? f.u0 + ' to ' : '') + f.u1 + ' units, ' + (f.x1 !== f.x0 ? '×' + fmt(f.x0) + ' to ' : '') + '×' + fmt(f.x1) + (f.text ? '. ' + f.kick + ': ' + f.text : '')) + '">' +
+      '<div class="mo-kick fg-kick">' + esc(f.kick) + '</div><div class="mo-title fg-name">' + esc(f.name) + ' grows</div>' +
+      '<div class="fg-shape k-' + f.kind + '">' + upGrid(f.shape, f.hit >= 0 ? { j: f.hit, k: null } : null) + '</div>' +
+      (f.text ? '<div class="fg-text">' + esc(f.text) + '</div>' : '') +
+      '<div class="fg-foot"><span><b data-r="fgu">' + f.u0 + '</b> units</span><span class="l1fx form fg-x" data-r="fgx">×' + esc(fmt(f.x0)) + '</span></div>' +
+      '<button type="button" class="btn fg-go">Continue</button></div>';
+  }
+  /** The moment over the stage; `then` runs once, after the last tap. -> {end()} (gone, no `then`), or null when it cannot
+   *  show (the caller goes on itself). o {a, b (the run before, after), T, opts (the pick's), then}. */
+  function growMoment(app, root, o) {
+    const F = globalThis.L1Flair, host = app.stage || root;
+    if (!F || !F.moment || typeof document === 'undefined') return null;
+    let m = null, off = null, over = false;
+    try {
+      const f = growFacts(o.a, o.b, o.T, o.opts), fmt = Cards().fmt || ((x) => x), calm = !!(app.reducedMotion && app.reducedMotion());
+      if (!f) return null;
+      const q = (s) => m && m.node.querySelector(s), ticks = [];
+      const land = () => { sfx('formation'); if (globalThis.L1Haptics) L1Haptics.pulse(); };
+      /** The numbers at their end (a tap during the motion; reduced motion). */
+      const ends = (n) => { const u = n.querySelector('[data-r="fgu"]'), x = n.querySelector('[data-r="fgx"]'); if (u) u.textContent = String(f.u1); if (x) x.textContent = '×' + fmt(f.x1); };
+      m = F.moment(host, { cls: 'fgrow', html: growHtml(f, o.T), ms: 1400, calm, done: () => { over = true; if (off) off(); o.then(); }, cues: calm ? [[0, (n) => { ends(n); land(); }]] : [
+        [640, () => {
+          land();
+          const at = F.spot(m.node, q(f.hit >= 0 ? '.vp-grid i.nw' : '.vp-grid'));
+          if (at) F.ring(m.node, { x: at.x, y: at.y, scale: f.hit >= 0 ? 7 : 12, calm });
+        }],
+        [700, () => {
+          if (f.u1 !== f.u0) ticks.push(F.countUp(q('[data-r="fgu"]'), { from: f.u0, to: f.u1, ms: 300, calm }));
+          if (f.x1 !== f.x0) ticks.push(F.countUp(q('[data-r="fgx"]'), { from: f.x0, to: f.x1, ms: 520, calm, fmt: (v) => '×' + fmt(Math.round(v * 100) / 100) }));
+        }],
+        // (a page put away counts nothing: the numbers are whole when the motion is over)
+        [1300, () => { ticks.forEach((t) => t && t.end()); ends(m.node); }]
+      ] });
+      if (!m) return null;
+      off = F.screenTaps({ node: m.node, tap: () => { if (m.moving) { ticks.forEach((t) => t && t.end()); ends(m.node); } m.tap(); } });
+      // (gone on: the screen's own end leaves it to fade)
+      return { end: () => { if (over) return; if (off) off(); m.end(); } };
+    } catch (e) {
+      if (off) off();
+      if (m) m.end();
+      return null;
+    }
+  }
+  /** Run `next` taken at the growth pick: kept (setRun), its moment, then where the flow goes (route), once. */
+  function growOn(app, root, o, next) {
+    app.setRun(next);
+    const m = growMoment(app, root, Object.assign({ b: next, then: () => app.route() }, o));
+    if (!m) app.route();
+    return m || true;
   }
 
   function pick(root, ctx) {
@@ -72899,6 +73955,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (K.bindLongPress) K.bindLongPress(optsEl, { ctx: () => ({ T, run }) });
     bindDeck(root.querySelector('[data-r="deck"]'), run, T);
     const timers = [];
+    let grown = null;   // (2026-12-24: a growth taken - its moment showing, growOn)
     const handlers = {
       nok: () => {
         if (sel) return;
@@ -72939,15 +73996,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         app.route();
       },
       ok: () => {
-        if (!sel) return;
+        if (grown || !sel) return;
         let next;
         try { next = R.choosePick(run, sel); } catch (e) { if (app.toast) app.toast('That choice cannot be taken now'); return; }
+        if (isGrow) { grown = growOn(app, root, { a: run, T, opts }, next); return; }
         app.setRun(next);
         app.route();
       }
     };
     on(root, handlers);
-    return { destroy: () => clearAll(timers) };
+    return { destroy: () => { clearAll(timers); if (grown && grown.end) grown.end(); } };
   }
 
   // ---- one001 rules 25 (2026-12-09, the owner: "deck screen should be just information of the deck they'll be starting with
@@ -73988,6 +75046,41 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const recordOf = (run, cart, o) => { try { return G.L1Map && G.L1Map.recordHtml ? G.L1Map.recordHtml(run, null, Object.assign({ cart }, o || {})) : ''; } catch (e) { return ''; } };
   /** A piece of the chart's paper (L1Map.paper: torn, stained, its shadow) behind a box's content, and a pin. */
   const paperOf = (key, kind) => (G.L1Map && G.L1Map.paper ? G.L1Map.paper(key, kind || 'slip') : '');
+  // ---- 2026-12-24 (tasks/one003-moments-plan.md, wave 4, look only; the owner on the mock-ups: "Build all ten") ----
+  /** What the records said before run `run` (app.js recordsBefore), or null. */
+  const recsBefore = (app, run) => { try { return app && app.recordsBefore ? app.recordsBefore(run) : null; } catch (e) { return null; } };
+  /** The war won's honours (L1Records.honours): the run's campaign pennants, all raised, and a brass plate each - the best
+   *  battle score, the furthest march when this run beat an older one, the war's count. The dispatch's "Best battle" is the
+   *  furthest past its target (a ×), so this one is "Best score". '' in the Daily (its runs are no record). */
+  function honoursHtml(app, run) {
+    const L = G.L1Records, F = G.L1Flair, K = Cards(), short = K.short || String, exact = K.exact || String;
+    if (!L || !L.honours || !run || run.daily) return '';
+    try {
+      const plate = (k, v, s, i) => '<div class="mo-h" style="--i:' + i + '">' + (k ? '<span class="k">' + k + '</span>' : '') + '<b>' + v + '</b>' + (s ? '<span class="s">' + s + '</span>' : '') + '</div>';
+      const list = L.honours(run, recsBefore(app, run), app && app.records ? app.records() : null).map((h, i) =>
+        h.k === 'best' ? plate('Best score', '<span title="' + exact(h.total) + '">' + short(h.total) + '</span>', (h.ever ? 'Your best ever, at battle ' : 'At battle ') + h.battle, i)
+          : h.k === 'far' ? plate('Furthest march', 'Battle ' + h.battle, 'Was battle ' + h.was, i)
+            : plate('', h.n === 1 ? 'Your first victory' : 'Victory ' + h.n, '', i));
+      return '<div class="mo-hon">' + (F && F.pennants ? F.pennants(run, Infinity) : '') + '<div class="mo-hs">' + list.join('') + '</div></div>';
+    } catch (e) { return ''; }
+  }
+  // (ms after the screen shows: the crown is stamped, css .ch-stamp; a plate every .5 s from HON_AT, css .mo-h)
+  const CROWN_AT = 1900;
+  /** The war won's gold: a still fan of light behind the chart (css fades it in), flecks falling once with the crown, a
+   *  phone's pulse as it lands. -> {finish() (a tap: what falls is gone), destroy()}. */
+  function wonGold(root, app, calm) {
+    const F = G.L1Flair, timers = [];
+    let fl = null, felt = false;
+    const pulse = () => { if (felt) return; felt = true; try { if (G.L1Haptics) G.L1Haptics.pulse(); } catch (e) { /* a buzz only */ } };
+    const end = () => { clearAll(timers); if (fl) fl.end(); fl = null; };
+    try {
+      const host = root.querySelector('.mo-fxb');
+      if (host && F) F.rays(host, { x: '50%', y: '42%', size: 1500, calm: true });
+    } catch (e) { /* without the light */ }
+    if (calm) pulse();
+    else timers.push(setTimeout(() => { pulse(); const s = app.stageSize ? app.stageSize() : { w: 1180, h: 820 }; if (F) fl = F.flecks(root, { w: s.w, h: s.h, n: 44, ms: 3200, calm: false }); }, CROWN_AT));
+    return { finish: () => { end(); pulse(); }, destroy: end };
+  }
   function won(root, ctx) {
     const app = ctx.app, run = ctx.run, T = ctx.T;
     const plaque = Cards().plaque || (() => '');
@@ -74066,7 +75159,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   // the table's measures (stage px): its side margins, top and foot, the gap between pieces, the dispatch's column, the
   // column that also holds the generals (one to three)
-  const TL = { pad: 24, top: 14, foot: 16, gap: 22, side: 300, col: 330, parade: 118 };
+  // (hon: the war won's honours beside the chart, their column; hg: their gap under it, 2026-12-24)
+  const TL = { pad: 24, top: 14, foot: 16, gap: 22, side: 300, col: 330, parade: 118, hon: 224, hg: 14 };
   /**
    * polish wave 4 (2026-12-11, approved mock tasks/polish-mocks/moments/10; owner: "i'd prefer no bases"): the war won's
    * parade - the run's own generals and the deck's units standing in one line along the foot of the screen on a plain
@@ -74111,6 +75205,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *   'grid' (a wide window) chart | the generals in one to three columns of scraps | the dispatch;
    *   none   the chart and the dispatch alone, centred.
    * Each arrangement is measured as laid; the one that gives the chart the most width wins. Re-laid on a window's turn.
+   * (2026-12-24: the war won's honours stand under the chart or in a column at its left, whichever leaves it wider.)
    */
   function placeTable(root, app) {
     const mo = root.querySelector && root.querySelector('.mo-table.tl');
@@ -74118,14 +75213,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const st = app && app.stageSize ? app.stageSize() : { w: 1180, h: 820 };
     // (polish wave 4: the war won's parade along the foot keeps its band clear: its figures stand in front of the chart's edge)
     const Wc = st.w - 2 * TL.pad, Hc = mo.offsetHeight - TL.top - TL.foot - (mo.querySelector('.mo-parade') ? TL.parade : 0), G0 = TL.gap;
-    const march = mo.querySelector('.mo-march'), side = mo.querySelector('.mo-side'), gw = mo.querySelector('.mo-gwrap'), gens = gw && gw.querySelector('.mo-gens');
+    const march = mo.querySelector('.mo-march'), side = mo.querySelector('.mo-side'), gw = mo.querySelector('.mo-gwrap'), hon = mo.querySelector('.mo-hon'), gens = gw && gw.querySelector('.mo-gens');
     const rec = march && march.querySelector('.ch-rec');
     if (!march || !side) return null;
     // (phone wave 5, 2026-12-12: on the portrait stage the sheet stands in one column that scrolls - the chart across the
     // width, the score or the dispatch and the buttons under it, the generals one a line - css/phone-screens.css)
     const stg = app && app.stage;
     if (stg && stg.dataset && stg.dataset.portrait) {
-      for (const el of [march, side, gw]) if (el) { el.style.left = ''; el.style.top = ''; el.style.width = ''; }
+      if (hon) hon.classList.remove('beside');
+      for (const el of [march, side, gw, hon]) if (el) { el.style.left = ''; el.style.top = ''; el.style.width = ''; }
       if (gw) { gw.classList.remove('g-row', 'g-grid'); gw.classList.add('g-col'); if (gens) { gens.style.width = ''; gens.style.removeProperty('--sw'); } fitGens(root); }
       mo.dataset.lay = 'port';
       return { kind: 'port' };
@@ -74144,40 +75240,56 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       fitGens(root);
       return { w: gw.offsetWidth, h: gw.offsetHeight };
     };
-    const chartW = (wMax, hMax) => Math.max(0, Math.min(wMax, hMax * a));
+    const plainW = (wMax, hMax) => Math.max(0, Math.min(wMax, hMax * a));
+    // (the honours measured at a width, under the chart or as a column: .beside)
+    const honAt = (w, beside) => { hon.classList.toggle('beside', !!beside); hon.style.width = px(w); return hon.offsetHeight; };
+    /** The chart's width in a box wMax x hMax with the honours in it; which way they stood is kept in `how`. */
+    let how = 'under';
+    const chartW = (wMax, hMax) => {
+      if (!hon) return plainW(wMax, hMax);
+      const w0 = plainW(wMax, hMax), under = plainW(wMax, hMax - honAt(w0, false) - TL.hg), beside = plainW(wMax - TL.hon - G0, hMax);
+      how = beside > under + 1 && honAt(TL.hon, true) <= hMax ? 'beside' : 'under';
+      return how === 'beside' ? beside : under;
+    };
     const opts = [];
-    if (!g) opts.push({ kind: 'none', cw: chartW(Wc - G0 - TL.side, Hc) });
+    if (!g) opts.push({ kind: 'none', cw: chartW(Wc - G0 - TL.side, Hc), how });
     else {
       // (one to three: the column beside the chart, if the dispatch, the orders and the scraps stand in it)
-      if (g <= 3) { const sh = sideOf(TL.col), c = lay('col', TL.col); if (sh + G0 + c.h <= Hc) opts.push({ kind: 'col', sw: TL.col, cw: chartW(Wc - G0 - TL.col, Hc) }); }
+      if (g <= 3) { const sh = sideOf(TL.col), c = lay('col', TL.col); if (sh + G0 + c.h <= Hc) opts.push({ kind: 'col', sw: TL.col, cw: chartW(Wc - G0 - TL.col, Hc), how }); }
       const swR = Math.max(120, Math.min(g <= 3 ? 230 : 200, Math.floor((Wc - (g - 1) * 10) / g))), r = lay('row', swR);
-      opts.push({ kind: 'row', sw: swR, cw: chartW(Wc - G0 - TL.side, Hc - r.h - G0) });
+      opts.push({ kind: 'row', sw: swR, cw: chartW(Wc - G0 - TL.side, Hc - r.h - G0), how });
       for (const cols of g <= 3 ? [1] : [2, 3]) {
         const swG = [0, 230, 180, 150][cols], q = lay('grid', swG, cols);
-        if (q.h <= Hc) opts.push({ kind: 'grid', sw: swG, cols, cw: chartW(Wc - q.w - TL.side - 2 * G0, Hc) });
+        if (q.h <= Hc) opts.push({ kind: 'grid', sw: swG, cols, cw: chartW(Wc - q.w - TL.side - 2 * G0, Hc), how });
       }
     }
     const best = opts.reduce((p, o) => (o.cw > p.cw + 1 ? o : p), opts[0]);
-    const cw = best.cw, ch = cw / a, Y = TL.top;
-    march.style.width = px(cw);
+    // (the chart with its honours is one block, bw x ch: its place is set as the chart's was)
+    const mw = best.cw, mh = mw / a, Y = TL.top, side2 = hon && best.how === 'beside', hh = hon ? honAt(side2 ? TL.hon : mw, side2) : 0;
+    const cw = side2 ? mw + G0 + TL.hon : mw, ch = side2 ? Math.max(mh, hh) : hon ? mh + TL.hg + hh : mh;
+    const putChart = (x, y) => {
+      put(march, side2 ? x + TL.hon + G0 : x, side2 ? y + (ch - mh) / 2 : y);
+      if (hon) put(hon, x, side2 ? y + (ch - hh) / 2 : y + mh + TL.hg);
+    };
+    march.style.width = px(mw);
     mo.dataset.lay = best.kind;
     if (best.kind === 'none') {
       const sh = sideOf(TL.side), x0 = TL.pad + (Wc - (cw + G0 + TL.side)) / 2;
-      put(march, x0, Y + (Hc - ch) / 2);
+      putChart(x0, Y + (Hc - ch) / 2);
       put(side, x0 + cw + G0, Y + (Hc - sh) / 2);
     } else if (best.kind === 'col') {
       const sh = sideOf(TL.col), c = lay('col', TL.col), x0 = TL.pad + (Wc - (cw + G0 + TL.col)) / 2, colH = sh + G0 + c.h, y0 = Y + (Hc - colH) / 2;
-      put(march, x0, Y + (Hc - ch) / 2);
+      putChart(x0, Y + (Hc - ch) / 2);
       put(side, x0 + cw + G0, y0);
       put(gw, x0 + cw + G0, y0 + sh + G0);
     } else if (best.kind === 'row') {
       const sh = sideOf(TL.side), r = lay('row', best.sw), topH = Math.max(ch, sh), y0 = Y + (Hc - (topH + G0 + r.h)) / 2, x0 = TL.pad + (Wc - (cw + G0 + TL.side)) / 2;
-      put(march, x0, y0 + (topH - ch) / 2);
+      putChart(x0, y0 + (topH - ch) / 2);
       put(side, x0 + cw + G0, y0 + (topH - sh) / 2);
       put(gw, TL.pad + (Wc - r.w) / 2, y0 + topH + G0);
     } else {
       const sh = sideOf(TL.side), q = lay('grid', best.sw, best.cols), x0 = TL.pad + (Wc - (cw + q.w + TL.side + 2 * G0)) / 2;
-      put(march, x0, Y + (Hc - ch) / 2);
+      putChart(x0, Y + (Hc - ch) / 2);
       put(gw, x0 + cw + G0, Y + (Hc - q.h) / 2);
       put(side, x0 + cw + G0 + q.w + G0, Y + (Hc - sh) / 2);
     }
@@ -74188,12 +75300,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function tableScreen(root, ctx, o) {
     const app = ctx.app, run = ctx.run, T = ctx.T;
     root.innerHTML = o.top + '<div class="mo ' + o.cls + ' mo-chart mo-table tl gc' + Math.min(7, run.generals.length) + (reduced(ctx) ? ' still' : '') + '">' +
-      '<div class="mo-march mo-rise">' + o.rec + '</div><div class="mo-side mo-rise" style="--d:120ms">' + o.side + '</div>' + gensTable(run, T) + (o.extra || '') + '</div>';
+      (o.under || '') + '<div class="mo-march mo-rise">' + o.rec + '</div>' + (o.hon || '') + '<div class="mo-side mo-rise" style="--d:120ms">' + o.side + '</div>' + gensTable(run, T) + (o.extra || '') + '</div>';
     app.bindTop(root);
     const gEl = root.querySelector('[data-r="gens"]');
     if (gEl && Cards().bindLongPress) Cards().bindLongPress(gEl, { ctx: () => ({ T, run }), tap: true });
     on(root, o.acts);
-    settleSkip(root);
+    settleSkip(root, o.settled);
     let gone = false;
     const relay = () => { if (!gone) placeTable(root, app); };
     relay();
@@ -74209,8 +75321,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // 2026-12-02 (owner: "Restyle the victory and defeat screens to match"; "just build a fixed victory screen"; "Address the
     // rough spots"): the finished chart on the campaign table, the headline in its cartouche; the numbers on a dispatch,
     // Continue a red wax order and the deck a paper tab under it; the generals pinned on scraps of the chart's paper
+    // (2026-12-24, the important moments: the gold and the rays had gone with that restyle (2026-12-02: css .mo-table hides
+    // the old layout's, and this screen never drew them) - they are back, once; the honours under or beside the chart)
+    let gold = null;
     const off = tableScreen(root, ctx, {
       top: app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }), cls: 'mo-won', rec,
+      under: '<div class="mo-fxb" aria-hidden="true"></div>', hon: honoursHtml(app, run), settled: () => { if (gold) gold.finish(); },
       extra: paradeHtml(run, (app.stageSize ? app.stageSize() : { w: 1180 }).w),
       side: (disp ? '<div class="mo-disp">' + paperOf('won-disp') + '<span class="sr-pin" aria-hidden="true"></span>' + disp + '</div>' : '') + goBtn('Continue', 'home') +
         '<button class="btn ghost mo-alt mo-deckb" data-a="deck" data-sfx="open">' + icon('deck') + 'Your deck · ' + n + ' cards</button>',
@@ -74221,15 +75337,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     });
     // (polish wave 5: the war won's own finale)
     sfx('runWon');
-    return { destroy: off };
+    gold = wonGold(root, app, reduced(ctx));
+    return { destroy: () => { off(); gold.destroy(); } };
   }
-  /** The chart's arrival (the last leg inking in, the end stamped) cut short by any tap or key. */
-  function settleSkip(root) {
+  /** The chart's arrival (the last leg inking in, the end stamped, and what comes after it) cut short by any tap or key;
+   *  `then` once it is. */
+  function settleSkip(root, then) {
     const r = root.querySelector && root.querySelector('.ch-rec.settling');
     if (!r) return;
     const done = () => {
       r.classList.remove('settling');
       r.classList.add('settled');
+      const mo = root.querySelector('.mo-table');
+      if (mo && mo.classList) mo.classList.add('settled');
+      if (then) then();
       for (const n of r.querySelectorAll('[clip-path*="reveal"]')) n.removeAttribute('clip-path');
       root.removeEventListener('pointerdown', done, true);
       if (typeof document !== 'undefined') document.removeEventListener('keydown', done, true);
@@ -74249,10 +75370,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const parts = ls.line ? '<div class="mo-parts">' + esc(ls.line) + '</div>' : '';
     // rules 15 (2026-11-10, review, D1): one line from the lost battle's record (defeatLine)
     const dl = defeatLine(last.stats);
+    // 2026-12-24 (tasks/one003-moments-plan.md, wave 4; quiet on purpose): the furthest march before this one (L1Records
+    // .marchBefore) - a brass flag on the chart's key map, which is the war's whole road already, and its words on the
+    // dispatch; only a run that passed it has the stamp. None on a first run, in the Daily, or when it is not known
+    const mb = G.L1Records && G.L1Records.marchBefore && !run.daily ? G.L1Records.marchBefore(run, recsBefore(app, run)) : null;
+    const was = mb ? '<div class="mo-furb"><i>' + ((G.L1Map && G.L1Map.WAS_FLAG) || '') + '</i>Your furthest before: battle ' + mb.was + '</div>' +
+      (mb.passed ? '<div class="mo-yet"><span>Your furthest march yet</span></div>' : '') : '';
     const rec = recordOf(run, '<div class="mo-kick red mo-rise">Defeat</div><div class="mo-title ch-tt">The campaign ends at Battle ' + b + '</div><div class="mo-sub">' + esc(camp.name || '') + '</div>',
       // the inked note at the X: the battle and how short it fell (2026-12-02: the score and the target are on the dispatch
       // beside the chart, said once; the note small enough to find clear ground on the sheet)
-      { settle: !reduced(ctx), march: true, note: '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
+      { settle: !reduced(ctx), march: true, was: mb ? mb.was : 0, note: '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
     const why = dl ? '<div class="mo-dline">' + esc(dl) + '</div>' : '';
     if (rec) {
       // (2026-12-02, owner: "Address the rough spots": the whole sheet at any battle, the generals with the dispatch, as won)
@@ -74261,11 +75388,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         side: '<div class="pnl mo-score">' + paperOf('score' + b, 'slip') + '<span class="sr-pin" aria-hidden="true"></span><div class="mo-sv"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + shortN(total) + '</b></div>' +
           '<div class="c"><span class="k">Target</span><b>' + icon('target') + shortN(target) + '</b></div></div>' +
           '<div class="mo-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-          '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div></div>' +
+          '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div>' + was + '</div>' +
           goBtn('New run', 'again') + '<button class="btn ghost mo-alt" data-a="home">Title screen</button>',
         acts: { again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }
       });
       sfx('page');
+      // (one tick on a phone: a defeat had none)
+      try { if (G.L1Haptics) G.L1Haptics.tick(); } catch (e) { /* a buzz only */ }
       const timers0 = [];
       if (canCount(ctx)) countUp(root.querySelector('[data-r="you"]'), total, LOST_COUNT_DL, 600, timers0, shortN);
       return { destroy: () => { off(); clearAll(timers0); } };
@@ -74276,7 +75405,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="mo-title big mo-rise" style="--d:60ms">The campaign ends at Battle ' + b + '</div>' +
       '<div class="mo-sub mo-rise" style="--d:90ms">' + esc(camp.name || '') + '</div>' +
       // map001 rules 2: the record of the march in place of the run track (its battles' boards, numbers, the loss in red)
-      '<div class="mo-far mo-rise' + (rec ? ' rec' : '') + '" style="--d:140ms">' + (rec || track30(run)) + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div></div>' +
+      '<div class="mo-far mo-rise' + (rec ? ' rec' : '') + '" style="--d:140ms">' + (rec || track30(run)) + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div>' + was + '</div>' +
       // after rules 15 (owner): the two numbers a step smaller from 6 digits (moments.css .mo-sv.dN), so they fit the plate
       '<div class="pnl mo-score mo-rise" style="--d:200ms"><div class="mo-sv' + (Math.max(shortN(total).length, shortN(target).length) >= 6 ? ' d' + Math.min(11, Math.max(shortN(total).length, shortN(target).length)) : '') + '"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + shortN(total) + '</b></div>' +
         '<div class="c"><span class="k">Target</span><b>' + icon('target') + shortN(target) + '</b></div></div>' +
@@ -74294,7 +75423,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { destroy: () => clearAll(timers) };
   }
   const SCREENS = { draft, pick, bossIntro, reprieve, levelUp, won, lost, levelMoment };
-  G.L1Moments = { bossBoard, OWN_CREST, paradeHtml, finalBanner, evolveMoment, vpGrid, vpOption, vpKeep, FORM_GROW, STORY, storyOf, visitPicks, finaleCard, fieldBoard, FIN_CREST, threeFieldsBody, fieldsNeed, FIELD_PAL, martyrPlate, reprieveLost, setPieceBoard, skKindShort, SP_CREST, CAMP_STORY, trackScen, failedGoals, scenRules, campScene, endsAtCapital, twistCrest, splitLevelUps, stripLayout, stripHtml, levelStrip, BIG_RANK, defeatLine, wonStats, breachedWall, peekPlate, levelTimes, flecks, countAt, twistName, twistLine, twistIcon, twistBoard, siegeBoard, siegeCrest, renameLine, rankChange, changeLine, mergeLevelUps, lostScore, generalCards, rankLine, part2Left, part2Cards, skirmishOf, track30, trackStates, trackFill, deckZoom, deckLayout, roleLabel, deckMeter, deckLeaders, whyHtml, armyView, SCREENS: Object.keys(SCREENS) };
+  G.L1Moments = { growFacts, growMoment, bossBoard, OWN_CREST, paradeHtml, finalBanner, evolveMoment, vpGrid, vpOption, vpKeep, FORM_GROW, STORY, storyOf, visitPicks, finaleCard, fieldBoard, FIN_CREST, threeFieldsBody, fieldsNeed, FIELD_PAL, martyrPlate, reprieveLost, setPieceBoard, skKindShort, SP_CREST, CAMP_STORY, trackScen, failedGoals, scenRules, campScene, endsAtCapital, twistCrest, splitLevelUps, stripLayout, stripHtml, levelStrip, BIG_RANK, defeatLine, wonStats, breachedWall, peekPlate, levelTimes, flecks, countAt, twistName, twistLine, twistIcon, twistBoard, siegeBoard, siegeCrest, renameLine, rankChange, changeLine, mergeLevelUps, lostScore, generalCards, rankLine, part2Left, part2Cards, skirmishOf, track30, trackStates, trackFill, deckZoom, deckLayout, roleLabel, deckMeter, deckLeaders, whyHtml, armyView, SCREENS: Object.keys(SCREENS) };
   G.L1Screens = Object.assign(G.L1Screens || {}, SCREENS);
 })();
 </script>
@@ -76117,7 +77246,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *             together; 2026-11-07: a lost battle's score no longer counts)
  *   seen      {seed, n}: the run's results already counted; ended: the seed of the run whose end is
  *             counted
- * L1Records = {empty(), norm(rec), update(rec, run), abandon(rec, run), reached(run), view(rec)}
+ * L1Records = {empty(), norm(rec), update(rec, run), abandon(rec, run), reached(run), view(rec),
+ *   before, stood, honours, marchBefore (2026-12-24: the end screens' honours)}
  *   update   counts the run's new results, its reach and its end (idempotent); with empty records
  *            this seeds them from the run in progress
  *   abandon  update, then count the run as played if it was not counted (and it fought a battle),
@@ -76249,6 +77379,43 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     out.ended = null;
     out.endedWon = false;
     return out;
+  }
+  /**
+   * 2026-12-24 (tasks/one003-moments-plan.md, wave 4; look only): the records as they stood BEFORE run `run`, for the end
+   * screens' honours. The record itself moves on with every battle of the run (update), so what it broke is known only from a
+   * copy taken when the run is first seen: before(rec, run) -> {seed, furthest, best}, or null once the run is in the record
+   * (app.js keepRecords stores it under its own key; the record's own shape is untouched).
+   */
+  function before(rec, run) {
+    const r = norm(rec);
+    return !run || (r.seen && r.seen.seed === run.seed) ? null : { seed: run.seed, furthest: r.furthest, best: r.best };
+  }
+  /** The best won battle of `run`, {total, battle}, as the records read it; null with none. */
+  function bestWon(run) {
+    let b = null;
+    for (const r of (run && run.results) || []) if (r && r.won && num(r.total) && (!b || num(r.total) > b.total)) b = { total: num(r.total), battle: num(r.battle) };
+    return b;
+  }
+  /** What stood before `run`: {furthest, best} from its copy `kept`. Without one (a run begun before the copies were kept)
+   *  only what the record still proves - a mark higher than all this run did is an older one -, null for what it cannot say. */
+  function stood(run, rec, kept) {
+    if (kept && run && kept.seed === run.seed) return { furthest: num(kept.furthest), best: kept.best && num(kept.best.total) ? { total: num(kept.best.total), battle: num(kept.best.battle) } : null };
+    const r = norm(rec), b = bestWon(run);
+    return { furthest: r.furthest > reached(run) ? r.furthest : null, best: r.best && (!b || r.best.total > b.total) ? r.best : null };
+  }
+  /** The honours of a run won, in the order they are stamped: its best battle score ({k: 'best', total, battle, ever: it beat
+   *  an older best}), its furthest march when it beat an older one ({k: 'far', battle, was}), the war's count ({k: 'win', n}). */
+  function honours(run, was, rec) {
+    const out = [], b = bestWon(run), w = was || {}, far = reached(run), n = norm(rec).wins;
+    if (b) out.push({ k: 'best', total: b.total, battle: b.battle, ever: !!(w.best && b.total > w.best.total) });
+    if (w.furthest > 0 && far > w.furthest) out.push({ k: 'far', battle: far, was: w.furthest });
+    if (n > 0) out.push({ k: 'win', n });
+    return out;
+  }
+  /** A run lost beside the furthest march before it: {was, passed}, or null when there was none or it is not known. */
+  function marchBefore(run, was) {
+    const f = was && was.furthest > 0 ? was.furthest : 0;
+    return f ? { was: f, passed: reached(run) > f } : null;
   }
   /** What the title screen shows of the records. */
   function view(rec) {
@@ -76731,7 +77898,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { destroy() { timers.forEach((t) => clearTimeout(t)); if (stg && stg.removeEventListener) stg.removeEventListener('l1:shape', onShape); if (rb) rb.destroy(); } };
   }
 
-  G.L1Records = { empty, norm, update, abandon, reached, view, standing, inProgress, canDaily };
+  G.L1Records = { empty, norm, update, abandon, reached, before, stood, honours, marchBefore, view, standing, inProgress, canDaily };
   // one001 polish 2: the dusk field, for tests (layout is pure) and the dev harness (stats: the last title's ranks, drawn)
   G.L1Home = { ROWS, layout, figureSvg, sceneHtml, logoSvg, pitch, GROW_LABEL, GROW_LINE, stats: null };
   G.L1Screens = Object.assign(G.L1Screens || {}, { home });
@@ -78371,7 +79538,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     sh.tile = sheet(root, { cls: 'pb-tsheet', title: '', label: 'This tile', onClose: () => { if (B && !B.quiet && ctl.clearTap) ctl.clearTap(); } });
     B = { root, ctl, app, el, box, chips, bar, trk, cnt, sh, moved, cls: app.stage.dataset.portrait, stKey: null, tileSlot: null, obs: null, ro: null, end: false, fire: null, fireId: null };
     // (wave 3: a press held on the count's veil - Hold to speed up - never opens a menu or a callout)
-    B.ctx = (e) => { if (e.target && e.target.closest && e.target.closest('.endveil, .cnt, .endplate, .bintro')) e.preventDefault(); };
+    B.ctx = (e) => { if (e.target && e.target.closest && e.target.closest('.endveil, .cnt, .endplate, .bintro, .bwon')) e.preventDefault(); };
     root.addEventListener('contextmenu', B.ctx);
     // the chips open their sheets; their taps never reach the battle (a held card stays held)
     ['pointerdown', 'pointerup', 'click'].forEach((t) => chips.addEventListener(t, (e) => {
@@ -78875,6 +80042,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   ttf-one003:records   the records the title screen shows (s-home.js L1Records: updated on
  *                         every run change, a run abandoned for a new one counts as played;
  *                         seeded from the run in progress the first time)
+ *   ttf-one003:recordsBefore  {seed, furthest, best}: the records as they stood before the run in progress (2026-12-24;
+ *                         the end screens' honours; missing: they claim no record they cannot prove)
  *   ttf-one003:player, :outbox, :sent   the play-data sender's (share.js)
  *   The Daily Challenge (docs/LOOP001-DAILY.md, 2026-11-07; additive keys, a normal run is never touched):
  *   ttf-one003:daily        the daily run (C.Daily.startRun; kept once finished, for its result)
@@ -78942,7 +80111,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // the play-data outbox (share.js) stay shared: one person is one player on both sites.
   const SITE = (() => { try { return typeof location !== 'undefined' && /\/dev\//.test(location.pathname) ? 'dev:' : ''; } catch (e) { return ''; } })();
   const P = 'ttf-one003:' + SITE;
-  const KEY = { run: P + 'run', battle: P + 'battle', ui: P + 'ui', settings: P + 'settings', records: P + 'records',
+  const KEY = { run: P + 'run', battle: P + 'battle', ui: P + 'ui', settings: P + 'settings', records: P + 'records', before: P + 'recordsBefore',
     daily: P + 'daily', dailyBattle: P + 'dailyBattle', board: P + 'lastBoard', dailyBoard: P + 'dailyLastBoard', dailyUi: P + 'dailyUi', dailyRec: P + 'dailyRecords', dailyName: P + 'dailyName',
     // one001 rules 34: the title screen's "Choose the type when your formation grows" ('type' | 'shape'; missing: 'type')
     grow: P + 'runGrow',
@@ -79033,9 +80202,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function keepRecords(run, abandon) {
     const L = Rec();
     if (!L || !run || run.daily) return;
+    // (2026-12-24, the end screens' honours: the records as they stood before this run, copied once as it is first seen)
+    if (!abandon && L.before) { try { const b = L.before(records, run); if (b) store.set(KEY.before, b); } catch (e) { /* the honours only */ } }
     try { records = L[abandon ? 'abandon' : 'update'](records, run); store.set(KEY.records, records); } catch (e) { /* records only */ }
   }
   A.records = () => records;
+  /** What stood before run `run` ({furthest, best}; L1Records.stood). Read only. */
+  A.recordsBefore = (run) => { const L = Rec(); return L && L.stood && run && !run.daily ? L.stood(run, records, store.get(KEY.before)) : null; };
   /** rules 15 (2026-11-10, review): a new run is a starter run (Run.startRun's first-run subset of
    *  starting leaders and first store) while this browser has no finished run: the records count no
    *  run played (L1Records: a run lost, won or abandoned after a battle; a daily never counts). Read
