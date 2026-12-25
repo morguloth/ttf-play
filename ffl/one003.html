@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="73d718406c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="d8ea50f795";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11455,6 +11455,7 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 .tw-sheet .tw-nm { font-family: var(--label); font-weight: 700; letter-spacing: .8px; }
 .tw-sheet .tw-num { font-family: var(--label); font-weight: 700; }
 .tw-sheet .tw-hit { cursor: pointer; }
+.tw-sheet .tw-over { pointer-events: none; }
 /* the report: a pinned scrap of paper on the sea, the slips inside it */
 .tw-side { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 330px; z-index: 4; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;
   padding: 12px 12px 10px; background: #f7ecd2; box-shadow: inset 0 0 0 1.2px rgba(60, 34, 12, .7), 0 8px 18px -6px rgba(10, 5, 0, .5); }
@@ -12984,6 +12985,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .tw-chead b { font-size: var(--pf-sm); letter-spacing: 2px; }
 #stage[data-portrait] .tw-chead span { font-size: var(--pf-lg); }
 #stage[data-portrait] .tw-chead em { font-size: var(--pf-xs); }
+/* 2026-12-25 (the looks pass, wave 4): the whole sheet and back, at the foot of the map; the map keeps its size */
+#stage[data-portrait] .tw-whole { position: relative; z-index: 3; display: block; margin: -52px 8px 0 auto; min-height: 44px; padding: 0 14px; border: 1.5px solid #b07d1a; border-radius: 8px; background: #fbefcb; color: #3b2513; font-family: var(--label); font-weight: 700; font-size: var(--pf-sm); letter-spacing: .6px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+#stage[data-portrait] .tw-whole[aria-pressed="true"] { background: #2c1c0f; border-color: #e2ad38; color: #f8e9c4; }
 </style>
 <!-- 2026-12-12 (phone wave 6): the help pages on an upright phone; the iPhone pass (the Home Screen hint) -->
 <style>
@@ -66449,6 +66453,45 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return o + '</g>';
     } }
   ];
+  // 2026-12-25 (the looks pass, wave 4; the owner on the mock: "A: quiet"): each site again as the campaign map draws it, some
+  // 100 units wide (ui/towns.js): the same place from fewer, larger pieces about its base centre, so that it reads at that size.
+  const water = (x0, x1, y) => '<path d="M' + PP(x0, y - 6) + 'H' + x1 + 'L' + PP(x1 - 8, y + 9) + 'H' + (x0 + 8) + 'Z" fill="#90b6af"' + ink(1) + '/><path d="M' + PP(x0 + 16, y + 3) + 'q6 -3 12 0t12 0M' + PP(x1 - 46, y + 4) + 'q6 -3 12 0t12 0" fill="none"' + ink(0.9) + '/>';
+  const shadow = (rx, ry) => '<ellipse cx="4" cy="2" rx="' + rx + '" ry="' + ry + '" fill="#c9a874"/>';
+  // (k: its scale there; base: how far its foot stands under the capital's place; box: the ground it covers about its foot,
+  // [left, right, top, bottom] from the foot up)
+  const SITE_MARKS = {
+    1: { k: 0.66, base: 28, box: [[-52, 54, -30, 8], [-42, 41, -52, -30], [-9, 21, -123, -52]], draw: LANDMARKS[0].draw },
+    2: { k: 0.62, base: 20, box: [[-54, 56, -26, 8], [6, 55, -70, -26]], draw: () => {
+      let o = water(-84, 88, 2) + '<path d="M-78 -26H22V4H-78Z" fill="' + WALL + '"' + ink(1.2) + '/>';
+      for (let k = 0; k < 3; k++) o += '<path d="M' + PP(-72 + k * 31, 4) + 'v-8a11 11 0 0 1 22 0v8Z" fill="#5f8f8c"' + ink(1) + '/>';
+      return o + '<path d="M-80 -26H22" fill="none"' + ink(2) + '/>' + wallInk(38, 58, 4, 34) + towerInk(26, 4, 26, 84, 'flat') + towerInk(70, 4, 26, 84, 'flat') + gateInk(48, 4, 15, 22) + flagInk(26, 4 - roofTop(26, 84, 'flat'), 26, BLUE) + flagInk(70, 4 - roofTop(26, 84, 'flat'), 26, RED);
+    } },
+    3: { k: 0.62, base: 28, box: [[-54, 56, -42, 8], [-36, 36, -102, -42]], draw: () => {
+      let o = shadow(88, 9);
+      [[-66, 20], [-6, 26], [50, 18]].forEach((h, k) => { o += boxP(h[0], -28 - h[1], 20, h[1], WALL, 1) + '<path d="M' + PP(h[0] - 3, -28 - h[1]) + 'L' + PP(h[0] + 10, -44 - h[1]) + 'L' + PP(h[0] + 23, -28 - h[1]) + 'Z" fill="' + (k === 1 ? '#a8503a' : '#c78f36') + '"' + ink(1) + '/>'; });
+      return o + towerInk(-30, -20, 24, 82, 'spire', '#5f4a3a') + towerInk(30, -20, 36, 106, 'flat') + flagInk(30, -20 - roofTop(36, 106, 'flat'), 30, BLUE, true) +
+        wallInk(-70, 70, 4, 34) + towerInk(-72, 6, 22, 54, 'flat') + towerInk(72, 6, 22, 54, 'flat') + gateInk(0, 4, 20, 26);
+    } },
+    4: { k: 0.66, base: 28, box: [[-54, 54, -24, 8], [-46, 46, -78, -24], [-17, 9, -108, -78]], draw: () => cragInk(156, 74, mrng(strSeed('crag4'))) + '<g transform="translate(-2 -58)">' + wallInk(-38, 38, 0, 22) + towerInk(-40, 2, 20, 40, 'cone', '#5f4a3a') + towerInk(40, 2, 20, 40, 'cone', '#5f4a3a') +
+      towerInk(-4, -6, 32, 68, 'flat') + flagInk(-4, -6 - roofTop(32, 68, 'flat'), 24, RED) + gateInk(20, 0, 12, 15) + '</g>' },
+    5: { k: 0.64, base: 20, box: [[-51, 55, -30, 9], [-38, 44, -52, -30], [-12, 12, -72, -52]], draw: () => shadow(84, 11) + flagInk(-50, -40, 26, RED) + flagInk(50, -40, 26, BLUE) + tentInk(-48, 0, 56, 46, '#e7d6ae', RED) + tentInk(48, 0, 56, 46, '#e7d6ae', BLUE) + tentInk(0, 6, 78, 88, '#f0dca6', GOLD) +
+      '<path d="M-15 -86L-17 -104L-8 -97L0 -110L8 -97L17 -104L15 -86Z" fill="' + GOLD + '"' + ink(1.1) + '/>' },
+    6: { k: 0.64, base: 22, box: [[-53, 55, -26, 14], [-28, 28, -44, -26], [-6, 18, -79, -44]], draw: () => shadow(86, 20) + palisade(0, -8, 74, 20, false) + tentInk(-42, -8, 40, 38, '#d7c49a', '#6b5a3a') + tentInk(42, -8, 40, 38, '#d7c49a', '#6b5a3a') +
+      tentInk(0, 0, 66, 76, '#3a2a22', '#9b2529') + flagInk(0, -80, 40, '#1d1712', true) + palisade(0, -8, 74, 20, true) },
+    7: { k: 0.62, base: 28, box: [[-56, 58, -12, 8], [-50, 50, -58, -12], [-30, 30, -107, -58]], draw: () => moundBase(176, 34, '#e4d1a2') + '<g transform="translate(0 -18)">' + towerInk(-34, -14, 20, 70, 'spire', '#3f5a86') + towerInk(34, -14, 20, 70, 'spire', '#3f5a86') + towerInk(0, -10, 40, 104, 'flat') +
+      '<path d="M-19 -122L-22 -146L-11 -136L0 -152L11 -136L22 -146L19 -122Z" fill="' + GOLD + '"' + ink(1.1) + '/>' +
+      wallInk(-62, 62, 2, 28) + towerInk(-64, 4, 22, 44, 'cone', '#3f5a86') + towerInk(64, 4, 22, 44, 'cone', '#3f5a86') + gateInk(0, 2, 18, 22) + '</g>' }
+  };
+  // (their ink on the campaign map: its dark line and white walls, the finest hatching left out, the lines thicker; every flag
+  // and coloured roof `col`: the enemy's red, or the army's blue once it is taken)
+  const MARK_INK = { [BROWN]: '#3b2513', [CINK]: '#3b2513', [WALL]: '#fffaf0', [SHADE]: '#a98a5c', '#e1cd9d': '#c9a874', '#e4d1a2': '#c9a874', '#dcc697': '#cdb083' }, MARK_COL = [BLUE, RED, '#a8503a', '#5f4a3a', '#3f5a86', '#1d1712'];
+  const MARKED = {};
+  /** Campaign n's site as the campaign map draws it -> {k, base, box (SITE_MARKS), svg}, its flags `col`. */
+  function siteMark(n, col) {
+    const key = n + col, S = SITE_MARKS[n] || SITE_MARKS[1];
+    return MARKED[key] || (MARKED[key] = { k: S.k, base: S.base, box: S.box, svg: S.draw().replace(/<path d="[^"]*" stroke="#[0-9a-f]+" stroke-width="\.[567]"[^>]*\/>/g, '').replace(/stroke-width="([\d.]+)"/g, (x, w) => 'stroke-width="' + r1(w * 1.16 / S.k) + '"')
+      .replace(/#[0-9a-f]{6}\b/g, (h) => MARK_INK[h] || (MARK_COL.indexOf(h) >= 0 ? col : h)) });
+  }
   // each site's half extents about its base (for the terrain to keep clear), its dx from the boss node, its base dy
   const SITE = { 1: [92, 170, 40], 2: [110, 160, 52], 3: [150, 200, 56], 4: [130, 260, 56], 5: [160, 150, 56], 6: [180, 130, 60], 7: [200, 330, 110] };
 
@@ -67329,10 +67372,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     try { const adv = C.Advice && C.Advice.mapAdvice ? C.Advice.mapAdvice(run) : []; best = (adv.find((x) => x.best) || {}).id || null; } catch (e) { best = null; }
     const townName = (id) => { const t = m && m.byId[id]; return t ? (t.type === 'hard' ? 'The Hard Road' : t.name) : id === (m && m.sheet.capital.id) ? m.capName : ''; };
     // the roads on from an open town, in one line of its report (2026-12-24)
+    // ("Next: Stowe (clash) or Birch (battle)": 2026-12-25, the looks pass, wave 4)
+    const NEXT_WORD = { clash: 'clash', scenario: 'scenario' };
     const roadsOn = (id) => {
-      const xs = (m && TW.nextOf ? TW.nextOf(m, id) : []).map((x) => townName(x).replace(/^The /, 'the ')).filter((x, i, a) => x && a.indexOf(x) === i);
-      if (!xs.length) return '';
-      return xs.length === 1 ? 'From here one road goes on, to ' + xs[0] + '.' : 'From here the roads go on to ' + xs.slice(0, -1).join(', ') + ' or ' + xs[xs.length - 1] + '.';
+      const xs = (m && TW.nextOf ? TW.nextOf(m, id) : []).map((x) => { const t = m.byId[x], n = townName(x).replace(/^The /, 'the '); return !n ? '' : t && t.type === 'hard' ? n : n + ' (' + (t ? NEXT_WORD[t.type] || 'battle' : 'boss') + ')'; }).filter((x, i, a) => x && a.indexOf(x) === i);
+      return !xs.length ? '' : 'Next: ' + (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' or ' + xs[xs.length - 1]);
     };
     const cards = reps.map((u, i) => {
       let ci = cis[i];
@@ -67363,6 +67407,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       (day >= 10 ? 'The capital: its battle must be fought.' : 'Every march heads on toward ' + capN + '; battle ' + last + ' is at its walls.');
     const lone = reps.length === 1;
     const view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
+    // (the phone's other view, 2026-12-25: the whole sheet in the same box, only home, the towns open today and the capital named)
+    const all = view && TW.wholeView ? TW.wholeView(sz.w, sz.w * view.h / view.w) : null;
+    let whole = false;
     let sel = cs.some((u) => u.id === best) ? best : (reps[0] || {}).id || null;
     const box = tall ? undefined : { w: sz.w, h: Math.max(300, sz.h - 64) }, calm = !!(app.reducedMotion && app.reducedMotion());
     // 2026-12-24 (tasks/one003-moments-plan.md items 4 and 5; the owner on the mock-ups: "Build all ten"; look only): a new
@@ -67372,14 +67419,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const roads = !!(m && m.sheet.roads && m.sheet.roads.length), drawKey = roads ? run.seed + ':' + m.n : '';
     let drawing = null, fresh = false, labels = [], pts = {}, picked = false, pxOf = 1;   // (pxOf: the screen's px a unit of the sheet)
     if (roads && m.day === 1 && m.army === 'home' && app.uiSeen && app.uiSeen('campDrawn') !== drawKey) { app.uiSeen('campDrawn', drawKey); fresh = !calm; }
+    // back on the map after a win, once a battle: the flag goes up, the tag lands, the roads open (towns.js arriveIn)
+    const won = roads && !fresh && m.army !== 'home' && m.taken[m.army] && m.taken[m.army].won, wonKey = run.seed + ':' + b;
+    let arrive = false;
+    if (won && app.uiSeen && app.uiSeen('mapWon') !== wonKey) { app.uiSeen('mapWon', wonKey); arrive = !calm && !!TW.arriveIn; }
     // (what a mouse resting on a town reads: the tapped town's label in one line)
     const titles = {};
     let frame = null;
     if (m) for (const id of ['home', m.sheet.capital.id].concat(m.sheet.towns.map((t) => t.id))) { const w = townSay(run, m, id, T); if (w) titles[id] = w.name + (w.kind ? ' · ' + w.kind : '') + '. ' + w.line; }
-    const draw = () => { if (!m || !TW) return ''; const d = TW.svg(m, { sel, view: view || undefined, big: !!view, id: 'tws', box, draw: fresh, beat: !picked, titles }); fresh = false; labels = d.labels; pts = {}; for (const p of d.towns || []) pts[p.id] = p; frame = d.view; pxOf = sz.w / d.view.w; return d.svg; };
+    const shown = () => (whole && all ? { view: all.view, big: all.big, whole: true } : { view: view || undefined, big: !!view });
+    let now = null;   // (the sheet as last drawn: towns.js svg())
+    const draw = () => { if (!m || !TW) return ''; const d = TW.svg(m, Object.assign({ sel, id: 'tws', box, draw: fresh, arrive, beat: !picked, titles }, shown())); fresh = false; now = d; labels = d.labels; pts = {}; for (const p of d.towns || []) pts[p.id] = p; frame = d.view; pxOf = sz.w / d.view.w; return d.svg; };
     root.innerHTML = (app.topbar ? app.topbar({ title: 'Battle ' + b + ' of ' + N, battle: b }) : '') +
       '<div class="wm wmr tw-screen' + (tall ? ' tall' : '') + (start ? ' start' : '') + (cs.some((u) => u.type === 'boss') ? ' boss' : '') + '" data-r="map">' +
       '<div class="tw-map" data-r="sheet"' + (view ? ' style="aspect-ratio:' + view.w + ' / ' + view.h + '"' : '') + '>' + draw() + '</div>' +
+      (all ? '<button class="tw-whole" data-a="whole" aria-pressed="false">Whole map</button>' : '') +
       '<div class="tw-side" data-r="side"><div class="tw-head">' +
         '<div class="tw-top"><span class="tw-lbl">Scouts’ report</span><span class="tw-day">Day ' + day + ' of 10</span></div>' +
         '<div class="tw-camp">' + esc((ROMAN[(camp.n || 1) - 1] || '') + ' · ' + (camp.name || '') + ' · Battle ' + b) + '</div>' +
@@ -67405,6 +67459,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (roads && !calm && sheetEl && TW.drawIn && root.querySelector('.tw-dr')) {
       drawing = TW.drawIn(sheetEl, m, { view, k: pxOf, title: 'Campaign ' + (ROMAN[m.n - 1] || m.n), line: camp.name || '', line2: storyLine });
       if (drawing && G.addEventListener) WAKE.forEach((k) => G.addEventListener(k, drawn, true));
+    }
+    if (arrive && sheetEl) {
+      drawing = TW.arriveIn(sheetEl);
+      if (drawing && G.addEventListener) WAKE.forEach((k) => G.addEventListener(k, drawn, true));
+    }
+    arrive = false;
+    // a mouse over a town lights it and its road
+    const overEl = (id) => { const n = sheetEl && sheetEl.querySelector ? sheetEl.querySelector('.tw-over') : null; if (n && n.getAttribute('data-o') !== id) { n.setAttribute('data-o', id); n.innerHTML = id && now && TW.overSvg ? TW.overSvg(now, id) : ''; } };
+    if (!tall && sheetEl && sheetEl.addEventListener) {
+      sheetEl.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || marching) return; const h = e.target.closest ? e.target.closest('[data-town]') : null; overEl(h ? h.getAttribute('data-town') : ''); });
+      sheetEl.addEventListener('pointerleave', () => overEl(''));
     }
     const repEl = (id) => root.querySelector('.sr[data-id="' + id + '"]');
     const mark = () => { root.querySelectorAll('.sr.sel').forEach((n) => n.classList.remove('sel')); const el = sel && repEl(sel); if (el) el.classList.add('sel'); };
@@ -67443,8 +67508,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       n.setAttribute('role', 'status');
       n.innerHTML = tagHtml(w);
       sheetEl.appendChild(n);
-      const H = view ? view.h * pxOf : box.h, cap = id === m.sheet.capital.id;
-      const at = placeTag({ x: (p.x - frame.x) * pxOf, y: (p.y - frame.y) * pxOf, up: (cap ? 50 : 34) * pxOf, down: (cap ? 60 : 50) * pxOf },
+      const H = view ? frame.h * pxOf : box.h;
+      const at = placeTag({ x: (p.x - frame.x) * pxOf, y: (p.y - frame.y) * pxOf, up: Math.max(34, p.up || 0) * pxOf, down: (p.down ? p.down + 38 : 50) * pxOf },
         { w: n.offsetWidth || 240, h: n.offsetHeight || 84 }, { w: tall ? sz.w : sz.w - 352, h: H });
       n.style.left = at.left + 'px'; n.style.top = at.top + 'px';
       tagAt = { id, n };
@@ -67468,12 +67533,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (marching) return;
       if (!id) return;
       if (!cs.some((u) => u.id === id)) { untag(); if (noteEl) noteEl.textContent = townNote(id) || baseNote; drawn(); tagTown(id); return; }
+      const other = id !== sel;
       sel = id; picked = true; tagAt = null;
       if (noteEl) noteEl.textContent = baseNote;
       drawn();
       if (sheetEl) sheetEl.innerHTML = draw();
+      if (other && !calm && TW.pickIn) TW.pickIn(sheetEl);
       mark();
       const el = repEl(id);
+      // (beside the sheet one report shows at a time: the new one fades in)
+      if (other && !calm && !tall && el && el.animate) { try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); } catch (e) { /* look only */ } }
       if (el && el.scrollIntoView && !tall) { try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* layout only */ } }
       // (portrait: the list sits under the map; the chosen town's slip moves to the top of it, the map stays in view)
       if (el && tall && el.parentNode && el.parentNode.firstElementChild !== el) el.parentNode.insertBefore(el, el.parentNode.firstElementChild);
@@ -67488,11 +67557,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       goSfx('none');
       drawn();
       untag();
+      overEl('');
       let did = false;
       const go = marchGo = () => { if (gone || did) return; did = true; app.mapPick(id); };
       if (app.reducedMotion && app.reducedMotion()) { go(); return; }
       // the army marches its road, then a ring and the battle's number at the town; no road to march: as before
-      const mv = roads && TW.marchIn ? TW.marchIn(sheetEl, m, id, { view, box, big: !!view, k: pxOf, labels }) : null;
+      const mv = roads && TW.marchIn ? TW.marchIn(sheetEl, m, id, Object.assign({ box, k: pxOf, labels }, shown())) : null;
       setTimeout(go, mv ? mv.ms + 240 : 260);
       if (mv) setTimeout(() => {
         if (gone) return;
@@ -67512,6 +67582,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       const k = a.dataset.a;
       if (k === 'march') march(a.dataset.id);
+      else if (k === 'whole') {
+        if (marching || !all) return;
+        whole = !whole; drawn();
+        if (sheetEl) sheetEl.innerHTML = draw();
+        a.textContent = whole ? 'Closer' : 'Whole map'; a.setAttribute('aria-pressed', String(whole));
+      }
       // (phone wave 5: on the portrait stage the map's two tools open the same sheets as the top bar's chips - app.js openOwned)
       else if ((k === 'forms' || k === 'gens') && app.stage && app.stage.dataset && app.stage.dataset.portrait && app.openOwned) app.openOwned(k);
       else if (k === 'forms') { if (Cards().openForms) Cards().openForms({ root: app.stage || undefined, T, run, learned: run.formations || [] }); }
@@ -67549,8 +67625,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (id === 'home') return { name: m.homeName, icon: 'towers', kind: m.n > 1 ? 'Taken in the last campaign' : 'Your home town', line: 'The march set out from here.' };
     if (id === cap) {
       const f = bossFacts(run, m.last, T), left = m.last - b;
-      return { name: m.capName, icon: 'boss', kind: 'The enemy capital · ' + f.name,
-        line: [f.rule, f.length].filter(Boolean).map((x) => x.replace(/\.$/, '') + '.').concat(left > 0 ? 'Battle ' + m.last + ', ' + left + ' more march' + (left === 1 ? '' : 'es') + ' from today.' : 'Battle ' + m.last + ', today.').join(' ') };
+      // (a boss with no name but his site's: not said twice; its twist told once the run knows it for sure)
+      let says = [f.rule, f.length], named = f.name !== m.capName ? ' · ' + f.name : '';
+      if (f.kind === 'twist') { try { const u = run.map.nodes[cap], tw = twistRows(run, u, R.nodePreview(run, cap), T || run.tun); if (tw.length) { named = ' · ' + tw.map((x) => x.name).join(', '); says = tw.map((x) => x.line).concat(f.length); } } catch (e) { /* the site's name alone */ } }
+      return { name: m.capName, icon: 'boss', kind: 'The enemy capital' + named,
+        line: says.filter(Boolean).map((x) => x.replace(/\.$/, '') + '.').concat(left > 0 ? 'Battle ' + m.last + ', ' + left + ' more march' + (left === 1 ? '' : 'es') + ' from today.' : 'Battle ' + m.last + ', today.').join(' ') };
     }
     const t = m.byId[id];
     if (!t) return null;
@@ -67601,7 +67680,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   G.L1Map = { paper: paperSvg, homeView, CLOSE, slips: slipInfos, nameSlips, conceptsOf, CONCEPT, bossHtml, bossExtra, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
-    trailHtml, recordHtml, WAS_FLAG, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, chartDefs, landLine, landOfState, landHtml, mount: mapScreen, townSay, tagHtml, placeTag, TIP_MAP, MAP_TIPS };
+    trailHtml, recordHtml, WAS_FLAG, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, siteMark, chartDefs, landLine, landOfState, landHtml, mount: mapScreen, townSay, tagHtml, placeTag, TIP_MAP, MAP_TIPS };
   if (G.L1Screens) G.L1Screens.map = mapScreen;
   else G.L1Screens = { map: mapScreen };
 })();
@@ -67618,11 +67697,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * walled gate holds a scenario, a bridge marks a river crossing, the Hard Road's towers), the home town and the capital (the
  * campaign's boss).
  *
+ * The map as a place (2026-12-25, the looks pass, wave 4; the owner on the mock tasks/polish-mock/map.html: "A: quiet"; "Drop
+ * the names"): the capital is the campaign's own boss site (s-map.js siteMark), home the one just taken under a blue flag (a
+ * keep in campaign I); the country in soft flat tints with a few firm marks (countryOf); a town passed by or out of reach a dot
+ * on a hairline road, unnamed (a tap still names it); a taken town one blue tag, "3 · 180": its battle and its score.
+ *
  * The roads (2026-12-24; the owner: "it just looks like a cloud of names, there's no feeling of a path ahead, of the journey
  * to come"; mock tasks/front-mocks/roads-artifact): every road on the sheet (the towns' `next` links) lies under the towns -
  * the two great roads (sheet.roads) a double line running as one smooth curve through their towns, a lane a single thin one;
- * what the army can no longer reach is paler. The trail is the road it took, inked over, and a battle's number sits on a disc
- * by its town. The marches open today are dotted over their roads, the picked town's onward roads lighter. Labels in the
+ * what the army can no longer reach is a hairline. The trail is the road it took, inked over. The marches open today are dotted over their roads, the picked town's onward roads lighter. Labels in the
  * game's small capitals, a size smaller with each march away, each nearer its own town than any other, off the trail, the
  * marks and each other, off the roads where they can be; the capital and the home town keep a clear zone. A sheet saved
  * before the roads (no great roads on it) draws its links as lanes.
@@ -67630,14 +67713,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   L1Towns.model(run, T?)        -> {n, day, sheet, army ('home' | id), trail [ids], open [ids], taken {id: rec entry},
  *                                    chestDay (the day's towns give the performance chest), state(id)} or null
  *   L1Towns.svg(model, o)         -> {svg, view: {x, y, w, h}, labels: [{id, x, y, w, h}], trail: [{x, y}],
- *                                    roads: [{a, b, great, live, P}], marks: the battle discs, names: the road names set}
+ *                                    roads: [{a, b, great, live, P}], probes: the roads open today, names: the road names set,
+ *                                    towns: [{id, x, y, box, up, down}], sites: the capital's and home's ground, clusters: the
+ *                                    country's marks}
  *                                    o.sel: the town picked out; o.view: the part of the sheet shown (the phone's crop);
- *                                    o.big: labels a size up (the phone); o.id: the svg's id; o.beat false: no ring beats;
+ *                                    o.big: labels a size up (the phone: true, or how much); o.id: the svg's id; o.beat false:
+ *                                    no ring beats; o.whole: only home, the towns open today and the capital are named;
+ *                                    o.arrive: drawn for arriveIn;
  *                                    o.titles: {id: words on a mouse's hover}
  *   L1Towns.phoneView(model, w, h) -> the crop of the day's stretch for a w x h box
  *   L1Towns.drawIn(host, model, {draw, view, k, title, line}) -> {end()}: a new campaign's sheet draws itself (svg with
  *                                    o.draw in the host); L1Towns.marchIn(host, model, id, {view, box, big, k, labels, ms}) -> {ms}:
  *                                    the army marches the road to town `id`; null where there is nothing to play
+ *   L1Towns.wholeView(w, h)       -> {view, big}: the whole sheet in that box
+ *   L1Towns.arriveIn(host) -> {end()}: back on the map after a win (svg with o.arrive); L1Towns.pickIn(host): the road to the
+ *                                    town just picked inks itself; L1Towns.overSvg(drawn, id): town `id` and its road under a mouse
  *   L1Towns.stateOf(model, id)    -> 'here' | 'taken' | 'open' | 'ahead' | 'behind' | 'off' (ahead, but no road leads there
  *                                    from where the army stands) | 'capital' | 'home'
  */
@@ -67720,10 +67810,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (2026-12-23: every place kept inside the sheet with room for its mark - the home keep's flag ran off the top)
     const S = m.sheet, cl = (v, a, b) => Math.max(a, Math.min(b, v));
     const mvIn = (t, top, bot) => Object.assign({}, t, { x: Math.round(cl(t.x * F.ax, 34, F.cx - 46) * 10) / 10, y: Math.round(cl(t.y * F.ay, top, F.H - bot) * 10) / 10 });
-    const mv = (t) => mvIn(t, 48, 62), mvKeep = (t) => mvIn(t, 62, 94);
+    const mv = (t) => mvIn(t, 48, 62);
+    // (the two ends whole on the sheet, each with its name's room under it)
+    const mvEnd = (t, s, name) => { const p = mvIn(t, s.up + 9, s.down + name * kk + 12); p.x = Math.round(cl(p.x, 8 - s.l, F.cx - 14 - s.r) * 10) / 10; return p; };
     const nl = Math.hypot(S.nrm.x * F.ax, S.nrm.y * F.ay) || 1;
     // the places eased apart: no two towns closer than a mark and its name need (the home town and the capital stay put)
-    const towns = S.towns.map(mv), home = mvKeep(S.home), capital = mvKeep(S.capital);
+    const towns = S.towns.map(mv), home = mvEnd(S.home, siteOf(m, 'home'), 18), capital = mvEnd(S.capital, siteOf(m, 'capital'), 34);
     // (the room under a keep is its name's, and the capital's target tag's)
     // (a long name's tag is wider, and slides left off the coast: the room kept follows it)
     const capW = textW(String(m.capName || 'The Capital').toUpperCase(), 16 * kk) + 22;
@@ -67732,7 +67824,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const roads = S.roads || [];
     if (roads.length) {
       const key = [m.run.seed, m.n, F.cx, F.H, kk, m.homeName, S.towns.map((t) => t.x + t.y).join()].join('|');
-      if (!EASED[key]) { easeRoads(m, towns, home, capital, F, kk, cl, endSpots(m, home, capital, F, kk, true)); EASED[key] = towns.map((t) => [t.x, t.y]); }
+      if (!EASED[key]) { easeRoads(m, towns, home, capital, F, kk, cl, endSpots(m, home, capital, F, kk)); EASED[key] = towns.map((t) => [t.x, t.y]); }
       EASED[key].forEach((q, i) => { towns[i].x = q[0]; towns[i].y = q[1]; });
     }
     else for (let it = 0; it < 80; it++) {
@@ -67762,31 +67854,49 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** Where the home town's and the capital's names stand on a sheet with roads -> {home, capital: {x, y, w, h}}: the one at the
    *  top beside its keep, the one at the foot under it, the ground there kept clear of towns. */
-  function endSpots(m, home, capital, F, big, capOpen) {
-    const right = coastX(F.H / 2, F) - 9, of = (p, name, size, h, cap) => {
-      const w = Math.max(textW(name.toUpperCase(), size * big), cap ? textW('BATTLE ' + m.last, 11 * big) : 0) + 4, top = p.y < F.H / 2, side = 28 + (cap && capOpen ? 14 : 0);
-      if (top) return { x: cap ? p.x - side - w : p.x + side, y: Math.max(11, p.y - 44), w, h: h * big };
-      return { x: cap ? Math.min(p.x - w / 2, right - w) : Math.max(12, p.x - w / 2), y: p.y + (side > 28 ? 37 : m.n > 1 || cap ? 25 : 16), w, h: h * big };
+  function endSpots(m, home, capital, F, big) {
+    const right = coastX(F.H / 2, F) - 9, of = (p, name, size, h0, cap) => {
+      const w = Math.max(textW(name.toUpperCase(), size * big), cap ? textW('BATTLE ' + m.last, 11 * big) : 0) + 4, h = h0 * big, st = siteOf(m, cap ? 'capital' : 'home', p);
+      if (p.y >= F.H / 2) return { x: cap ? Math.min(p.x - w / 2, right - w) : Math.max(12, p.x - w / 2), y: p.y + st.down + 3, w, h };
+      // (beside it at the sheet's top edge: the roads come in under it)
+      const y = 11, by = st.boxes.filter((b) => b.y < y + h + 3);
+      return { x: cap ? Math.min(p.x, ...by.map((b) => b.x)) - 7 - w : Math.max(p.x, ...by.map((b) => b.x + b.w)) + 7, y, w, h };
     };
     return { home: of(home, m.homeName, 14, 18, false), capital: of(capital, m.capName, 16, 34, true) };
+  }
+  /** What stands at the capital or the home town: the campaign's boss site under the enemy's red, or the site taken last
+   *  campaign under the army's blue (campaign I: a keep). -> {svg, up, down, l, r (its reach about its place p), boxes: the
+   *  ground it covers}. */
+  function siteOf(m, end, p0) {
+    const p = p0 || { x: 0, y: 0 }, n = end === 'capital' ? m.n : m.n - 1, S = n > 0 && Map0().siteMark ? Map0().siteMark(n, end === 'capital' ? RED : BLUE) : null, z = end === 'capital' ? 1 : 0.76;
+    const base = S ? S.base * z : 21, bx = S ? S.box : [[-23, 23, -26, 0], [-9, 14, -64, -26]], z1 = S ? z : 1;
+    const boxes = bx.map((b) => ({ x: p.x + b[0] * z1, y: p.y + base + b[2] * z1, w: (b[1] - b[0]) * z1, h: (b[3] - b[2]) * z1 }));
+    return { boxes, up: p.y - Math.min(...boxes.map((b) => b.y)), down: Math.max(...boxes.map((b) => b.y + b.h)) - p.y, l: Math.min(...boxes.map((b) => b.x)) - p.x, r: Math.max(...boxes.map((b) => b.x + b.w)) - p.x,
+      svg: S ? g(p.x, p.y + base, '<g transform="scale(' + Math.round(S.k * z * 1000) / 1000 + ')">' + S.svg + '</g>') : keepGlyph(p, end === 'capital' ? RED : BLUE, 1.3) };
   }
   /** The places on a sheet with roads (2026-12-24), the same on every day of the campaign: each town a mark and a name away
    *  from the next and clear of the roads that are not its own, the great roads kept an even sweep (a town that stands out
    *  from the curve its neighbours make is drawn back to it). In place. */
   function easeRoads(m, towns, home, capital, F, kk, cl, ends) {
-    const S = m.sheet, keepOut = [ends.home, ends.capital].map((r) => ({ x: r.x - 26 * kk, y: r.y - 36 * kk, w: r.w + 52 * kk, h: Math.max(34 * kk, r.h) + 72 * kk }));
+    const S = m.sheet, keepOut = [ends.home, ends.capital].map((r) => ({ x: r.x - 26 * kk, y: r.y - 36 * kk, w: r.w + 52 * kk, h: Math.max(34 * kk, r.h) + 86 * kk })).concat(...[['home', home, 56], ['capital', capital, 32]].map((e) => siteOf(m, e[0], e[1]).boxes.map((b) => ({ x: b.x - 38, y: b.y - e[2], w: b.w + 76, h: b.h + e[2] + 46 }))));   // (a town and its flag clear of what stands at the two ends, a stretch of road between)
     const at = { home, [S.capital.id]: capital }, legs = [], nudge = (p, x, y) => { if (p !== home && p !== capital) { p.x += x; p.y += y; } };
     for (const t of towns) at[t.id] = t;
     const chains = S.roads.map((r) => ['home'].concat(r.ids, [S.capital.id]).map((id) => at[id]).filter(Boolean));
     for (const t of towns) { if (t.step === 1) legs.push([home, t]); for (const x of t.next || []) if (at[x] && t.type !== 'hard' && at[x].type !== 'hard') legs.push([t, at[x]]); }
+    const spurs = [];   // (the Hard Road's legs: they part no towns, but none may run through a town)
+    for (const t of towns) for (const x of t.next || []) if (at[x] && (t.type === 'hard' || at[x].type === 'hard')) spurs.push([t, at[x]]);
     const next = {};
     for (const c of chains) for (let i = 1; i < c.length; i++) next[c[i - 1].id + '>' + c[i].id] = 1;
     const all = towns.concat([home, capital]), N = 110, last = Math.max(...towns.map((t) => t.step)), from = towns.map((t) => [t.x, t.y]);
     const turn = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x), meet = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
-    // (as the roads are drawn, their curves and bends)
-    const crossed = () => {
-      const L = roadsOf(Object.assign({}, m, { sheet: Object.assign({}, S, { towns, home, capital }), byId: at })).legs, P = Object.keys(L).filter((k) => !/-h(>|$)/.test(k)).map((k) => L[k].filter((x, i) => i % 4 === 0));
-      return P.some((p, i) => P.some((q, j) => { if (j <= i) return false; for (let a = 1; a < p.length; a++) for (let b = 1; b < q.length; b++) if (meet(p[a - 1], p[a], q[b - 1], q[b])) return true; return false; }));
+    // the roads as they are drawn, their curves and bends, every fourth point: [{a, b, P, and the ground it spans}]
+    const roadsNow = () => {
+      const L = roadsOf(Object.assign({}, m, { sheet: Object.assign({}, S, { towns, home, capital }), byId: at })).legs;
+      return Object.keys(L).map((k) => { const e = k.split('>'), P = L[k].filter((x, i) => i % 4 === 0), r = { a: at[e[0]], b: at[e[1]], hard: /-h(>|$)/.test(k), P, x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }; for (const p of P) { r.x0 = Math.min(r.x0, p.x); r.x1 = Math.max(r.x1, p.x); r.y0 = Math.min(r.y0, p.y); r.y1 = Math.max(r.y1, p.y); } return r; });
+    };
+    const crossed = (now) => {
+      const L = (now || roadsNow()).filter((r) => !r.hard);
+      return L.some((p, i) => L.some((q, j) => { if (j <= i || p.x0 > q.x1 || q.x0 > p.x1 || p.y0 > q.y1 || q.y0 > p.y1) return false; for (let a = 1; a < p.P.length; a++) for (let b = 1; b < q.P.length; b++) if (meet(p.P[a - 1], p.P[a], q.P[b - 1], q.P[b])) return true; return false; }));
     };
     // the plate a town carries on the day it is open: room for it on some side, nearer its own town than any other - where there
     // is none, the towns about the best side give way a little
@@ -67796,11 +67906,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const wide = {};
     for (const t of towns) {
       const nm = String(t.name || '').toUpperCase(), marks = (t.type === 'clash' ? 1 : 0) + (t.type === 'scenario' || (R && R.perfChestAt && R.perfChestAt(m.run, t.battle)) ? 1 : 0);
-      wide[t.id] = { plate: Math.max(textW(nm, 16 * kk), (66 + 21 * marks) * kk) + 20, name: Math.max(textW(nm, 14 * kk), 58 * kk) + 5 };
+      wide[t.id] = { ahead: textW(nm, 14 * kk) + (marks ? marks * 21 * kk + 3 : 0) + 4, low: marks ? Math.max(textW(nm, 14 * kk), marks * 21 * kk + 3) + 4 : 0, plate: Math.max(textW(nm, 16 * kk), (66 + 21 * marks) * kk) + 20, name: Math.max(textW(nm, 14 * kk), 76 * kk) + 5 };
     }
     const spotsOf = (PW) => {
     const spots = [];
-    for (const f of [0.5, 0.25, 0.75, 0.05, 0.95]) spots.push([-PW * f, 29], [-PW * f, -29 - PH]);
+    for (const f of [0.5, 0.3, 0.7, 0.12, 0.88, -0.05, 1.05]) spots.push([-PW * f, 29], [-PW * f, -29 - PH]);
     for (const f of [0.5, 0.1, 0.9]) spots.push([29, -PH * f], [-29 - PW, -PH * f]);
     for (const [x, y] of [[20, 20], [-20 - PW, 20], [20, -20 - PH], [-20 - PW, -20 - PH]]) spots.push([x, y]);
     return spots;
@@ -67827,39 +67937,49 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         }
       }
     }
-    /** How many labels the places leave without a spot of their own: each town's plate on the day it is open, and its name
-     *  and score once taken, clear of the road in and the road out, whichever they were. */
-    const ins = {};
+    /** How many labels the places leave without a spot of their own, clear of the towns and of the roads that matter that day:
+     *  each town's name while it is ahead, its plate on the day it is open, its name and tag once the army stands there. */
+    const ins = {}, endBoxes = siteOf(m, 'home', home).boxes.concat(siteOf(m, 'capital', capital).boxes, [ends.home, ends.capital]).map((q) => ({ x: q.x - 5, y: q.y - 4, w: q.w + 10, h: q.h + 8 }));
     for (const [a, b] of legs) (ins[b.id] = ins[b.id] || []).push(a);
+    const endNames = [ends.home, ends.capital].map((q) => ({ x0: q.x - 3, y0: q.y - 3, x1: q.x + q.w + 3, y1: q.y + q.h + 3 }));
     const cutsBox = (a, b, x0, y0, x1, y1) => { let lo = 0, hi = 1; for (const [p, d, u, v] of [[a.x, b.x - a.x, x0, x1], [a.y, b.y - a.y, y0, y1]]) { if (Math.abs(d) < 0.01) { if (p < u || p > v) return false; continue; } const t0 = (u - p) / d, t1 = (v - p) / d; lo = Math.max(lo, Math.min(t0, t1)); hi = Math.min(hi, Math.max(t0, t1)); } return lo < hi; };
-    function lacks(t) {
+    const over = (r, q) => { if (r.x0 > q.x1 || r.x1 < q.x0 || r.y0 > q.y1 || r.y1 < q.y0) return false; for (let i = 1; i < r.P.length; i++) if (cutsBox(r.P[i - 1], r.P[i], q.x0, q.y0, q.x1, q.y1)) return true; return false; };
+    function lacks(t, now) {
       let n = 0;
-      {
-        for (const p of all) if (p !== t && Math.hypot((p.x - t.x) / 1.2, (p.y - t.y) / 0.86) < 64 * kk) n += 3;
-        for (const [a, b] of legs) if (a !== t && b !== t && cutsBox(a, b, t.x - 21, t.y - 21, t.x + 21, t.y + 21)) n += 2;
-        if (t.type === 'hard') return n;
-        const about = all.filter((p) => p !== t && Math.abs(p.x - t.x) < PW + 110 && Math.abs(p.y - t.y) < PH + 110);
-        const from = ins[t.id] || [], up = (p, side) => (p === home || p === capital ? 40 : side && from.indexOf(p) >= 0 ? 42 : 28);
-        const clear = (x, y, w, h, own, side) => x >= 11 && x + w <= F.cx - 18 && y >= 9 && y + h <= F.H - 9 && about.every((p) => {
-          const r = side && together[t.id + '>' + p.id];
-          return (r ? Math.hypot(Math.max(x - p.x, 0, p.x - x - w), Math.max(y - p.y, 0, p.y - y - h)) - 25 : Math.hypot(Math.max(x - p.x - 19, 0, p.x - 17 - x - w), Math.max(y - p.y - 14, 0, p.y - up(p, side) - y - h))) >= own + 5;
-        }) && ![0, 1].some((k) => { const q = [ends.home, ends.capital][k]; return x < q.x + q.w + 6 && x + w + 6 > q.x && y < q.y + q.h + 4 && y + h + 4 > q.y; });
-        const W = wide[t.id].plate, sp = spotsOf(W);
-        if (!sp.some(([x, y]) => clear(t.x + x, t.y + y, W, PH, Math.max(0, Math.hypot(Math.max(x, 0, -x - W), Math.max(y, 0, -y - PH)) - 25), true))) n += 2;
-        const w = wide[t.id].name, h = 35 * kk, at2 = [];
-        for (const f of [0.5, 0.25, 0.75, 0.05, 0.95]) at2.push([-w * f, 17], [-w * f, -33 - h]);
-        for (const f of [0.5, 0.1, 0.9, -0.1, 1.1]) at2.push([22, -h * f], [-20 - w, -h * f]);
-        const ok = at2.filter(([x, y]) => clear(t.x + x, t.y + y, w, h, 3, false));
-        const outs = legs.filter((l) => l[0] === t).map((l) => l[1]);
-        for (const i of ins[t.id] || []) for (const o of outs) if (!ok.some(([x, y]) => !cutsBox(i, t, t.x + x - 6, t.y + y - 6, t.x + x + w + 6, t.y + y + h + 6) && !cutsBox(t, o, t.x + x - 6, t.y + y - 6, t.x + x + w + 6, t.y + y + h + 6))) n += 1;
-      }
+      for (const p of all) { if (p === t) continue; const d = Math.hypot((p.x - t.x) / 1.2, (p.y - t.y) / 0.86); if (d < 64 * kk) n += 3; else if (d < 74 * kk && (ins[t.id] || []).indexOf(p) >= 0) n += 1; }   // (a day's march is seen: an arrow between the two)
+      for (const [a, b] of legs.concat(spurs)) if (a !== t && b !== t && cutsBox(a, b, t.x - 21, t.y - 21, t.x + 21, t.y + 21)) n += 2;
+      for (const r of now) if (r.b === t || (r.a === t && r.b === capital)) for (const q of endNames) if (over(r, q)) n += 1;
+      if (t.type === 'hard') return n;
+      const far = wide[t.id].plate + 60, about = towns.filter((p) => p !== t && Math.abs(p.x - t.x) < far + 60 && Math.abs(p.y - t.y) < PH + 110), roads = now.filter((r) => r.x0 < t.x + far && r.x1 > t.x - far && r.y0 < t.y + 110 && r.y1 > t.y - 110);
+      const from = ins[t.id] || [], W = wide[t.id].plate;
+      const clear = (q, own, side) => {
+        const x = q.x0 + 2, y = q.y0 + 2, w = q.x1 - x - 2, h = q.y1 - y - 2;
+        if (x < 11 || x + w > F.cx - 18 || y < 9 || y + h > F.H - 9) return false;
+        for (const e of endBoxes) if (x < e.x + e.w && x + w > e.x && y < e.y + e.h && y + h > e.y) return false;
+        for (const p of about) {
+          const a = Math.max(x - p.x, 0, p.x - x - w), b = Math.max(y - p.y, 0, p.y - y - h);
+          if (side && together[t.id + '>' + p.id] ? Math.hypot(a, b) - 25 < own + 5 : Math.hypot(Math.max(a - 18, 0), Math.max(y - p.y - 14, 0, p.y - (side && from.indexOf(p) >= 0 ? 42 : 28) - y - h)) < own + 5) return false;
+        }
+        return true;
+      };
+      // (each place asks the cheap thing first: `off` the roads it must keep clear of)
+      const box = (x, y, w, h) => ({ x0: t.x + x - 2, y0: t.y + y - 2, x1: t.x + x + w + 2, y1: t.y + y + h + 2 });
+      const names = (w, h, off) => { for (const f of [0.5, 0.1, 0.9, -0.1, 1.1]) for (const x of [22, -20 - w]) { const q = box(x, -h * f, w, h); if (off(q) && clear(q, 3, false)) return true; } for (const f of [0.5, 0.3, 0.7, 0.05, 0.95]) for (const y of [17, -33 - h]) { const q = box(-w * f, y, w, h); if (off(q) && clear(q, 3, false)) return true; } return false; };
+      // (its plate: what lies ahead of the town, and the roads out of each town the army may come from)
+      const on = roads.filter((r) => r.a !== home && (r.a.step || 0) >= t.step), out = from.map((i) => roads.filter((r) => r.a === i)), into = from.map((i) => roads.filter((r) => r.a === i && r.b === t)), mine = roads.filter((r) => r.a === t);
+      const sp = spotsOf(W).map(([x, y]) => [box(x, y, W, PH), Math.max(0, Math.hypot(Math.max(x, 0, -x - W), Math.max(y, 0, -y - PH)) - 25)]).filter(([q, own]) => clear(q, own, true)).map(([q]) => q);
+      if (!sp.length) n += 5;
+      else { const s2 = sp.filter((q) => !on.some((r) => r.a.step > t.step && over(r, q))); from.forEach((i, j) => { const o = out[j].concat(on.filter((r) => r.a.step === t.step && (r.a === t || together[t.id + '>' + r.a.id] && (i === home || (i.next || []).indexOf(r.a.id) >= 0)))); if (!s2.some((q) => !o.some((r) => over(r, q)))) n += 1; }); }
+      into.forEach((o, i) => { if (!names(wide[t.id].name, 35 * kk, (q) => !mine.some((r) => over(r, q)) && !o.some((r) => over(r, q)))) n += from[i] === home ? 3 : 1; });
+      const free = (q) => !roads.some((r) => over(r, q));
+      if (!names(wide[t.id].ahead, 18 * kk, free) && !(wide[t.id].low && names(wide[t.id].low, 34 * kk, free))) n += 1;
       return n;
     }
     /** The towns still lacking moved a little, or a neighbour of theirs, as long as it helps. */
-    const mend = (c0) => {
-      const own = towns.map(lacks), rnd = (k, j) => h2(k * 1.7 + m.n, j + F.cx);
-      let c = c0;
-      for (let k = 0; k < 420 && c > 0; k++) {
+    const T0 = 0.6, mend = (c0, k0, k1) => {
+      const now = roadsNow(), own = towns.map((t) => lacks(t, now)), rnd = (k, j) => h2(k * 1.7 + m.n, j + F.cx);
+      let c = c0, low = c0, kept = towns.map((q) => [q.x, q.y]);
+      for (let k = k0; k < k1 && c > 0; k++) {
         const bad = towns.filter((t, i) => own[i] > 0);
         if (!bad.length) break;
         const t = bad[k % bad.length], by = towns.filter((p) => p === t || Math.hypot(p.x - t.x, p.y - t.y) < 150 * kk), p = rnd(k, 1) < 0.5 ? t : by[Math.floor(rnd(k, 2) * by.length)];
@@ -67869,24 +67989,31 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         let ok = !bend && p.x >= 44 && p.x <= F.cx - 72 && p.y >= 50 && p.y <= F.H - 66 && !keepOut.some((q) => p.x > q.x && p.x < q.x + q.w && p.y > q.y && p.y < q.y + q.h), c1 = 0;
         const was = [];
         if (ok) {
-          towns.forEach((q, i) => { if (Math.abs(q.x - p.x) < 2 * PW + 60 && Math.abs(q.y - p.y) < 2 * PH + 130) { was.push([i, own[i]]); own[i] = lacks(q); } });
-          c1 = own.reduce((x, y) => x + y, 0);
-          ok = c1 < c || (c1 === c && rnd(k, 5) < 0.5);
-          if (ok && crossed()) ok = false;
+          // (a step that costs a little is taken now and then, less and less often; it stops as soon as it costs too much)
+          const next = roadsNow(), most = c - T0 * Math.max(0, 1 - k / (k1 * 0.85)) * Math.log(1 - rnd(k, 5)), near = [];
+          c1 = c;
+          towns.forEach((q, i) => { if (Math.abs(q.x - p.x) < 2 * PW + 60 && Math.abs(q.y - p.y) < 2 * PH + 130) { near.push(i); c1 -= own[i]; } });
+          near.sort((a, b) => own[b] - own[a]);
+          for (const i of near) { was.push([i, own[i]]); own[i] = lacks(towns[i], next); c1 += own[i]; if (c1 > most) { ok = false; break; } }
+          if (ok && crossed(next)) ok = false;
         }
         if (ok) c = c1; else { p.x = x0; p.y = y0; for (const [i, v] of was) own[i] = v; }
+        if (c < low) { low = c; kept = towns.map((q) => [q.x, q.y]); }
       }
-      return c;
+      towns.forEach((q, i) => { q.x = kept[i][0]; q.y = kept[i][1]; });
+      return low;
     };
-    // a few ways to share the ground out; the one that leaves the fewest labels wanting is kept (no road over another)
+    // a few ways to share the ground out; the one that leaves the fewest labels wanting is kept and mended further (no road
+    // over another)
     let best = null, bv = 1e9;
     for (const v of [[78, 92, 0.12], [72, 86, 0.2], [82, 96, 0.06], [84, 88, 0.2]]) {
       towns.forEach((t, i) => { t.x = from[i][0]; t.y = from[i][1]; });
       ease(v[0], v[1], v[2]);
-      const x = crossed() ? 1000 : 0, c = x + (x ? 0 : mend(towns.reduce((n, t) => n + lacks(t), 0)));
+      const now0 = roadsNow(), x = crossed(now0) ? 1000 : 0, c = x + (x ? 0 : mend(towns.reduce((n, t) => n + lacks(t, now0), 0), 0, 70));
       if (c < bv) { bv = c; best = towns.map((t) => [t.x, t.y]); }
       if (c === 0) break;
     }
+    if (bv > 0 && bv < 1000) { towns.forEach((t, i) => { t.x = best[i][0]; t.y = best[i][1]; }); mend(bv, 70, 1300); best = towns.map((t) => [t.x, t.y]); }
     if (bv >= 1000) for (const D of [70, 55, 40]) { towns.forEach((t, i) => { t.x = from[i][0]; t.y = from[i][1]; }); ease(D, D, 0.2); best = towns.map((t) => [t.x, t.y]); if (!crossed()) break; }
     towns.forEach((t, i) => { t.x = best[i][0]; t.y = best[i][1]; });
     function ease(D1, D2, sweep) {
@@ -67984,6 +68111,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const textW = (s, size) => { let w = 0; for (const ch of String(s)) w += (CW[ch] !== undefined ? CW[ch] : 0.72) * size + 0.8; return w + 3; };
   const ovl = (a, b) => { const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); return w > 0 && h > 0 ? w * h : 0; };
 
+  const inBox = (q, b, m0) => q.x > b.x - m0 && q.x < b.x + b.w + m0 && q.y > b.y - m0 && q.y < b.y + b.h + m0;
+
   // ---- the marks ----
   const line = (d, col, w, extra) => '<path d="' + d + '" fill="none" stroke="' + (col || INK) + '" stroke-width="' + (w || 1.4) + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>';
   const g = (x, y, inner, extra) => '<g transform="translate(' + f1(x) + ' ' + f1(y) + ')' + (extra || '') + '">' + inner + '</g>';
@@ -68016,35 +68145,122 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (t.river) s = line('M-15 12q15 -7 30 0', INK, 1.7) + s;
     return g(t.x, t.y, '<g transform="scale(' + f1(1.12 * (zoom || 1) * 100) / 100 + ')">' + s + '</g>', '') .replace('<g transform', '<g' + (o != null && o < 1 ? ' opacity="' + o + '"' : '') + ' transform');
   }
-  function keepGlyph(p, flag) {
-    return g(p.x, p.y + 4, '<g transform="scale(1.1)"><path d="M-16 12v-16h5v4h5v-4h3v-14h6v14h3v4h5v-4h5v16z" fill="#f6ecd0" stroke="' + INK + '" stroke-width="1.3" stroke-linejoin="round"/>' +
+  function keepGlyph(p, flag, k) {
+    return g(p.x, p.y + 4, '<g transform="scale(' + (k || 1.1) + ')"><path d="M-16 12v-16h5v4h5v-4h3v-14h6v14h3v4h5v-4h5v16z" fill="#f6ecd0" stroke="' + INK + '" stroke-width="1.3" stroke-linejoin="round"/>' +
       '<path d="M-3 -18l3 -8l3 8z" fill="' + flag + '" stroke="' + INK + '" stroke-width="1"/><path d="M-2.5 12v-6a2.5 2.5 0 0 1 5 0v6z" fill="' + INK + '"/>' + line('M0 -26v-9', INK, 1.2) + '<path d="M0 -35h9l-3 3l3 3h-9z" fill="' + flag + '"/></g>');
   }
   const flagSmall = (p) => g(p.x, p.y, line('M-9 -7v-19', INK, 1.3) + '<path d="M-9 -26h12l-3.5 3.5l3.5 3.5h-12z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width=".8"/>');
   const banner = (p) => g(p.x, p.y, line('M-10 -5v-33', INK, 1.8) + '<path d="M-10 -38h21l-5.5 6l5.5 6h-21z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1"/>', '') .replace('<g', '<g class="tw-army"');
 
-  // ---- the ground, lightly, by each town's country ----
-  const REGION_P = { hills: 0.42, forest: 0.45, plains: 0.12, fields: 0.3, mixed: 0.1 };
-  function groundInk(m, keep) {
-    const S = m.sheet, all = S.towns.concat([{ x: S.home.x, y: S.home.y, region: (S.towns.find((t) => t.step === 1) || {}).region || 'mixed' }, { x: S.capital.x, y: S.capital.y, region: 'mixed' }]);
-    const f = { hills: '', forest: '', plains: '', fields: '', mixed: '' }, salt = m.n * 31 + (m.run.seed || 0) % 997;
-    for (let gy = 22; gy < FR.H - 14; gy += 26) for (let gx = 20; gx < FR.cx; gx += 28) {
-      const x = gx + (h2(gx + salt, gy) - 0.5) * 16, y = gy + (h2(gy, gx + salt) - 0.5) * 14;
-      if (x > coastX(y) - 14) continue;
-      let near = null, nd = 1e9;
-      for (const t of all) { const d = Math.hypot(t.x - x, t.y - y); if (d < nd) { nd = d; near = t; } }
-      if (!near || nd < 32) continue;
-      const r = REGION_P[near.region] !== undefined ? near.region : 'mixed';
-      if (h2(x * 0.7 + salt, y * 1.3) > REGION_P[r]) continue;
-      if (keep(x, y)) continue;
-      const X = f1(x), Y = f1(y);
-      if (r === 'hills') f.hills += 'M' + f1(x - 8) + ' ' + f1(y + 6) + 'l7 -12l3 4l2 -3l5 11M' + f1(x - 1) + ' ' + f1(y - 3) + 'l-2 7';
-      else if (r === 'forest') f.forest += 'M' + X + ' ' + f1(y + 6) + 'v-4M' + f1(x - 4) + ' ' + f1(y + 2) + 'l4 -9l4 9zM' + f1(x + 8) + ' ' + f1(y + 7) + 'v-3M' + f1(x + 5) + ' ' + f1(y + 4) + 'l3 -7l3 7z';
-      else if (r === 'fields') f.fields += 'M' + f1(x - 8) + ' ' + f1(y + 4) + 'l16 -3M' + f1(x - 8) + ' ' + f1(y) + 'l16 -3M' + f1(x - 8) + ' ' + f1(y - 4) + 'l16 -3';
-      else f.plains += 'M' + f1(x - 4) + ' ' + f1(y + 3) + 'l-1.5 -5M' + X + ' ' + f1(y + 3) + 'v-6M' + f1(x + 4) + ' ' + f1(y + 3) + 'l1.5 -5';
+  // ---- the country (2026-12-25, the looks pass, wave 4): flat tints that run into each other, no border, and a few firm marks ----
+  // Display only: nothing reads it back. It is drawn from the map's own seed and the campaign by a plain hash (h2), so it is
+  // the same on every draw and every day, and never touches Math.random or the rules' stream. A town whose battle has a
+  // country (its board's region, what its report calls "Hill country") stands in that country; a town on mixed ground, and the
+  // land between towns, take whatever a slow noise gives there: one of the four, or the plain paper.
+  const KINDS = ['forest', 'fields', 'hills', 'plains'], TINT = { forest: '#c5c38e', fields: '#e6c277', plains: '#dbcd8b', hills: '#cfae80' };
+  const LAND_INK = { forest: ['#98a463', '#59662f'], fields: ['', '#b5852f'], plains: ['', '#8f8343'], hills: ['#bd9767', '#7a5530'] };
+  const COUNTRY = { at: 0.56, pull: 1.1, reach: 6400, own: 34, gap: 98 };   // (at: how strong a kind must be to show; own: the ground about a town that is its country whatever the noise)
+  function noise(x, y, s) {
+    const ix = Math.floor(x), iy = Math.floor(y), u = x - ix, v = y - iy, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), at = (i, j) => h2(ix + i + s * 7.3, iy + j + s * 3.1);
+    return (at(0, 0) * (1 - a) + at(1, 0) * a) * (1 - b) + (at(0, 1) * (1 - a) + at(1, 1) * a) * b;
+  }
+  const landSeed = (m) => ((m.run.map && m.run.map.seed) || m.run.seed || 0) % 9973;
+  /** The country at a place of the sheet: (x, y) -> a kind, or null for the plain paper. */
+  function countryOf(m) {
+    const K = COUNTRY, salt = 11 + m.n * 131 + landSeed(m) % 997, ts = m.sheet.towns.filter((t) => KINDS.indexOf(t.region) >= 0);
+    return (x0, y0) => {
+      let near = null, nd = K.own;
+      for (const t of ts) { const d = Math.hypot(t.x - x0, t.y - y0); if (d < nd) { nd = d; near = t.region; } }
+      if (near) return near;
+      // (its edges wander)
+      const x = x0 + (noise(x0 / 46, y0 / 46, salt + 5) - 0.5) * 44, y = y0 + (noise(x0 / 46, y0 / 46, salt + 6) - 0.5) * 44;
+      const pull = ts.map((t) => K.pull * Math.exp(-((x - t.x) * (x - t.x) + (y - t.y) * (y - t.y)) / K.reach));
+      let best = null, bv = K.at;
+      KINDS.forEach((k, i) => { let v = noise(x / 118, y / 118, salt + i * 17); ts.forEach((t, j) => { v += t.region === k ? pull[j] : -pull[j] * 0.7; }); if (v > bv) { bv = v; best = k; } });
+      return best;
+    };
+  }
+  /** The tints: each kind one flat colour. Its edge is five nested shapes, each a little more of the colour, so that no edge is a
+   *  line (no filter: a phone would pay for it at every frame of an animation over the sheet). */
+  function tintSvg(land) {
+    const S = 11, nx = Math.ceil((FR.cx + 24) / S) + 4, ny = Math.ceil(FR.H / S) + 5, at = [];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) at.push(i && j && i < nx - 1 && j < ny - 1 ? land((i - 2) * S, (j - 2) * S) : null);
+    return KINDS.map((k) => {
+      let f = at.map((v) => (v === k ? 1 : 0));
+      if (!f.some((v) => v)) return '';
+      const soft = (d) => { f = f.map((v, i) => (v * 2 + (f[i - d] || 0) + (f[i + d] || 0)) / 4); };
+      soft(1); soft(nx);
+      for (let i = 0; i < f.length; i++) if (i % nx === 0 || i % nx === nx - 1 || i < nx || i >= f.length - nx) f[i] = 0;
+      return [[0.2, 0.2], [0.35, 0.25], [0.5, 0.33], [0.65, 0.5], [0.8, 1]].map((q) => { const d = contour(f, nx, ny, q[0], S); return d ? '<path d="' + d + '" fill="' + TINT[k] + '" fill-opacity="' + q[1] + '" fill-rule="evenodd"/>' : ''; }).join('');
+    }).join('');
+  }
+  let TINTS = { key: '' };   // (the last campaign's: the same every day)
+  function tintsOf(m, land) {
+    const key = [landSeed(m), m.n, FR.cx, FR.H, m.sheet.towns.map((t) => t.region + t.x + t.y).join()].join('|');
+    if (TINTS.key !== key) TINTS = { key, svg: tintSvg(land) };
+    return TINTS.svg;
+  }
+  /** The closed outlines of field f (nx x ny, a step of S units, its rim 0) at height v (marching squares). */
+  function contour(f, nx, ny, v, S) {
+    const next = {}, P = {}, X = (a, b) => (v - f[a]) / (f[b] - f[a]);
+    // (an edge of the grid by its first corner: 'h' to the right, 'v' down)
+    const pt = (e, a) => { if (!P[e + a]) { const i = a % nx, j = (a - i) / nx, u = X(a, e === 'h' ? a + 1 : a + nx); P[e + a] = Math.round((i - 2 + (e === 'h' ? u : 0)) * S) + ' ' + Math.round((j - 2 + (e === 'h' ? 0 : u)) * S); } return e + a; };
+    for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) {
+      const a = j * nx + i, c = (f[a] > v ? 1 : 0) + (f[a + 1] > v ? 2 : 0) + (f[a + nx + 1] > v ? 4 : 0) + (f[a + nx] > v ? 8 : 0);
+      if (!c || c === 15) continue;
+      const T = () => pt('h', a), R1 = () => pt('v', a + 1), B = () => pt('h', a + nx), L = () => pt('v', a), go = (p, q) => { next[p()] = q(); };
+      // (each piece with the land on its right)
+      if (c === 1) go(L, T); else if (c === 2) go(T, R1); else if (c === 3) go(L, R1); else if (c === 4) go(R1, B); else if (c === 6) go(T, B); else if (c === 7) go(L, B); else if (c === 8) go(B, L);
+      else if (c === 9) go(B, T); else if (c === 11) go(B, R1); else if (c === 12) go(R1, L); else if (c === 13) go(R1, T); else if (c === 14) go(T, L); else if (c === 5) { go(L, T); go(R1, B); } else { go(T, R1); go(B, L); }
     }
-    return (f.forest ? '<path d="' + f.forest + '" fill="#a9ad7c" fill-opacity=".32" stroke="#6b7446" stroke-width="1" stroke-opacity=".3" stroke-linejoin="round"/>' : '') +
-      ['hills', 'fields', 'plains'].map((k) => (f[k] ? '<path d="' + f[k] + '" fill="none" stroke="' + PALE + '" stroke-width="1" stroke-opacity="' + (k === 'hills' ? 0.26 : 0.2) + '" stroke-linecap="round" stroke-linejoin="round"/>' : '')).join('');
+    let d = '';
+    for (const e of Object.keys(next)) {
+      if (!next[e]) continue;
+      let q = e, n = 0;
+      while (next[q]) { d += (n++ ? 'L' : 'M') + P[q]; const z = next[q]; next[q] = null; q = z; }
+      d += 'Z';
+    }
+    return d;
+  }
+  // the marks: [how far each reaches, its drawing]; a full cluster, or a small one where there is less room
+  const nums = (...a) => a.map(f1).join(' ');
+  const tree = (x, y, k, c) => '<path d="M' + nums(x, y + 5 * k) + 'v' + f1(4.5 * k) + '" stroke="' + c[1] + '" stroke-width="2"/><ellipse cx="' + f1(x) + '" cy="' + f1(y - 1.5 * k) + '" rx="' + f1(6.2 * k) + '" ry="' + f1(7.4 * k) + '" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="1.4"/>';
+  const hill = (x, y, w, h, c) => {
+    const left = 'M' + nums(x - w / 2, y) + 'C' + nums(x - w * 0.26, y - h * 0.5, x - w * 0.14, y - h, x, y - h), right = 'S' + nums(x + w * 0.3, y - h * 0.4, x + w / 2, y);
+    return '<path d="' + left + right + 'z" fill="' + c[0] + '"/><path d="M' + nums(x, y - h) + 'C' + nums(x + w * 0.14, y - h, x + w * 0.3, y - h * 0.4, x + w / 2, y) + 'H' + f1(x + w * 0.14) + 'C' + nums(x + w * 0.18, y - h * 0.4, x + w * 0.1, y - h * 0.8, x, y - h) + 'z" fill="' + c[1] + '" fill-opacity=".4"/><path d="' + left + right + '" fill="none" stroke="' + c[1] + '" stroke-width="1.6"/>';
+  };
+  const furrow = (n, w, c) => '<path d="' + Array.from({ length: n }, (x, i) => 'M' + nums(-w / 2 - (i - (n - 1) / 2) * 2.5, (i - (n - 1) / 2) * 5 + 2) + 'l' + w + ' -4').join('') + '" fill="none" stroke="' + c[1] + '" stroke-width="2.2"/>';
+  const tuft = (x, y, c) => '<path d="M' + (x - 4) + ' ' + y + 'l-2 -5M' + x + ' ' + y + 'v-7M' + (x + 4) + ' ' + y + 'l2 -5" fill="none" stroke="' + c[1] + '" stroke-width="1.7"/>';
+  const reach = (l, r, u, d) => ({ l, r, u, d });
+  const LAND_MARK = {
+    forest: [[reach(18, 18, 17, 13), (c) => tree(1, -7, 1, c) + tree(-10, 1, 1, c) + tree(10, 2, 1, c)], [reach(13, 13, 9, 11), (c) => tree(-6, 0, 0.9, c) + tree(6, 1, 0.9, c)]],
+    hills: [[reach(24, 24, 17, 8), (c) => hill(7, 2, 32, 18, c) + hill(-9, 7, 28, 13, c)], [reach(16, 16, 10, 6), (c) => hill(0, 5, 30, 14, c)]],
+    fields: [[reach(20, 20, 11, 11), (c) => furrow(4, 28, c)], [reach(13, 13, 9, 9), (c) => furrow(3, 18, c)]],
+    plains: [[reach(17, 17, 11, 7), (c) => tuft(-9, 0, c) + tuft(2, -3, c) + tuft(9, 5, c)], [reach(12, 12, 9, 5), (c) => tuft(-5, 0, c) + tuft(5, 3, c)]]
+  };
+  /** The marks of the country, a wide gap from one to the next, each on its own kind's ground -> {svg, at: [{x, y, k, size}]}:
+   *  first one by each town that has a country, then the full clusters, then small ones where they still find room. */
+  function marksOf(m, land, keep) {
+    const salt = m.n * 31 + landSeed(m), at = [], c0 = [];
+    for (let y = 20; y < FR.H - 12; y += 9) for (let x = 22; x < FR.cx - 20; x += 9) c0.push({ x: x + (h2(x + salt, y) - 0.5) * 8, y: y + (h2(y, x + salt) - 0.5) * 8, r: h2(x * 1.7 + salt, y * 2.3) });
+    c0.sort((a, b) => a.r - b.r);
+    const put = (c, size, gap) => {
+      const k = land(c.x, c.y);
+      if (!k) return false;
+      const e = LAND_MARK[k][size][0];
+      if (c.x - e.l < 12 || c.y - e.u < 12 || c.y + e.d > FR.H - 12 || c.x + e.r > coastX(c.y) - 8 || at.some((q) => Math.hypot(q.x - c.x, (q.y - c.y) * 1.25) < gap)) return false;
+      if ([[-e.l, -e.u], [e.r, -e.u], [-e.l, e.d], [e.r, e.d]].filter((q) => land(c.x + q[0] * 0.8, c.y + q[1] * 0.8) === k).length < 3 || keep(c.x, c.y, e)) return false;
+      at.push({ x: c.x, y: c.y, k, size, e });
+      return true;
+    };
+    for (const t of m.sheet.towns) {
+      if (KINDS.indexOf(t.region) < 0 || at.some((q) => q.k === t.region && Math.hypot(q.x - t.x, q.y - t.y) < 90)) continue;
+      const by = c0.filter((c) => Math.hypot(c.x - t.x, c.y - t.y) < 90 && land(c.x, c.y) === t.region).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y));
+      if (!by.some((c) => put(c, 0, COUNTRY.gap * 0.6))) by.some((c) => put(c, 1, COUNTRY.gap * 0.6));
+    }
+    for (const size of [0, 1]) for (const c of c0) put(c, size, COUNTRY.gap * (size ? 0.82 : 1));
+    at.sort((a, b) => a.y - b.y);
+    return { svg: '<g stroke-linecap="round" stroke-linejoin="round">' + at.map((q) => g(q.x, q.y, LAND_MARK[q.k][q.size][1](LAND_INK[q.k]))).join('') + '</g>', at };
   }
 
   /** The great roads' names set along them -> [{name, svg, boxes}]: each a stretch of its road's curve, smoothed and drawn a
@@ -68055,7 +68271,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     for (const r of m.sheet.roads || []) {
       const text = r.name.toUpperCase(), len = textW(text, size) * 0.96 + text.length * (gap - 0.8), ids = ['home'].concat(r.ids, [cap]);
       let P = [];
-      for (let k = 0; k + 1 < ids.length; k++) P = P.concat(cutLeg(RD.legs[ids[k] + '>' + ids[k + 1]], [0, 0]));
+      // (along the stretch marched and still to march, never along a hairline)
+      for (let k = 0; k + 1 < ids.length; k++) if (o.live[ids[k] + '>' + ids[k + 1]]) P = P.concat(cutLeg(RD.legs[ids[k] + '>' + ids[k + 1]], [0, 0]));
+      if (P.length < 20) continue;
       // (the letters follow the sweep of the road, not its every bend)
       const N = 14, sm = P.map((p, i) => { let x = 0, y = 0, n = 0; for (let j = Math.max(0, i - N); j <= Math.min(P.length - 1, i + N); j++) { x += P[j].x; y += P[j].y; n++; } return { x: x / n, y: y / n }; });
       const outer = r.side === 0 ? -1 : 1, nrm = m.sheet.nrm;
@@ -68091,7 +68309,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!best) continue;
       o.boxes = o.boxes.concat(best.boxes);
       const pid = o.id + '-rn' + r.side;
-      out.push({ name: r.name, boxes: best.boxes, svg: '<path id="' + esc(pid) + '" d="' + pts(best.W) + '" fill="none"/><text class="tw-nm tw-road" font-size="' + f1(size) + '" style="letter-spacing:' + f1(gap) + 'px" font-style="italic" fill="#6b5638" fill-opacity=".9"><textPath href="#' + esc(pid) + '">' + esc(text) + '</textPath></text>' });
+      out.push({ name: r.name, boxes: best.boxes, svg: '<path id="' + esc(pid) + '" d="' + pts(best.W) + '" fill="none"/><text class="tw-nm tw-road" font-size="' + f1(size) + '" style="letter-spacing:' + f1(gap) + 'px" font-style="italic" fill="#4f3c22"><textPath href="#' + esc(pid) + '">' + esc(text) + '</textPath></text>' });
     }
     return out;
   }
@@ -68101,6 +68319,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const m = framed(m0, FR0, 1.3);   // (the places as the phone's sheet draws them)
     const ps = [ptOf(m, m.army)].concat(m.open.map((id) => ptOf(m, id)));
     if (m.trail.length > 1) ps.push(ptOf(m, m.trail[m.trail.length - 2]));
+    // (the capital or the home town in it: the whole of what stands there)
+    for (const [id, end] of [[m.sheet.capital.id, 'capital'], ['home', 'home']]) if (m.army === id || m.open.indexOf(id) >= 0) { const p = ptOf(m, id), t = siteOf(m, end, p); ps.push({ x: p.x, y: p.y - t.up + 70 }); }
     let x0 = Math.min(...ps.map((p) => p.x)) - 110, x1 = Math.max(...ps.map((p) => p.x)) + 110, y0 = Math.min(...ps.map((p) => p.y)) - 90, y1 = Math.max(...ps.map((p) => p.y)) + 80;
     const asp = w / h;
     let vw = Math.max(440, x1 - x0), vh = Math.max(440 / asp, y1 - y0);
@@ -68110,10 +68330,22 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { x: Math.round(x), y: Math.round(y), w: Math.round(vw), h: Math.round(vh) };
   }
 
-  /** The sheet's svg (see the header). */
+  /** The whole sheet in a w x h box (the phone's other view): {view, big: how much larger its few names are drawn}. */
+  function wholeView(w, h) {
+    const asp = w / h, W = Math.max(890, 820 * asp), H = Math.max(820, W / asp);
+    return { view: { x: 0, y: Math.round((820 - H) / 2), w: Math.round(W), h: Math.round(H) }, big: Math.max(1.2, Math.min(1.8, 12 * W / w / 16)) };
+  }
+
+  /** The sheet's svg (see the header). What does not hang on the town picked (the labels' places, the country) is worked out
+   *  once for a model and a view (KEPT). */
+  const KEPT = new WeakMap();
   function svg(m0, o0) {
     const o = o0 || {};
-    return onFrame(m0, o, (m) => svgOn(m, o));
+    return onFrame(m0, o, (m, F) => {
+      const key = JSON.stringify([o.view || 0, o.big || 0, !!o.whole, o.id || '', F.W, F.H]), was = KEPT.get(m0), kept = was && was.key === key ? was : { key };
+      if (kept !== was) KEPT.set(m0, kept);
+      return svgOn(m, o, kept);
+    });
   }
   /** fn(the model at its places on the sheet drawn for o.box / o.view). */
   function onFrame(m0, o, fn) {
@@ -68122,13 +68354,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     try { return fn(F === FR0 && !o.view ? m0 : framed(m0, F, o.view ? 1.3 : 1), F); } finally { FR = FR0; }
   }
   // the places a trail's ink stops short of its towns: the home town, a town taken, the town the army stands at, the capital
-  const CUT = { home: 24, taken: 18, army: 24, capital: 30 };
-  const inkLeg = (P, wide, extra) => ['#efe0b8" stroke-width="' + 7.5 * wide + '" stroke-opacity="0.9"', BLUE + '" stroke-width="' + 3.6 * wide + '" stroke-opacity="1"'].map((c) => '<path d="' + pts(P) + '" fill="none" stroke="' + c + ' stroke-linecap="round"' + (extra || '') + '/>').join('');
-  function svgOn(m, o) {
-    const S = m.sheet, big = o.big ? 1.3 : 1, wide = o.big ? 1.15 : 1, view = o.view || { x: 0, y: 0, w: Math.round(FR.W * 10) / 10, h: Math.round(FR.H * 10) / 10 };
+  const CUT = { home: 24, taken: 18, army: 24, capital: 40, gone: 6 };
+  const inkLeg = (P, wide, extra) => ['#f6ead0" stroke-width="' + f1(9.4 * wide) + '" stroke-opacity="1"', BLUE + '" stroke-width="' + f1(5.6 * wide) + '" stroke-opacity="1"'].map((c) => '<path d="' + pts(P) + '" fill="none" stroke="' + c + ' stroke-linecap="round"' + (extra || '') + '/>').join('');
+  const bigOf = (o) => (o.big === true ? 1.3 : o.big || 1);
+  function svgOn(m, o, kept) {
+    const S = m.sheet, big = bigOf(o), wide = o.big ? 1.15 : 1, view = o.view || { x: 0, y: 0, w: Math.round(FR.W * 10) / 10, h: Math.round(FR.H * 10) / 10 };
     const open = m.open, a = ptOf(m, m.army), sel = o.sel || null;
     const route = ['home'].concat(m.trail), capId = S.capital.id;
-    const cutOf = (id) => (id === capId ? (open.indexOf(id) >= 0 ? 42 : CUT.capital) : id === 'home' ? CUT.home : id === m.army ? CUT.army : open.indexOf(id) >= 0 ? 30 : CUT.taken);
+    const gone = (id) => { const st = stateOf(m, id); return st === 'behind' || st === 'off'; };   // (passed by, or no road leads there any more)
+    const cutOf = (id) => (gone(id) ? CUT.gone : id === capId ? CUT.capital : id === 'home' ? CUT.home : id === m.army ? CUT.army : open.indexOf(id) >= 0 ? 30 : CUT.taken);
     // (o.draw, a new campaign's sheet that draws itself, 2026-12-24: each piece marked with the stage of the march it arrives
     // with, for drawIn; the marks are left off every other sheet)
     const stepOf = (id) => (id === 'home' ? 0 : id === capId ? 10 : (m.byId[id] || {}).step || 0), by = (st, s, p) => (o.draw ? '<g class="tw-d" data-d="' + st + '"' + (p ? ' data-x="' + f1(p.x) + '" data-y="' + f1(p.y) + '"' : '') + '>' + s + '</g>' : s);
@@ -68142,8 +68376,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     const RINK = '#5a3d20', roadLine = (P, col, w, op, r) => '<path' + (o.draw && r ? ' class="tw-dr" data-d="' + r.step + '" data-l="' + f1(legLen(P)) + '"' : '') + ' d="' + pts(P) + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-opacity="' + op + '" stroke-linecap="round"/>';
     const drawn = roads.filter((r) => !r.walked && r.P.length > 1);
-    const roadSvg = drawn.filter((r) => !r.great).map((r) => roadLine(r.P, RINK, 1.7 * wide, r.live ? 0.6 : 0.24, r)).join('') +
-      drawn.filter((r) => r.great).map((r) => roadLine(r.P, RINK, 4.8 * wide, r.live ? 0.66 : 0.26, r) + roadLine(r.P, '#ead9ad', 2.4 * wide, r.live ? 1 : 0.8, r)).join('');
     // the trail: the road the army took, inked over it
     let trailPts = [], trailSvg = '';
     for (let k = 1; k < route.length; k++) {
@@ -68155,7 +68387,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // the marches open today over their roads: the picked town's a solid gold line, the others dotted blue; the picked town's
     // roads on, lighter dots
     const solid = (P) => [[INK, 6.4], [GOLD, 3.6]].map((c) => '<path d="' + pts(P) + '" fill="none" stroke="' + c[0] + '" stroke-width="' + f1(c[1] * wide) + '" stroke-linecap="round"/>').join('');
-    const dots = (P, op) => '<path d="' + pts(P) + '" fill="none" stroke="' + BLUE + '" stroke-width="' + 2.6 * wide + '" stroke-dasharray="1 6" stroke-linecap="round" stroke-opacity="' + op + '"/>';
+    const dotted = (P, op, extra) => '<path' + (extra || '') + ' d="' + pts(P) + '" fill="none" stroke="' + BLUE + '" stroke-width="' + 2.6 * wide + '" stroke-dasharray="1 6" stroke-linecap="round" stroke-opacity="' + op + '"/>';
+    // (o.arrive: in short stretches, each marked with its turn, for arriveIn)
+    const dots = (P, op) => { if (!o.arrive || P.length < 6) return dotted(P, op); let h = ''; const n = Math.ceil(P.length / 5); for (let i = 0; i < n; i++) h += dotted(P.slice(i * 5, i * 5 + 5), op, ' class="tw-dt" data-u="' + f1(i / n * 10) + '"'); return h; };
     const probes = open.map((id) => ({ id, P: legOf(m.army, id) }));
     let probeAll = [];
     for (const p of probes) probeAll = probeAll.concat(p.P);
@@ -68163,19 +68397,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const probeSvg = onward.map((p) => dots(p.P, 0.5)).join('') + probes.map((p) => {
       const on = p.id === sel, e = p.P[p.P.length - 1], f = p.P[p.P.length - 4] || p.P[0];
       const an = e && f ? Math.atan2(e.y - f.y, e.x - f.x) * 180 / Math.PI : 0;
-      return (on ? solid(p.P) : dots(p.P, 0.9)) +
-        (on && e ? g(e.x, e.y, '<path d="M-7 -6.5L4 0L-7 6.5z" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>', ' rotate(' + f1(an) + ')') : '');
+      if (!on) return dots(p.P, 0.9);
+      return '<g class="tw-pick" data-l="' + f1(legLen(p.P)) + '">' + solid(p.P) + (e ? g(e.x, e.y, '<path class="tw-tip" d="M-7 -6.5L4 0L-7 6.5z" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>', ' rotate(' + f1(an) + ')') : '') + '</g>';
     }).join('');
     // the rivers
     const rivers = riversOf(m), riverPts = rivers.reduce((x, r) => x.concat(r), []);
     const rivAt = (S.rivers || []).filter((s) => S.towns.some((t) => t.step === s));
     const riverSvg = rivers.map((r, i) => by(rivAt[i] || 0, '<path d="' + pts(r) + '" fill="none" stroke="' + INK + '" stroke-width="6.4" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pts(r) + '" fill="none" stroke="' + SHOAL[1] + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')).join('');
     // the towns
+    const sites = { home: siteOf(m, 'home', S.home), [capId]: siteOf(m, 'capital', S.capital) };
     const glyphBox = (id) => {
       const p = ptOf(m, id), st = stateOf(m, id);
-      if (id === S.capital.id) return open.indexOf(id) >= 0 ? { x: p.x - 40, y: p.y - 46, w: 80, h: 80 } : { x: p.x - 24, y: p.y - 40, w: 48, h: 62 };
+      if (sites[id]) { const b = sites[id].boxes[0]; return { x: b.x, y: b.y, w: b.w, h: b.h }; }   // (its foot: the rest is in `boxes` below)
+      if (gone(id)) return { x: p.x - 6, y: p.y - 6, w: 12, h: 12, dot: true };
       if (id === m.army) return { x: p.x - 15, y: p.y - 42, w: 38, h: 55 };
-      if (st === 'taken' || id === 'home') return { x: p.x - 15, y: p.y - 30, w: 34, h: 43 };
+      if (st === 'taken') return { x: p.x - 15, y: p.y - 30, w: 34, h: 43 };
       if (st === 'open') return { x: p.x - 28, y: p.y - 28, w: 56, h: 56 };
       return { x: p.x - 16, y: p.y - 17, w: 33, h: 31 };
     };
@@ -68185,33 +68421,37 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     for (const t of S.towns) {
       const st = stateOf(m, t.id);
       let s = '';
+      if (gone(t.id)) continue;   // (a dot: dotSvg, once the plates are set)
       if (st === 'open') s += (beat ? '<circle class="tw-beat" cx="' + t.x + '" cy="' + t.y + '" r="24" fill="none" stroke="' + BLUE + '" stroke-width="2.4"/>' : '') + '<circle cx="' + t.x + '" cy="' + t.y + '" r="24" fill="#fbe9b4" stroke="' + GOLDR + '" stroke-width="3"/>';
-      s += townGlyph(t, st === 'open' || st === 'taken' || st === 'here' ? 1 : st === 'behind' || st === 'off' ? 0.3 : m.reach[t.id] === 2 ? 0.92 : 0.78, st === 'open' ? 1.2 : 1, st === 'taken' || st === 'here');
+      s += townGlyph(t, 1, st === 'open' ? 1.2 : 1, st === 'taken' || st === 'here');
       if (st === 'taken') s += flagSmall(t);
       townSvg += by(t.step, s, t);
     }
-    // home: the army set out from here (the town taken last campaign on a later sheet)
-    const H = S.home;
-    townSvg += by(0, m.n > 1 ? keepGlyph(H, BLUE) : townGlyph({ id: 'home', x: H.x, y: H.y, type: 'ordinary' }, 1, 1, true) + (m.army !== 'home' ? flagSmall(H) : ''), H);
-    const capOpen = open.indexOf(S.capital.id) >= 0;
-    if (capOpen) townSvg += (beat ? '<circle class="tw-beat" cx="' + S.capital.x + '" cy="' + (S.capital.y - 6) + '" r="36" fill="none" stroke="' + BLUE + '" stroke-width="2.4"/>' : '') + '<circle cx="' + S.capital.x + '" cy="' + (S.capital.y - 6) + '" r="36" fill="#fbe9b4" fill-opacity=".85" stroke="' + GOLDR + '" stroke-width="3"/>';
-    townSvg += by(10, keepGlyph(S.capital, RED), S.capital);
-    townSvg += by(stepOf(m.army), banner(a), a);
-    if (sel) { const ps = ptOf(m, sel); if (ps) townSvg += by(stepOf(sel), '<circle cx="' + ps.x + '" cy="' + (ps.y - (sel === S.capital.id ? 6 : 0)) + '" r="' + (sel === S.capital.id ? 40 : 28) + '" fill="none" stroke="' + BLUE + '" stroke-width="3.4"/>', ps); }
-    const lineAll = roads.reduce((x, r) => x.concat(r.P), []);
+    // home: the army set out from here (the site taken last campaign on a later sheet), and the capital, a lit ground under it
+    // on the day it is open
+    const H = S.home, capOpen = open.indexOf(capId) >= 0, C0 = S.capital;
+    const oval = (cls, extra) => '<ellipse' + cls + ' cx="' + C0.x + '" cy="' + f1(C0.y + sites[capId].down - 9) + '" rx="68" ry="19"' + extra + '/>';
+    townSvg += by(0, sites.home.svg, H);
+    if (capOpen) townSvg += (beat ? oval(' class="tw-beat"', ' fill="none" stroke="' + BLUE + '" stroke-width="2.4"') : '') + oval('', ' fill="#fbe9b4" stroke="' + (sel === capId ? BLUE : GOLDR) + '" stroke-width="' + (sel === capId ? 3.4 : 3) + '"');
+    townSvg += by(10, sites[capId].svg, C0);
+    townSvg += by(stepOf(m.army), banner(m.army === 'home' ? { x: Math.max(18, H.x + sites.home.l + 4), y: H.y + sites.home.down - 2 } : a), a);
+    if (sel && sel !== capId) { const ps = ptOf(m, sel); if (ps) townSvg += by(stepOf(sel), '<circle cx="' + ps.x + '" cy="' + ps.y + '" r="28" fill="none" stroke="' + BLUE + '" stroke-width="3.4"/>', ps); }
+    const lineAll = roads.reduce((x, r) => x.concat(r.P), []), liveAll = roads.reduce((x, r) => x.concat(r.live && !r.walked ? r.P : []), []);
     // the labels (2026-12-24): what each says and how large, then its place - the best round its town, settled in a few passes
     // so an early label can still make room for a later one
     // (an open town is its round disc, not the square about it: a plate can hang at its shoulder)
     const boxes = townPtsOf().reduce((x, q) => x.concat(q.r ? [1, 0.75, 0.4].map((k) => { const hw = q.r * k, hh = q.r * Math.sqrt(1 - k * k * 0.98); return { x: q.x - hw, y: q.y - hh, w: 2 * hw, h: 2 * hh }; }) : [q.box]), []);
+    for (const id of ['home', capId]) boxes.push(...sites[id].boxes.slice(1));
     const townPts = townPtsOf();
-    function townPtsOf() { return S.towns.map((t) => t.id).concat([capId, 'home']).map((id) => ({ id, x: ptOf(m, id).x, y: ptOf(m, id).y - (id === capId && open.indexOf(id) >= 0 ? 6 : 0), box: glyphBox(id), r: open.indexOf(id) < 0 ? 0 : id === capId ? 37 : 25 })); }
+    function townPtsOf() { return S.towns.map((t) => t.id).concat([capId, 'home']).map((id) => ({ id, x: ptOf(m, id).x, y: ptOf(m, id).y, box: glyphBox(id), r: open.indexOf(id) < 0 || id === capId ? 0 : 25, up: sites[id] ? sites[id].up : 0, down: sites[id] ? sites[id].down : 0 })); }
     const XMAX = Math.min(view.x + view.w, coastX(FR.H / 2) - 8), YMAX = Math.min(view.y + view.h, FR.H - 8);
     const rank = (id) => { const st = stateOf(m, id); return id === capId ? 0 : id === 'home' ? 1 : st === 'open' ? 2 : st === 'here' ? 3 : st === 'taken' ? 4 : st === 'ahead' ? 3 + m.reach[id] : 20; };
     const order = [capId, 'home'].concat(S.towns.map((t) => t.id)).sort((x, y) => rank(x) - rank(y));
-    let L = [];
+    let L = kept.L || [], names = kept.names || [];
+    if (!kept.L) {   // (worked out once a view: the town picked moves no label)
     for (const id of order) {
       const p = ptOf(m, id), st = stateOf(m, id), t = m.byId[id];
-      if (!p) continue;
+      if (!p || (t && gone(id)) || (o.whole && st !== 'open' && id !== capId && id !== 'home')) continue;   // (no name: the owner's "Drop the names")
       if (p.x < view.x - 10 || p.x > view.x + view.w + 10 || p.y < view.y - 10 || p.y > view.y + view.h + 10) continue;
       const isCap = id === capId, isHome = id === 'home';
       const name = (isCap ? m.capName : isHome ? m.homeName : t.type === 'hard' ? 'Hard Road ' + (['I', 'II', 'III', 'IV', 'V'][(t.spur || 1) - 1] || '') : t.name).toUpperCase();
@@ -68227,41 +68467,43 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const tg = st === 'open' ? targetOf(m, id) : null;
       if (tg) { l2 = { k: 't', text: shortN(tg) }; w2 = 19 * big + textW(l2.text, 13 * big) * 0.85; }
       else if (isCap) { l2 = { k: 'c', text: 'BATTLE ' + m.last }; w2 = textW(l2.text, 11 * big); }
-      else if ((st === 'here' || (st === 'taken' && !o.view)) && m.taken[id] && Map0().xOf) { const e = m.taken[id]; l2 = { k: 's', text: Map0().xOf(e.x), lost: !e.won }; w2 = textW(l2.text, 13 * big) * 0.8 + 16; }
+      else if (st === 'here' || st === 'taken') { l2 = { k: 's', text: tagOf(m, id) }; w2 = textW(l2.text, 13 * big) * 0.8 + 16; }
       const nw = textW(name, size), iw = icons.length ? icons.length * 21 * big + 3 : 0, w1 = nw + iw, w = Math.max(w1, w2) + 4, h = (l2 ? 34 : 18) * big;
       // (an open town's plate reaches past its words)
       const pad = st === 'open' ? { x: 7, t: 4, b: 5 } : { x: 0, t: 0, b: 0 };
       L.push({ id, p, st, t, isCap, isHome, name, size, icons, l2, w2, nw, w1, w, h, pad, W: w + 2 * pad.x, HH: h + pad.t + pad.b, gb: glyphBox(id), box: null });
-      // (in a tight spot: an open town's marks beside its target instead of its name, a taken town's score beside its name)
+      // (in a tight spot: an open town's marks beside its target instead of its name, a town's ahead under its name, a taken
+      // town's tag beside its name)
       const l = L[L.length - 1];
       if (l2 && icons.length && st === 'open') l.tight = { w: Math.max(nw, w2 + iw + 4) + 4, h };
+      else if (!l2 && icons.length) l.tight = { w: Math.max(nw, iw) + 4, h: 34 * big };
       else if (l2 && l2.k === 's') l.tight = { w: nw + w2 + 8, h: 19 * big };
     }
-    const inBox = (q, b, m0) => q.x > b.x - m0 && q.x < b.x + b.w + m0 && q.y > b.y - m0 && q.y < b.y + b.h + m0;
     const apart = (a, b) => Math.hypot(Math.max(b.x - a.x - a.w, 0, a.x - b.x - b.w), Math.max(b.y - a.y - a.h, 0, a.y - b.y - b.h));
-    const off = (q, b) => (q.r ? Math.max(0, apart({ x: q.x, y: q.y, w: 0, h: 0 }, b) - q.r) : apart(q.box, b));   // a label's distance from a town's mark
+    const off = (q, b) => (q.r ? Math.max(0, apart({ x: q.x, y: q.y, w: 0, h: 0 }, b) - q.r) : sites[q.id] ? Math.min(...sites[q.id].boxes.map((x) => apart(x, b))) : apart(q.box, b));   // a label's distance from a town's mark
     const near = (P, c, r) => P.filter((q) => Math.abs(q.x - c.x) < r && Math.abs(q.y - c.y) < r);
-    const zoneOf = (l) => { const x0 = Math.min(l.gb.x, l.box.x), y0 = Math.min(l.gb.y, l.box.y); return { x: x0, y: y0, w: Math.max(l.gb.x + l.gb.w, l.box.x + l.box.w) - x0, h: Math.max(l.gb.y + l.gb.h, l.box.y + l.box.h) - y0 }; };
+    const BAD = 450;   // (a place that costs more lies on a road, a mark or another name)
     const ends = (S.roads || []).length ? endSpots(m, H, S.capital, FR, big, open.indexOf(capId) >= 0) : null;
     for (const l of L) {
       const far = Math.max(l.W, l.tight ? l.tight.w : 0) + 90 * big, gb = l.gb, cx = l.p.x, cy = l.p.y, at = [], isOpen = l.st === 'open';
-      const tr = near(trailPts, l.p, far), pr = near(probeAll, l.p, far), rd = near(lineAll, l.p, far), rv = near(riverPts, l.p, far);
-      const others = townPts.filter((q) => q.id !== l.id && Math.abs(q.x - cx) < far * 1.6 && Math.abs(q.y - cy) < far * 1.6);
+      const tr = near(trailPts, l.p, far), pr = near(probeAll, l.p, far), rd = near(liveAll, l.p, far), hr = near(lineAll, l.p, far), rv = near(riverPts, l.p, far);
+      const others = townPts.filter((q) => q.id !== l.id && !q.box.dot && Math.abs(q.x - cx) < far * 1.6 && Math.abs(q.y - cy) < far * 1.6);
       const me = townPts.find((q) => q.id === l.id);
       let W = l.W, HH = l.HH, tight = false;
       const add = (x, y, c) => {
         // (a name that would run off the sheet slides back onto it)
-        const Rr = { x: Math.max(view.x + 11, Math.min(XMAX - W - 1, x)), y: Math.max(view.y + 9, Math.min(YMAX - HH - 1, y)), w: W, h: HH };
+        const Rr = { x: Math.max(view.x + 11, Math.min(XMAX - W - 5, x)), y: Math.max(view.y + 9, Math.min(YMAX - HH - 1, y)), w: W, h: HH };
         c += (Math.abs(Rr.x - x) + Math.abs(Rr.y - y)) * 0.5;
-        for (const q of tr) if (inBox(q, Rr, 3)) c += 2000;
-        for (const q of pr) if (inBox(q, Rr, 3)) c += isOpen || l.isCap ? 60 : 200;
-        for (const q of rd) if (inBox(q, Rr, 2)) c += 22;
+        for (const q of tr) if (inBox(q, Rr, 4)) c += inBox(q, Rr, 2) ? 2000 : 60;
+        for (const q of pr) if (inBox(q, Rr, 3)) c += inBox(q, Rr, 1) ? BAD + 50 : 30;
+        for (const q of rd) if (inBox(q, Rr, 3)) c += inBox(q, Rr, 1) ? BAD + 50 : 30;
+        for (const q of hr) if (inBox(q, Rr, 1)) c += isOpen ? 10 : 70;
         for (const q of rv) if (inBox(q, Rr, 2)) c += 8;
-        for (const bx of boxes) c += ovl(Rr, bx) * 150;
+        for (const bx of boxes) { const v = ovl(Rr, bx); if (v > 0) c += bx.dot ? v * 4 : 6000 + v * 150; }   // (a dot under a name is left out)
         // nearer its own town than any other, by a clear step
         const own = off(me, Rr);
         for (const q of others) { const d = off(q, Rr) - own; if (d < 4) c += 4000 + (4 - d) * 200; }
-        if (tight) { c += 500; Rr.tight = true; }
+        if (tight) { c += isOpen || l.l2 ? 200 : 40; Rr.tight = true; }
         at.push({ box: Rr, c });
       };
       if (ends && (l.isCap || l.isHome)) { const e = l.isCap ? ends.capital : ends.home; add(e.x - l.pad.x, e.y - l.pad.t, -400); }
@@ -68270,24 +68512,24 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         for (const e of isOpen ? [-2, 3, 9, 15] : [0, 5, 10, 16, 23]) {
           const far1 = Math.max(0, e) * 5;
           for (const f of [0.5, 0.35, 0.65, 0.2, 0.8, 0.05, 0.95]) { const k = Math.abs(f - 0.5) * 40 + far1; add(cx - W * f, gb.y + gb.h + 3 + e, k); add(cx - W * f, gb.y - 3 - HH - e, k + 8); }
-          if (isOpen) for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const r = (me.r + 1 + e / 2) * 0.71; add(me.x + sx * r - (sx < 0 ? W : 0), me.y + sy * r - (sy < 0 ? HH : 0), 24 + far1); }
+          if (me.r) for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const r = (me.r + 1 + e / 2) * 0.71; add(me.x + sx * r - (sx < 0 ? W : 0), me.y + sy * r - (sy < 0 ? HH : 0), 24 + far1); }
           for (const f of [0.5, 0.2, 0.8, -0.1, 1.1]) { const k = 26 + Math.abs(f - 0.5) * 16 + far1; add(gb.x + gb.w + 4 + e, cy - HH * f, k); add(gb.x - 4 - W - e, cy - HH * f, k); }
         }
       };
       ring();
-      if (l.tight) { W = l.tight.w + 2 * l.pad.x; HH = l.tight.h + l.pad.t + l.pad.b; tight = true; ring(); W = l.W; HH = l.HH; }
+      if (l.tight) { W = l.tight.w + 2 * l.pad.x; HH = l.tight.h + l.pad.t + l.pad.b; tight = true; ring(); W = l.W; HH = l.HH; tight = false; }
       // (nothing good so far: every place about the town, a few pixels apart)
-      if (!at.some((q) => q.c < 1500)) {
-        const every = () => { for (let y = gb.y - HH - 24; y <= gb.y + gb.h + 24; y += 5) for (let x = gb.x - W - 24; x <= gb.x + gb.w + 24; x += 6) add(x, y, 60 + Math.hypot(x + W / 2 - cx, y + HH / 2 - cy) * 0.5); };
-        every();
-        if (l.tight) { W = l.tight.w + 2 * l.pad.x; HH = l.tight.h + l.pad.t + l.pad.b; tight = true; every(); }
+      if (!at.some((q) => q.c < BAD)) {
+        const every = (e) => { for (let y = gb.y - HH - e; y <= gb.y + gb.h + e; y += 5) for (let x = gb.x - W - e; x <= gb.x + gb.w + e; x += 6) add(x, y, 60 + Math.hypot(x + W / 2 - cx, y + HH / 2 - cy) * 0.5); };
+        const round = (e) => { every(e); if (l.tight) { W = l.tight.w + 2 * l.pad.x; HH = l.tight.h + l.pad.t + l.pad.b; tight = true; every(e); W = l.W; HH = l.HH; tight = false; } };
+        round(34);
+        if (!at.some((q) => q.c < 4000)) round(70);   // (over a town or a site only when there is nowhere else at all)
       }
       l.at = at.sort((x, y) => x.c - y.c);
       if (!l.at.length) l.at = [{ box: { x: cx - W / 2, y: gb.y + gb.h + 3, w: W, h: HH }, c: 0 }];
     }
     let nameBoxes = [];
-    const marks = [];
-    const clash = (l, k, Rr) => { const end = k.isCap || k.isHome; return ovl({ x: Rr.x - 6, y: Rr.y - 3, w: Rr.w + 12, h: Rr.h + 6 }, end ? zoneOf(k) : k.box) * (end ? 1200 : 400); };
+    const clash = (l, k, Rr) => { const end = k.isCap || k.isHome; return ovl({ x: Rr.x - 6, y: Rr.y - 3, w: Rr.w + 12, h: Rr.h + 6 }, k.box) * (end ? 1200 : 400); };
     /** Label l's best place among the others as they stand; `alone`: as if no other but the two ends were set. */
     const place = (l, alone) => {
       let best = null, bc = 1e18;
@@ -68295,7 +68537,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         let c = s.c;
         if (c >= bc) break;
         for (const bx of nameBoxes) c += ovl(s.box, bx) * 40;
-        for (const k of marks) c += ovl(s.box, k.box) * 200;
         for (const k of L) if (k !== l && k.box && c < bc && !(alone && !k.isCap && !k.isHome)) c += clash(l, k, s.box);
         if (c < bc) { bc = c; best = s.box; }
       }
@@ -68306,17 +68547,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const make = (l, deep, held) => {
       let tries = 0;
       for (const s of l.at) {
-        if (s.c >= 1500 || tries > 24) break;
+        if (s.c >= BAD || tries > 24) break;
         let c = s.c;
         for (const bx of nameBoxes) c += ovl(s.box, bx) * 40;
-        for (const k of marks) c += ovl(s.box, k.box) * 200;
-        if (c >= 1500) continue;
+        if (c >= BAD) continue;
         const inWay = L.filter((k) => k !== l && k.box && clash(l, k, s.box) + clash(k, l, k.box) >= 200);
         if (inWay.length > 2 || inWay.some((k) => k.isCap || k.isHome || held.indexOf(k) >= 0)) continue;
         tries++;
         const was = L.map((k) => [k.box, k.cost]), h = held.concat([l]);
         l.box = s.box; l.cost = c;
-        if (inWay.every((k) => { const b0 = k.box; if (place(k) < 1500) return true; k.box = b0; return deep > 0 && make(k, deep - 1, h); }) && inWay.every((k) => !clash(l, k, l.box))) return true;
+        if (inWay.every((k) => { const b0 = k.box; if (place(k) < BAD) return true; k.box = b0; return deep > 0 && make(k, deep - 1, h); }) && inWay.every((k) => !clash(l, k, l.box))) return true;
         L.forEach((k, i) => { k.box = was[i][0]; k.cost = was[i][1]; });
       }
       return false;
@@ -68324,65 +68564,43 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const settle = () => {
       for (let pass = 0; pass < 4; pass++) {
         let bad = 0;
-        for (const l of L) if (place(l) >= 1500) bad++;
+        for (const l of L) if (place(l) >= BAD) bad++;
         if (!bad) break;
-        for (const l of L) if (!l.isCap && !l.isHome && place(l) >= 1500) make(l, 2, []);
+        for (const l of L) if (!l.isCap && !l.isHome && place(l) >= BAD) make(l, 2, []);
       }
     };
     settle();
-    // a pale name - a town the army passed by or can no longer reach - with no clear place gives way to the others, and is
-    // left out if it still finds none
-    const pale = (l) => (l.st === 'behind' || l.st === 'off') && !l.isCap && !l.isHome;
-    const giveWay = () => {
-      if (!L.some((l) => l.cost >= 1500)) return;
-      for (const l of L) if (pale(l)) l.box = null;
-      const all = L.slice();
-      L = all.filter((l) => !pale(l));
-      settle();
-      for (const l of all) if (pale(l)) { L.push(l); if (place(l) >= 1500 && !make(l, 1, [])) L.pop(); }
-    };
-    giveWay();
-    // the battle's number on a disc by its town, where the labels, the marks and the roads leave it room
-    for (const id of m.trail) {
-      const p = ptOf(m, id), r = 9.5 * big;
-      let bestM = null, bv = 1e18;
-      for (const d of [22, 26, 30]) for (let a = 0; a < 24; a++) {
-        const an = (180 + (a % 2 ? -1 : 1) * Math.ceil(a / 2) * 15) * Math.PI / 180, q = { x: p.x + Math.cos(an) * (d + r - 9.5) * 1.05, y: p.y - 2 + Math.sin(an) * (d + r - 9.5) * 0.92 }, bx = { x: q.x - r - 1, y: q.y - r - 1, w: 2 * r + 2, h: 2 * r + 2 };
-        let c = a * 0.4 + (d - 22) * 4;
-        if (bx.x < view.x + 6 || bx.y < view.y + 6 || bx.x + bx.w > view.x + view.w - 6 || bx.y + bx.h > view.y + view.h - 6) c += 1e5;
-        for (const b of boxes) c += ovl(bx, b) * 12;
-        for (const l of L) c += ovl(bx, l.isCap || l.isHome ? zoneOf(l) : l.box) * 60;
-        for (const k of marks) c += ovl(bx, k.box) * 60;
-        for (const e of near(trailPts, q, r + 2)) if (Math.hypot(e.x - q.x, e.y - q.y) < r + 2) c += 14;
-        for (const e of near(lineAll, q, r + 1)) if (Math.hypot(e.x - q.x, e.y - q.y) < r + 1) c += 5;
-        if (c < bv) { bv = c; bestM = { id, x: q.x, y: q.y, r, b: m.byId[id].battle, box: bx }; }
-      }
-      marks.push(bestM);
-    }
     // the great roads' names, lettered along them where nothing else lies: first with the names of the towns further off out
     // of the way (they then make room), and once more round every label if one did not
-    const nameAt = (ls) => roadNamesOf(m, RD, { boxes: boxes.concat(marks.map((k) => k.box), ls.map((l) => (l.isCap || l.isHome ? zoneOf(l) : l.box))), lines: lineAll, view, XMAX, YMAX, big, id: o.id || 'tws' });
-    let names = [];
-    if ((S.roads || []).length) {
+    const live = {};
+    for (const r of roads) if (r.live || r.walked) live[r.a + '>' + r.b] = 1;
+    const nameAt = (ls) => roadNamesOf(m, RD, { live, boxes: boxes.concat(ls.map((l) => l.box)), lines: lineAll, view, XMAX, YMAX, big, id: o.id || 'tws' });
+    if ((S.roads || []).length && !o.whole) {
       names = nameAt(L);
       if (names.length < 2) {
         names = nameAt(L.filter((l) => l.isCap || l.isHome || l.st === 'open' || l.st === 'here'));
         nameBoxes = names.reduce((x, n) => x.concat(n.boxes), []);
-        const was = L.map((l) => [l.box, l.cost]), sum = () => L.reduce((x, l) => x + (l.cost >= 1500 ? 1 : 0), 0), b0 = sum();
+        const was = L.map((l) => [l.box, l.cost]), sum = () => L.reduce((x, l) => x + (l.cost >= BAD ? 1 : 0), 0), b0 = sum();
         settle();
         if (sum() > b0) { nameBoxes = []; L.forEach((l, k) => { l.box = was[k][0]; l.cost = was[k][1]; }); }
         if (!nameBoxes.length || L.some((l) => nameBoxes.some((b) => ovl(l.box, b) > 0))) names = nameAt(L);
       }
     }
+    kept.L = L; kept.names = names;
+    }
     const LR = L.map((l) => Object.assign({ id: l.id }, l.box));
     const lines = trailPts.concat(probeAll, lineAll);
+    // the roads, broken where a name had no place of its own but over one (they pass behind it)
+    const broken = (r) => { const bs = LR.filter((b) => r.P.some((q) => inBox(q, b, 2))); if (!bs.length) return [r.P]; const out = [[]]; for (const q of r.P) { if (bs.some((b) => inBox(q, b, 2))) { if (out[out.length - 1].length) out.push([]); } else out[out.length - 1].push(q); } return out.filter((P) => P.length > 1); };
+    const roadSvg = drawn.filter((r) => !r.live).map((r) => broken(r).map((P) => roadLine(P, RINK, 1, 0.42, r)).join('')).join('') + drawn.filter((r) => r.live && !r.great).map((r) => broken(r).map((P) => roadLine(P, RINK, f1(1.9 * wide), 0.68, r)).join('')).join('') +
+      drawn.filter((r) => r.live && r.great).map((r) => broken(r).map((P) => roadLine(P, RINK, f1(5 * wide), 0.78, r)).join('') + broken(r).map((P) => roadLine(P, '#f3e6c2', f1(2.6 * wide), 1, r)).join('')).join('');
+    const dotSvg = S.towns.filter((t) => gone(t.id) && !LR.some((b) => inBox(t, b, 5))).map((t) => by(t.step, '<circle class="tw-dot" cx="' + t.x + '" cy="' + t.y + '" r="' + f1(3.4 * wide) + '" fill="' + INK + '" fill-opacity=".55"/>', t)).join('');
     let labelSvg = '';
     for (const l of L) {
-      const { id, st, t, isCap, isHome, name, size, icons, l2, nw } = l, tight = !!l.box.tight, w = tight ? l.tight.w : l.w, h = tight ? l.tight.h : l.h, w1 = tight && st === 'open' ? nw : tight ? nw + l.w2 + 6 : l.w1, best = { x: l.box.x + l.pad.x, y: l.box.y + l.pad.t };
+      const { id, st, t, isCap, isHome, name, size, icons, l2, nw } = l, tight = !!l.box.tight, w = tight ? l.tight.w : l.w, h = tight ? l.tight.h : l.h, w1 = tight && (st === 'open' || !l2) ? nw : tight ? nw + l.w2 + 6 : l.w1, best = { x: l.box.x + l.pad.x, y: l.box.y + l.pad.t };
       // (the picked town: a dark plate, its lettering light, no halo)
       const dk = st === 'open' && id === sel, halo = (w0) => (dk ? '' : '" stroke="' + PAPER + '" stroke-width="' + w0 + '" stroke-linejoin="round" paint-order="stroke');
-      const col = dk ? CREAM : isCap ? '#8e2a1d' : st === 'open' ? '#2a1606' : st === 'taken' || st === 'here' || isHome ? GREEN : '#4a3220';
-      const op = st === 'behind' || st === 'off' ? 0.36 : st === 'ahead' ? (m.reach[id] === 2 ? 0.92 : 0.78) : 1;
+      const col = dk ? CREAM : isCap ? '#8e2a1d' : st === 'open' ? '#2a1606' : st === 'taken' || st === 'here' || isHome ? '#24487a' : '#3b2513';
       const x1 = (w - w1) / 2;
       let s = (st === 'open' ? '<rect x="-7" y="-4" width="' + f1(w + 14) + '" height="' + f1(h + 9) + '" rx="7" fill="' + (dk ? PLATE : '#fbefcb') + '" stroke="' + (dk ? GOLD : GOLDR) + '" stroke-width="' + (dk ? 2 : 1.6) + '"/>' : '') + '<text x="' + f1(x1) + '" y="' + f1(14 * big) + '" class="tw-nm" font-size="' + f1(size) + '" fill="' + col + halo(4) + '">' + esc(name) + '</text>';
       const ix = tight ? (w + l.w2 - icons.length * 21 * big) / 2 : x1 + nw;
@@ -68393,25 +68611,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       } else if (l2 && l2.k === 'c') {
         s += '<text x="' + f1(w / 2) + '" y="' + f1(30 * big) + '" text-anchor="middle" class="tw-nm" font-size="' + f1(11 * big) + '" fill="#8e2a1d" stroke="' + PAPER + '" stroke-width="3" paint-order="stroke" letter-spacing="1">' + esc(l2.text) + '</text>';
       } else if (l2 && l2.k === 's') {
-        const sw = textW(l2.text, 13 * big) * 0.8 + 14, x3 = tight ? x1 + nw + 6 : (w - sw) / 2, dy = tight ? 16 * big : 0, cc = l2.lost ? RED : GREEN;
-        s += '<rect x="' + f1(x3) + '" y="' + f1(18 * big - dy) + '" width="' + f1(sw) + '" height="' + f1(16 * big) + '" rx="' + f1(8 * big) + '" fill="#eef0dc" stroke="' + cc + '" stroke-width="1"/><text x="' + f1(x3 + sw / 2) + '" y="' + f1(31 * big - dy) + '" text-anchor="middle" class="tw-num" font-size="' + f1(14 * big) + '" fill="' + cc + '">' + esc(l2.text) + '</text>';
+        const sw = textW(l2.text, 13 * big) * 0.8 + 14, x3 = tight ? x1 + nw + 6 : (w - sw) / 2, dy = tight ? 16 * big : 0, t2 = tagSvg(x3, 18 * big - dy, sw, big, l2.text);
+        s += o.arrive && id === m.army ? '<g class="tw-new" data-x="' + f1(x3 + sw / 2) + '" data-y="' + f1(26 * big - dy) + '">' + t2 + '</g>' : t2;
       }
-      labelSvg += '<g class="tw-lbl" data-l="' + esc(id) + '"' + (o.draw ? ' data-d="' + stepOf(id) + '"' : '') + ' transform="translate(' + f1(best.x) + ' ' + f1(best.y) + ')"' + (op < 1 ? ' opacity="' + op + '"' : '') + '>' + s + '</g>';
+      labelSvg += '<g class="tw-lbl" data-l="' + esc(id) + '"' + (o.draw ? ' data-d="' + stepOf(id) + '"' : '') + ' transform="translate(' + f1(best.x) + ' ' + f1(best.y) + ')">' + s + '</g>';
     }
-    // the battle numbers by the towns taken
-    const markSvg = marks.map((k) => g(k.x, k.y, '<circle r="' + f1(k.r) + '" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1"/><text y="' + f1(4.6 * big) + '" text-anchor="middle" class="tw-num" font-size="' + f1(13 * big) + '" fill="#f6ecd0">' + k.b + '</text>')).join('');
-    // the ground, kept off the towns, labels, lines and rivers
-    const keep = (x, y) => {
-      const Rr = { x: x - 9, y: y - 9, w: 18, h: 16 };
-      if (LR.some((b) => ovl(Rr, { x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 6 }))) return true;
-      if (boxes.some((b) => ovl(Rr, b))) return true;
-      if (marks.some((k) => ovl(Rr, k.box))) return true;
-      if (names.some((n) => n.boxes.some((b) => ovl(Rr, b)))) return true;
-      for (let k = 0; k < lines.length; k += 2) if (Math.abs(lines[k].x - x) < 11 && Math.abs(lines[k].y - y) < 11) return true;
-      for (let k = 0; k < riverPts.length; k++) if (Math.abs(riverPts[k].x - x) < 14 && Math.abs(riverPts[k].y - y) < 14) return true;
-      return false;
-    };
-    const ground = groundInk(m, keep);
+    // the country: its tints, and its marks kept off the towns, labels, lines and rivers
+    if (!kept.ground) {
+      const land = countryOf(m), grow = (b, k) => ({ x: b.x - k, y: b.y - k, w: b.w + 2 * k, h: b.h + 2 * k });
+      const keep = (x, y, e) => {   // (e: how far a mark reaches left, right, up and down)
+        const Rr = { x: x - e.l, y: y - e.u, w: e.l + e.r, h: e.u + e.d };
+        return LR.some((b) => ovl(Rr, grow(b, 5))) || boxes.some((b) => ovl(Rr, grow(b, 3))) || names.some((n) => n.boxes.some((b) => ovl(Rr, grow(b, 3)))) || lines.some((q) => inBox(q, Rr, 5)) || riverPts.some((q) => inBox(q, Rr, 8));
+      };
+      kept.tints = tintsOf(m, land); kept.ground = marksOf(m, land, keep);
+    }
     // the sea and its coast
     const coast = [];
     for (let y = -6; y <= FR.H + 6; y += 6) coast.push({ x: coastX(y), y });
@@ -68420,17 +68633,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const sea = from(0, SHOAL[0]) + from(9, SHOAL[1]) + from(22, SEA) + line(pts(coast), INK, 1.8);
     // the taps (a town's name answers as its mark does); o.titles: {id: the words a mouse resting on it reads}
     const ttl = (id) => (o.titles && o.titles[id] ? '<title>' + esc(o.titles[id]) + '</title></' : '</');
-    const hit = LR.map((b) => '<rect class="tw-hit" data-town="' + esc(b.id) + '" x="' + f1(b.x) + '" y="' + f1(b.y) + '" width="' + f1(b.w) + '" height="' + f1(b.h) + '" fill="#fff" fill-opacity="0">' + ttl(b.id) + 'rect>').join('') +
-      S.towns.map((t) => '<circle class="tw-hit" data-town="' + esc(t.id) + '" cx="' + t.x + '" cy="' + (t.y - 2) + '" r="28" fill="#fff" fill-opacity="0">' + ttl(t.id) + 'circle>').join('') +
-      '<circle class="tw-hit" data-town="' + esc(S.capital.id) + '" cx="' + S.capital.x + '" cy="' + (S.capital.y - 6) + '" r="36" fill="#fff" fill-opacity="0">' + ttl(S.capital.id) + 'circle>' +
-      '<circle class="tw-hit" data-town="home" cx="' + H.x + '" cy="' + (H.y - 2) + '" r="28" fill="#fff" fill-opacity="0">' + ttl('home') + 'circle>';
+    const spot = (t, r) => '<circle class="tw-hit" data-town="' + esc(t.id) + '" cx="' + t.x + '" cy="' + (t.y - 2) + '" r="' + r + '" fill="#fff" fill-opacity="0">' + ttl(t.id) + 'circle>';
+    const ends1 = [capId, 'home'].map((id) => sites[id].boxes.map((b) => '<rect class="tw-hit" data-town="' + esc(id) + '" x="' + f1(b.x) + '" y="' + f1(b.y) + '" width="' + f1(b.w) + '" height="' + f1(b.h) + '" fill="#fff" fill-opacity="0">' + ttl(id) + 'rect>').join('')).join('');
+    // (a dot's under everything: it never takes a tap from a town or a name beside it)
+    const hit = S.towns.filter((t) => gone(t.id)).map((t) => spot(t, 24)).join('') + ends1 + LR.map((b) => '<rect class="tw-hit" data-town="' + esc(b.id) + '" x="' + f1(b.x) + '" y="' + f1(b.y) + '" width="' + f1(b.w) + '" height="' + f1(b.h) + '" fill="#fff" fill-opacity="0">' + ttl(b.id) + 'rect>').join('') +
+      S.towns.filter((t) => !gone(t.id)).map((t) => spot(t, 28)).join('');
     const out = '<svg class="tw-sheet" id="' + esc(o.id || 'tws') + '" viewBox="' + view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h + '" preserveAspectRatio="' + (o.fit || 'xMinYMid meet') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The campaign map">' +
-      '<rect x="-400" y="-400" width="2000" height="1620" fill="' + SEA + '"/><rect x="0" y="0" width="' + f1(FR.W) + '" height="' + f1(FR.H) + '" fill="' + PAPER + '"/>' + sea +
-      '<g class="tw-ground">' + ground + '</g><g class="tw-rivers">' + riverSvg + '</g><g class="tw-roads">' + roadSvg + '</g><g class="tw-trail">' + trailSvg + '</g><g class="tw-probe">' + probeSvg + '</g>' +
-      '<g class="tw-towns">' + townSvg + '</g><g class="tw-marks">' + markSvg + '</g><g class="tw-names">' + names.map((n) => n.svg).join('') + '</g><g class="tw-labels">' + labelSvg + '</g>' +
+      '<rect x="-400" y="-400" width="2000" height="1620" fill="' + SEA + '"/><rect x="0" y="0" width="' + f1(FR.W) + '" height="' + f1(FR.H) + '" fill="' + PAPER + '"/><g class="tw-tints">' + kept.tints + '</g>' + sea +
+      '<g class="tw-ground">' + kept.ground.svg + '</g><g class="tw-rivers">' + riverSvg + '</g><g class="tw-roads">' + roadSvg + '</g><g class="tw-trail">' + trailSvg + '</g><g class="tw-probe">' + probeSvg + '</g>' +
+      '<g class="tw-over"></g><g class="tw-towns">' + dotSvg + townSvg + '</g><g class="tw-names">' + names.map((n) => n.svg).join('') + '</g><g class="tw-labels">' + labelSvg + '</g>' +
       '<rect x="4.5" y="4.5" width="' + f1(FR.W - 9) + '" height="' + f1(FR.H - 9) + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/><g class="tw-hits">' + hit + '</g></svg>';
-    return { svg: out, view, labels: LR, trail: trailPts, marks, probes: probes.map((p) => ({ id: p.id, n: p.P.length })), onward: onward.map((p) => p.id), roads, names: names.map((n) => ({ name: n.name, boxes: n.boxes })), towns: townPts };
+    return { svg: out, view, labels: LR, trail: trailPts, probes: probes.map((p) => ({ id: p.id, n: p.P.length, P: p.P })), onward: onward.map((p) => p.id), roads, names: names.map((n) => ({ name: n.name, boxes: n.boxes })), towns: townPts, sites: { home: sites.home.boxes, capital: sites[capId].boxes }, clusters: kept.ground.at };
   }
+  /** A taken town's tag: its battle and that battle's score, "3 · 180" (a run without the score: the battle alone). */
+  const tagOf = (m, id) => { const e = m.taken[id], b = (m.byId[id] || {}).battle; return b + (e && e.total !== null && e.total !== undefined ? ' \u00b7 ' + shortN(e.total) : ''); };
+  const tagSvg = (x, y, w, big, text) => '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(16 * big) + '" rx="' + f1(8 * big) + '" fill="' + BLUE + '" stroke="#f6ead0" stroke-width="1.2"/><text x="' + f1(x + w / 2) + '" y="' + f1(y + 13 * big) + '" text-anchor="middle" class="tw-num" font-size="' + f1(13.5 * big) + '" fill="#fff6de">' + esc(text) + '</text>';
   /** A town's target for the report and its label (Run.nodePreview's; the boss's from its battle). */
   function targetOf(m, id) {
     let pv = null;
@@ -68470,6 +68687,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       for (const n of all('.tw-labels > .tw-lbl')) go(n, [{ opacity: 0 }, { opacity: +n.getAttribute('opacity') || 1 }], come(d(n)) + 80, 240);
       for (const n of all('.tw-rivers > .tw-d')) go(n, [{ opacity: 0 }, { opacity: 1 }], at(d(n)), 420);
+      go(sv.querySelector('.tw-tints'), [{ opacity: 0 }, { opacity: 1 }], 0, 1400, 'linear');
       go(sv.querySelector('.tw-ground'), [{ opacity: 0 }, { opacity: 1 }], 0, 1400, 'linear');
       go(sv.querySelector('.tw-probe'), [{ opacity: 0 }, { opacity: 1 }], come(1), 300);
       go(sv.querySelector('.tw-names'), [{ opacity: 0 }, { opacity: 1 }], come(last), 400);
@@ -68498,7 +68716,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!sv || !sv.animate) return null;
     try {
       return onFrame(m0, o, (m) => {
-        const P = roadsOf(m).legs[m.army + '>' + id], isCap = id === m.sheet.capital.id, big = o.big ? 1.3 : 1, v = o.view || { x: 0, y: 0, w: FR.W, h: FR.H }, k = o.k || 1, ms = o.ms || MARCH.ms;
+        const P = roadsOf(m).legs[m.army + '>' + id], isCap = id === m.sheet.capital.id, big = bigOf(o), v = o.view || { x: 0, y: 0, w: FR.W, h: FR.H }, k = o.k || 1, ms = o.ms || MARCH.ms;
         if (!P || P.length < 2) return null;
         const cut = [m.army === 'home' ? CUT.home : CUT.taken, isCap ? CUT.capital : CUT.army], ink = cutLeg(P, cut), full = legLen(P), L = legLen(ink), Z = P[P.length - 1];
         const army = sv.querySelector('.tw-army'), trail = sv.querySelector('.tw-trail'), hits = sv.querySelector('.tw-hits');
@@ -68512,23 +68730,66 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         sv.insertBefore(army, hits);
         let run = 0;
         play(army, P.map((p, i) => { if (i) run += dist(p, P[i - 1]); return { offset: i === P.length - 1 ? 1 : Math.min(1, run / full), transform: 'translate(' + f1(p.x) + 'px,' + f1(p.y) + 'px)' }; }), opt);
-        // the number's disc: by the town, off its name and its banner
-        const r = 9.5 * big;
+        // the battle's number on its tag (the score comes with the win): by the town, off its name and its banner
+        const w = textW(m.b, 13 * big) * 0.8 + 14, h = 16 * big, cy = Z.y, up = isCap ? 60 : 32, sd = isCap ? 64 : 30;
         let best = null, bv = 1e9;
-        for (let a = 0; a < 24; a++) {
-          const an = (180 + (a % 2 ? -1 : 1) * Math.ceil(a / 2) * 15) * Math.PI / 180, R0 = (isCap ? 44 : 32) + r - 9.5, x = Z.x + Math.cos(an) * R0, y = Z.y - (isCap ? 6 : 0) + Math.sin(an) * R0, bx = { x: x - r - 1, y: y - r - 1, w: 2 * r + 2, h: 2 * r + 2 };
-          let c = a + (bx.x < v.x + 6 || bx.y < v.y + 6 || bx.x + bx.w > v.x + v.w - 6 || bx.y + bx.h > v.y + v.h - 6 ? 1e5 : 0) + ovl(bx, { x: Z.x - 13, y: Z.y - 42, w: 28, h: 46 }) * 10;
+        [[-w / 2, up], [-sd - w, -h / 2], [sd, -h / 2], [-w / 2, -up - h - 12], [-sd - w, 12], [sd, 12], [-sd - w, -h - 14], [sd, -h - 14]].forEach((q, i) => {
+          const bx = { x: Z.x + q[0], y: cy + q[1], w, h };
+          let c = i * 3 + (bx.x < v.x + 6 || bx.y < v.y + 6 || bx.x + w > v.x + v.w - 6 || bx.y + h > v.y + v.h - 6 ? 1e5 : 0);
           for (const l of o.labels || []) c += ovl(bx, l) * 10;
-          if (c < bv) { bv = c; best = { x, y }; }
-        }
-        hits.insertAdjacentHTML('beforebegin', g(best.x, best.y, '<g class="tw-num1"><circle r="' + f1(r) + '" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1"/><text y="' + f1(4.6 * big) + '" text-anchor="middle" class="tw-num" font-size="' + f1(13 * big) + '" fill="#f6ecd0">' + m.b + '</text></g>'));
+          if (c < bv) { bv = c; best = bx; }
+        });
+        hits.insertAdjacentHTML('beforebegin', g(best.x + w / 2, best.y + h / 2, '<g class="tw-num1">' + tagSvg(-w / 2, -h / 2, w, big, m.b) + '</g>'));
         play(sv.querySelector('.tw-num1'), [{ opacity: 0, transform: 'scale(2.2)' }, { opacity: 1, transform: 'scale(.92)', offset: 0.7 }, { opacity: 1, transform: 'scale(1)' }], { duration: 180, delay: ms, easing: 'ease-in', fill: 'both' });
-        return { ms, x: (Z.x - v.x) * k, y: (Z.y - (isCap ? 6 : 0) - v.y) * k };
+        return { ms, x: (Z.x - v.x) * k, y: (Z.y - v.y) * k };
       });
     } catch (e) { return null; }
   }
 
-  G.L1Towns = { drawIn, marchIn, DRAW, MARCH, model, svg, stateOf, phoneView, coastX, riversOf, textW, reachOf, nextOf, roadsOf, lookOf, townGlyph };
+  // ---- back on the map, and a town picked (2026-12-25, the looks pass, wave 4) ----
+  const ARRIVE = { ms: 700 }, PICK = { ms: 180 };
+  /** Back on the map after a win (svg() with o.arrive): the flag goes up on the town taken, its tag lands, the roads open today
+   *  dot out to their towns. It takes no taps; end() leaves the plain sheet. */
+  function arriveIn(host) {
+    const sv = host && host.querySelector ? host.querySelector('svg.tw-sheet') : null;
+    if (!sv || !sv.animate) return null;
+    const as = [], go = (n, frames, delay, ms, easing) => { const a = play(n, frames, { duration: ms, delay, easing: easing || 'ease-out', fill: 'backwards' }); if (a) as.push(a); };
+    let t = 0;
+    const end = () => { if (!t) return; clearTimeout(t); t = 0; for (const a of as) { try { a.cancel(); } catch (e) { /* plain already */ } } };
+    t = setTimeout(end, ARRIVE.ms + 40);
+    try {
+      const army = sv.querySelector('.tw-army'), at = army && /translate\(([-\d.]+) ([-\d.]+)\)/.exec(army.getAttribute('transform') || '');
+      if (at) { const p = 'translate(' + at[1] + 'px,' + at[2] + 'px) '; go(army, [{ transform: p + 'scale(1,0)' }, { transform: p + 'scale(1,1.12)', offset: 0.75 }, { transform: p + 'scale(1)' }], 0, 260); }
+      const tag = sv.querySelector('.tw-new');
+      if (tag) { const x = +tag.getAttribute('data-x'), y = +tag.getAttribute('data-y'); go(tag, [{ opacity: 0, transform: popAt(x, y, 1.9) }, { opacity: 1, transform: popAt(x, y, 0.94), offset: 0.7 }, { opacity: 1, transform: popAt(x, y, 1) }], 200, 200, 'ease-in'); }
+      for (const n of Array.from(sv.querySelectorAll('.tw-dt'))) go(n, [{ opacity: 0 }, { opacity: 1 }], 340 + (+n.getAttribute('data-u') || 0) * 30, 60, 'linear');
+      inkPick(sv, go, 340, 340);
+    } catch (e) { end(); return null; }
+    return { end };
+  }
+  /** The road to the town picked inked from the army on, its arrowhead last. */
+  function inkPick(sv, go, delay, ms) {
+    const p = sv.querySelector('.tw-pick'), L = p ? +p.getAttribute('data-l') || 0 : 0;
+    if (!p) return;
+    for (const n of Array.from(sv.querySelectorAll('.tw-pick > path'))) go(n, [inked(L, 1), inked(L, 0)], delay, ms, 'ease-out');
+    go(sv.querySelector('.tw-tip'), [{ opacity: 0 }, { opacity: 1 }], delay + ms * 0.8, ms * 0.3, 'linear');
+  }
+  /** A town picked by hand: the road inks toward it. */
+  function pickIn(host) {
+    const sv = host && host.querySelector ? host.querySelector('svg.tw-sheet') : null;
+    if (!sv || !sv.animate) return;
+    try { inkPick(sv, (n, frames, delay, ms, easing) => play(n, frames, { duration: ms, delay, easing, fill: 'backwards' }), 0, PICK.ms); } catch (e) { /* look only */ }
+  }
+  /** What a mouse over town `id` lights on the sheet drawn (svg()'s answer): the town, and the road (or roads) to it. */
+  function overSvg(d, id) {
+    const t = d && d.towns.find((x) => x.id === id);
+    if (!t) return '';
+    const open = d.probes.find((p) => p.id === id), rs = open ? [open.P] : d.roads.filter((r) => r.b === id && (r.live || r.walked)).map((r) => r.P);
+    return rs.filter((P) => P.length > 1).map((P) => '<path d="' + pts(P) + '" fill="none" stroke="' + GOLD + '" stroke-width="11" stroke-opacity=".5" stroke-linecap="round"/>').join('') +
+      (t.up ? '' : '<circle cx="' + f1(t.x) + '" cy="' + f1(t.y) + '" r="' + (t.box.dot ? 11 : 31) + '" fill="' + GOLD + '" fill-opacity=".45"/>');
+  }
+
+  G.L1Towns = { arriveIn, pickIn, overSvg, ARRIVE, PICK, wholeView, countryOf, tagOf, siteOf, drawIn, marchIn, DRAW, MARCH, model, svg, stateOf, phoneView, coastX, riversOf, textW, reachOf, nextOf, roadsOf, lookOf, townGlyph };
 })();
 </script>
 <script>
