@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="49ee5dcba6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="40d427eec2";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10632,6 +10632,30 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 .hm-btns > .rb-side.rb-snug .rb { padding: 6px 12px 4px; }
 .hm-btns > .rb-side.rb-snug .rb-m { margin: 0 0 2px; }
 .hm-btns > .rb-side.rb-snug .rb-r { height: 21px; font-size: var(--fs-sm, 15px); }
+/* 2026-12-25 (the owner: each player's three best scores, no places): a block a player - the name (the viewer's lit, "you" under
+   it), then up to three scores, each over the battle its run reached. The list scrolls in the panel past five players (.more:
+   the last one in sight is cut, so it reads as going on). Its foot line stays at every step: it says what the numbers are. */
+.rb-top .rb-rows { max-height: 180px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: rgba(201,167,100,.5) transparent; }
+.rb-top.more .rb-rows { max-height: 164px; }
+.rb-p { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 58px); align-items: center; gap: 4px; height: 36px; padding: 0 5px; box-sizing: border-box; border-radius: 7px; font-size: var(--fs-md, 17px); line-height: 1; }
+.rb-p + .rb-p { box-shadow: 0 -1px 0 rgba(201,167,100,.16); }
+.rb-p .n { min-width: 0; color: #f4ead2; }
+.rb-p .nm { display: block; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-p small { display: block; font-size: var(--fs-xs, 13px); line-height: 1; white-space: nowrap; color: #cdbf9f; }
+.rb-p small.w { color: #f3d58e; }
+.rb-p .c { min-width: 0; text-align: right; }
+.rb-p .s { display: block; width: 100%; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); line-height: 1.15; text-align: right; white-space: nowrap; color: #f4ead2; }
+.rb-p .s.rb-rp { appearance: none; -webkit-appearance: none; margin: 0; padding: 0; border: 0; background: none; letter-spacing: inherit; cursor: pointer;
+  text-decoration: underline dotted rgba(243,213,142,.65); text-underline-offset: 3px; }
+.rb-p .s.rb-rp:hover, .rb-p .s.rb-rp:focus-visible { color: #ffe08a; text-decoration-color: #ffe08a; outline: none; }
+.rb-p.me { background: rgba(201,167,100,.16); box-shadow: inset 0 0 0 1px rgba(243,213,142,.55); }
+.rb-p.me + .rb-p { box-shadow: none; }
+.hm-btns > .rb-side.rb-tight .rb-top .rb-f { display: block; padding-top: 3px; }
+.hm-btns > .rb-side.rb-tight .rb-top .rb-rows { max-height: 134px; }
+.hm-btns > .rb-side.rb-tight .rb-p { height: 33px; }
+.hm-btns > .rb-side.rb-snug .rb-top .rb-rows { max-height: 112px; }
+.hm-btns > .rb-side.rb-snug .rb-p { height: 32px; }
+.hm-btns > .rb-side.rb-snug .rb-p .nm { font-size: var(--fs-sm, 15px); }
 /* the pop-up: the same panel, centred over the scrim, a Close under it */
 .l1ov.rb-ov { display: flex; align-items: center; justify-content: center; }
 .rb-ov > .rb-pnl { position: relative; z-index: 21; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 380px; animation: h-pop .16s ease-out both; }
@@ -10646,6 +10670,10 @@ i.h-pl { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: 
 #stage[data-shape="tall"] .rb-ov .rb-r > i, #stage[data-shape="tall"] .rb-ov .rb-r .b, #stage[data-shape="tall"] .rb-ov .rb-r .s,
 #stage[data-shape="tall"] .rb-ov .rb-e { font-size: var(--fs-xl, 24px); }
 #stage[data-shape="tall"] .rb-ov .rb-r .n small { font-size: var(--fs-lg, 20px); }
+#stage[data-shape="tall"] .rb-ov .rb-top .rb-rows { max-height: 420px; }
+#stage[data-shape="tall"] .rb-ov .rb-p { grid-template-columns: minmax(0, 1fr) repeat(3, 126px); gap: 10px; height: 76px; padding: 0 12px; border-radius: 12px; }
+#stage[data-shape="tall"] .rb-ov .rb-p :is(.nm, .s) { font-size: var(--fs-xl, 24px); }
+#stage[data-shape="tall"] .rb-ov .rb-p small { font-size: var(--fs-lg, 20px); }
 #stage[data-shape="tall"] .rb-ov .rb-x .btn { min-width: 240px; min-height: 72px; font-size: var(--fs-xl, 24px); }
 @media (prefers-reduced-motion: reduce) { .rb-ov > .rb-pnl { animation: none; } }
 .calm-motion .rb-ov > .rb-pnl { animation: none; }
@@ -12411,6 +12439,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .rb-ov .rb-r { grid-template-columns: 22px minmax(0, 1fr) auto 72px; height: 44px; gap: 8px; font-size: var(--pf-md); }
 #stage[data-portrait] .rb-ov .rb-r > i, #stage[data-portrait] .rb-ov .rb-r .b, #stage[data-portrait] .rb-ov .rb-r .s, #stage[data-portrait] .rb-ov .rb-e { font-size: var(--pf-md); }
 #stage[data-portrait] .rb-ov .rb-r .n small, #stage[data-portrait] .rb-ov .rb-f { font-size: var(--pf-xs); }
+#stage[data-portrait] .rb-ov .rb-top .rb-rows { max-height: min(306px, 46vh); }
+#stage[data-portrait] .rb-ov .rb-p { grid-template-columns: minmax(0, 1fr) repeat(3, 70px); height: 56px; gap: 5px; padding: 0 6px; }
+#stage[data-portrait] .rb-ov .rb-p .nm { font-size: var(--pf-md); }
+#stage[data-portrait] .rb-ov .rb-p .s { font-size: var(--pf-sm); }
+#stage[data-portrait] .rb-ov .rb-p small { font-size: var(--pf-xs); }
+#stage[data-portrait] .rb-ov .rb-p .s.rb-rp { padding: 8px 0 4px; margin-top: -6px; }
 #stage[data-portrait] .rb-ov .rb-x { width: 100%; margin-top: 10px; }
 #stage[data-portrait] .rb-ov .rb-x .btn { width: 100%; min-height: 48px; font-size: var(--pf-md); }
 /* Menu top right, Sound bottom left, the footer between them: clear of the notch and the home bar */
@@ -50980,6 +51014,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   climb(host, rows, at, {text, x, size, num(row, place), first (host for a first place's light and gold), done, calm})
  *                     that climb played on the list's own rows (they stand where they end; only transforms move), then a
  *                     stamp that goes by itself. -> {end()}, or null (nothing moved: s-daily.js, runboard.js)
+ *   land(host, node, {text, x, size, calm})          a score lands where it stands in the host's list: it drops in, a small ring,
+ *                     then a stamp under it that goes by itself -> {end()}, or null (nothing moved: runboard.js)
  *   inView(node, fn)                                 fn once, when most of node is on the screen (at once without an
  *                     IntersectionObserver) -> off()
  * Second pass, wave C (2026-12-25), the store's (s-store.js) and the chests' (chests.js):
@@ -51452,6 +51488,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return { end: gone };
     });
   }
+  function land(host, node, o) {
+    const x = o || {};
+    if (calmOf(x) || !host || !node || !node.animate) return null;
+    return safe(() => {
+      const fx = [], a = anim(node, [{ opacity: 0, transform: 'scale(1.9)' }, { opacity: 1, transform: 'scale(.94)', offset: 0.75 }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 450, easing: 'ease-in', fill: 'backwards' });
+      const t = setTimeout(() => safe(() => {
+        if (a) safe(() => a.cancel());   // (a slow page: the score is there before its stamp)
+        const p = spot(host, node);
+        if (!p) return;
+        fx.push(ring(host, { x: p.x, y: p.y, scale: 4, calm: false }));
+        fx.push(stamp(host, { x: x.x === undefined ? p.x : x.x, y: p.y + p.h / 2 + 20, text: x.text, size: x.size || 18, tilt: -3, hold: 2100, cls: 'place', calm: false }));
+      }), 790);
+      return { end() { clearTimeout(t); if (a) safe(() => a.cancel()); fx.forEach((f) => f && safe(f.end)); } };
+    });
+  }
   function inView(node, fn) {
     const go = once(fn);
     let io = null, off = false;
@@ -51601,7 +51652,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { node: m.node, tap: m.tap, destroy() { clearTimeout(t); off(); m.end(); } };
   }
 
-  G.L1Flair = { gained, debtCleared, inSight, placeAt, debtPaid, ware, WA, ordinal, climbPlan, climb, inView, stamp, ring, flecks, rays, embers, nudge, countUp, flyTo, moment, screenTaps, newLegends, joins, spot, levelNums, raised, pennants, turnOrder, fanPlan, rattle, sheen, burst, seal, READY, READY_CALM, LG_STAY, LG_FLY };
+  G.L1Flair = { gained, debtCleared, inSight, placeAt, debtPaid, ware, WA, ordinal, climbPlan, climb, land, inView, stamp, ring, flecks, rays, embers, nudge, countUp, flyTo, moment, screenTaps, newLegends, joins, spot, levelNums, raised, pennants, turnOrder, fanPlan, rattle, sheen, burst, seal, READY, READY_CALM, LG_STAY, LG_FLY };
 })();
 </script>
 <script>
@@ -79660,7 +79711,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * on the Run Board"), once a run. A row is a player's furthest battle and best battle score over all runs, so it is this run's
  * only when all three (battle, won, best score) are: placeOf; a run that did not make the player's row has no climb.
  *
- * L1RunBoard = {ended(run), placeOf(view, ended), GAME, KEY, TOP, WAIT_MS, modeOf(app), modeLine(mode), url(rules, ids), parse(j, rules), view(state, mode,
+ * 2026-12-25 (the owner: "instead of ranking players against each other, it shows each player's top 3 scores"; his answers: a
+ * score is the best battle of one run, the three from three runs; whoever is looking first, then the others A to Z). The
+ * request asks &top=3 and the collector answers, beside the rows above, {top: 3, modes: {mode: {.., players: [{name, me?,
+ * runs: [{best, battle, won, rp?}]}]}}}. The panel is then a block a player: the name ("you" under the viewer's), up to three
+ * scores with the battle each run reached under them; no places. More than fit: the list scrolls inside the panel. The run
+ * that just ended, when it is one of the viewer's three, lands there with a ring and "Your 2nd best run" (ownOf), once a run.
+ * An answer without players (the collector not yet redeployed, or a kept one from before): the board as above, unchanged.
+ *
+ * L1RunBoard = {ended(run), placeOf(view, ended), ownOf(view, ended), GAME, KEY, TOP, WAIT_MS, modeOf(app), modeLine(mode), url(rules, ids), parse(j, rules), view(state, mode,
  *   name), panelHtml(view, status), html(app), mount(root, app) -> {sync(), fit(), open(), close(), destroy(), state()},
  *   load(), setFetch(fn | null), reset() (tests)}
  */
@@ -79670,6 +79729,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const GAME = 'one003';
   const P = 'ttf-' + GAME + ':', KEY = P + 'runBoard';
   const TOP = 5, WAIT_MS = 10000, SLACK = 4;
+  const RUNS = 3;   // the scores a player shows (2026-12-25)
   // each version's usual list when the app says nothing (the dev home's Usual)
   const USUAL = { grw001: 'add', drm002: 'mult', mix001: 'mult', one001: 'type', one002: 'type', one003: 'type' };
   // the line under the head: [before, the option's own words (bold)]
@@ -79680,6 +79740,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     shape: ['Runs with ', 'drawn shapes']
   };
   const FOOT = 'Furthest battle, then best battle score';
+  const FOOT_TOP = 'Best battle of each player\u2019s three best runs';
+  const OWN = ['Your best run', 'Your 2nd best run', 'Your 3rd best run'];
   const EMPTY = 'No runs yet with this option.';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const NODE = typeof process !== 'undefined' && !!(process.versions && process.versions.node);
@@ -79708,7 +79770,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   const endpoint = () => (G.L1Share && G.L1Share.URL) || '';
   /** The request: this game only, on these rules, with this browser's ids. */
-  const url = (rules, list) => endpoint() + '?board=' + encodeURIComponent(GAME + ':' + rules) + '&players=' + encodeURIComponent((list || []).join(','));
+  const url = (rules, list) => endpoint() + '?board=' + encodeURIComponent(GAME + ':' + rules) + '&players=' + encodeURIComponent((list || []).join(',')) + '&top=' + RUNS;
 
   const clean = (v) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
   const int = (v, hi) => Math.max(0, Math.min(hi, Math.round(+v || 0)));
@@ -79716,7 +79778,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // (2026-12-13: and the replay of the best battle, `rp`, when the collector sends one this build can draw)
   const rpOf = (x) => { const X = G.L1Replay; return x && x.rp && typeof x.rp === 'object' && (!X || X.valid(x.rp)) ? x.rp : null; };
   const rowOf = (x) => { const r = { name: clean(x.name) || 'Anonymous', battle: int(x.battle, 999), won: yes(x.won), best: Math.max(0, Math.round(+x.best || 0)) }, rp = rpOf(x); if (rp) r.rp = rp; return r; };
-  /** The server's answer -> {rules, modes: {mode: {rows, me}}} for this game on these rules, or null (an error, another
+  /** A player of the new answer -> {name, me?, runs (the best first)}, or null without a run. */
+  const playerOf = (x) => {
+    const runs = (Array.isArray(x.runs) ? x.runs : []).filter((r) => r && typeof r === 'object').map((r) => { const o = rowOf(r); delete o.name; return o; }).sort((a, b) => b.best - a.best).slice(0, RUNS);
+    return runs.length ? Object.assign({ name: clean(x.name) || 'Anonymous' }, yes(x.me) ? { me: true } : {}, { runs }) : null;
+  };
+  /** The server's answer -> {rules, top (the new answer), modes: {mode: {rows, me, players?}}} for this game on these rules, or null (an error, another
    *  rules number, no list). */
   function parse(j, rules) {
     const g = j && typeof j === 'object' && !j.error && j.board && typeof j.board === 'object' ? j.board[GAME] : null;
@@ -79729,16 +79796,24 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const rows = (Array.isArray(m.rows) ? m.rows : []).filter((x) => x && typeof x === 'object').slice(0, 20).map(rowOf);
       const me = m.me && typeof m.me === 'object' ? Object.assign(rowOf(m.me), { rank: Math.max(1, Math.round(+m.me.rank || 1)) }) : null;
       modes[k] = { rows, me };
+      if (Array.isArray(m.players)) modes[k].players = m.players.filter((x) => x && typeof x === 'object').map(playerOf).filter(Boolean);
     });
-    return { rules: rules != null ? +rules : +g.rules, modes };
+    const top = +g.top > 0 || Object.keys(modes).some((k) => modes[k].players);
+    return Object.assign({ rules: rules != null ? +rules : +g.rules }, top ? { top: true } : {}, { modes });
   }
 
   /** What the panel shows: {line, rows: [{place, name, battle, won, best, me}], extra (the player's row further down) | null,
-   *  empty}; null with no state. `name`: the name this browser keeps (its row is "you" when the server names none). */
+   *  empty}; from the new answer {line, players: [{name, me, runs}] (the viewer first, then A to Z), empty}; null with no state. `name`: the name this browser keeps (its row is "you" when the server names none). */
   function view(state, mode, name) {
     if (!state || !state.modes) return null;
     const g = state.modes[mode] || { rows: [], me: null };
     const mine = String(name || '').toLowerCase();
+    if (state.top) {
+      const all = Array.isArray(g.players) ? g.players : [], named = all.some((p) => p.me);
+      const players = all.map((p) => Object.assign({}, p, { me: named ? !!p.me : !!mine && p.name.toLowerCase() === mine }))
+        .sort((a, b) => (b.me ? 1 : 0) - (a.me ? 1 : 0) || a.name.localeCompare(b.name));
+      return { mode, line: modeLine(mode), players, rows: [], extra: null, empty: !players.length };
+    }
     const me = g.me || null;
     const rows = (g.rows || []).slice(0, TOP).map((r, i) => Object.assign({}, r, { place: i + 1,
       me: me ? me.rank === i + 1 : !!mine && r.name.toLowerCase() === mine }));
@@ -79753,17 +79828,32 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       (r.me ? '<small> · you</small>' : '') + '</span><span class="b' + (r.won ? ' w' : '') + '">' + (r.won ? 'Won the war' : 'Battle ' + r.battle) + '</span>' +
       s + '</div>';
   }
-  /** The row of place `p` in view v (its five, or the player's row under them), or null. */
-  const rowAt = (v, p) => (v ? (v.rows || []).concat(v.extra ? [v.extra] : []).find((r) => r.place === +p) || null : null);
+  /** A player's block: the name, then the scores of the best runs (the score alone). */
+  function playerHtml(p, i) {
+    const cell = (r, k) => {
+      const s = esc(short(r.best));
+      return '<span class="c">' + (r.rp ? '<button type="button" class="s rb-rp" data-rp="' + i + '-' + k + '" data-sfx="open" aria-label="Watch the best battle of this run by ' + esc(p.name) + ', ' + s + '" title="Watch this battle">' + s + '</button>' : '<span class="s">' + s + '</span>') + '</span>';   // (the owner, 2026-12-25: "just the score": the battle is in its replay)
+    };
+    return '<div class="rb-p' + (p.me ? ' me' : '') + '"><span class="n"><span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' + (p.me ? '<small>you</small>' : '') + '</span>' + p.runs.map(cell).join('') + '</div>';
+  }
+  /** The row a score's button names (data-rp): place `p` in view v (its five, or the player's row under them), or in the new
+   *  layout "player-run"; or null. */
+  const rowAt = (v, p) => {
+    if (!v || !v.players) return rowOfPlace(v, p);
+    const at = String(p).split('-'), who = v.players[+at[0]], r = who && who.runs[+at[1]];
+    return r ? Object.assign({ name: who.name }, r) : null;
+  };
+  const rowOfPlace = (v, p) => (v ? (v.rows || []).concat(v.extra ? [v.extra] : []).find((r) => r.place === +p) || null : null);
   /** The panel's markup: status 'ok' (v the view), 'loading', or 'off' (''; the board is hidden). */
   function panelHtml(v, status) {
     if (status === 'off') return '';
     let body;
     if (!v) body = '<div class="rb-e">Loading</div>';
     else if (v.empty && !v.extra) body = '<div class="rb-e">' + EMPTY + '</div>';
+    else if (v.players) body = v.players.map(playerHtml).join('');
     else body = v.rows.map(rowHtml).join('') + (v.extra ? '<div class="rb-gap" aria-hidden="true"></div>' + rowHtml(v.extra) : '');
-    return '<div class="rb" role="group" aria-label="Run Board"><div class="rb-h">Run Board</div>' +
-      (v ? '<div class="rb-m">' + v.line + '</div>' : '') + '<div class="rb-rows">' + body + '</div><div class="rb-f">' + FOOT + '</div></div>';
+    return '<div class="rb' + (v && v.players ? ' rb-top' + (v.players.length > TOP ? ' more' : '') : '') + '" role="group" aria-label="Run Board"><div class="rb-h">Run Board</div>' +
+      (v ? '<div class="rb-m">' + v.line + '</div>' : '') + '<div class="rb-rows">' + body + '</div>' + (v ? '<div class="rb-f">' + (v.players ? FOOT_TOP : FOOT) + '</div>' : '') + '</div>';
   }
 
   // ---- the answer, kept --------------------------------------------------------------------------------------------
@@ -79774,7 +79864,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (mem && mem.rules === r) return mem;
     try {
       const j = JSON.parse(read(KEY) || 'null');
-      if (j && j.rules === r && j.modes && typeof j.modes === 'object') { mem = { rules: j.rules, modes: j.modes }; return mem; }
+      if (j && j.rules === r && j.modes && typeof j.modes === 'object') { mem = Object.assign({ rules: j.rules, modes: j.modes }, j.top ? { top: true } : {}); return mem; }
     } catch (e) { /* none kept */ }
     return null;
   }
@@ -79795,7 +79885,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       inflight = null;
       const st = parse(j, r);
       failed = !st;
-      if (st) { mem = st; write(KEY, JSON.stringify({ v: 1, rules: st.rules, at: Date.now(), modes: st.modes })); }
+      if (st) { mem = st; write(KEY, JSON.stringify(Object.assign({ v: 1, rules: st.rules, at: Date.now(), modes: st.modes }, st.top ? { top: true } : {}))); }
       return st;
     });
     return inflight;
@@ -79827,6 +79917,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return r && r.battle === e.battle && !!r.won === !!e.won && r.best === e.best ? { place: r.place, at } : null;
   }
 
+  /** The new layout: which of the viewer's scores the ended run is: {p (the player's block), at (0 the best), text}, or null
+   *  when it is none of them. Pure (tests). */
+  function ownOf(v, e) {
+    if (!v || !v.players || !e || v.mode !== e.mode) return null;
+    const p = v.players.findIndex((x) => x.me), at = p < 0 ? -1 : v.players[p].runs.findIndex((r) => r.battle === e.battle && !!r.won === !!e.won && r.best === e.best);
+    return at >= 0 && OWN[at] ? { p, at, text: OWN[at] } : null;
+  }
+
   /** Wire the board on the title in `root` (after its markup is in): load, switch with the option, fit, the pop-up. */
   function mount(root, app) {
     const btns = root && root.querySelector ? root.querySelector('.hm-btns') : null;
@@ -79834,7 +79932,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!btns || !side) return { sync() {}, fit() {}, open() {}, close() {}, destroy() {}, state: status };
     const stage = (app && app.stage) || (root.closest ? root.closest('#stage') : null) || root;
     let mode = modeOf(app), drawn = null, ov = null, gone = false, onKey = null;
-    let shown = null, climbing = null, fresh = false;
+    let shown = null, climbing = null, fresh = false, wait = 0;
     const calm = () => !!(app && app.reducedMotion && app.reducedMotion());
     const still = () => { if (climbing) { climbing.end(); climbing = null; } };
     const paint = () => {
@@ -79849,13 +79947,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (st === 'off' && ov) close();
     };
     drawn = side.innerHTML;
-    /** The ended run's climb in the board that is up (the panel, or the open pop-up), after a fresh list; once a run. */
+    /** The ended run's climb (new layout: its score's landing) in the board that is up (the panel, or the open pop-up), after
+     *  a fresh list; once a run. */
     const climb = () => {
-      const F = G.L1Flair, e = last, p = fresh && e && !climbing && F && F.climb && !calm() ? placeOf(shown, e) : null;
+      const F = G.L1Flair, e = last, own = !!(shown && shown.players), p = fresh && e && !climbing && F && F.climb && !calm() ? (own ? ownOf : placeOf)(shown, e) : null;
       const up = Array.from(stage.querySelectorAll ? stage.querySelectorAll('.l1ov') : []).some((n) => n !== ov);   // (a notice over the title: later)
       if (!p || gone || up) return;
       const box = ov ? ov.querySelector('.rb') : btns.classList.contains('rb-pop') ? null : side.querySelector('.rb');
       if (!box) return;
+      if (own) {
+        // (an answer quicker than the title's entrance: once the block is in)
+        if (!btns.classList.contains('live')) { clearTimeout(wait); wait = setTimeout(climb, 250); return; }
+        const who = box.querySelectorAll('.rb-p')[p.p], c = who && who.querySelectorAll('.c')[p.at];
+        if (c && c.parentElement.parentElement) c.parentElement.parentElement.scrollTop = 0;   // (the viewer's block is the first)
+        climbing = F.land(box, c, { text: p.text, x: '50%', size: 18 });
+        if (climbing) { shownFor[e.seed] = 1; last = null; }
+        return;
+      }
       const all = Array.from(box.querySelectorAll('.rb-r')), rows = p.at >= 0 ? all.slice(0, (shown.rows || []).length) : all.slice(-1), at = Math.max(0, p.at);
       climbing = F.climb(box, rows, at, { text: F.ordinal(p.place) + ' on the Run Board', x: '50%', size: 18, num: p.at < 0 ? null : (r, i) => { r.firstElementChild.textContent = i + 1; r.classList.toggle('first', i === 0); } });
       if (climbing) { shownFor[e.seed] = 1; last = null; }
@@ -79963,6 +80071,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       sync, fit, open, close, state: status,
       destroy() {
         gone = true;
+        clearTimeout(wait);
         still();
         close();
         if (stage.removeEventListener) { stage.removeEventListener('click', onTap, true); stage.removeEventListener('l1:shape', onShape); }
@@ -79976,7 +80085,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** Tests: forget the session's answer and state. */
   const reset = () => { last = null; Object.keys(shownFor).forEach((k) => delete shownFor[k]); mem = null; inflight = null; failed = false; };
 
-  G.L1RunBoard = { ended, placeOf, GAME, KEY, TOP, WAIT_MS, LINES, FOOT, EMPTY, modeOf, modeLine, ids, url, parse, view, panelHtml, rowAt, html, mount, load, cached, status, setFetch, reset };
+  G.L1RunBoard = { ended, placeOf, ownOf, GAME, KEY, TOP, RUNS, OWN, FOOT_TOP, WAIT_MS, LINES, FOOT, EMPTY, modeOf, modeLine, ids, url, parse, view, panelHtml, rowAt, html, mount, load, cached, status, setFetch, reset };
 })();
 </script>
 <!-- one002 rules 17 (2026-12-21): the title's one-time notice that the Run Board was cleared (L1BoardReset) -->
