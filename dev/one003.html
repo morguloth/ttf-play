@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="89a740c0bc";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="49ee5dcba6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1633,7 +1633,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   body:has(#stage .bwon)::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--l1-top, 0px) + var(--l1-bar-h, 0px)); z-index: -1;
     pointer-events: none; background: rgba(6,5,4,.86); animation: l1-dim .3s ease-out both; }
   /* (2026-12-24: the formation grows and a legendary joins - flair.css .fg-veil, .lj-veil, over the whole stage, bar included) */
-  body:has(#stage :is(.fgrow, .flegend:not(.go)))::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: rgba(6,5,4,.94); animation: l1-dim .25s ease-out both; }
+  body:has(#stage :is(.fgrow, .flegend:not(.go), .fware:not(.go)))::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: rgba(6,5,4,.94); animation: l1-dim .25s ease-out both; }
   /* (polish 8: the level-up and Evolved moment - moments.css .mo-lv, an opaque ground that ends near #050403 at the
      stage's edge - darkens the window around the stage alike, bar band included, so the stage no longer shows as a box) */
   body:has(#stage .mo-lv)::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #050403;
@@ -4065,6 +4065,7 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .fl-fleck.f1 { background: var(--gold1); } .fl-fleck.f2 { background: var(--brass2); }
 .fl-rays { position: absolute; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 62%); mask-image: radial-gradient(circle, #000 10%, transparent 62%); }
 .fl-rays > i { position: absolute; inset: 0; border-radius: 50%; opacity: .16; background: repeating-conic-gradient(var(--brass1) 0 7deg, transparent 7deg 20deg); }
+.fl-rays.red > i { opacity: .24; background: repeating-conic-gradient(var(--loss1) 0 7deg, transparent 7deg 14deg, var(--gold2) 14deg 17deg, transparent 17deg 24deg); }
 
 /* ---------- the best battle ever: a brass seal on the Victory plate's corner, the old best under the score ---------- */
 .endplate .ebest { margin-top: 8px; font-size: var(--fs-md, 17px); color: var(--ink2); }
@@ -4132,9 +4133,95 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 /* ---------- wave 3 (2026-12-24): shared by the two that take the screen ---------- */
 .fl-ring.top { z-index: 51; }
 .fl-embers { position: absolute; width: 0; height: 0; pointer-events: none; }
-.fl-ember { position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; background: var(--gold1); }
+.fl-ember { position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; background: var(--fl-em, var(--gold1)); }
 .fgrow, .flegend { position: absolute; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .fg-veil, .lj-veil { position: absolute; inset: 0; background: rgba(6,5,4,.94); animation: fl-in .25s ease-out backwards; }
+
+/* ---------- second pass, wave A (2026-12-25): a chest or a pack opens (flair.js burst, seal, sheen; chests.js, s-store.js packFx) ---------- */
+.fl-embers.cold { --fl-em: var(--silver1); }
+.fl-embers.red { --fl-em: #ffb38a; }
+.fl-ring.cold { border-color: var(--silver1); }
+.fl-burst { position: absolute; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(circle, rgba(255,214,120,.8), transparent 68%); }
+.fl-burst.cold { background: radial-gradient(circle, rgba(225,235,255,.75), transparent 68%); }
+.fl-burst.red { background: radial-gradient(circle, rgba(255,170,110,.8), transparent 68%); }
+.chx-c > .fl-sheen, .qm-pk > .fl-sheen { border-radius: 14px; }
+/* the wax seal: two halves, each the whole seal (and its band) cut at the middle */
+.fl-seal { position: absolute; pointer-events: none; }
+.fl-seal > i { position: absolute; inset: 0; font-style: normal; }
+.fl-seal > i.l { clip-path: polygon(-10% -10%, 52% -10%, 47% 35%, 53% 62%, 48% 110%, -10% 110%); }
+.fl-seal > i.r { clip-path: polygon(52% -10%, 110% -10%, 110% 110%, 48% 110%, 53% 62%, 47% 35%); }
+.fl-seal u { position: absolute; left: 0; right: 0; top: 26%; height: 48%; background: var(--brass2); box-shadow: inset 0 2px 0 var(--brass1), inset 0 -2px 0 var(--brass3); }
+.fl-seal b { position: absolute; left: 50%; top: 0; bottom: 0; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; color: var(--brass1); background: var(--wax); border: 3px solid var(--wax-hi); box-shadow: 0 4px 9px rgba(0,0,0,.55); }
+.fl-seal b .lgcr { width: 64%; height: 46%; }
+.fl-seal b .ic { width: 56%; height: 56%; font-size: inherit; }
+
+/* ---------- second pass, wave B (2026-12-25) ---------- */
+/* a close win's stamp (battle.js closeBeat): its line under its words, in one plate */
+.fl-stamp.close { text-align: center; }
+.fl-stamp.close > small { display: block; margin-top: 1px; padding-bottom: 3px; font-family: var(--body, 'Barlow Condensed', sans-serif); font-weight: 600; font-size: var(--fs-md, 17px); line-height: 1.1; letter-spacing: .2px; color: var(--ink-top, #f6e6c0); }
+#stage[data-portrait] .fl-stamp.close > small { font-size: var(--pf-sm); }
+/* a chest earned (battle.js gradeHtml, gradeFx): the three grades on a short track in the chest's row */
+.endplate .egt { --w: calc(100% - 56px); position: relative; display: block; height: 27px; margin-top: 5px; }
+.endplate .egl { position: absolute; left: 28px; width: var(--w); top: 3px; height: 5px; border-radius: 3px; overflow: hidden; background: rgba(58,36,16,.3); }
+.endplate .egl u { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(180deg, var(--gold2), var(--gold3)); }
+.endplate .egs { position: absolute; left: calc(28px + var(--w) * var(--p)); top: 0; width: 56px; margin-left: -28px; padding-top: 13px; text-align: center; font-size: var(--fs-xs, 13px); line-height: 14px; color: var(--ink3); opacity: .6; }
+.endplate .egs > b { position: absolute; left: 50%; top: 0; width: 11px; height: 11px; margin-left: -5.5px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink2); background: var(--table1); }
+.endplate .egs.got { opacity: 1; color: var(--ink2); }
+.endplate .egs.got > b { background: var(--brass2); }
+.endplate .egs.got.g-silver > b { background: var(--silver1); }
+.endplate .egs.got.g-gold > b { background: var(--gold1); }
+.endplate .egs.now { font-weight: 700; color: var(--ink); }
+.endplate .egm { position: absolute; left: calc(28px + var(--w) * var(--p)); top: -2px; width: 5px; height: 15px; margin-left: -2.5px; border-radius: 2px; background: var(--wax); box-shadow: 0 0 0 1px var(--gold1); }
+.endplate .er.perf, .endplate .er.perf .eri { position: relative; }
+.fl-ring.egr { border-color: var(--brass3); width: 30px; height: 30px; }
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr { overflow-x: hidden; }
+/* a row climbing to its place (flair.js climb): solid over the rows it passes; a first place's light, under everything */
+.fl-climb { position: relative; z-index: 2; }
+.dy-row.me.fl-climb { background: #6b5020; }
+.dy-end .dy-row.me.fl-climb { background: #ecd195; }
+.rb-r.me.fl-climb { background: #4a3a1e; }
+.fl-behind { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fl-stamp.place { z-index: 6; }
+.dy > .fl-flecks { z-index: 45; }
+/* (the player under the twenty: his row was cut by the paper's foot; the rows a little closer when it is there) */
+.dy-end .dy-bd:has(.dy-mine) .dy-row { height: 26px; }
+
+/* the run begins (s-moments.js beginMoment): the general and the formation come together, the banner goes up between them */
+.fbegin { position: absolute; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.fb-veil { position: absolute; inset: 0; background: rgba(6,5,4,.94); animation: fl-in .25s ease-out backwards; }
+.fb-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 96%; }
+.fb-t { font-size: 46px; line-height: 1.1; color: var(--gold1); animation: fl-rise .4s ease-out 1.5s backwards; }
+.fb-row { margin-top: 34px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+.fb-g { animation: fb-left .75s cubic-bezier(.2,.8,.3,1) .1s backwards; }
+.fb-f { animation: fb-right .75s cubic-bezier(.2,.8,.3,1) .1s backwards; }
+.fb-g > .l1plaque { margin: 0; }
+.fb-f { box-sizing: border-box; min-width: 236px; min-height: 236px; padding: 20px 22px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; background: var(--slip); color: var(--ink); box-shadow: inset 0 0 0 2px rgba(42,26,12,.65), 0 10px 24px rgba(0,0,0,.5); }
+.fb-f .vp-grid { --vt: 60px; gap: 6px; }
+.fb-f > b { font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-xl, 24px); line-height: 1.1; }
+.fb-f > span:last-child { display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg, 20px); color: var(--ink2); }
+.fb-pole { position: relative; flex: none; width: 118px; height: 330px; }
+.fb-staff { position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; border-radius: 4px; background: linear-gradient(90deg, var(--brass1), var(--brass3)); transform-origin: 50% 100%; animation: fb-staff .4s ease-out .75s backwards; }
+.fb-bar { position: absolute; left: 4px; right: 4px; top: 16px; height: 7px; border-radius: 4px; background: linear-gradient(180deg, var(--brass1), var(--brass3)); animation: fb-bar .55s cubic-bezier(.3,.7,.3,1) 1s backwards; }
+.fb-pole .bw-pw { position: absolute; left: 12px; right: 12px; top: 22px; height: 152px; animation: fb-bar .55s cubic-bezier(.3,.7,.3,1) 1s backwards; }
+.fb-pole .bw-pen > b { top: 40px; font-size: 40px; }
+.fb-l { margin-top: 30px; font-size: var(--fs-xl, 24px); line-height: 1.25; color: var(--ink-top, #f6e6c0); animation: fl-in .4s ease-out 1.75s backwards; }
+.fb-go { margin-top: 28px; animation: fl-rise .25s ease-out 1.85s backwards; }
+@keyframes fb-left { from { opacity: 0; transform: translateX(-230px); } }
+@keyframes fb-right { from { opacity: 0; transform: translateX(230px); } }
+@keyframes fb-staff { from { opacity: 0; transform: scaleY(0); } }
+@keyframes fb-bar { from { opacity: 0; transform: translateY(150px); } }
+.fbegin.done, .fbegin.done * { animation: none !important; }
+/* (a phone: the banner over the two, side by side) */
+#stage[data-portrait] .fb-t { font-size: var(--pf-2xl); }
+#stage[data-portrait="phone"] .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin-top: 18px; align-items: stretch; }
+#stage[data-portrait="phone"] .fb-pole { grid-column: 1 / -1; order: -1; justify-self: center; height: 210px; }
+#stage[data-portrait="phone"] .fb-g { display: flex; }
+#stage[data-portrait="phone"] .fb-g > .l1plaque { width: 100%; }
+#stage[data-portrait="phone"] .fb-f { min-width: 0; min-height: 0; padding: 14px 8px; }
+#stage[data-portrait="phone"] .fb-f .vp-grid { --vt: 40px; gap: 5px; }
+#stage[data-portrait="phone"] .fb-f > b { font-size: var(--pf-md); }
+#stage[data-portrait="phone"] .fb-f > span:last-child { font-size: var(--pf-sm); }
+#stage[data-portrait="phone"] .fb-l { font-size: var(--pf-md); margin-top: 20px; }
 
 /* ---------- the formation grows (s-moments.js growMoment): its own drawing, the new tile dropping in, the count and the × ---------- */
 .fg-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 92%; }
@@ -4164,6 +4251,32 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 #stage[data-portrait] .fgrow .up-grid { --vt: min(64px, calc((330px - (var(--vw) - 1) * 7px) / var(--vw))); gap: 7px; }
 #stage[data-portrait] .fg-text { font-size: var(--pf-md); max-width: 330px; }
 
+/* ---------- second pass, wave C (2026-12-25): a place gained (placeAt), a debt paid (debtPaid), a ware applied (ware) ---------- */
+.fl-place { position: absolute; z-index: 50; pointer-events: none; box-sizing: border-box; border-radius: 10px; border: 2px solid var(--brass1); transform: translate(-50%, -50%); box-shadow: 0 0 22px rgba(243,213,142,.55), inset 0 0 18px rgba(243,213,142,.2); }
+.fl-stamp.top { z-index: 52; }
+.fl-stamp.wax { color: #ffe3d4; background: var(--wax); border-color: var(--wax-hi); }
+.fl-ring.wax { border-color: var(--wax-hi); }
+.chip2.debt.paying { position: relative; }
+.fl-cross { position: absolute; left: 6px; right: 6px; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: #ff7a64; transform: rotate(-7deg); pointer-events: none; }
+.fl-line { position: absolute; z-index: 52; pointer-events: none; transform: translateX(-50%); padding: 5px 13px 6px; border-radius: 8px; white-space: nowrap; font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: var(--fs-md, 17px); line-height: 1.15;
+  color: var(--ink-top, #f6e6c0); background: var(--table1); box-shadow: 0 0 0 1px var(--table2), 0 6px 14px rgba(0,0,0,.45); }
+#stage[data-portrait] .fl-line { font-size: var(--pf-sm); }
+.endplate .er.edebt.paid { position: relative; }
+.fware { position: absolute; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.wa-in { position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.wa-t { margin-bottom: 34px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: .06em; text-align: center; color: var(--gold1); animation: fl-in .25s ease-out .1s backwards; }
+.wa-cs { position: relative; display: flex; gap: 26px; }
+.wa-card { position: relative; border-radius: 14px; animation: lj-pop .28s cubic-bezier(.3,1.35,.5,1) backwards; }
+.wa-card > .l1card { zoom: 1.35; margin: 0; }
+.wa-cs.two .wa-card > .l1card { zoom: 1.2; }
+.wa-mk { position: absolute; z-index: 5; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; font-size: 42px; color: var(--brass1); background: var(--wax); border: 3px solid var(--wax-hi);
+  box-shadow: 0 6px 14px rgba(0,0,0,.55); opacity: 0; animation: wa-land .72s linear .23s; }
+@keyframes wa-land { 0% { opacity: 0; transform: translateY(-190px) scale(1.7); } 12% { opacity: 1; } 34% { opacity: 1; transform: none; } 62% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+.fware.go :is(.lj-veil, .wa-t, .fl-stamp) { opacity: 0 !important; transition: opacity .3s ease-out; animation: none; }
+#stage[data-portrait] .wa-t { font-size: var(--pf-xl); letter-spacing: .03em; }
+#stage[data-portrait="phone"] .wa-cs { gap: 12px; }
+#stage[data-portrait="phone"] .wa-cs.two .wa-card > .l1card { zoom: .96; }
+
 /* ---------- a legendary joins (flair.js joins): rays, sparks, the crown dropping onto its card, then it flies to its place ---------- */
 .lj-fx { position: absolute; inset: 0; pointer-events: none; }
 .lj-in { position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
@@ -4182,7 +4295,7 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .flegend.still, .flegend.still * { animation: none !important; transition: none !important; }
 #stage[data-portrait] .lj-card > .l1plaque { zoom: 1.12; }
 #stage[data-portrait] .lj-t { font-size: var(--pf-xl); letter-spacing: .03em; }
-@media (prefers-reduced-motion: reduce) { .fgrow *, .flegend * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fgrow *, .flegend *, .fware * { animation: none !important; transition: none !important; } }
 
 /* ---------- a general promoted (flair.js raised): on his plaque, over the store or the chest; never in the way ---------- */
 .fl-pro { position: absolute; z-index: 51; pointer-events: none; transform: translate(-50%, -50%); }
@@ -4990,9 +5103,11 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .qm-back .m { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; color: var(--ink-brass, #f3d58e);
   background: var(--roundel-bg, radial-gradient(circle at 45% 35%, #4a3d30, #1f1913)); box-shadow: 0 0 0 2px #c99a45, 0 0 0 4px #1a130c; }
 .qm-pk.k-general .qm-back { border-radius: 12px; }
-.qm-packpop.flip .qm-pk { animation: qm-fanin .34s cubic-bezier(.2,.8,.3,1) calc(var(--k) * 70ms) backwards; }
-.qm-packpop.flip .qm-flip { animation: qm-turn .52s cubic-bezier(.4,.1,.3,1) calc(320ms + var(--k) * 120ms) backwards; }
-@keyframes qm-fanin { 0% { opacity: 0; transform: translateY(70px) scale(.55) rotate(0deg); } 100% { opacity: 1; transform: translateY(var(--drop, 0px)) rotate(var(--rot, 0deg)) scale(var(--pz, 1)); } }
+/* (2026-12-25: the cards come out of the pack, s-store.js packFx: --od and --td a card leaving it and turning, --dx / --dy from
+   its place to the pack) */
+.qm-packpop.flip .qm-pk { animation: qm-outof .4s cubic-bezier(.2,.9,.3,1.03) var(--od, 0ms) backwards; }
+.qm-packpop.flip .qm-flip { animation: qm-turn .52s cubic-bezier(.4,.1,.3,1) var(--td, 320ms) backwards; }
+@keyframes qm-outof { 0% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 70px)) scale(.3) rotate(0deg); } 25% { opacity: 1; } 100% { opacity: 1; transform: translateY(var(--drop, 0px)) rotate(var(--rot, 0deg)) scale(var(--pz, 1)); } }
 @keyframes qm-turn { 0% { transform: rotateY(180deg); } 100% { transform: rotateY(0deg); } }
 /* 2026-12-04 (owner, iPad: one general of a generals pack did not show): a card that has turned (.done, s-store.js) or that
    never turns (no .flip: a reload, calm motion) is flat - no 3D layer, no hidden back face, nothing for Safari to mis-sort */
@@ -5000,6 +5115,14 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .qm-packpop:not(.flip) .qm-flip, .qm-pk.done .qm-flip { transform-style: flat; transform: none; animation: none; }
 .qm-packpop:not(.flip) .qm-face, .qm-pk.done .qm-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
 .qm-packpop:not(.flip) .qm-back, .qm-pk.done .qm-back { display: none; }
+/* the opening's own layers: inside the panel under its words and cards, and between the panel and the dim */
+.qm-ofx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.qm-ofx.in { z-index: -1; border-radius: inherit; }
+.qm-opk { position: absolute; width: 0; height: 0; opacity: 0; }
+.qm-opk > .a { position: absolute; left: -80px; top: -100px; width: 160px; height: 200px; }
+.qm-opk .qm-art { width: 160px; height: 200px; display: block; }
+.qm-ofx .fl-ring { z-index: auto; }
+.qm-packpop.deep .qm-scrim { background: rgba(4,3,2,.88); }
 .qm-pkn { margin-top: 10px; font-size: var(--fs-sm, 15px); color: var(--sub, #b9ab8f); text-align: center; }
 /* 2026-11-27: a pack of more than one pick - the chests' banner under the head (chests.css .chx-take), and the unused
    pick's question in the buttons' place */
@@ -7883,6 +8006,8 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .chx.cer > .chx-hd { position: absolute; left: 0; right: 0; top: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
 .chx.cer .chx-hd .chx-nm { align-items: center; text-align: center; gap: 4px; }
 .chx.cer .chx-hd .chx-nm b { font-size: var(--fs-3xl, 44px); line-height: 1; letter-spacing: 2px; color: #f3d58e; text-shadow: 0 2px 0 #2a1a0c, 0 4px 14px rgba(0,0,0,.8); }
+/* (2026-12-25: "Spoils of the Champions' Field" clear of the eye) */
+.chx.cer .chx-hd .chx-nm.long b { font-size: calc(var(--fs-3xl, 44px) * .66); }
 .chx.cer .chx-hd .chx-nm span { font-size: var(--fs-lg, 20px); color: #f1e3c2; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
 .chx.cer .chx-hd .chx-take { pointer-events: auto; }
 
@@ -7934,12 +8059,24 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 /* the opening */
 .chx.cer.flip .chx-c, .chx.cer.flip .chx-flip { animation: none; }
 .chx.cer.flip .chx-big { animation: chx-lift .76s cubic-bezier(.2,.8,.3,1) both; }
-.chx.cer.flip .chx-lid { animation: chx-lid .76s cubic-bezier(.3,.1,.3,1) both; }
-.chx.cer.flip .chx-mouth { animation: chx-mouth .76s ease-out both; }
-.chx.cer.flip .chx-shine { animation: chx-burst 1.1s ease-out both; }
-.chx.cer.flip.cer-in .chx-c { animation: chx-out .42s cubic-bezier(.2,.9,.3,1.05) calc(760ms + var(--k) * 110ms) backwards; }
-.chx.cer.flip.cer-in .chx-flip { animation: chx-turn .5s cubic-bezier(.4,.1,.3,1) calc(1140ms + var(--k) * 110ms) backwards; }
-.chx.cer.flip.cer-in .chx-gl { animation: chx-fade .5s ease-out calc(1500ms + var(--k) * 110ms) backwards; }
+/* (2026-12-25: every delay from the chest's timetable, chests.js chestPlan: --cs what its level puts before the lid, --rd and
+   --td a card leaving it and turning; a Gold, a boss's and the Hard Road's chest is set down first and opens after) */
+.chx.cer.flip:is(.t2, .t3) .chx-big { animation: chx-land .42s cubic-bezier(.3,.9,.4,1) both; }
+.chx.cer.flip .chx-lid { animation: chx-lid .76s cubic-bezier(.3,.1,.3,1) var(--cs, 0ms) both; }
+.chx.cer.flip .chx-mouth { animation: chx-mouth .76s ease-out var(--cs, 0ms) both; }
+.chx.cer.flip .chx-shine { animation: chx-burst 1.1s ease-out var(--cs, 0ms) both; }
+.chx.cer.flip.cer-in .chx-c { animation: chx-out .42s cubic-bezier(.2,.9,.3,1.05) var(--rd, 760ms) backwards; }
+.chx.cer.flip.cer-in .chx-flip { animation: chx-turn .5s cubic-bezier(.4,.1,.3,1) var(--td, 1140ms) backwards; }
+.chx.cer.flip.cer-in .chx-gl { animation: chx-fade .5s ease-out calc(var(--td, 1140ms) + 360ms) backwards; }
+@keyframes chx-land { 0% { opacity: 0; transform: translateY(-90px) scale(.92); } 70% { opacity: 1; transform: translateY(5px); } 100% { opacity: 1; transform: none; } }
+/* what the level adds (chests.js cerFx): behind the chest, and over it under the cards; the table darker behind a tier 2 or 3 */
+.pnl.chx.cer > .chx-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.chx-fx.under { z-index: 0; }
+.chx-fx.over { z-index: 1; }
+.chx-fx .fl-ring, .chx-fx .fl-embers { z-index: auto; }
+.chx-layer:not(.chx-peeking) .pnl.chx.cer.deep { background: rgba(6,4,2,.46); }
+.chx.cer.t1 .chx-shine { background: radial-gradient(ellipse at 50% 50%, rgba(225,235,255,.5), rgba(200,215,240,.16) 42%, rgba(200,215,240,0) 68%); }
+.chx.cer.t3 .chx-shine { background: radial-gradient(ellipse at 50% 50%, rgba(255,150,95,.5), rgba(230,90,60,.18) 42%, rgba(230,90,60,0) 68%); }
 @keyframes chx-lift { 0% { opacity: 0; transform: translateY(60px) scale(.8); } 30% { opacity: 1; transform: none; } 48% { transform: translateY(-14px) scale(1.06); } 70%, 100% { opacity: 1; transform: none; } }
 @keyframes chx-lid { 0%, 45% { transform: none; } 72% { transform: translateY(-58px) scaleY(-.56); } 100% { transform: translateY(-44px) scaleY(-.42); } }
 @keyframes chx-mouth { 0%, 46% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
@@ -49468,6 +49605,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * The important moments (2026-12-24, tasks/one003-moments-plan.md): 'scoreTier' the count passing ×2, ×5, ×10 of the target
  * ({step: 1..3}: one bell higher each; Score component) and 'bossBeaten' a boss's crest split (Moments component; the boss
  * battle's own sequence is untouched).
+ * Second pass (2026-12-25, tasks/one003-moments2-plan.md; all three in the Moments component): 'chestRattle' ({mat}) a chest or
+ * the Legendary Pack shaken from inside, 'sealBreak' the seal on a boss's chest splitting, 'packOpen' ({n: the pack's tier,
+ * 0..2}) a pack's band cut: paper and wax, a hand bell for a dearer pack, a low chord under the Legendary Pack's.
  * The Sound settings (PLAN 63 S7; user, 2026-11-07: "i'm not a huge fan of sounds, so have a sound
  * settings section where i can enable/disable different components of sound", and "Off by
  * default"), read from L1App.setting on every play: `sound` === true is the master switch (missing
@@ -49507,7 +49647,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const NAMES = ['ui', 'open', 'close', 'page', 'pick', 'preview', 'place', 'pop', 'tick', 'target', 'formation', 'refuse',
     'undo', 'deal', 'victory', 'defeat', 'coin', 'buy', 'rankup-charge', 'rankup', 'boss', 'march', 'breach', 'pow',
     'signet', 'targetBroken', 'goldTick', 'purse', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal',
-    'scoreTier', 'bossBeaten'];
+    'scoreTier', 'bossBeaten', 'chestRattle', 'sealBreak', 'packOpen'];
   const MASTER = 0.55;
   const MAX_VOICES = 24;
   const GAP = { tick: 35, pop: 40, goldTick: 45, signet: 60 };
@@ -49521,7 +49661,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // var001 display notes (2026-12-02): the formation completed moment's hit, its own switch
     formations: ['pow'],
     gold: ['coin', 'buy', 'goldTick', 'purse'],
-    moments: ['victory', 'defeat', 'boss', 'march', 'breach', 'rankup-charge', 'rankup', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal', 'bossBeaten']
+    moments: ['victory', 'defeat', 'boss', 'march', 'breach', 'rankup-charge', 'rankup', 'chestPresent', 'chestOpen', 'legendary', 'runWon', 'tierSeal', 'bossBeaten', 'chestRattle', 'sealBreak', 'packOpen']
   };
   const GROUPS = {};
   Object.keys(GROUP_NAMES).forEach((g) => GROUP_NAMES[g].forEach((n) => { GROUPS[n] = g; }));
@@ -50354,6 +50494,36 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         horn(k, k.o, t + 0.72, bug(6), 0.6, 0.45, { bright: 1.05 });
         horn(k, k.o, t + 0.72, bug(4), 0.6, 0.25);
         return 1.5;
+      },
+      // ---- the second pass (2026-12-25) -----------------------------------------------------------
+      /** A chest rattles, shaken from inside: four quick knocks on its wood, its iron (or its gold) with them. */
+      chestRattle(k, p, t) {
+        const m = mat(p.mat);
+        [0, 0.06, 0.13, 0.21].forEach((d, i) => {
+          knock(k, k.o, t + d, 150 + 25 * (i % 2) + 10 * m, 0.7 - 0.12 * i, { d: 0.05, tex: 0.8, click: 0.6 });
+          if (m >= 1) modal(k, k.o, t + d + 0.01, 2300 + 180 * i, 0.12, [[1, 1, 1], [2.7, 0.4, 0.5]], 0.05);
+        });
+        if (m >= 2) for (let i = 0; i < 3; i++) coin(k, k.o, t + 0.04 + i * 0.07, n(31) * (0.85 + k.rand() * 0.3), 0.1, 0.05);
+        return 0.45;
+      },
+      /** The wax seal on a boss's chest: a dry crack, its two halves on the wood, the drum low under it. */
+      sealBreak(k, p, t) {
+        burst(k, k.o, t, 0.8, 2100, 0.01, 0.7, 'highpass', 'crk');
+        knock(k, k.o, t, 520, 0.6, { d: 0.035, tex: 1, click: 1 });
+        timp(k, k.o, t + 0.02, D2, 0.5, 0.6, { nz: 0.4 });
+        [0.3, 0.42].forEach((d, i) => knock(k, k.o, t + d, 300 + 70 * i, 0.35 - 0.1 * i, { d: 0.04, tex: 1, click: 0.6 }));
+        return 0.75;
+      },
+      /** A pack's band cut (n: its tier): the paper torn and a crumb of wax; a dearer one a hand bell; the Legendary Pack the
+       *  chord of the gold chest. */
+      packOpen(k, p, t) {
+        const m = Math.round(num(p.n, 0, 0, 2));
+        paper(k, k.o, t, 0.2, 0.9, 1200, 3400, 0.05, 0.6);
+        burst(k, k.o, t + 0.02, 0.4, 2600, 0.006, 0.7, 'highpass', 'crk');
+        knock(k, k.o, t + 0.02, 420, 0.4, { d: 0.035, tex: 0.8, click: 0.6 });
+        if (m === 1) { bell(k, k.o, t + 0.1, n(19), 0.4, 0.8); return 0.95; }
+        if (m === 2) { timp(k, k.o, t + 0.05, D2, 0.5, 0.7); [n(12), n(16), n(19), n(24)].forEach((f, i) => bell(k, k.o, t + 0.1 + i * 0.05, f, 0.35, 0.9)); return 1.25; }
+        return 0.35;
       }
     };
 
@@ -50368,14 +50538,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       march: 0.178, breach: 0.236, 'rankup-charge': 0.298, rankup: 0.16, signet: 0.176, goldTick: 0.0534, purse: 0.146, chestPresent: 0.149,
       chestOpen: 0.215, legendary: 0.189, targetBroken: 0.121, runWon: 0.107, tierSeal: 0.19,
       // (2026-12-24: set by ear of their relatives - signet, targetBroken, breach -, not yet rendered offline)
-      scoreTier: 0.15, bossBeaten: 0.16
+      scoreTier: 0.15, bossBeaten: 0.16,
+      // (2026-12-25: set by their relatives - chestPresent, targetBroken, page -, not yet rendered offline)
+      chestRattle: 0.15, sealBreak: 0.15, packOpen: 0.16
     };
     /** Each cue's send to the room (0 dry .. 0.5 a horn in a hall). */
     const SEND = {
       ui: 0.04, open: 0.08, close: 0.08, page: 0.08, pick: 0.06, preview: 0.04, place: 0.14, deal: 0.08, undo: 0.08, refuse: 0.08,
       pop: 0.18, tick: 0.1, target: 0.35, formation: 0.32, pow: 0.25, coin: 0.15, buy: 0.15, victory: 0.4, defeat: 0.42,
       march: 0.3, breach: 0.35, 'rankup-charge': 0.3, rankup: 0.38, signet: 0.15, goldTick: 0.08, purse: 0.15, chestPresent: 0.18,
-      chestOpen: 0.25, legendary: 0.4, targetBroken: 0.33, runWon: 0.42, tierSeal: 0.25, scoreTier: 0.28, bossBeaten: 0.36
+      chestOpen: 0.25, legendary: 0.4, targetBroken: 0.33, runWon: 0.42, tierSeal: 0.25, scoreTier: 0.28, bossBeaten: 0.36,
+      chestRattle: 0.18, sealBreak: 0.28, packOpen: 0.22
     };
 
     /** A small timber room, its impulse made in code (once per context): six early reflections and a short dark tail. */
@@ -50788,6 +50961,40 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *                     one beside it (nums [old, new], else "Level N"). Never takes a tap. -> {node, end()}, or null
  *   levelNums(T, id, a, b)                           general id's one number that differs between levels a and b, [old, new], from
  *                     the game's own line (C.generalShort); null when none, more than one, or his words change too
+ * Second pass (2026-12-25, tasks/one003-moments2-plan.md), a chest or a pack opening (chests.js showChest, s-store.js packFx):
+ *   turnOrder(glows)                                 the order cards turn in, the rarest last (glows: 0..3 a card, as they lie;
+ *                     equal ones as they lie) -> their places. Pure
+ *   fanPlan(glows, {at, out, turn, step, flip, tail, hold})  the opening's one timetable (ms): card k leaves at out[k] (the
+ *                     first at `at`, one every `out`, in turnOrder), turns at turn[k] (the first `turn` after `at`, one
+ *                     every `step`; the last `hold` later, when there is more than one), all done at `end` -> {order,
+ *                     out, turn, end}. Pure
+ *   rattle(node)                                     a chest or pack shaken from inside, 300 ms
+ *   sheen(node)                                      a light crossing it once -> {end()}
+ *   burst(host, {x, y, size, ms, cls})               a round flash that dies away -> {end()}
+ *   seal(host, {x, y, size, band (px), html, cls})   a wax seal (on a band across), in two halves: -> {node, give(ms) (they
+ *                     part and fall), end()}. rays, embers and burst take cls 'cold' (silver) or 'red' (a boss)
+ * Second pass, wave B (2026-12-25): moment takes `quick` (a tap while it still moves goes on at once: battle and map follow);
+ *   ordinal(n)                                       1st, 2nd, 3rd, 4th ... 11th, 21st. Pure
+ *   climbPlan(n, at)                                 a row of a list of n (its place `at`, 0 the first) entering at the bottom
+ *                     and climbing past the rows it beat: {from, at, t0, step, steps: [{k (the row passed), ms}], end}. Pure
+ *   climb(host, rows, at, {text, x, size, num(row, place), first (host for a first place's light and gold), done, calm})
+ *                     that climb played on the list's own rows (they stand where they end; only transforms move), then a
+ *                     stamp that goes by itself. -> {end()}, or null (nothing moved: s-daily.js, runboard.js)
+ *   inView(node, fn)                                 fn once, when most of node is on the screen (at once without an
+ *                     IntersectionObserver) -> off()
+ * Second pass, wave C (2026-12-25), the store's (s-store.js) and the chests' (chests.js):
+ *   gained(before, after)                            the places run `after` has and run `before` had not: [{kind: 'seat' | 'order' |
+ *                     'form', n (how many it has now), text ("A third general's seat")}]. Pure
+ *   debtCleared(before, after)                       the gold run `before` owed when `after` owes nothing, else 0. Pure
+ *   placeAt(host, el, {text, calm})                  a new place struck in brass on `el` (its own box; a small control, a top-bar
+ *                     chip: its stamp under it), a ring, the stamp; it holds nothing up -> {end()}, or null: not on screen
+ *   inSight(host, el)                                is el on screen, inside the host and under nothing else?
+ *   debtPaid(host, {root, owed, line, setDebt})      the debt's chip in root's top bar counts down to 0 and is struck through, a
+ *                     red "Debt paid" lands under it, `line` below; then setDebt(root, 0) takes the chip away. Not under
+ *                     reduced motion (the caller's toast) -> {end()}, or null
+ *   ware(host, {name, glyph, cards: [html] (two: they part from one), say, to() -> node, calm, done})  a ware's one card held up
+ *                     over a veil, the ware's emblem landing on it, a sheen, what changed stamped beside it; then it flies to
+ *                     `to`. It goes on by itself; a press ends it. done runs once -> {destroy() (gone, no done)}, or null
  */
 (function () {
   'use strict';
@@ -50867,7 +51074,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       anim(n, [{ opacity: 0 }, { opacity: 1 }], { duration: calmOf(o) ? 1 : 600 });
       if (!calmOf(o)) anim(fan, [{ transform: 'none' }, { transform: 'rotate(40deg)' }], { duration: (o && o.ms) || 12000, easing: 'linear', fill: 'forwards' });
       const t = o && o.ms > 0 ? setTimeout(() => n.remove(), o.ms) : 0;
-      return { node: n, end() { clearTimeout(t); n.remove(); } };
+      const end = () => { clearTimeout(t); n.remove(); };
+      return { node: n, end, fade(ms) { if (anim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' })) setTimeout(end, ms + 20); else end(); } };
     });
   }
 
@@ -50922,7 +51130,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       n.innerHTML = o.html;
       host.appendChild(n);
     } catch (e) { end(); return null; }
-    at = Date.now() + (calm ? READY_CALM : 0);
+    const t0 = Date.now();
+    at = t0 + (calm ? READY_CALM : 0);
     for (const [ms, fn] of o.cues || []) {
       if (!ms) safe(() => fn(n));
       else if (!calm) ts.push(setTimeout(() => { if (!gone) safe(() => fn(n)); }, ms));
@@ -50933,8 +51142,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       get moving() { return moving; },
       tap() {
         if (gone) return;
-        if (moving) { still(); at = Date.now() + READY; return; }
-        if (Date.now() < at) return;
+        if (moving && !o.quick) { still(); at = Date.now() + READY; return; }
+        if (Date.now() < (moving ? t0 + READY_CALM : at)) return;
         gone = true;
         stop();
         safe(() => {
@@ -50951,7 +51160,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function embers(host, o) {
     if (calmOf(o)) return null;
     return safe(() => {
-      const ms = o.ms || 2200, box = put(host, 'fl-embers', { x: o.x, y: o.y });
+      const ms = o.ms || 2200, box = put(host, 'fl-embers', { x: o.x, y: o.y, cls: o.cls });
       for (let i = 0; i < (o.n || 16); i++) {
         const e = put(box, 'fl-ember', { x: (Math.random() - 0.5) * (o.w || 260), y: 0 }), dur = ms * (0.45 + Math.random() * 0.3);
         anim(e, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: 0.15 }, { opacity: 0, transform: 'translate(' + Math.round((Math.random() - 0.5) * 60) + 'px,' + -Math.round((o.rise || 380) * (0.7 + Math.random() * 0.3)) + 'px)' }],
@@ -50959,6 +51168,65 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       const t = setTimeout(() => box.remove(), ms + 60);
       return { node: box, end() { clearTimeout(t); box.remove(); } };
+    });
+  }
+
+  // ---- a chest or a pack opens (2026-12-25, second pass, wave A) ---------------------------------------------------------
+  function turnOrder(glows) {
+    return (glows || []).map((g, k) => [g || 0, k]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[1]);
+  }
+  function fanPlan(glows, o) {
+    const order = turnOrder(glows), n = order.length, out = [], turn = [], hold = n > 1 ? o.hold || 0 : 0;
+    order.forEach((k, j) => { out[k] = o.at + o.out * j; turn[k] = o.at + o.turn + o.step * j + (j === n - 1 ? hold : 0); });
+    return { order, out, turn, end: o.at + o.turn + o.step * Math.max(0, n - 1) + hold + o.flip + o.tail };
+  }
+  function rattle(node, o) {
+    if (calmOf(o)) return;
+    const f = (x, y, r) => ({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)' });
+    anim(node, [{ transform: 'none' }, f(-5, 0, -3), f(5, -2, 3), f(-4, 0, -2), f(3, 0, 1), { transform: 'none' }], { duration: 300 });
+  }
+  function sheen(node, o) {
+    if (calmOf(o)) return null;
+    return safe(() => {
+      const n = document.createElement('span'), ms = (o && o.ms) || 700;
+      n.className = 'fl-sheen';
+      n.setAttribute('aria-hidden', 'true');
+      n.appendChild(document.createElement('i'));
+      node.appendChild(n);
+      anim(n.firstElementChild, [{ transform: 'translateX(-130%) skewX(-18deg)' }, { transform: 'translateX(330%) skewX(-18deg)' }], { duration: ms, easing: 'ease-in-out', fill: 'both' });
+      const t = setTimeout(() => n.remove(), ms + 40);
+      return { node: n, end() { clearTimeout(t); n.remove(); } };
+    });
+  }
+  function burst(host, o) {
+    if (calmOf(o)) return null;
+    return safe(() => {
+      const n = put(host, 'fl-burst', o), s = o.size || 360, ms = o.ms || 900, at = 'translate(-50%,-50%) scale(';
+      n.style.width = n.style.height = px(s);
+      anim(n, [{ opacity: 0, transform: at + '.2)' }, { opacity: 1, transform: at + '1.2)', offset: 0.35 }, { opacity: 0, transform: at + '1)' }], { duration: ms, easing: 'ease-out', fill: 'both' });
+      const t = setTimeout(() => n.remove(), ms + 40);
+      return { node: n, end() { clearTimeout(t); n.remove(); } };
+    });
+  }
+  function seal(host, o) {
+    if (calmOf(o)) return null;
+    return safe(() => {
+      const n = put(host, 'fl-seal', o), s = o.size || 62, w = Math.max(s, o.band || 0);
+      n.style.width = px(w);
+      n.style.height = px(s);
+      n.style.margin = px(-s / 2) + ' 0 0 ' + px(-w / 2);
+      const wax = '<b style="width:' + px(s) + ';margin-left:' + px(-s / 2) + '">' + (o.html || '') + '</b>';
+      n.innerHTML = ['l', 'r'].map((c) => '<i class="' + c + '">' + (o.band ? '<u></u>' : '') + wax + '</i>').join('');
+      let t = 0;
+      const end = () => { clearTimeout(t); n.remove(); };
+      return { node: n, end, give(ms) {
+        const d = ms || 600;
+        n.querySelectorAll('i').forEach((h, i) => {
+          const x = i ? 1 : -1, far = o.band ? w * 0.7 : 64;
+          anim(h, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'translate(' + (x * far * 0.12).toFixed(1) + 'px,0) rotate(' + x * 4 + 'deg)', offset: 0.25 }, { opacity: 0, transform: 'translate(' + (x * far).toFixed(1) + 'px,' + (o.band ? 40 : 100) + 'px) rotate(' + x * 34 + 'deg)' }], { duration: d, easing: 'ease-in', fill: 'forwards' });
+        });
+        t = setTimeout(end, d + 20);
+      } };
     });
   }
 
@@ -51127,7 +51395,213 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     });
   }
 
-  G.L1Flair = { stamp, ring, flecks, rays, embers, nudge, countUp, flyTo, moment, screenTaps, newLegends, joins, spot, levelNums, raised, pennants, READY, READY_CALM, LG_STAY, LG_FLY };
+  // ---- a row climbs a list to its place (2026-12-25, second pass, wave B): the Daily's board, the Run Board -----------------
+  const ordinal = (n) => { const t = n % 100, u = n % 10; return n + (t > 10 && t < 14 ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'); };
+  /** (the whole climb is CLIMB.all ms at most: a long list goes by faster, a row at least CLIMB.min) */
+  const CLIMB = { t0: 450, step: 340, all: 1700, min: 60 };
+  function climbPlan(n, at) {
+    const len = Math.max(1, Math.floor(n) || 1), to = Math.max(0, Math.min(len - 1, Math.floor(at) || 0)), m = len - 1 - to;
+    const step = m ? Math.max(CLIMB.min, Math.min(CLIMB.step, Math.floor(CLIMB.all / m))) : 0, steps = [];
+    for (let j = 0; j < m; j++) steps.push({ k: len - 1 - j, ms: CLIMB.t0 + step * j });
+    return { from: len - 1, at: to, t0: CLIMB.t0, step, steps, end: CLIMB.t0 + step * m };
+  }
+  function climb(host, rows, at, o) {
+    const x = o || {}, me = rows && rows[at];
+    if (calmOf(x) || !host || !me || !me.animate) return null;
+    return safe(() => {
+      const P = climbPlan(rows.length, at), ts = [], as = [], fx = [], num = x.num || (() => {});
+      const later = (ms, fn) => ts.push(setTimeout(() => safe(fn), ms)), keep = (a) => { if (a) as.push(a); };
+      const y = (r) => r.offsetTop, low = y(rows[P.from]) - y(me), dy = (v) => ({ transform: 'translateY(' + v.toFixed(1) + 'px)' });
+      const rest = () => { me.classList.remove('fl-climb'); rows.forEach((r, i) => num(r, i)); };
+      me.classList.add('fl-climb');
+      num(me, P.from);
+      // its own way up: held at the foot, then a row at a time
+      const T = P.end || 1, fr = [Object.assign({ offset: 0 }, dy(low)), Object.assign({ offset: Math.min(1, P.t0 / T) }, dy(low))];
+      P.steps.forEach((s) => { if (s.ms + P.step < T) fr.push(Object.assign({ offset: (s.ms + P.step) / T }, dy(y(rows[s.k - 1]) - y(me)))); });
+      if (P.steps.length) { fr.push(Object.assign({ offset: 1 }, dy(0))); fr.forEach((f) => { f.easing = 'ease-in-out'; }); keep(anim(me, fr, { duration: T, fill: 'backwards' })); }
+      keep(anim(me, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, fill: 'backwards' }));
+      // each row it beat, a place up until it is passed
+      P.steps.forEach((s) => {
+        const r = rows[s.k];
+        num(r, s.k - 1);
+        keep(anim(r, [dy(y(rows[s.k - 1]) - y(r)), dy(0)], { duration: P.step, delay: s.ms, easing: 'ease-in-out', fill: 'backwards' }));
+        later(s.ms + P.step / 2, () => { num(r, s.k); num(me, s.k - 1); });
+      });
+      const gone = () => { ts.forEach(clearTimeout); as.forEach((a) => safe(() => a.cancel())); fx.forEach((f) => f && safe(f.end)); rest(); };
+      later(P.end + 60, () => {
+        as.forEach((a) => safe(() => a.cancel()));   // (a slow page: the rows where they end, before the stamp is placed)
+        rest();
+        pulse();
+        const p = spot(host, me);
+        if (!p) return;
+        fx.push(ring(host, { x: p.x, y: p.y, scale: 6, calm: false }));
+        if (x.text) fx.push(stamp(host, { x: x.x === undefined ? p.x : x.x, y: p.y, text: x.text, size: x.size || 26, tilt: -4, hold: 2100, cls: 'place', calm: false }));
+        if (x.first && at === 0) {
+          const W = x.first.offsetWidth, H = x.first.offsetHeight, q = spot(x.first, me);
+          const box = document.createElement('div');
+          box.className = 'fl-behind';
+          box.setAttribute('aria-hidden', 'true');
+          x.first.insertBefore(box, x.first.firstChild);
+          fx.push({ end: () => box.remove() });
+          const ry = rays(box, { x: q ? q.x : W / 2, y: q ? q.y : H / 3, size: 1100, calm: false });
+          later(4200, () => { if (ry) ry.fade(700); });
+          fx.push(flecks(x.first, { w: W, h: H, n: 40, ms: 3200, calm: false }));
+        }
+        if (x.done) x.done();
+      });
+      return { end: gone };
+    });
+  }
+  function inView(node, fn) {
+    const go = once(fn);
+    let io = null, off = false;
+    if (typeof IntersectionObserver !== 'function') { go(); return () => {}; }
+    safe(() => {
+      io = new IntersectionObserver((es) => { if (!off && es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: 0.6 });
+      io.observe(node);
+    });
+    return () => { off = true; if (io) io.disconnect(); };
+  }
+
+  // ---- a place gained, a debt paid, a ware applied (2026-12-25, second pass, wave C) ----------------------------------------
+  const NTH = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+  function gained(before, after) {
+    return safe(() => {
+      const R = E().Run, out = [];
+      if (!before || !after) return out;
+      const more = (of) => { const a = of(before), b = of(after); return b > a ? b : 0; };
+      const s = more(R.maxGeneralsOf), o = more(R.orderSlotsOf), f = more((r) => (R.hasLine && R.hasLine(r) ? 0 : R.formSlotsOf(r)));
+      if (s) out.push({ kind: 'seat', n: s, text: (s === 8 ? 'An ' : 'A ') + (NTH[s] || 'new') + ' general’s seat' });
+      if (o) out.push({ kind: 'order', n: o, text: 'An order slot' });
+      if (f) out.push({ kind: 'form', n: f, text: 'A formation slot' });
+      return out;
+    }) || [];
+  }
+  function debtCleared(before, after) {
+    const a = (before && before.debt) || 0, b = (after && after.debt) || 0;
+    return a > 0 && !(b > 0) ? a : 0;
+  }
+  function inSight(host, el) {
+    return !!safe(() => {
+      const p = el && el.isConnected ? spot(host, el) : null;
+      if (!p || p.x < 0 || p.y < 0 || p.x > host.offsetWidth || p.y > host.offsetHeight) return false;
+      if (typeof document.elementFromPoint !== 'function') return true;
+      const r = el.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !t || el.contains(t) || t.contains(el);
+    });
+  }
+  /** Stamp node n kept whole inside a host W wide (its middle at x). */
+  const keepIn = (n, x, W) => safe(() => { const w = n.offsetWidth / 2 + 10; n.style.left = px(Math.max(w, Math.min(W - w, x))); });
+  /** `on` a control this low is a chip or a tab, not a place: its stamp stands under it, never on it. */
+  const LOW = 70;
+  function placeAt(host, el, o) {
+    if (!inSight(host, el)) return null;
+    return safe(() => {
+      const calm = calmOf(o), p = spot(host, el), W = host.offsetWidth, low = p.h < LOW, fx = [], ts = [];
+      const later = (ms, fn) => { if (calm) safe(fn); else ts.push(setTimeout(() => safe(fn), ms)); };
+      const end = () => { ts.forEach(clearTimeout); fx.forEach((f) => f && safe(f.end)); };
+      const box = put(host, 'fl-place', { x: p.x, y: p.y });
+      fx.push({ end: () => box.remove() });
+      box.style.width = px(p.w);
+      box.style.height = px(p.h);
+      if (!calm) anim(box, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(1.12)' }, { opacity: 1, transform: 'translate(-50%,-50%)' }], { duration: 260, easing: 'ease-in' });
+      later(200, () => {
+        cue('signet');
+        pulse();
+        fx.push(ring(host, { x: p.x, y: p.y, scale: low ? 4 : 7, cls: 'top', calm }));
+      });
+      later(260, () => {
+        const small = W < 700, y = low ? p.y + p.h / 2 + 26 : p.y, s = stamp(host, { x: p.x, y, text: o.text, size: small ? 19 : 23, tilt: -3, hold: 1500, cls: 'top', calm });
+        fx.push(s);
+        if (s) keepIn(s.node, p.x, W);
+      });
+      ts.push(setTimeout(() => { if (calm || !anim(box, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' })) box.remove(); }, 1700));
+      ts.push(setTimeout(end, 2200));
+      return { end };
+    });
+  }
+  function debtPaid(host, o) {
+    if (calmOf(o) || !host || !o || !o.root || !o.setDebt) return null;
+    return safe(() => {
+      o.setDebt(o.root, o.owed);
+      const chip = o.root.querySelector('.top2 [data-act="debt"]'), p = chip ? spot(host, chip) : null, off = () => { if (chip && chip.isConnected) o.setDebt(o.root, 0); };
+      if (!p) { off(); return null; }
+      const W = host.offsetWidth, small = W < 700, y = p.y + p.h / 2, ts = [], fx = [];
+      const later = (ms, fn) => ts.push(setTimeout(() => safe(fn), ms));
+      const end = () => { ts.forEach(clearTimeout); fx.forEach((f) => f && safe(f.end)); off(); };
+      chip.classList.add('paying');
+      fx.push(countUp(chip.querySelector('.n'), { from: o.owed, to: 0, ms: 700, calm: false }));
+      later(760, () => { const c = document.createElement('i'); c.className = 'fl-cross'; chip.appendChild(c); anim(c, [{ transform: 'rotate(-7deg) scaleX(0)' }, { transform: 'rotate(-7deg)' }], { duration: 200, easing: 'ease-out' }); });
+      later(960, () => {
+        cue('signet');
+        pulse();
+        fx.push(ring(host, { x: p.x, y: p.y, scale: 4, cls: 'top wax', calm: false }));
+        const s = stamp(host, { x: p.x, y: y + 28, text: 'Debt paid', size: small ? 21 : 25, tilt: -4, hold: 1900, cls: 'top wax', calm: false });
+        fx.push(s);
+        if (s) keepIn(s.node, p.x, W);
+      });
+      if (o.line) later(1300, () => {
+        const n = put(host, 'fl-line', { x: p.x, y: y + (small ? 60 : 66) });
+        n.removeAttribute('aria-hidden');
+        n.setAttribute('role', 'status');
+        n.textContent = o.line;
+        keepIn(n, p.x, W);
+        anim(n, [{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
+        fx.push({ end: () => n.remove() });
+        later(1650, () => anim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }));
+      });
+      later(2500, () => { if (chip.isConnected) anim(chip, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }); });
+      later(2820, off);
+      later(3250, end);
+      return { end };
+    });
+  }
+  /** Held up WA.stay ms (the emblem lands at WA.land), then the flight to the deck, WA.fly. */
+  const WA = { part: 360, land: 470, stay: 1450, fly: 420 };
+  function ware(host, o) {
+    if (calmOf(o) || !host) return null;
+    let off = () => {}, t = 0;
+    const two = (o.cards || []).length > 1;
+    const html = '<div class="lj-veil"></div><div class="wa-in" role="status"><div class="wa-t">' + o.name + '</div><div class="wa-cs' + (two ? ' two' : '') + '">' +
+      (o.cards || []).map((c) => '<div class="wa-c"><div class="wa-card">' + c + '</div></div>').join('') + '<span class="wa-mk" aria-hidden="true">' + (o.glyph || '') + '</span></div></div>';
+    const m = moment(host, { cls: 'fware', html, ms: WA.stay, quick: true, calm: false, cues: [
+      [1, (n) => {
+        if (!two) return;
+        const cs = [...n.querySelectorAll('.wa-c')], a = spot(n, cs[0]), b = spot(n, cs[1]), d = a && b ? (b.x - a.x) / 2 : 0;
+        cs.forEach((c, i) => anim(c, [{ transform: 'translateX(' + (i ? -d : d).toFixed(1) + 'px)' }, { transform: 'none' }], { duration: 340, delay: WA.part, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'backwards' }));
+      }],
+      [WA.land, (n) => {
+        pulse();
+        cue('signet');
+        n.querySelectorAll('.wa-card').forEach((c) => sheen(c, { calm: false }));
+        // (the row the cards lie in, not a card: the two may still be parting)
+        const c = spot(n, n.querySelector('.wa-cs')), W = n.offsetWidth;
+        if (c) ring(n, { x: c.x, y: c.y, scale: 9, calm: false });
+        const s = c ? stamp(n, { x: c.x, y: c.y, text: o.say, size: W < 700 ? 25 : 30, tilt: -4, hold: 0, calm: false }) : null;
+        if (!s) return;
+        // (beside the card; no room for that, a phone: under the cards)
+        const w = s.node.offsetWidth, x = c.x + c.w / 2 + 22 + w / 2;
+        if (x + w / 2 + 10 <= W) s.node.style.left = px(x);
+        else { s.node.style.top = px(c.y + c.h / 2 + 34); keepIn(s.node, W / 2, W); }
+      }]
+    ], done: () => { clearTimeout(t); off(); safe(() => o.done()); } });
+    if (!m) return null;
+    off = screenTaps(m);
+    t = setTimeout(() => {
+      safe(() => {
+        const n = m.node, to = o.to ? spot(n, o.to()) : null;
+        n.classList.add('go');
+        n.querySelectorAll('.wa-c').forEach((c) => {
+          const a = spot(n, c);
+          anim(c, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: (to ? 'translate(' + (to.x - a.x).toFixed(1) + 'px,' + (to.y - a.y).toFixed(1) + 'px) ' : '') + 'scale(.16)', opacity: 0 }], { duration: WA.fly, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+        });
+      });
+      t = setTimeout(m.tap, WA.fly);
+    }, WA.stay);
+    return { node: m.node, tap: m.tap, destroy() { clearTimeout(t); off(); m.end(); } };
+  }
+
+  G.L1Flair = { gained, debtCleared, inSight, placeAt, debtPaid, ware, WA, ordinal, climbPlan, climb, inView, stamp, ring, flecks, rays, embers, nudge, countUp, flyTo, moment, screenTaps, newLegends, joins, spot, levelNums, raised, pennants, turnOrder, fanPlan, rattle, sheen, burst, seal, READY, READY_CALM, LG_STAY, LG_FLY };
 })();
 </script>
 <script>
@@ -57838,7 +58312,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function ledgerRow(o) {
     const x = o || {};
     return '<div class="er' + (x.cls ? ' ' + x.cls : '') + '"' + (x.attrs || '') + '><span class="eri">' + (x.ic || '') + '</span><span class="erl">' + (x.name ? '<b>' + x.name + '</b>' : '') + (x.tag ? '<em>' + x.tag + '</em>' : '') +
-      (x.text ? '<span>' + x.text + '</span>' : '') + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</span>' + (x.val !== undefined && x.val !== null && x.val !== '' ? '<span class="erv' + (x.valCls ? ' ' + x.valCls : '') + '">' + x.val + '</span>' : '') + '</div>';
+      (x.text ? '<span>' + x.text + '</span>' : '') + (x.sub ? '<small>' + x.sub + '</small>' : '') + (x.more || '') + '</span>' + (x.val !== undefined && x.val !== null && x.val !== '' ? '<span class="erv' + (x.valCls ? ' ' + x.valCls : '') + '">' + x.val + '</span>' : '') + '</div>';
   }
   /** The end plate's verdict numbers (2026-11-27): the score, the target and by how much it was beaten ("+16 over") or
    *  missed ("6 short"), each a number over its small-caps word; a long number takes a smaller size. Pure (tests). */
@@ -57923,6 +58397,54 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!run || run.daily || !sd || sd.won !== true || sd.part === 1 || !(was > 0)) return null;
     const mb = marginBasis(run, sd);
     return sd.sum + (mb ? mb.offset || 0 : 0) > was ? { total: was, battle: +b.battle || 0 } : null;
+  }
+  // ---- 2026-12-25 (tasks/one003-moments2-plan.md, second pass, wave B; look only) ----
+  /** Was this won battle close? r {won, total, target, before (the total before the last placement; null: not known), unit
+   *  (that placement a unit's)} -> {text, line, over} or null: within 5 % over the target "By a hair" (its line says by how
+   *  much, and that the last placement did it); the target passed only by the last placement "At the last". A battle at
+   *  twice its target or more has its own stamp (cntTier): never both. Pure. */
+  const CLOSE = 0.05;
+  function closeWin(r) {
+    const x = r || {}, t = +x.target || 0, s = +x.total || 0;
+    if (x.won !== true || !(t > 0) || s < t || victoryTier(s, t).tier > 0) return null;
+    const last = typeof x.before === 'number' && x.before < t, over = Math.round(s) - Math.round(t);
+    const by = x.unit === false ? 'your last play' : 'your last unit';
+    if (s < t * (1 + CLOSE)) return { text: 'By a hair', over, line: (over > 0 ? big(over) + ' over' : 'On the target exactly') + (last ? ', with ' + by : '') };
+    return last ? { text: 'At the last', over, line: 'Won with ' + by } : null;
+  }
+  /** closeWin of battle st of the run, from the total and the target its Victory plate states (sd: Run.standing). None for a
+   *  battle without one target (the Siege's sides, the Field of Kings' fronts), a part 1, a missed Wager. */
+  function closeOf(run, st, sd) {
+    if (!sd || sd.won !== true || sd.part === 1 || sd.siege || (sd.fronts && sd.fronts.length) || (sd.wager && !sd.wager.met)) return null;
+    const n = (x) => Object.keys((x && x.pieces) || {}).filter((k) => x.pieces[k]).length;
+    let before = null, unit = true;
+    try {
+      let p = st.prev;
+      while (p && n(p) >= n(st)) p = p.prev;
+      if (p) {
+        before = R.standing(run, p).sum;
+        const put = Object.keys(st.pieces).filter((k) => st.pieces[k] && !p.pieces[k]).map((k) => st.pieces[k]);
+        unit = put.some((c) => c.kind === 'unit' || c.kind === 'hero' || c.kind === 'officer');
+      }
+    } catch (e) { before = null; }
+    return closeWin({ won: true, total: sd.sum, target: sd.target, before, unit });
+  }
+  /** The performance chest's grades as a track: grades [{id, name, min}] (Run.chestTun), avg the mean the engine graded by
+   *  (perfChestOf) -> {stops: [{id, name, p, got}], at (the mean's place, 0..1), won (the stop reached)}: the stops evenly
+   *  spaced, the mean between two of them by their mins; past the last at the end. null without grades. Pure. */
+  function gradeTrack(grades, avg) {
+    const gs = (grades || []).filter((g) => g && g.id).map((g) => ({ id: g.id, name: g.name || g.id, min: +g.min || 0 })).sort((a, b) => a.min - b.min);
+    if (gs.length < 2) return null;
+    const v = Math.max(gs[0].min, +avg || 0), last = gs.length - 1;
+    let won = 0;
+    gs.forEach((g, k) => { if (v + 1e-9 >= g.min) won = k; });
+    const at = won >= last ? 1 : Math.min(1, (won + Math.min(1, (v - gs[won].min) / (gs[won + 1].min - gs[won].min))) / last);
+    return { stops: gs.map((g, k) => ({ id: g.id, name: g.name, p: k / last, got: k <= won })), at, won };
+  }
+  function gradeHtml(tr) {
+    return '<span class="egt" aria-hidden="true"><i class="egl"><u style="transform:scaleX(' + tr.at.toFixed(3) + ')"></u></i>' +
+      tr.stops.map((s, k) => '<span class="egs g-' + esc(s.id) + (s.got ? ' got' : '') + (k === tr.won ? ' now' : '') + '" style="--p:' + s.p + '"><b></b>' + esc(s.name) + '</span>').join('') +
+      '<i class="egm" style="--p:' + tr.at.toFixed(3) + '"></i></span>';
   }
   const bestLine = (b) => '<div class="ebest">Your best before: <b title="' + exactNum(b.total) + '">' + big(b.total) + '</b>' + (b.battle ? ', at battle ' + b.battle : '') + '</div>';
   /** Is it a boss's last part, won? Pure. */
@@ -58496,15 +59018,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The Victory plate's performance chest row for battle st of run (Run.perfChestOf before the tap; '' when the battle
    *  gives none): the chest in its metal, "Silver chest: your last five battles", a words-only line ("Well above the
    *  mark · pick 1 of 3 heroes or officers"; a Gold chest "..., or +12 gold") and "Opens next". Never a ratio or a target.
-   *  Pure (tests). */
-  function perfRowHtml(run, st, forf) {
+   *  Pure (tests). 2026-12-25: under its line the three grades on a short track, the mean's marker on it (gradeTrack; its
+   *  motion: plateFx); none on a chest forfeited or void. */
+  function perfRowHtml(run, st, forf, plain) {
     let pc = null;
     try { pc = R && R.perfChestOf ? R.perfChestOf(run, st) : null; } catch (e) { pc = null; }
     if (!pc) return '';
     const W = R.chestTun ? R.chestTun(run.tun || C.TUN_DEFAULT).window : 5, words = R.perfWords ? R.perfWords(pc.avg, run.tun || C.TUN_DEFAULT) : '';
     const line = (words ? words.charAt(0).toUpperCase() + words.slice(1) + ' · ' : '') + pc.line.charAt(0).toLowerCase() + pc.line.slice(1) + (pc.gold ? ', or +' + pc.gold + ' gold' : '');
     const art = globalThis.L1PackArt && L1PackArt.chest ? L1PackArt.chest('perfChest', { grade: pc.grade }) : icon('gold');
-    return ledgerRow({ cls: 'ech rw perf g-' + esc(pc.grade) + (forf ? ' forf' : ''), attrs: ' data-r="perf"', ic: art, name: esc(pc.title) + '<i>: ' + esc(perfSpan(pc.n, W)) + '</i>', sub: esc(line),
+    const tr = forf || plain || !R.chestTun ? null : gradeTrack(R.chestTun(run.tun || C.TUN_DEFAULT).grades, pc.avg);
+    return ledgerRow({ cls: 'ech rw perf g-' + esc(pc.grade) + (forf ? ' forf' : ''), attrs: ' data-r="perf"', ic: art, name: esc(pc.title) + '<i>: ' + esc(perfSpan(pc.n, W)) + '</i>', sub: esc(line), more: tr ? gradeHtml(tr) : '',
       tag: forf ? 'Forfeited to the debt' : 'Opens next' });
   }
   /** frm002 rules 3: the Victory plate's row for The King's Wager won (st.wager, the battle won against the raised target):
@@ -58595,7 +59119,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** ptl001 rules 3: the Victory plate's debt row among the gold rows: "To the debt" and what is left ("24 still owed"
    *  or "Debt paid"), the gold it takes ("−12"). '' with no debt. */
-  const debtLine = (dp) => (dp ? ledgerRow({ cls: 'edebt neg', text: 'To the debt', sub: dp.left ? '<b>' + dp.left + ' still owed</b>' : 'Debt paid', val: signed(-dp.take) }) : '');
+  const debtLine = (dp) => (dp ? ledgerRow({ cls: 'edebt neg' + (dp.left ? '' : ' paid'), text: 'To the debt', sub: dp.left ? '<b>' + dp.left + ' still owed</b>' : 'Debt paid', val: signed(-dp.take) }) : '');
   /** 2026-11-27: the plate's gold section: the pay's pieces (payRows), then `more` (rows already made: the objective's
    *  gold, the debt), adding up under a hairline to "Total +11" (`total`: the gold kept); a lone pay piece with nothing
    *  more is the total itself ("Win +4"). The total's amount is .eg (the coins fly from it). '' with nothing. Pure (tests). */
@@ -61752,7 +62276,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           cntPulse(pop);
         };
         S.timers.push(setTimeout(land, pop ? pop.d : fly));
-        const fin = () => { if (S.revealed || S.destroyed || S.exam) return; if (overlayUp()) { S.timers.push(setTimeout(fin, 150)); return; } if (frozen(fin)) return; ordersBeat(revealEnd); };
+        const fin = () => { if (S.revealed || S.destroyed || S.exam) return; if (overlayUp()) { S.timers.push(setTimeout(fin, 150)); return; } if (frozen(fin)) return; ordersBeat(() => closeBeat(revealEnd)); };
         if (k >= list.length) S.timers.push(setTimeout(fin, fly + (step * 0.7 + P.tail) / rvRate()));
         else S.timers.push(setTimeout(next, Math.max(0, t0 + step / rvRate() - performance.now())));
       };
@@ -62196,7 +62720,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (bu.animate) bu.animate([{ opacity: 1, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.7)' }], { duration: 700 / rate, easing: 'ease-out', fill: 'forwards' });
       fxLater(() => bu.remove(), 760 / rate);
       const geo = cntGeoOk(c) && c.bd, bd = geo ? c.bd : stageBox(el.board);
-      if (!bd) return;
+      if (!bd || c.closed) return;   // (closed: a close win's own stamp has the place - closeBeat)
       const sm = document.createElement('div');
       sm.className = 'cnt-stamp';
       sm.textContent = 'Target reached';
@@ -62230,6 +62754,32 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (step > 1) F.nudge(el.board, step === 3 ? 5 : 3, rate);
         sfx('scoreTier', { step });
       } catch (e) { /* the count goes on */ }
+    }
+    /** 2026-12-25 (second pass, wave B): the count is over on a close win (closeOf): the track's end trembles at the target's
+     *  pin and a stamp calls it, where the tiers' stamps land (a close win has none of them), about a second before the plate.
+     *  Its timer is the count's: a tap that skips the count skips it. */
+    function closeBeat(done) {
+      const c = S.cnt, F = globalThis.L1Flair;
+      let w = null;
+      try { w = c && c.track && F && !app.reducedMotion() ? closeOf(S.run, S.st, S.sd) : null; } catch (e) { w = null; }
+      if (!w) { done(); return; }
+      const rate = rvRate() * (globalThis.L1Count.settingSpeed(app) === 'fast' ? 1.5 : 1);
+      try {
+        if (c.stamp) c.stamp.fade();
+        const x = 0.4 * 0.92 * c.tw, pin = c.tg.querySelector('.ct-pin');   // (portrait: under the track, clear of the score above it)
+        c.closed = true;
+        el.over.querySelectorAll('.cnt-stamp').forEach((n) => n.remove());
+        [0, 200].forEach((ms) => S.timers.push(setTimeout(() => { F.nudge(pin, 4, rate); F.nudge(c.rail, 3, rate); }, ms / rate)));
+        S.timers.push(setTimeout(() => {
+          if (S.revealed || S.destroyed || S.exam || S.cnt !== c) return;
+          const m = F.stamp(c.track, { x, y: c.port ? 68 : -14, text: w.text, size: c.port ? 22 : 32, tilt: -3, hold: 0, rate, cls: 'close' });
+          if (m) { const ln = document.createElement('small'); ln.textContent = w.line; m.node.appendChild(ln); }
+          F.ring(c.track, { x, y: c.port ? 23 : 32, scale: 4, rate });
+          sfx('scoreTier', { step: 1 });
+        }, 220 / rate));
+      } catch (e) { /* the plate comes all the same */ }
+      const go = () => { if (S.revealed || S.destroyed || S.exam) return; if (overlayUp()) { S.timers.push(setTimeout(go, 150)); return; } done(); };
+      S.timers.push(setTimeout(go, 1350 / rate));
     }
     /** The band and everything it sent flying leave (the plate is up, or the screen goes). */
     function cntClose() {
@@ -62429,7 +62979,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           if (pay) goldSec = '<div class="esec egold void"><div class="esh">Gold</div>' + payRows(pay).map((p) => ledgerRow({ cls: 'pay void', text: esc(p.label.charAt(0).toUpperCase() + p.label.slice(1)), val: signed(p.gold) })).join('') +
             (obGold ? voidRow(boardObjRow(sd, true, false)) : '') + ledgerRow({ cls: 'tot', ic: icon('gold'), text: 'Total: void', val: '<b class="eg">+0</b>' }) + '</div>';
           const noW = Object.assign({}, S.st, { wager: undefined });
-          rewards.push(voidRow(chestRow(S.run, false)), voidRow(perfRowHtml(S.run, noW, false)), pay && obGold ? '' : voidRow(boardObjRow(sd, true, false)));
+          rewards.push(voidRow(chestRow(S.run, false)), voidRow(perfRowHtml(S.run, noW, false, true)), pay && obGold ? '' : voidRow(boardObjRow(sd, true, false)));
           // (no gold flies to the chip: the battle paid none)
           pay = null; og = 0;
         // (one003 rules 11: a battle that gives a chest pays its gold too - its Win row always shows)
@@ -62576,7 +63126,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         }), LAND);
         if (!calm && seal.animate) seal.animate([{ opacity: 0, transform: 'rotate(12deg) scale(2.4)' }, { opacity: 1, transform: 'rotate(12deg) scale(.95)', offset: 0.75 }, { opacity: 1, transform: 'rotate(12deg)' }], { duration: 300, delay: LAND - 225, easing: 'ease-in', fill: 'backwards' });
       }
+      // (2026-12-25: the grades' track never makes the plate taller than its stage: left out there)
+      const egt = cls === ' won' ? pl.querySelector('.er.perf .egt') : null;
+      if (egt && !phoneOn() && pl.offsetHeight > STAGE_H - 64) egt.remove();
       if (calm) return 0;
+      // 2026-12-25 (second pass, wave C): the battle's gold paid the debt off: its row stamped once
+      const paid = cls === ' won' ? pl.querySelector('.er.edebt.paid') : null;
+      if (paid && globalThis.L1Flair) fxLater(() => whenClear(() => { if (tok === S.plateTok && paid.isConnected) L1Flair.stamp(paid, { x: '69%', y: '50%', text: 'Debt paid', size: 15, tilt: -4, hold: 1600, cls: 'wax' }); }), 900);
       let end = 0;
       const anim = (n, kf, o) => { if (n && n.animate) n.animate(kf, Object.assign({ easing: 'ease-out', fill: 'backwards' }, o)); };
       // the formation's bar: from the experience before this battle to now (plateFormXp's records)
@@ -62633,14 +63189,43 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       S.plateFxUntil = end ? Date.now() + end + (cls === ' won' && kept > 0 ? 1400 : 0) : 0;
       // (2026-12-24: a tap before the seal has landed finishes it with the rest)
       if (seal) S.plateFxUntil = Math.max(S.plateFxUntil, Date.now() + 1350);
+      if (egt && egt.isConnected) S.plateFxUntil = Math.max(S.plateFxUntil, Date.now() + gradeFx(egt, tok));
       return end ? end + 120 : 0;
+    }
+    /** 2026-12-25 (second pass, wave B): the marker runs up the grades to where the last battles stand, each grade passed lights
+     *  with a small ring, and the chest drops in under its stamp ("Silver chest"). -> the ms it takes; it holds nothing up. */
+    function gradeFx(egt, tok) {
+      const F = globalThis.L1Flair, row = egt.closest('.er'), marks = [...egt.querySelectorAll('.egs')], fill = egt.querySelector('.egl u'), dot = egt.querySelector('.egm');
+      const T0 = 750, RUN = 950, W = egt.querySelector('.egl').offsetWidth, at = parseFloat(dot.style.getPropertyValue('--p')) || 0, LAND = T0 + RUN + 130;
+      const as = [];
+      const go = (n, kf, o) => { if (n && n.animate) as.push(n.animate(kf, Object.assign({ easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'backwards' }, o))); };
+      const when = (ms, fn) => fxLater(() => whenClear(() => { if (tok === S.plateTok && egt.isConnected) fn(); }), ms);
+      go(fill, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(' + at + ')' }], { duration: RUN, delay: T0, easing: 'linear' });
+      go(dot, [{ transform: 'translateX(' + (-at * W).toFixed(1) + 'px)' }, { transform: 'none' }], { duration: RUN, delay: T0, easing: 'linear' });
+      marks.forEach((m) => {
+        if (!m.classList.contains('got')) return;
+        const p = parseFloat(m.style.getPropertyValue('--p')) || 0, ms = T0 + (at > 0 ? RUN * Math.min(1, p / at) : 0);
+        go(m, [{ opacity: 0.45 }, { opacity: 1 }], { duration: 160, delay: ms });
+        when(ms, () => { if (F) F.ring(m, { x: '50%', y: 5, scale: 1.1, ms: 420, cls: 'egr' }); });
+      });
+      const art = row.querySelector('.eri');
+      go(art, [{ opacity: 0, transform: 'translateY(-34px) scale(1.5)' }, { opacity: 1, transform: 'translateY(2px) scale(.94)', offset: 0.75 }, { opacity: 1, transform: 'none' }], { duration: 260, delay: LAND - 200, easing: 'ease-in' });
+      when(LAND, () => {
+        as.forEach((a) => { try { a.finish(); } catch (e) { /* gone */ } });   // (a slow page: the marker there before the stamp)
+        if (!F) return;
+        const nm = marks.filter((m) => m.classList.contains('now'))[0], port = phoneOn();
+        F.ring(art, { x: '50%', y: '50%', scale: 2.4, ms: 520, cls: 'egr' });
+        sfx('chestPresent', { mat: row.classList.contains('g-gold') ? 'gold' : row.classList.contains('g-silver') ? 'silver' : 'wood' });
+        F.stamp(row, { x: port ? '78%' : '84%', y: 12, text: (nm ? nm.textContent : '') + ' chest', size: port ? 17 : 19, tilt: -4, hold: 1300, cls: 'egst' });
+      });
+      return LAND + 420;
     }
     /** A tap while the plate's motion plays: all of it at its end at once (the coins landed, the totals and the chip
      *  counted, the bars full). */
     function plateFxEnd() {
       S.plateTok = (S.plateTok || 0) + 1;
       S.plateFxUntil = 0;
-      el.over.querySelectorAll('.pcoin, .flycoin').forEach((n) => n.remove());
+      el.over.querySelectorAll('.pcoin, .flycoin, .er.perf .fl-stamp, .er.perf .fl-ring, .er.edebt .fl-stamp').forEach((n) => n.remove());
       if (S.plateFin) S.plateFin();
       if (S.payFin) S.payFin();
       const pl = el.over.querySelector('.endplate');
@@ -63420,7 +64005,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
   globalThis.L1Battle = { openUses, lastUses, scoredAt, riderRow, turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
-    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, orderChips, orderBeats, isOrder, sovLine, multiHtml, preSheet };
+    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, closeWin, closeOf, gradeTrack, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, orderChips, orderBeats, isOrder, sovLine, multiHtml, preSheet };
 })();
 </script>
 <script>
@@ -68244,6 +68829,24 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       tier: row.tier === 'fine' ? 'Fine' : row.tier === 'royal' ? 'Royal' : null,
       metal: row.tier === 'fine' ? 'silver' : row.tier === 'royal' ? 'gold' : 'wax', show, take, line, what };
   }
+  /** 2026-12-25 (tasks/one003-moments2-plan.md item 3; look only; the owner: "a bit more fanfare depending on the level of
+   *  chest/pack being opened"): pack row `row`'s level for its opening: 2 the Legendary Pack; 1 the dearer ones - what holds
+   *  leaders or generals, the Veteran Levies, and any whose list price is 5 gold or more; 0 the plain levies (and a chest's
+   *  own rows: chests.js opens those). A Sale changes nothing. Pure. */
+  function packTier(row) {
+    if (!row || row.chestOnly) return 0;
+    if (row.draw === 'legendary') return 2;
+    return row.family !== 'units' || row.draw === 'veteran' || row.price >= 5 ? 1 : 0;
+  }
+  const PACK_TIERS = [{ cut: 460, hold: 0, rattles: [] }, { cut: 460, hold: 400, rattles: [] }, { cut: 1220, hold: 640, rattles: [460, 840] }];
+  /** The opening's one timetable (ms) for a pack of level `tier` whose cards have these glows (L1Chests.glowOf): {tier, drop
+   *  (the pack comes down), rattles, cut (its band gives), order, out (each card leaves it), turn, end}; the rarest last.
+   *  store.css takes out and turn as --od and --td. Pure. */
+  function packPlan(tier, glows) {
+    const t = PACK_TIERS[tier] || PACK_TIERS[0];
+    return Object.assign({ tier: PACK_TIERS[tier] ? tier : 0, drop: 100, rattles: t.rattles.slice(), cut: t.cut },
+      globalThis.L1Flair.fanPlan(glows, { at: t.cut + 160, out: 70, turn: 320, step: 120, flip: 520, tail: 60, hold: t.hold }));
+  }
   /** Slot `slot`'s price as the store shows it: {now (what it costs: a Sale's halved), was (the price
    *  before the Sale, null without one), sale}; item `pick` of a card slot; null for a service slot. */
   function priceShow(run, slot, pick) {
@@ -68830,6 +69433,28 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (f.view === 'leave' && st.leave != null) return Object.assign({}, st, { leave: null });
     return Object.assign({}, st, { uids: st.uids.slice(0, -1), choice: null, leave: null });
   }
+  // ---- 2026-12-25 (tasks/one003-moments2-plan.md item 7; look only): what a ware did to the one card chosen for it ----
+  /** A ware's record in log entry `rec`: its own (bought), or under `ware` (taken from a pack). */
+  const wareRec = (rec, id) => (rec && rec.ware && rec.ware.id === id ? rec.ware : rec || {});
+  /** Deck card `uid` of run r by the name on its face. */
+  const wareName = (r, uid) => { const c = (r.deck || []).find((x) => x.uid === uid); return c ? (Cards().info ? Cards().info(c, tunOf(r)).name : C.cardName(c)) : 'a card'; };
+  /** What ware `id` (its log entry rec, run r after it) did to one chosen card: {id, name (the ware's), uid (the card as it is
+   *  now; Duplicate: the copy), say (the stamp: "Level III", "A second copy", "Silver", "Now an Archer"), two (a copy)}; null
+   *  for a ware that touches many cards, or none, or has a random outcome. Pure (tests). */
+  function wareChange(r, id, rec0) {
+    const d = (C.QM && C.QM.def(id)) || null, rec = wareRec(rec0, id), ch = rec.changed || [];
+    if (!d || QM_RANDOM[id]) return null;
+    const of = (uid, say, two) => (say && (r.deck || []).some((c) => c.uid === uid) ? { id, name: d.name.replace(/ \((unit|leader)\)$/, ''), uid, say, two: !!two } : null);
+    if (d.mark) return ch.length === 1 ? of(ch[0], (C.MARKS[d.mark] || {}).name) : null;
+    if (id === 'dup_unit' || id === 'dup_leader' || id === 'svc_copy') return of((rec.added || [])[0], 'A second copy', true);
+    if (id === 'reassign' || id === 'svc_reequip') { const n = wareName(r, ch[0]); return of(ch[0], 'Now ' + (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n); }
+    if (id === 'merge' || id === 'paymaster' || id === 'transfer') {
+      const u = ch[id === 'transfer' ? 1 : 0], c = (r.deck || []).find((x) => x.uid === u);
+      return c ? of(u, 'Level ' + (Cards().roman ? Cards().roman(c.rank || 1) : c.rank || 1)) : null;
+    }
+    return null;
+  }
+
   // the effects whose outcome is drawn when bought (no preview of it; their result shows after)
   const QM_RANDOM = { drill: 1, trade: 1, commission: 1, kings_gambit: 1, svc_patent: 1, svc_wagon: 1, crimp: 1 };   // (one001 rules 18: + Crimp's Bargain: its result view names what left)   // (one001 rules 15: + the Gambit, the Patent, the Wagon)
   /** The words over the pick's grid or choice (`f`: qmFlow's). */
@@ -70722,7 +71347,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const g0 = run.gold || 0;
       sfx('buy');
       set(R.buyOrderSlot(run), { goldFrom: g0 });
-      app.toast('You can hold ' + R.orderSlotsOf(run) + ' orders now');
     }
     /** The swap pick: the card arriving (small, green ring), then the deck cards one may replace
      *  (Run.choicesFor(run, 'swap')); the one tapped wears the red ring and leaves on "Swap". */
@@ -70959,7 +71583,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         : fr.rows.length > 1 ? fr.rows.map((r) => '<div class="qm-fanr">' + rowHtml(r) + '</div>').join('') : rowHtml(fr.rows[0]);
       const el = document.createElement('div');
       el.className = 'qm-pop qm-packpop' + (info.art === 'reliquary' ? ' lgpack' : '') + (calm() ? '' : ' anim') + (flip ? ' flip' : '');
-      el.innerHTML = '<div class="qm-scrim"></div><div class="pnl qm-modal qm-pack" ' + mstyle(w) + '>' +
+      el.innerHTML = '<div class="qm-scrim"></div><div class="pnl qm-modal qm-pack t' + packTier(C.packDef(op.pack)) + '" ' + mstyle(w) + '>' +
         // wmp001 rules 11: a chest opened shows the chest and its name
         '<div class="qm-pkh"><span class="qm-pko">' + (ck ? chestArt(ck, info, { cls: 'sm' }) : packArt(info, { cls: 'sm' })) + '</span><div><div class="qm-mh">' + esc(ck ? chestName(slotOf(op.slot)) : info.name) + '</div><div class="qm-ms">' + esc(popLine(op)) + '</div></div>' +
         // 2026-11-24 (owner: "there's no way to get the info you need to choose now"): Your deck, from the open pack or chest
@@ -71010,25 +71634,101 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (pk) pk.el.remove();
       hideTip();
       closePop(true);
-      const flip = !!(o && o.flip) && !calm();
-      pk = { key, picks: soleOrder(op) ? [0] : [], busy: false, ask: false, el: packPop(op, flip) };
+      const flip = !!(o && o.flip) && !calm(), glow = Ch() && Ch().glowOf;
+      const plan = flip ? packPlan(packTier(C.packDef(op.pack)), op.promoOnly ? [2] : (op.cards || []).map((c) => (glow ? glow(c, T) : 0))) : null;
+      pk = { key, picks: soleOrder(op) ? [0] : [], busy: false, ask: false, el: packPop(op, flip), cer: flip, fx: [] };
+      const mine = pk;
       root.appendChild(pk.el);
       // 2026-12-04 (owner, iPad: one general of a generals pack did not show): a card that has turned goes flat (.done,
       // store.css); the timer is the net for a turn whose end never reports (a tab in the background)
       if (flip) {
         const el = pk.el, done = (x) => { if (x) x.classList.add('done'); };
         el.addEventListener('animationend', (e) => { if (e.animationName === 'qm-turn') done(e.target.closest('.qm-pk')); });
-        wait(320 + 120 * Math.max(0, (op.cards || []).length - 1) + 700, () => el.querySelectorAll('.qm-pk').forEach(done));
+        wait(plan.end + 200, () => el.querySelectorAll('.qm-pk').forEach(done));
+        wait(plan.end + 300, () => endOpen(mine, false));
+        packFx(mine, op, plan);
+        // a tap during it lays everything out at once and does nothing else (the buying press's own second click: not heard)
+        const t0 = Date.now();
+        let swallow = false;
+        el.addEventListener('pointerdown', () => { swallow = mine.cer; if (swallow && Date.now() - t0 > OPEN_DEAF) endOpen(mine, true); }, true);
+        el.addEventListener('click', (e) => { if (swallow || mine.cer) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
       }
       paintPick(op);
-      if (flip) wait(260, () => sfx('deal'));
       // str001 rules 7: a legendary turned up (the Legendary Pack, or a lucky card in any pack): the
       // "Legendary!" moment once its card has turned (visual only)
       if (o && o.flip) {
         const lg = (op.cards || []).filter((c) => C.isLegendary && C.isLegendary(c));
         const row = C.packDef(op.pack) || {};
-        if (lg.length) wait(flip ? 320 + 120 * (op.cards.length - 1) + 560 : 60, () => legendMoment(row.draw === 'legendary' ? { sub: 'Take one of ' + lg.length } : { name: legendName(lg[0]), sub: 'A lucky find' }));
+        const call = () => { if (mine.lgSaid || pk !== mine) return; mine.lgSaid = true; legendMoment(row.draw === 'legendary' ? { sub: 'Take one of ' + lg.length } : { name: legendName(lg[0]), sub: 'A lucky find' }); };
+        // (the last card to turn is a legendary, when there is one; a tap that lays them all out calls it then)
+        if (lg.length) { mine.said = call; wait(flip ? plan.turn[plan.order[plan.order.length - 1]] + 560 : 60, call); }
       }
+    }
+    /** 2026-12-25 (item 3): a pack opens - its own art comes down to the middle of the fan's room, its band and seal give, and
+     *  its cards come out of it (store.css .qm-outof, from --dx / --dy); a dearer one on a ring and a pale burst, the
+     *  Legendary Pack in embers, two rattles, rays and gold falling once. All of it at packPlan's moments, under the cards and
+     *  the words, taking no press and no room; a tap (endOpen) takes it away. */
+    const OPEN_DEAF = 250;
+    function packFx(p, op, plan) {
+      const F = Fl(), el = p.el, md = el.querySelector('.qm-modal'), fan = el.querySelector('.qm-fan');
+      if (!F || !md || !fan) return;
+      const t = plan.tier, cls = t === 1 ? 'cold' : '', own = (h) => { if (h) p.fx.push(h); return h; }, at = (ms, fn) => wait(ms, () => { if (pk === p && p.cer) fn(); });
+      const lay = (c, host, before) => { const n = document.createElement('div'); n.className = 'qm-ofx ' + c; n.setAttribute('aria-hidden', 'true'); host.insertBefore(n, before); own({ end: () => n.remove() }); return n; };
+      const box = lay('in', md, md.firstChild), s = F.spot(box, fan) || { x: 0, y: 0, w: 0, h: 200 }, z = Math.min(1.1, Math.max(0.7, s.h / 210));
+      // (measured before the modal's own rise and the cards' way out are over: both stand where they will)
+      const pack = document.createElement('div');
+      pack.className = 'qm-opk';
+      pack.style.left = s.x.toFixed(1) + 'px';
+      pack.style.top = s.y.toFixed(1) + 'px';
+      pack.innerHTML = '<div class="a" style="zoom:' + z.toFixed(2) + '">' + packArt(packInfo(C.packDef(op.pack))) + '</div>';
+      box.appendChild(pack);
+      const art = pack.firstElementChild, wax = own(F.seal(art, { x: '50%', y: '57%', size: 46, band: { banner: 92, scroll: 92 }[(packInfo(C.packDef(op.pack)) || {}).art] || 132, html: t === 2 && Cards().CROWN_SVG ? Cards().CROWN_SVG : icon('star') }));
+      if (pack.animate) pack.animate([{ opacity: 0, transform: 'translateY(-70px) scale(.9)' }, { opacity: 1, transform: 'translateY(4px)', offset: 0.7 }, { opacity: 1, transform: 'none' }], { duration: 340, delay: plan.drop, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'both' });
+      op.promoOnly || (op.cards || []).forEach((c, k) => { const g = Ch() && Ch().glowOf ? Ch().glowOf(c, T) : 0; if (g === 2) at(plan.turn[k] + 280, () => { const n = el.querySelector('.qm-pk[data-k="' + k + '"]'), q = F.spot(box, n); own(F.sheen(n)); if (q) own(F.ring(box, { x: q.x, y: q.y, scale: 11, ms: 760, cls })); }); });
+      el.querySelectorAll('.qm-pk').forEach((n) => {
+        const k = +n.dataset.k, q = F.spot(box, n);
+        n.style.setProperty('--od', plan.out[k] + 'ms');
+        n.style.setProperty('--td', plan.turn[k] + 'ms');
+        if (q) { n.style.setProperty('--dx', (s.x - q.x).toFixed(1) + 'px'); n.style.setProperty('--dy', (s.y - q.y).toFixed(1) + 'px'); }
+      });
+      if (t === 2) {
+        el.classList.add('deep');
+        at(plan.drop, () => { sfx('chestPresent', { mat: 'gold' }); own(F.embers(box, { x: s.x, y: s.y + 100 * z, w: 210, rise: 250, n: 30, ms: plan.cut + 1500, cls: 'red' })); });
+      }
+      plan.rattles.forEach((ms) => at(ms, () => { sfx('chestRattle', { mat: 'gold' }); F.rattle(art); }));
+      at(plan.cut, () => {
+        sfx('packOpen', { n: t });
+        if (wax) wax.give(420);
+        if (pack.animate) pack.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'translateY(10px) scale(.96)', offset: 0.35 }, { opacity: 0, transform: 'translateY(46px) scale(.8)' }], { duration: 560, delay: 120, easing: 'ease-in', fill: 'forwards' });
+        if (!t) return;
+        own(F.ring(box, { x: s.x, y: s.y, scale: t === 2 ? 11 : 8, cls }));
+        own(F.burst(box, { x: s.x, y: s.y, size: t === 2 ? 480 : 380, cls }));
+        if (t === 2) {
+          own(p.rays = F.rays(box, { x: s.x, y: s.y, size: 1200 }));
+          const wide = lay('out', el, md);
+          own(F.flecks(wide, { w: wide.offsetWidth, h: wide.offsetHeight, n: 24, ms: 3000 }));
+          own(F.flecks(box, { w: box.offsetWidth, h: box.offsetHeight, n: 18, ms: 3000 }));
+        }
+      });
+      at(plan.out[plan.order[0]] || plan.cut, () => sfx('deal'));
+      const last = plan.order[plan.order.length - 1];
+      if ((op.cards || [])[last] && Ch() && Ch().glowOf && Ch().glowOf(op.cards[last], T) >= 3) at(plan.turn[last], () => sfx('legendary', { n: 1 }));
+    }
+    /** The pack's opening over: by its time, or a tap (`snap`: every card face up in its place, nothing left moving). */
+    function endOpen(p, snap) {
+      if (!p || !p.cer) return;
+      p.cer = false;
+      if (snap) {
+        p.fx.forEach((h) => h.end());
+        p.el.classList.remove('flip', 'anim');
+        p.el.querySelectorAll('.qm-pk').forEach((x) => x.classList.add('done'));
+        if (p.said) p.said();
+      } else {
+        if (p.rays) p.rays.fade(500);
+        const left = p.fx;
+        wait(1300, () => left.forEach((h) => h.end()));   // (the last flecks down, then the layers go)
+      }
+      p.fx = [];
     }
     /** str001 rules 4: the stage turned (a rotation, app.js fit): the open pack's fan is laid out
      *  again for the new width (its picks kept, face up); the rest follows the stage in CSS. */
@@ -71037,6 +71737,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (layout A: its grid has its own columns and zooms in each shape: drawn again; an open pack stays as it is)
       if (!dead && layer.classList.contains('sa')) draw({});
       if (dead || !pk || !op || pk.busy) return;
+      endOpen(pk, true);
       const el = packPop(op, false);
       if (pk.el.classList.contains('under')) el.classList.add('under');
       el.classList.remove('anim');
@@ -71465,7 +72166,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
             '<div class="qm-qcs n' + Math.min(3, left.length) + '">' + left.map((c) => qmCard(c, { mark: 'leave' })).join('') + '</div>' +
             '<div class="qm-qstep">' + esc(got.length === 1 ? 'This one joined' : 'These joined') + '</div><div class="qm-qcs n' + Math.min(3, got.length) + '">' + got.map((c) => qmCard(c, { mark: 'pick' })).join('') + '</div></div>';
         }
-        const line = id === 'drill' ? (got.length === 1 ? 'This one grew a step stronger' : 'These grew a step stronger') : id === 'kings_gambit' ? (rec.removed || []).length + ' left your deck; these ' + got.length + ' grew stronger'
+        const line = id === 'drill' ? (got.length === 1 ? 'This one rose a level' : 'These rose a level') : id === 'kings_gambit' ? (rec.removed || []).length + ' left your deck; these ' + got.length + ' rose ' + ((C.QM.tun(tunOf(run)).gambit || {}).steps || 2) + ' levels'
           : id === 'svc_patent' ? 'Your new hero' : id === 'svc_wagon' ? 'The covered wagon held' : 'Joined your deck';
         return '<div class="qm-qdone"><div class="qm-qstep">' + esc(line) + '</div><div class="qm-qcs n' + Math.min(3, got.length) + '">' + got.map((c) => qmCard(c, { mark: 'pick' })).join('') + '</div></div>';
       }
@@ -71521,31 +72222,51 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           // 2026-12-11 (owner: The King's Gambit taken from a pack showed "0 left your deck; these 0 grew stronger"): a pack's or
           // chest's take logs the ware's record under rec.ware
           if (QM_RANDOM[id]) { done = rec.ware && rec.ware.id === id ? rec.ware : rec; sfx('deal'); paint(); if (!src.ledger) pop.after = ledgerNext; return; }
-          app.toast(qmDoneLine(r, id, rec));
-          closePop(false, 0.5);
+          // 2026-12-25 (second pass, wave C): a ware on one chosen card holds the card up, in place of its toast
+          const held = !moment && wareHeld(r, wareChange(r, id, rec));
+          if (!held) app.toast(qmDoneLine(r, id, rec));
+          closePop(held, 0.5);
           // one001 rules 6: the Quartermaster's Ledger - the visit's first deck ware picks a second card, free
-          if (!src.ledger) ledgerNext();
+          if (!src.ledger) afterMoment(ledgerNext);
         }
       };
       paint();
       return pop;
     }
+    /** The card a ware changed (wareChange's x) held up, then away to the deck; false: it cannot play (the toast then). */
+    function wareHeld(r, x) {
+      const F = Fl();
+      if (!x || calm() || !F || !F.ware) return false;
+      const c = (r.deck || []).find((k) => k.uid === x.uid), html = c ? card(c, { T, run }) : '';
+      if (!c) return false;
+      const over = () => {
+        moment = null;
+        const w = waiting;
+        waiting = [];
+        w.forEach((fn) => fn());
+        bump(deckDv());
+        wait(60, () => { deckFull(); armTip(); });
+      };
+      hideTip();
+      moment = F.ware(root, { name: esc(x.name), glyph: icon('qm-' + x.id), cards: x.two ? [html, html] : [html], say: x.say, to: deckDv, calm: false, done: () => { if (!dead) over(); } });
+      return !!moment;
+    }
     /** The toast after a ware bought: what changed, in words. */
-    function qmDoneLine(r, id, rec) {
-      const d = C.QM.def(id) || {}, nm = (u) => { const c = (r.deck || []).find((x) => x.uid === u); return c ? (Cards().info ? Cards().info(c, tunOf(r)).name : C.cardName(c)) : 'a card'; };
+    function qmDoneLine(r, id, rec0) {
+      const rec = wareRec(rec0, id), d = C.QM.def(id) || {}, nm = (u) => wareName(r, u), x = wareChange(r, id, rec);
       if (rec.mark && id === 'colours') return 'Regimental Colours: ' + C.MARKS[rec.mark].name + ' on ' + (rec.changed || []).length + ' more basic units';
       if (rec.mark) return C.MARKS[rec.mark].name + ' on ' + nm((rec.changed || [])[0]);
       if (id === 'purge') return (rec.removed || []).length + ((rec.removed || []).length === 1 ? ' card left' : ' cards left') + ' your deck';
       // one001 rules 15
       if (id === 'long_day') return 'Long Day: your next battle has one more turn';
       if (id === 'eye_marshal') return 'Eye of the Marshal: once each turn, move a unit free';
-      if (id === 'svc_reequip') return 'Re-Equipped: now a ' + nm((rec.changed || [])[0]);
-      if (id === 'paymaster') return "Paymaster's Chest: " + nm((rec.changed || [])[0]) + ' grew stronger';
+      if (id === 'svc_reequip') return 'Re-Equipped: n' + x.say.slice(1);
+      if (id === 'drill_book') return 'Your formation gains ' + (C.QM.tun(tunOf(r)).drillBook || 3) + ' experience';
+      if (id === 'great_muster') return 'The Great Muster: ' + (rec.changed || []).length + ' basic units changed type';
       if (id === 'muster_roll') return (rec.changed || []).length + ' basic units gained a pip';
       if ((rec.added || []).length) return (rec.added.length === 1 ? nm(rec.added[0]) + ' joined' : rec.added.length + ' cards joined') + ' your deck';
-      if (id === 'reassign') return 'Reassigned: now a ' + nm((rec.changed || [])[0]);
-      if (id === 'transfer') return 'Transfer: ' + nm((rec.changed || [])[1]) + ' took the strength';
-      return d.name + ': ' + nm((rec.changed || [])[0]) + ' a step stronger';
+      if (id === 'reassign') return 'Reassigned: n' + x.say.slice(1);
+      return d.name + (x ? ': ' + nm(x.uid) + ' is now l' + x.say.slice(1) : '');
     }
     function openPromote(from, quiet) {
       const ids = R.choicesFor(run, 'promote');
@@ -71654,7 +72375,26 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (lg.length) moment = { destroy() {} };
       run = r; app.setRun(r); draw(o);
       if (lg.length) legendJoins(lg);
-      if (td > 0) wait(calm() ? 0 : 900, () => app.toast(td + ' gold to the debt · ' + ((r.debt || 0) > 0 ? r.debt + ' still owed' : 'Debt paid'), layer.querySelector('.top2 [data-act="debt"]') || layer.querySelector('.top2 [data-act="gold"]') || undefined));
+      const say = () => app.toast(td + ' gold to the debt · ' + ((r.debt || 0) > 0 ? r.debt + ' still owed' : 'Debt paid'), layer.querySelector('.top2 [data-act="debt"]') || layer.querySelector('.top2 [data-act="gold"]') || undefined);
+      // 2026-12-25 (second pass, wave C): the debt paid off is crossed out in the bar, in place of its toast; a seat or a slot
+      // gained is struck where it stands (once the tap that bought it has drawn what it shows)
+      const F = Fl(), owed = F ? F.debtCleared(was, r) : 0, got = F ? F.gained(was, r) : [];
+      if (owed) wait(calm() ? 0 : 450, () => afterMoment(() => { if (!F.debtPaid(root, { root, owed, line: DEBT_LINE, setDebt: app.setDebt, calm: calm() }) && td > 0) say(); }));
+      else if (td > 0) wait(calm() ? 0 : 900, say);
+      if (got.length) wait(40, () => afterMoment(() => got.forEach(showPlace)));
+    }
+    // (a debt owed after a battle takes its chests: Run.chestForfeits)
+    const DEBT_LINE = 'Your chests are your own again.';
+    // where a place gained lives: its own empty cell (in the pop-up open, else on the tab), then the control that leads to it
+    const PLACES = { seat: ['.so-ogs .so-seat', '.top2 [data-act="gens"]', '.so-tab[data-t="2"]'], order: ['.top2 [data-act="ords"]'], form: ['.so-ofs .so-seat', '.top2 [data-act="forms"]'] };
+    let placed = null;
+    function showPlace(g) {
+      const F = Fl(), here = (q) => [...(pop ? pop.el : layer).querySelectorAll(q)].filter((n) => F.inSight(root, n));
+      let el = null;
+      for (const q of pop ? ['.qm-seato'] : PLACES[g.kind]) { const ns = here(q); el = ns.filter((n) => !/Chief/.test(n.textContent)).pop() || ns.pop(); if (el) break; }
+      if (placed) placed.end();
+      placed = el ? F.placeAt(root, el, { text: g.text, calm: calm() }) : null;
+      if (!placed) app.toast(g.text);
     }
     /** wmp001 rules 11: the first unopened chest's stall index, or -1 (a chest left behind is gone). */
     const chestLeft = () => ((run.store && run.store.slots) || []).findIndex((s) => s && !s.spent && chestOf(s));
@@ -71795,6 +72535,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         tipDone('s-arm');
         dead = true;
         if (moment && moment.destroy) moment.destroy();
+        if (placed) placed.end();
         later.forEach(clearTimeout);
         if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
         root.removeEventListener('click', onClick);
@@ -71949,7 +72690,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="so-orw n' + n + '">' + Array.from({ length: n }, (x, k) => col(k)).join('') + '</div>' +
       '<p class="so-ofo">An order is used once, in a battle, and does not cost a play.</p></section></div>';
   }
-  globalThis.L1Store = { ordersTabOn, ordersCount, ordersTabHtml, actLine, ONE_PRESS, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { packTier, packPlan, ordersTabOn, ordersCount, ordersTabHtml, actLine, ONE_PRESS, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
@@ -71957,7 +72698,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // 2026-11-27 (owner: "use the space"): the rooms' full words
     genFacts, restockWords,
     // hlp001 rules 10 (2026-11-23): the Quartermaster
-    qmFlow, qmTap, qmBack, qmStepLine, QM_RANDOM, QM_LABEL };
+    qmFlow, qmTap, qmBack, qmStepLine, wareChange, wareRec, QM_RANDOM, QM_LABEL };
   if (globalThis.L1Screens) Object.assign(globalThis.L1Screens, { store });
 })();
 </script>
@@ -71982,6 +72723,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * panel's corner fades it to look at the board (hold it, or click it to keep the board in view until the next tap).
  * Pure helpers (test/one003-chestover.test.js): L1Chests = {pickInfo, takeLabel, unusedLeft, unusedWords, chestLine,
  * tokensOf, chestCount, forfeitWords, fanZoom, kindOf}.
+ * 2026-12-25 (tasks/one003-moments2-plan.md items 1 and 2; look only; test/one003-flair-open.test.js): the opening goes by the
+ * chest's level (chestTier: 0 plain and Bronze, 1 Silver, 2 Gold, 3 a boss's and the Hard Road's prize), every beat of it from
+ * one timetable (chestPlan), and the cards leave and turn in order of rarity, the rarest last. spoilsName: "Spoils of ...".
  */
 (function () {
   'use strict';
@@ -72108,8 +72852,39 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // none of it moves under reduced motion. CER: the opening's beats (ms) - the cards leave the chest at `rise`, one every
   // `step`, each turns `turn` after it rose; the room (stage px) the fan has across.
   const CER = { rise: 760, step: 110, turn: 380, flip: 500, room: 940 };
-  /** The opening's length for n cards (ms): the last card turned, its glow lit. */
-  const cerMs = (n) => CER.rise + CER.step * Math.max(0, n - 1) + CER.turn + CER.flip + 120;
+  /** 2026-12-25 (the owner: "a bit more fanfare depending on the level of chest/pack being opened"): a chest's level for its
+   *  opening, from its kind (L1Store.chestOf) and its pack's grade (C.PACKS): 3 a boss's or the Hard Road's prize, 2 Gold (The
+   *  King's Wager's too), 1 Silver, 0 Bronze and every other. Pure. */
+  function chestTier(ck, grade) {
+    if (ck === 'bossChest' || ck === 'hardChest') return 3;
+    return grade === 'gold' ? 2 : grade === 'silver' ? 1 : 0;
+  }
+  /** What each level adds to the opening (ms): `shift` before the lid (the rattles, the seal giving), `hold` before the last
+   *  card turns; `land`: the chest set down (its ring). */
+  const TIERS = [{ shift: 0, hold: 0, rattles: [], seal: null, land: null }, { shift: 0, hold: 400, rattles: [], seal: null, land: 230 },
+    { shift: 760, hold: 640, rattles: [440, 820], seal: null, land: 380 }, { shift: 1000, hold: 600, rattles: [440], seal: 760, land: 380 }];
+  /** The opening's one timetable (ms) for a chest of level `tier` holding cards of these glows (glowOf): {tier, land, rattles,
+   *  seal, shift, lid (it swings), order, out, turn, end (the last card turned, its glow lit)}. The css (chests.css .cer-in)
+   *  takes `shift`, `out` and `turn` from it as --cs, --rd and --td; every sound and effect its moment. Pure. */
+  function chestPlan(tier, glows) {
+    const t = TIERS[tier] || TIERS[0], F = globalThis.L1Flair;
+    return Object.assign({ tier: TIERS[tier] ? tier : 0, land: t.land, rattles: t.rattles.slice(), seal: t.seal, shift: t.shift, lid: t.shift + 342 },
+      F.fanPlan(glows, { at: t.shift + CER.rise, out: CER.step, turn: CER.turn, step: CER.step, flip: CER.flip, tail: 120, hold: t.hold }));
+  }
+  /** The opening's length for n cards (ms) in a chest of level `tier`. */
+  const cerMs = (n, tier) => chestPlan(tier || 0, Array(Math.max(0, n)).fill(0)).end;
+  // (the bosses whose full name does not go after "Spoils of")
+  const SPOILS = { siege: 'the Capital', citadel: 'the Citadel', hill: 'the Hill' };
+  /** A boss's chest by the boss just beaten, "Spoils of the Border Tower" (his name as the map and his fall say it,
+   *  L1Map.bossFacts); '' when the battle was no boss's. Pure. */
+  function spoilsName(run) {
+    try {
+      if (!run || !R.isBoss(run)) return '';
+      const f = globalThis.L1Map && globalThis.L1Map.bossFacts ? globalThis.L1Map.bossFacts(run, run.battle) : null;
+      const n = f && (SPOILS[f.kind] || String(f.name || '').replace(/^The /, 'the '));
+      return n ? 'Spoils of ' + n : '';
+    } catch (e) { return ''; }
+  }
   /** A card's glow by its rarity (0 none, 1 uncommon, 2 rare, 3 legendary). */
   function glowOf(c, T) {
     const K = Cards();
@@ -72153,12 +72928,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (d) { const n = d.querySelector('.n'); if (n) n.textContent = (run.deck || []).length; d.setAttribute('aria-label', 'Your deck'); }
     }
     function set(r) {
-      const n0 = ((run && run.log) || []).length, rows = ((r && r.log) || []).slice(n0), td = rows.reduce((a, e) => a + ((e && e.toDebt) || 0), 0);
+      const n0 = ((run && run.log) || []).length, rows = ((r && r.log) || []).slice(n0), td = rows.reduce((a, e) => a + ((e && e.toDebt) || 0), 0), was = run, F = Fl();
       run = r;
       app.setRun(r);
       syncTop();
-      if (td > 0) wait(calm() ? 0 : 900, () => app.toast(td + ' gold to the debt · ' + ((r.debt || 0) > 0 ? r.debt + ' still owed' : 'Debt paid')));
+      // 2026-12-25 (second pass, wave C): a seat bought over a chest is stamped at the top bar's generals (the board's column
+      // is under the veil); the debt paid off crossed out in the bar, in place of its toast
+      const g = F ? F.gained(was, r)[0] : null, owed = F ? F.debtCleared(was, r) : 0;
+      if (g) wait(40, () => { const el = [root.querySelector('.top2 [data-act="' + PLACE_ACT[g.kind] + '"]'), root.querySelector('.top2')].find((n) => F.inSight(host(), n)); if (el) F.placeAt(host(), el, { text: g.text, calm: calm() }); });
+      const say = () => app.toast(td + ' gold to the debt · ' + ((r.debt || 0) > 0 ? r.debt + ' still owed' : 'Debt paid'));
+      if (owed) onceClear(() => { if (!F.debtPaid(host(), { root, owed, line: DEBT_LINE, setDebt: app.setDebt, calm: calm() }) && td > 0) say(); });
+      else if (td > 0) wait(calm() ? 0 : 900, say);
     }
+    const PLACE_ACT = { seat: 'gens', order: 'ords', form: 'forms' }, DEBT_LINE = 'Your chests are your own again.';
+    /** fn a moment from now, after a legendary's own moment. */
+    const onceClear = (fn) => { wait(calm() ? 0 : 450, () => { if (lgm) onceClear(fn); else fn(); }); };
     syncTop();
 
     // ---- what shows: the open chest, the next one, the forfeited, or the end ----
@@ -72242,16 +73026,22 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const S = Store(), sl = (run.store.slots || [])[op.slot] || {};
       return chestMat(op.cards, T, S.chestOf ? S.chestOf(sl) : 'chest', ((C.packDef && C.packDef(op.pack)) || {}).grade);
     }
-    function panelHtml(op) {
+    /** The open chest's timetable (chestPlan); a Promotion-only chest's one card: a rare one's glow. */
+    function planOf(op) {
+      const S = Store(), sl = (run.store.slots || [])[op.slot] || {};
+      return chestPlan(chestTier(S.chestOf ? S.chestOf(sl) : 'chest', ((C.packDef && C.packDef(op.pack)) || {}).grade), op.promoOnly ? [2] : (op.cards || []).map((c) => glowOf(c, T)));
+    }
+    function panelHtml(op, plan) {
+      const at = (k) => 'style="--k:' + k + ';--rd:' + plan.out[k] + 'ms;--td:' + plan.turn[k] + 'ms"';
       const S = Store(), sl = (run.store.slots || [])[op.slot] || {}, ck = S.chestOf ? S.chestOf(sl) : 'chest';
-      const name = (S.chestName && S.chestName(sl)) || 'Reward chest', f = fanOf(op), cs0 = op.cards || [], po = !!op.promoOnly;
+      const name = (ck === 'bossChest' && !sl.obj && spoilsName(run)) || (S.chestName && S.chestName(sl)) || 'Reward chest', f = fanOf(op), cs0 = op.cards || [], po = !!op.promoOnly;
       // one002 rules 8: a Promotion-only chest's one card (promoFace) stands where the cards do; its strip stays hidden
       const cs = po ? [{ kind: 'promo' }] : cs0;
       const backIc = globalThis.L1PackArt && L1PackArt.back ? L1PackArt.back((S.packInfo && S.packInfo(C.packDef(op.pack))) || {}) : 'card';
-      const fan = po ? '<div class="chx-c gl2 chx-pc" data-c="promo" data-k="0" style="--k:0"><span class="chx-gl" aria-hidden="true"></span>' +
+      const fan = po ? '<div class="chx-c gl2 chx-pc" data-c="promo" data-k="0" ' + at(0) + '><span class="chx-gl" aria-hidden="true"></span>' +
           '<div class="chx-flip"><div class="chx-face">' + promoFace(op, run, !!(pk && pk.promoAsk)) + '</div><div class="chx-back"><span class="m">' + icon(backIc) + '</span></div></div></div>' : cs.map((c, k) => {
         const gl = glowOf(c, T);
-        return '<div class="chx-c' + (gl ? ' gl' + gl : '') + '" data-c="' + (op.all || soleOrder(op) ? 'none' : 'sel') + '" data-k="' + k + '" style="--k:' + k + '">' +
+        return '<div class="chx-c' + (gl ? ' gl' + gl : '') + '" data-c="' + (op.all || soleOrder(op) ? 'none' : 'sel') + '" data-k="' + k + '" ' + at(k) + '>' +
           (gl ? '<span class="chx-gl" aria-hidden="true"></span>' : '') +
           // (one001 rules 18 put a slot order's rule again under its card; polish 7, 2026-12-12: the polished order card reads
           // its rule at the fan's size, so the rule shows once, on the card)
@@ -72261,9 +73051,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const grade = ((C.packDef && C.packDef(op.pack)) || {}).grade, art = artOf(ck, op.pack, '');
       const big = '<div class="chx-big k-' + esc(ck || 'chest') + (grade ? ' g-' + esc(grade) : '') + '" aria-hidden="true"><span class="chx-shine"></span><span class="chx-body">' + art + '</span>' +
         '<span class="chx-mouth"></span><span class="chx-lid">' + art + '</span></div>';
-      return '<div class="pnl chx cer' + (calm() ? '' : ' anim') + '" role="dialog" aria-label="' + esc(name) + '" style="--z:' + f.z.toFixed(3) + ';--n:' + cs.length + '">' +
+      return '<div class="pnl chx cer' + (calm() ? '' : ' anim') + ' t' + plan.tier + '" role="dialog" aria-label="' + esc(name) + '" style="--z:' + f.z.toFixed(3) + ';--n:' + cs.length + ';--cs:' + plan.shift + 'ms">' +
         '<button class="chx-peek" data-c="peek" data-sfx="none" aria-label="Hold to look at the board">' + icon('eye') + '</button>' +
-        '<div class="chx-hd"><div class="chx-nm"><b>' + esc(name) + '</b><span data-r="line">' + esc(chestLine(op)) + '</span></div>' +
+        '<div class="chx-hd"><div class="chx-nm' + (name.length > 21 ? ' long' : '') + '"><b>' + esc(name) + '</b><span data-r="line">' + esc(chestLine(op)) + '</span></div>' +
           '<div class="chx-take" data-r="banner" hidden></div></div>' +
         '<div class="chx-mid"><div class="chx-fan n' + cs.length + ' k-' + (po ? 'order' : kindOf(op)) + '">' + (cs.length ? fan : '<div class="chx-empty">Nothing in it.</div>') + '</div>' + big + '</div>' +
         // one002 rules 5: a Promotion found in the chest, its own strip (promoHtml)
@@ -72392,21 +73182,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const key = packKey(op);
       if (pk && pk.key === key) { paintActs(); return; }
       if (pk) { pk.el.remove(); pk = null; }
-      const holder = document.createElement('div');
-      holder.innerHTML = panelHtml(op);
+      const holder = document.createElement('div'), plan = planOf(op);
+      holder.innerHTML = panelHtml(op, plan);
       const el = holder.firstElementChild;
       const turn = !!flip && !calm();
-      const n = op.promoOnly ? 1 : (op.cards || []).length;
       if (turn) {
         el.classList.add('flip');
         // 2026-12-04 (owner, iPad: one general of a generals pack did not show): a card that has turned goes flat (.done,
         // chests.css); the timer is the net for a turn whose end never reports
         const done = (x) => { if (x) x.classList.add('done'); };
         el.addEventListener('animationend', (e) => { if (e.animationName === 'chx-turn') done(e.target.closest('.chx-c')); });
-        wait(cerMs(n) + 200, () => el.querySelectorAll('.chx-c').forEach(done));
+        wait(plan.end + 200, () => el.querySelectorAll('.chx-c').forEach(done));
       }
       layer.appendChild(el);
-      pk = { key, el, picks: soleOrder(op) || op.all ? (op.all ? op.cards.map((c, i) => i) : [0]) : [], ask: false, busy: false, cer: false };
+      pk = { key, el, picks: soleOrder(op) || op.all ? (op.all ? op.cards.map((c, i) => i) : [0]) : [], ask: false, busy: false, cer: false, fx: [] };
       // (polish wave 5: reduced motion - the chest is open at once, and so is its sound)
       if (flip && !turn) sfx('chestOpen', { mat: matOf(op) });
       paintFaces();
@@ -72423,12 +73212,44 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // flick - a legendary one with its bugle call; the material richer the rarer what is inside (chestMat)
         const sm = { mat: matOf(op) }, on = () => pk === mine && mine.cer;
         sfx('chestPresent', sm);
-        wait(300, () => { if (on()) sfx('chestOpen', sm); });
-        wait(CER.rise, () => { if (on()) sfx('deal'); });
-        if (op.promoOnly) wait(CER.rise + CER.turn, () => { if (on()) sfx('legendary', { n: 1 }); });
-        (op.cards || []).forEach((c, k) => wait(CER.rise + CER.turn + CER.step * k, () => { if (on()) sfx(glowOf(c, T) >= 3 ? 'legendary' : 'deal', { n: 1 }); }));
-        wait(cerMs(n) + 300, () => { if (pk === mine && mine.cer) endCer(mine, false); });
+        // (2026-12-25: every moment from the chest's own timetable, chestPlan)
+        const at = (ms, fn) => wait(ms, () => { if (on()) fn(); });
+        plan.rattles.forEach((ms) => at(ms, () => sfx('chestRattle', sm)));
+        if (plan.seal !== null) at(plan.seal, () => sfx('sealBreak'));
+        at(plan.shift + 300, () => sfx('chestOpen', sm));
+        at(plan.shift + CER.rise, () => sfx('deal'));
+        if (op.promoOnly) at(plan.turn[0], () => sfx('legendary', { n: 1 }));
+        else (op.cards || []).forEach((c, k) => at(plan.turn[k], () => sfx(glowOf(c, T) >= 3 ? 'legendary' : 'deal', { n: 1 })));
+        cerFx(mine, op, plan, at);
+        wait(plan.end + 300, () => { if (pk === mine && mine.cer) endCer(mine, false); });
       }
+    }
+    /** 2026-12-25 (item 1): what the chest's level adds, each at its moment (plan) and only while the opening runs. In the
+     *  panel's two layers, one behind the chest (its rays), one over it and under the cards (ring, sparks, gold); a tap takes
+     *  them away with the rest (endCer), its own time lets the rays fade. Nothing here takes a press. */
+    function cerFx(p, op, plan, at) {
+      const F = Fl(), el = p.el, big = el.querySelector('.chx-big');
+      if (!F || !big) return;
+      const t = plan.tier, cls = ['', 'cold', '', 'red'][t], own = (h) => { if (h) p.fx.push(h); return h; };
+      const lay = (c, before) => { const n = document.createElement('div'); n.className = 'chx-fx ' + c; n.setAttribute('aria-hidden', 'true'); if (before) el.insertBefore(n, el.firstChild); else el.appendChild(n); own({ end: () => n.remove() }); return n; };
+      const front = lay('over'), back = t >= 2 ? lay('under', true) : null, where = (n) => (F.spot(front, n) || { x: 0, y: 0, w: 0, h: 0 });
+      // a rare card: a sheen across it and a ring behind it as it turns (a legendary keeps its glow and its call)
+      if (!op.promoOnly) (op.cards || []).forEach((c, k) => { if (glowOf(c, T) === 2) at(plan.turn[k] + 280, () => { const n = el.querySelector('.chx-c[data-k="' + k + '"]'), s = where(n); own(F.sheen(n)); own(F.ring(front, { x: s.x, y: s.y, scale: 11, ms: 760, cls })); }); });
+      if (!t) return;
+      if (t >= 2) el.classList.add('deep');
+      if (plan.seal !== null) {
+        const s = own(F.seal(big, { x: 80, y: 106, size: 66, html: icon('boss') }));
+        if (s) at(plan.seal, () => { s.give(620); own(F.ring(front, Object.assign(where(big), { scale: 6, cls }))); });
+      }
+      at(plan.land, () => { const s = where(big); own(F.ring(front, { x: s.x, y: s.y + s.h * 0.32, scale: t > 1 ? 9 : 7, cls })); });
+      plan.rattles.forEach((ms) => at(ms, () => F.rattle(big)));
+      at(plan.lid, () => {
+        const s = where(big), y = s.y - s.h * 0.02;
+        own(F.burst(front, { x: s.x, y, size: [0, 340, 460, 440][t], cls }));
+        own(F.embers(front, { x: s.x, y, w: s.w * 0.8, rise: 260, n: [0, 10, 26, 22][t], ms: t > 1 ? 2200 : 1500, cls }));
+        if (back) own(p.rays = F.rays(back, { x: s.x, y, size: 1100, cls }));
+        if (t === 2) own(F.flecks(front, { w: front.offsetWidth, h: front.offsetHeight, n: 34, ms: 3000 }));
+      });
     }
     /** Each card's way out of the chest: --dx / --dy (its own px, before its zoom) from its place to the chest's mouth. */
     function aimFromChest(el) {
@@ -72448,6 +73269,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     function endCer(p, snap) {
       if (!p || !p.cer) return;
       p.cer = false;
+      if (snap) p.fx.forEach((h) => h.end()); else if (p.rays) p.rays.fade(500);
+      p.fx = [];
       if (snap) {
         p.el.classList.add('snap');
         p.el.classList.remove('flip');
@@ -72742,7 +73565,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return over(root, ctx);
   }
 
-  globalThis.L1Chests = { promoWords, promoFace, proStep, over, screen, pickInfo, takeLabel, unusedLeft, unusedWords, chestLine, tokensOf, chestCount, forfeitWords, fanZoom, kindOf, CER, cerMs, chestMat };
+  globalThis.L1Chests = { promoWords, promoFace, proStep, over, screen, pickInfo, takeLabel, unusedLeft, unusedWords, chestLine, tokensOf, chestCount, forfeitWords, fanZoom, kindOf, CER, cerMs, chestMat, glowOf, chestTier, chestPlan, spoilsName };
   if (globalThis.L1Screens) globalThis.L1Screens.chests = screen;
 })();
 </script>
@@ -74045,6 +74868,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const armyKind = (c) => (c.kind === 'hero' ? 'hero' : c.kind === 'officer' ? 'officer' : c.id ? 'Sappers\' work' : 'Sappers');
   function armyScreen(root, ctx) {
     const app = ctx.app, run = ctx.run, T = ctx.T, K = Cards(), fmtX = K.fmt || fmt;
+    let begun = null;   // (2026-12-25: the run's beginning showing - beginMoment)
     const steps = visitPicks(run);
     const stepsHtml = steps.map((x, i) => (i ? '<span class="mo-link' + (x.done || x.now ? ' on' : '') + '"></span>' : '') +
       '<div class="mo-step ' + (x.done ? 'done' : x.now ? 'now' : 'todo') + '"><span class="d">' + (x.done ? CHECK : i + 1) + '</span><span class="t">' + esc(x.kind === 'general' ? 'General' : PICK_STEP[x.kind] || '') + '</span></div>').join('');
@@ -74126,14 +74950,71 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     on(root, {
       form: () => { if (K.openForms) { try { K.openForms({ run, T }); } catch (e) { /* the drawer only */ } } },
       ok: () => {
+        if (begun) return;
         let next;
         try { next = R.choosePick(run, 'march'); } catch (e) { if (app.toast) app.toast('That choice cannot be taken now'); return; }
         sfx('march');
         app.setRun(next);
-        app.route();
+        // (2026-12-25: the banner raised, once a run; then the map as before)
+        begun = beginMoment(app, root, { a: run, b: next, T, then: () => app.route() });
+        if (!begun) app.route();
       }
     });
-    return { destroy: () => {} };
+    return { destroy: () => { if (begun && begun.end) begun.end(); } };
+  }
+
+  // ---- 2026-12-25 (tasks/one003-moments2-plan.md item 9, second pass, wave B, the owner on the mock-ups: "Build all ten"; look
+  // only): THE RUN BEGINS - after March on the army step, the opening's last: the chosen general and the chosen formation come
+  // together and the banner goes up between them (the pennant the campaigns raise), its line the first campaign's name and
+  // the run's battles. Any press goes on to what came next before (the map, which then draws itself). Once a run (the
+  // screens' seen flag `begun`: the seed; nothing in the run); not on a reload (the run is on its map by then), nor under
+  // Reduced motion.
+  /** Does run `b` begin with this press (`a`: the run before it)? seen: the flag kept. Pure (tests). */
+  function beginDue(a, b, seen) {
+    const p = a && Array.isArray(a.picks) ? a.picks[0] : null;
+    return !!(p && p.kind === 'army' && p.battle === 0 && b && b.seed === a.seed && b.phase !== 'draft' && !(b.picks || []).length && !(b.results || []).length && seen !== b.seed);
+  }
+  /** What it shows: {gen (the general), key (the formation's shape), name, units, x, camp (campaign I's name), battles}, or
+   *  null without the two. Pure (tests). */
+  function beginFacts(run, T) {
+    const g = ((run && run.generals) || [])[0], path = run && C.linePathOf ? C.linePathOf(run) : [], key = path[path.length - 1] || '';
+    if (!g || !key) return null;
+    return { gen: g, key, name: C.lineNameOf ? C.lineNameOf(run) : 'Your formation', units: String(key).replace(/[^a-z]/g, '').length,
+      x: C.FV && C.FV.lineX ? C.FV.lineX(key, T, path[0]) : null, camp: ((C.CAMPAIGNS || [])[0] || {}).name || '', battles: run.battles || 0 };
+  }
+  function beginHtml(run, T, f) {
+    const K = Cards(), line = ['Campaign ' + ROMAN[0], f.camp, f.battles ? f.battles + ' battles to win the war' : ''].filter(Boolean).join(' · ');
+    return '<div class="fb-veil"></div><div class="fb-in" role="dialog" aria-label="' + esc('The banner is raised. ' + line) + '"><div class="mo-title fb-t">The banner is raised</div>' +
+      '<div class="fb-row"><div class="fb-g">' + (K.plaque ? K.plaque(f.gen, { T, run, size: 'big' }) : '') + '</div>' +
+      '<div class="fb-pole bw-pens" aria-hidden="true"><i class="fb-staff"></i><i class="fb-bar"></i><span class="bw-pw new"><span class="bw-pen"><i></i><b>' + ROMAN[0] + '</b></span></span></div>' +
+      '<div class="fb-f">' + vpGrid(f.key) + '<b>' + esc(f.name) + '</b><span>' + f.units + ' units' + (f.x ? '<span class="l1fx form">×' + esc(fmt(f.x)) + '</span>' : '') + '</span></div></div>' +
+      '<div class="fb-l">' + esc(line) + '</div><button type="button" class="btn fb-go">Continue</button></div>';
+  }
+  /** The moment over the stage; o {a, b (the run before, after), T, then}. -> {end()}, or null (the caller goes on itself). */
+  function beginMoment(app, root, o) {
+    const F = globalThis.L1Flair, host = app.stage || root;
+    if (!F || !F.moment || typeof document === 'undefined' || !app.uiSeen || !beginDue(o.a, o.b, app.uiSeen('begun'))) return null;
+    if (app.reducedMotion && app.reducedMotion()) return null;
+    let m = null, off = null, over = false;
+    try {
+      const f = beginFacts(o.b, o.T);
+      if (!f) return null;
+      m = F.moment(host, { cls: 'fbegin', html: beginHtml(o.b, o.T, f), ms: 2100, calm: false, quick: true, done: () => { over = true; if (off) off(); o.then(); }, cues: [
+        [1450, () => {
+          if (globalThis.L1Haptics) L1Haptics.pulse();
+          const at = F.spot(m.node, m.node.querySelector('.fb-pole .bw-pw'));
+          if (at) F.ring(m.node, { x: at.x, y: at.y, scale: 8, calm: false });
+        }]
+      ] });
+      if (!m) return null;
+      app.uiSeen('begun', o.b.seed);
+      off = F.screenTaps(m);
+      return { end: () => { if (over) return; if (off) off(); m.end(); } };
+    } catch (e) {
+      if (off) off();
+      if (m) m.end();
+      return null;
+    }
   }
 
   // ---- the bosses' finales (the run intro's stations until rules 10; its cards stay for the tests) ----------
@@ -75423,7 +76304,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { destroy: () => clearAll(timers) };
   }
   const SCREENS = { draft, pick, bossIntro, reprieve, levelUp, won, lost, levelMoment };
-  G.L1Moments = { growFacts, growMoment, bossBoard, OWN_CREST, paradeHtml, finalBanner, evolveMoment, vpGrid, vpOption, vpKeep, FORM_GROW, STORY, storyOf, visitPicks, finaleCard, fieldBoard, FIN_CREST, threeFieldsBody, fieldsNeed, FIELD_PAL, martyrPlate, reprieveLost, setPieceBoard, skKindShort, SP_CREST, CAMP_STORY, trackScen, failedGoals, scenRules, campScene, endsAtCapital, twistCrest, splitLevelUps, stripLayout, stripHtml, levelStrip, BIG_RANK, defeatLine, wonStats, breachedWall, peekPlate, levelTimes, flecks, countAt, twistName, twistLine, twistIcon, twistBoard, siegeBoard, siegeCrest, renameLine, rankChange, changeLine, mergeLevelUps, lostScore, generalCards, rankLine, part2Left, part2Cards, skirmishOf, track30, trackStates, trackFill, deckZoom, deckLayout, roleLabel, deckMeter, deckLeaders, whyHtml, armyView, SCREENS: Object.keys(SCREENS) };
+  G.L1Moments = { growFacts, growMoment, beginDue, beginFacts, beginHtml, beginMoment, bossBoard, OWN_CREST, paradeHtml, finalBanner, evolveMoment, vpGrid, vpOption, vpKeep, FORM_GROW, STORY, storyOf, visitPicks, finaleCard, fieldBoard, FIN_CREST, threeFieldsBody, fieldsNeed, FIELD_PAL, martyrPlate, reprieveLost, setPieceBoard, skKindShort, SP_CREST, CAMP_STORY, trackScen, failedGoals, scenRules, campScene, endsAtCapital, twistCrest, splitLevelUps, stripLayout, stripHtml, levelStrip, BIG_RANK, defeatLine, wonStats, breachedWall, peekPlate, levelTimes, flecks, countAt, twistName, twistLine, twistIcon, twistBoard, siegeBoard, siegeCrest, renameLine, rankChange, changeLine, mergeLevelUps, lostScore, generalCards, rankLine, part2Left, part2Cards, skirmishOf, track30, trackStates, trackFill, deckZoom, deckLayout, roleLabel, deckMeter, deckLeaders, whyHtml, armyView, SCREENS: Object.keys(SCREENS) };
   G.L1Screens = Object.assign(G.L1Screens || {}, SCREENS);
 })();
 </script>
@@ -78128,18 +79009,55 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return el;
   }
 
+  // ---- 2026-12-25 (tasks/one003-moments2-plan.md item 10, second pass, wave B; look only): your place ----
+  /** The finished first attempts whose place has not shown yet (this page only; nothing is kept): recKey -> its score. */
+  const PENDING = {};
+  /** Where the just finished run stands on a board state: {place (1 the first), at (its row in the list shown; -1: under it)}
+   *  or null - no board, no row of this player, or a row that is not this run's (its score). Pure (tests). */
+  function placeOf(state, me, score) {
+    const place = rankOf(state, me);
+    if (!place) return null;
+    const at = me ? (state.rows || []).findIndex((x) => x.player === me) : -1, row = at >= 0 ? state.rows[at] : state.me;
+    return row && Math.round(+row.score || 0) === Math.round(+score || 0) ? { place, at } : null;
+  }
+  /** The row climbs to its place (L1Flair.climb), once the board is in sight; a first place has a won run's light and gold. */
+  function placeFx(root, p, done) {
+    const F = G.L1Flair, bd = root.querySelector('[data-r="board"]'), pnl = root.querySelector('.dy-board');
+    const list = bd && bd.querySelector(p.at >= 0 ? '.dy-rows' : '.dy-mine'), rows = list ? [...list.children] : [], at = p.at >= 0 ? p.at : 0;
+    if (!F || !pnl || !rows[at]) return null;
+    let run = null;
+    const off = F.inView(rows[at], () => {
+      done();
+      run = F.climb(pnl, rows, at, { text: F.ordinal(p.place) + ' today', x: '64%', size: 24, first: p.place === 1 ? root.querySelector('.dy') : null, num: p.at < 0 ? null : (r, i) => {
+        r.firstElementChild.textContent = i + 1;
+        ['p1', 'p2', 'p3'].forEach((c, k) => r.classList.toggle(c, k === i));
+      } });
+    });
+    return { end() { off(); if (run) run.end(); } };
+  }
+
   // ---- the screen -------------------------------------------------------------------------------------
   function daily(root, ctx) {
     const app = ctx.app, D = app.daily, T = ctx.T || C.TUN_DEFAULT;
     const v = D.view(), o = (ctx.daily) || {};
     const still = !!(app.reducedMotion && app.reducedMotion());
     const me = D.player();
-    let board = { status: 'loading' }, alive = true;
+    let board = { status: 'loading' }, alive = true, climbing = null;
     const timers = [];
     root.innerHTML = screenHtml(v, { just: o.just, board, me, T, still });
     const gens = root.querySelector('[data-r="gens"]');
     if (gens && Cards().bindLongPress) Cards().bindLongPress(gens, { ctx: () => ({ T }), tap: true });
-    const paint = () => { const el = root.querySelector('[data-r="board"]'); if (alive && el) el.innerHTML = boardHtml(board, me); };
+    const todayKey = v.day && C.Daily.recKey ? C.Daily.recKey(v.day) : '';
+    if (o.just && !o.just.practice && v.rec && v.saved && v.saved.daily && C.Daily.recKey(v.saved.daily) === todayKey && !v.rec.posted) PENDING[todayKey] = o.just.score;
+    const paint = () => {
+      const el = root.querySelector('[data-r="board"]');
+      if (!alive || !el) return;
+      if (climbing) { climbing.end(); climbing = null; }
+      el.innerHTML = boardHtml(board, me);
+      if (still || !(todayKey in PENDING)) return;
+      const p = placeOf(board, me, PENDING[todayKey]);
+      if (p) { try { climbing = placeFx(root, p, () => { delete PENDING[todayKey]; }); } catch (e) { climbing = null; } }
+    };
     const load = () => {
       board = { status: 'loading' };
       paint();
@@ -78190,10 +79108,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         G.L1Screens.deck(app.stage || root, { run: { deck: cards, generals: dd.generals, tun: DT }, T: DT, app: null }, { cards, title: 'Daily #' + dd.n + ' deck' });
       }
     });
-    return { destroy() { alive = false; timers.forEach(clearTimeout); } };
+    return { destroy() { alive = false; timers.forEach(clearTimeout); if (climbing) climbing.end(); } };
   }
 
-  G.L1Daily = { mergeBoards, dayBoard, earlierRecord, earlierLine, dateWords, stateOf, homeLabel, modNames, modsHtml, resultHtml, rankOf, boardHtml, screenHtml, namePlateHtml, askName };
+  G.L1Daily = { mergeBoards, dayBoard, earlierRecord, earlierLine, dateWords, stateOf, homeLabel, modNames, modsHtml, resultHtml, rankOf, placeOf, boardHtml, screenHtml, namePlateHtml, askName };
   G.L1Screens = Object.assign(G.L1Screens || {}, { daily });
 })();
 </script>
@@ -78737,7 +79655,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * best score; tools/sheets/collect.gs after 2026-12-13) has its score as a button that opens it (app.replay: the battle
  * screen, read-only); a row without one (an older run, the older collector) shows as before, its score plain text.
  *
- * L1RunBoard = {GAME, KEY, TOP, WAIT_MS, modeOf(app), modeLine(mode), url(rules, ids), parse(j, rules), view(state, mode,
+ * 2026-12-25 (second pass, wave B, tasks/one003-moments2-plan.md item 10; look only): the run that just ended (ended(run): app.js,
+ * as its end shows; this page's memory only) climbs to its place the first time a fresh list holds its row, with a stamp ("3rd
+ * on the Run Board"), once a run. A row is a player's furthest battle and best battle score over all runs, so it is this run's
+ * only when all three (battle, won, best score) are: placeOf; a run that did not make the player's row has no climb.
+ *
+ * L1RunBoard = {ended(run), placeOf(view, ended), GAME, KEY, TOP, WAIT_MS, modeOf(app), modeLine(mode), url(rules, ids), parse(j, rules), view(state, mode,
  *   name), panelHtml(view, status), html(app), mount(root, app) -> {sync(), fit(), open(), close(), destroy(), state()},
  *   load(), setFetch(fn | null), reset() (tests)}
  */
@@ -78888,6 +79811,22 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return '<div class="rb-side' + (st === 'off' ? ' off' : '') + '" aria-live="polite" data-m="' + esc(modeOf(app)) + '">' + panelHtml(v, st) + '</div>' + BTN;
   }
 
+  /** The run that ended and has not shown its place: {seed, mode, battle, won, best}, or null. */
+  let last = null;
+  const shownFor = {};
+  function ended(run) {
+    const rs = (run && run.results) || [], r = rs[rs.length - 1], R = G.TTFCore4 && G.TTFCore4.Run;
+    if (!r || run.daily || (run.phase !== 'won' && run.phase !== 'lost') || shownFor[run.seed]) return;
+    last = { seed: run.seed, mode: R && R.growOf ? R.growOf(run) : 'shape', battle: r.battle, won: run.phase === 'won', best: Math.max(0, ...rs.map((x) => Math.round(+x.total || 0))) };
+  }
+  /** The ended run's place in view v: {place, at (its row among the five; -1: the row under them)}, or null when the player's
+   *  row is not that run's. Pure (tests). */
+  function placeOf(v, e) {
+    if (!v || !e || v.mode !== e.mode) return null;
+    const at = (v.rows || []).findIndex((r) => r.me), r = at >= 0 ? v.rows[at] : v.extra;
+    return r && r.battle === e.battle && !!r.won === !!e.won && r.best === e.best ? { place: r.place, at } : null;
+  }
+
   /** Wire the board on the title in `root` (after its markup is in): load, switch with the option, fit, the pop-up. */
   function mount(root, app) {
     const btns = root && root.querySelector ? root.querySelector('.hm-btns') : null;
@@ -78895,7 +79834,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!btns || !side) return { sync() {}, fit() {}, open() {}, close() {}, destroy() {}, state: status };
     const stage = (app && app.stage) || (root.closest ? root.closest('#stage') : null) || root;
     let mode = modeOf(app), drawn = null, ov = null, gone = false, onKey = null;
-    let shown = null;
+    let shown = null, climbing = null, fresh = false;
+    const calm = () => !!(app && app.reducedMotion && app.reducedMotion());
+    const still = () => { if (climbing) { climbing.end(); climbing = null; } };
     const paint = () => {
       const st = status(), v = st === 'ok' ? view(cached(), mode, myName()) : null;
       shown = v;
@@ -78903,12 +79844,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       btns.classList.toggle('rb-none', st === 'off');
       side.classList.toggle('off', st === 'off');
       if (side.dataset) side.dataset.m = mode;
-      if (h !== drawn) { side.innerHTML = h; drawn = h; }
+      if (h !== drawn) { still(); side.innerHTML = h; drawn = h; }
       if (ov) { const p = ov.querySelector('.rb-pp'); if (p) p.innerHTML = h || panelHtml(null, 'loading'); }
       if (st === 'off' && ov) close();
     };
     drawn = side.innerHTML;
-    const sync = () => { if (gone) return; const m = modeOf(app); if (m !== mode) { mode = m; paint(); fit(); } };
+    /** The ended run's climb in the board that is up (the panel, or the open pop-up), after a fresh list; once a run. */
+    const climb = () => {
+      const F = G.L1Flair, e = last, p = fresh && e && !climbing && F && F.climb && !calm() ? placeOf(shown, e) : null;
+      const up = Array.from(stage.querySelectorAll ? stage.querySelectorAll('.l1ov') : []).some((n) => n !== ov);   // (a notice over the title: later)
+      if (!p || gone || up) return;
+      const box = ov ? ov.querySelector('.rb') : btns.classList.contains('rb-pop') ? null : side.querySelector('.rb');
+      if (!box) return;
+      const all = Array.from(box.querySelectorAll('.rb-r')), rows = p.at >= 0 ? all.slice(0, (shown.rows || []).length) : all.slice(-1), at = Math.max(0, p.at);
+      climbing = F.climb(box, rows, at, { text: F.ordinal(p.place) + ' on the Run Board', x: '50%', size: 18, num: p.at < 0 ? null : (r, i) => { r.firstElementChild.textContent = i + 1; r.classList.toggle('first', i === 0); } });
+      if (climbing) { shownFor[e.seed] = 1; last = null; }
+    };
+    const sync = () => { if (gone) return; const m = modeOf(app); if (m !== mode) { mode = m; paint(); fit(); climb(); } };
     // the room beside the buttons: the panel's box (22 px off the block, 292 px wide, 12 px clear of the stage's edge) on
     // the stage, clear of the Menu and Sound buttons; else the pop-up's button
     const fit = () => {
@@ -78959,6 +79911,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!ov) return;
       if (onKey && typeof G.removeEventListener === 'function') G.removeEventListener('keydown', onKey, true);
       onKey = null;
+      if (climbing) still();
       ov.remove();
       ov = null;
     }
@@ -78977,6 +79930,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
       if (typeof G.addEventListener === 'function') G.addEventListener('keydown', onKey, true);
       stage.appendChild(ov);
+      climb();
       try { const c = ov.querySelector('.rb-x .btn'); if (c && c.focus) c.focus({ preventScroll: true }); } catch (e) { /* focus only */ }
     }
     /** 2026-12-13: a click on a score with a replay opens it (app.replay; the pop-up closes first). -> handled */
@@ -79004,11 +79958,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     fit();
     paint();
     // fetched each time the title shows (the kept list stays up meanwhile)
-    load().then(() => { if (!gone) { paint(); fit(); } }, () => {});
+    load().then((st) => { if (!gone) { fresh = !!st; paint(); fit(); climb(); } }, () => {});
     return {
       sync, fit, open, close, state: status,
       destroy() {
         gone = true;
+        still();
         close();
         if (stage.removeEventListener) { stage.removeEventListener('click', onTap, true); stage.removeEventListener('l1:shape', onShape); }
         if (typeof G.removeEventListener === 'function' && !NODE) G.removeEventListener('resize', onResize);
@@ -79019,9 +79974,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** Tests: a stub for fetch (null: the page's own, never under node). */
   const setFetch = (fn) => { fetcher = typeof fn === 'function' ? fn : null; };
   /** Tests: forget the session's answer and state. */
-  const reset = () => { mem = null; inflight = null; failed = false; };
+  const reset = () => { last = null; Object.keys(shownFor).forEach((k) => delete shownFor[k]); mem = null; inflight = null; failed = false; };
 
-  G.L1RunBoard = { GAME, KEY, TOP, WAIT_MS, LINES, FOOT, EMPTY, modeOf, modeLine, ids, url, parse, view, panelHtml, rowAt, html, mount, load, cached, status, setFetch, reset };
+  G.L1RunBoard = { ended, placeOf, GAME, KEY, TOP, WAIT_MS, LINES, FOOT, EMPTY, modeOf, modeLine, ids, url, parse, view, panelHtml, rowAt, html, mount, load, cached, status, setFetch, reset };
 })();
 </script>
 <!-- one002 rules 17 (2026-12-21): the title's one-time notice that the Run Board was cleared (L1BoardReset) -->
@@ -81102,6 +82057,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (run.phase === 'store' && R.pickNow && R.pickNow(run) && L1Screens.pick) return show('pick');
     if (run.phase === 'store') return show('store');
     if (dailyMode) { finishDaily(run); return; }
+    // (2026-12-25: the title's Run Board shows this run's place, once: ui/runboard.js)
+    if (globalThis.L1RunBoard && L1RunBoard.ended) { try { L1RunBoard.ended(run); } catch (e) { /* the board stays as it is */ } }
     if (run.phase === 'won') return show('won');
     return show('lost');
   };
