@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="12">
-<script>(function(){var B="d8ea50f795";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="ae4f53cd7f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=12;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1512,6 +1512,27 @@
 .fref.cmp .frm .l1fex.frbig.ups, .fref.cmp2 .frm .l1fex.frbig.ups { --fc: 30px; gap: 4px; padding: 6px; }
 .fref .frmain:has(.l1fex.frbig.ups) .frst { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 10px; }
 .fref .frmain:has(.l1fex.frbig.ups) .frst .frb { flex-basis: 100%; }
+/* ---------- polish wave 5 (2026-12-25): the card's view goes on to the one before and the next (cards.js navHtml: the deck view) ---------- */
+.l1detail .dnav { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.l1detail .dnv { position: absolute; top: 50%; margin-top: -30px; width: 60px; height: 60px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; font-size: 26px; cursor: pointer; pointer-events: auto;
+  color: #f1dfb2; background: rgba(42,30,18,.92); box-shadow: inset 0 0 0 1.5px rgba(201,163,92,.6); }
+.l1detail .dnv.prev { left: 24px; }
+.l1detail .dnv.next { right: 24px; }
+.l1detail .dnv.prev .ic { transform: scaleX(-1); }
+.l1detail .dnv:disabled { opacity: .3; cursor: default; }
+.l1detail .dnv:not(:disabled):active { filter: brightness(1.25); }
+.l1detail .dnc { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); font-size: var(--fs-md, 17px); color: #cdbf9f; }
+.l1detail.from-r .dwrap { animation-name: l1nxt; }
+.l1detail.from-l .dwrap { animation-name: l1prv; }
+@keyframes l1nxt { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+@keyframes l1prv { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+/* an upright stage: the arrows and the place in a row at the foot, over the view as it scrolls */
+#stage:is([data-shape="tall"], [data-portrait]) .l1detail .dwrap { grid-area: 1 / 1; }
+#stage:is([data-shape="tall"], [data-portrait]) .l1detail:has(.dnav) .dwrap { padding-bottom: 92px; }
+#stage:is([data-shape="tall"], [data-portrait]) .l1detail .dnav { position: sticky; inset: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); grid-area: 1 / 1; align-self: end; justify-self: center; display: flex; align-items: center; gap: 18px; }
+#stage:is([data-shape="tall"], [data-portrait]) .l1detail :is(.dnv, .dnc) { position: static; margin: 0; transform: none; }
+#stage:is([data-shape="tall"], [data-portrait]) .l1detail .dnc { min-width: 74px; padding: 6px 10px; border-radius: 8px; text-align: center; background: rgba(20,14,9,.85); }
+
 /* ======================================================================= after rules 15: the parchment look
    (After rules 16: not in the store's scope, so each selector ends in :where(:not(:is(.qm-scr, ...) *)); tokens.css.)
    (docs/HLP001.md): the formations drawer on paper - the learned cells a pale violet wash with a violet edge, the
@@ -1856,6 +1877,19 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
    you can't do it"): a pop-up opened over a chest opening (the chest layer is z 40) stands over it, under the toasts (60) */
 .l1-modal > .scrim { z-index: 44; }
 .l1-modal > .modal { z-index: 45; }
+
+/* ---------- polish wave 5 (2026-12-25): the browser's storage full (app.js unsavedChip): "Not saved" for as long as it lasts, in
+   the bar in place of the campaign's name, or in the corner of a screen without a bar ---------- */
+.notsaved { position: relative; align-self: flex-start; border: 0; border-radius: 6px; padding: 2px 8px; cursor: pointer; font: 600 var(--fs-sm, 15px)/1.2 var(--body, 'Barlow Condensed', sans-serif); letter-spacing: .3px; color: #fff0e6; background: #a3301f; box-shadow: inset 0 0 0 1px rgba(255,190,170,.6); white-space: nowrap; }
+.notsaved::before { content: ''; position: absolute; inset: -24px -14px -8px; }
+.top2 .where { position: relative; }
+.top2 .where.uns > span { display: none; }
+.notsaved-c { position: absolute; left: 14px; top: calc(14px + env(safe-area-inset-top, 0px)); z-index: 59; }
+.notsaved-c .notsaved { padding: 6px 12px; }
+.notsaved-c .notsaved::before { inset: -10px; }
+/* a message beside what it is about that is a sentence long: wrapped */
+.toast.at.note { width: max-content; max-width: min(520px, calc(100% - 24px)); white-space: normal; }
+.top2 :is([data-act="gold"], [data-act="debt"]) { cursor: help; }
 </style>
 <style>
 /*
@@ -2047,6 +2081,9 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .peek .lab { display: flex; align-items: center; gap: 8px; }
 .peek .pktabs { display: inline-flex; gap: 6px; margin-left: auto; }
 .peek .pktab { width: 40px; height: 30px; border-radius: 8px; border: 1px solid rgba(201,163,92,.5); background: rgba(42,34,27,.85); color: #e9dcc0; font-family: var(--label); font-size: var(--fs-sm, 15px); font-weight: 700; cursor: pointer; padding: 0; }
+/* (polish wave 5: a finger's room - the tab as drawn, its press 46 x 48) */
+.peek .pktab { position: relative; }
+.peek .pktab::before { content: ''; position: absolute; inset: -9px -3px; }
 .peek .pktab.on { background: linear-gradient(180deg, #d9b25c, #a37a2c); color: #2a1c08; border-color: #f0d58c; }
 /* 2026-12-04 (a player's report: the next hand and the Formations panel overlapped): when the right column is short even
    with the score panel and the Formations panel at their tightest looks (a boss's tall score panel), the next hand's cards
@@ -8142,6 +8179,11 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .qm-pkpro { cursor: default; }
 /* one002 rules 10 (review): a Promotion-only chest's foot keeps the deck button's room, empty (the actions stay centred) */
 .chx-ft > .chx-nodeck { visibility: hidden; }
+
+/* polish wave 5 (2026-12-25): what a chest gave flies to its number in the top bar (chests.js flyUp) */
+.chx-fly { position: absolute; left: 0; top: 0; z-index: 58; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; font-size: var(--fs-xl, 24px);
+  color: #2a1a0c; background: radial-gradient(circle at 40% 32%, #ffe8a6, #d39a2c 80%); box-shadow: 0 0 0 2px #5a3a12, 0 4px 10px rgba(0,0,0,.5); }
+.chx-c:focus-visible, .chx-it:focus-visible { outline: 3px solid #f3d58e; outline-offset: 4px; border-radius: 12px; }
 </style>
 <style>
 /*
@@ -9662,6 +9704,13 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .up-grid.big i.no { opacity: .4; }
 .up-grid.big i.can.on { box-shadow: 0 0 0 3px #f3d58e, 0 0 0 5px #2a1a0c, 0 0 18px 3px rgba(243,213,142,.8); }
 .mo-pick.k-up .mo-opt:focus-visible { outline: 3px solid #f3d58e; outline-offset: 4px; border-radius: 12px; }
+
+/* ---------- polish wave 5 (2026-12-25): the run's end - its quieter buttons two a row (s-moments.js endBtns) ---------- */
+.mo-ebs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mo-ebs > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+#stage .mo-ebs .mo-eb { width: 100%; min-width: 0; height: auto; min-height: 54px; padding: 6px 10px; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.12; font-size: var(--fs-sm); }
+#stage .mo-ebs .mo-eb small { display: block; font: 500 var(--fs-sm)/1.1 var(--body); letter-spacing: 0; text-transform: none; }
+#stage .mo-ebs .mo-eb:disabled { opacity: .55; }
 </style>
 <style>
 /*
@@ -10287,6 +10336,19 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 /* frm001 formation levels on screen: the Formation levels page's ladder (L1Cards.formLadder, as in a formation's view) */
 .h-flad { width: 660px; max-width: 100%; margin: 0 auto; }
 
+/* ---------- polish wave 5 (2026-12-25): the menu in groups (s-help.js main, .h-main): two columns on the landscape stage, one
+   under the other on the tall and the portrait stages ---------- */
+.h-main .h-cols { display: flex; flex-direction: column; gap: 14px; }
+.h-main .h-col, .h-main .h-g { display: flex; flex-direction: column; gap: inherit; min-width: 0; }
+.h-main .h-g > .btn { width: 100%; }
+.h-main .h-g > .lab { margin-top: 0; }
+.h-main .h-saved { margin-top: -6px; text-align: center; font-size: var(--fs-sm, 15px); color: var(--ink-lo, #b3a585); }
+.h-main .h-saved.no { color: #ff8a72; font-weight: 600; }
+#stage:not([data-shape="tall"]):not([data-portrait]) .h-menu.h-main { left: calc(50% - 410px); width: 820px; box-sizing: border-box; }
+#stage:not([data-shape="tall"]):not([data-portrait]) .h-main .h-cols { flex-direction: row; gap: 34px; }
+#stage:not([data-shape="tall"]):not([data-portrait]) .h-main .h-col { flex: 1 1 0; gap: 12px; }
+#stage:not([data-shape="tall"]):not([data-portrait]) .h-main .h-g + .h-g { margin-top: 8px; }
+
 /* ======================================================================= after rules 15: the parchment look
    (After rules 16: not in the store's scope, so each selector ends in :where(:not(:is(.qm-scr, ...) *)); tokens.css.)
    (docs/HLP001.md). The menu and the help are sheets (shell.css .pnl); their switches, arrows and dots are drawn in
@@ -10319,6 +10381,9 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 .h-ranked .l1card:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { box-shadow: 0 0 0 3px #b8862a, 0 0 0 4px #2a1a0c, 0 14px 22px -10px rgba(50,28,8,.75); }
 .h-gold .ic:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { filter: drop-shadow(0 0 .6px rgba(42,26,12,.9)); }
 .h-studs:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *))::before { background: rgba(58,36,16,.4); }
+
+.h-main .h-saved:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { color: var(--ink2); }
+.h-main .h-saved.no:where(:not(:is(.qm-scr, .qm-scr ~ :is(.l1detail, .fdrawer, .l1deck)) *)) { color: #8b2318; }
 
 /* ---------- str001 r10 (2026-11-13): the help pages' own tall layout ----------
    On a portrait window help turns the stage 820 x 1180 over any screen (app.js TALL_OVER; over a
@@ -10749,7 +10814,7 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 .hm-snd.on > i { background: #c9a764; box-shadow: inset 0 0 0 1.5px #f1dfb2; }
 .hm-snd.on > i::after { background: #241608; transform: translateX(16px); }
 .mo.hm > .hm-foot { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 2; text-align: center; font-size: var(--fs-sm, 15px); letter-spacing: .4px;
-  color: rgba(205,184,148,.6); pointer-events: none; }
+  color: #d9c7a3; text-shadow: 0 1px 2px rgba(10,6,2,.8); pointer-events: none; }
 /* (2026-12-12, phone wave 6: the Add to Home Screen line, s-home.js a2hsHtml, shows on the portrait stage only: css/phone-help.css) */
 .mo.hm > .hm-a2hs { display: none; }
 
@@ -11646,6 +11711,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .toast { max-width: calc(100% - 24px); font-size: var(--pf-md); }
 #stage[data-portrait] .toast.top { left: 50%; top: 60px; }
 /* (the boss's opening plate: css/phone-plates.css, wave 3) */
+/* (polish wave 5: the menu's groups) */
+#stage[data-portrait] > .l1menu > .h-menu .h-g > .btn { min-height: 52px; font-size: var(--pf-md); }
+#stage[data-portrait] > .l1menu > .h-menu .h-saved { font-size: var(--pf-sm); }
 </style>
 <style>
 /*
@@ -12919,7 +12987,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* the generals and the formation: a row that scrolls sideways */
 #stage[data-portrait] .l1deck .dk-lead { display: flex; gap: 8px; margin: 2px -12px 0; padding: 4px 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; scrollbar-width: none; }
 #stage[data-portrait] .l1deck .dk-lead > .l1plaque.s-chip { flex: none; width: 236px; height: 56px; }
-#stage[data-portrait] .l1deck .dk-form { flex: none; width: 236px; height: 56px; }
+#stage[data-portrait] .l1deck .dk-form { flex: none; width: 236px; height: 56px; box-sizing: border-box; }
+/* (polish wave 5: the formation was cut at the phone's right edge - it comes first, whole, before the generals;
+   the row still scrolls sideways, and ends clear of the edge) */
+#stage[data-portrait="phone"] .l1deck .dk-lead::after { content: ''; flex: 0 0 4px; }
+#stage[data-portrait="phone"] .l1deck .dk-lead .dk-form { order: -1; }
 /* the wall */
 #stage[data-portrait] .l1deck .h-wall .h-grid { margin: 2px 0 0; padding: 8px 0 24px 4px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-gutter: auto; }
 #stage[data-portrait] .l1deck .dk-row { display: block; }
@@ -35435,7 +35507,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_shield_sergeant', 'Shield Sergeant', 'uncommon', 0, 'Infantry touching another Infantry unit gain ×{N}.', [5, 7.5, 12]],
     ['b2_pike_square', 'Pike Square', 'uncommon', 0, 'An Infantry unit with your units on all four sides gains ×{N}.', [10, 15, 25]],
     ['b2_serried_ranks', 'Serried Ranks', 'rare', 0, 'Infantry in a row filled with Infantry gain ×{N}.', [12, 18, 30]],
-    ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry in a formation made only of Infantry gain ×{N}.', [15, 22, 36]],
+    ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry in a formation that is more than half Infantry gain ×{N}.', [15, 22, 36]],
     ['b2_bowyer_general', 'Bowyer General', 'common', 1, 'Archers on hills gain ×{N}.', [4, 6, 10]],
     ['b2_wind_reader', 'Wind Reader', 'common', 1, 'An Archers unit that is the only unit in its row gains ×{N}.', [8, 12, 20]],
     ['b2_captain_of_the_rear_rank', 'Captain of the Rear Rank', 'uncommon', 1, 'Archers in the back row gain ×{N}.', [5, 7.5, 12]],
@@ -35456,7 +35528,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_siege_royal', 'The Siege Royal', 'legendary', 3, 'Every unit in a row with a War Machines unit gains ×{N}.', [10, 15, 25]],
     ['b2_captain_of_honour', 'Captain of Honour', 'common', 4, 'Your largest formation gains ×{N}.', [1.5, 2, 3]],
     ['b2_drum_major', 'Drum-Major', 'common', 4, 'When you complete a formation, your next hand has {N} more cards.', [2, 3, 4]],
-    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation made of one unit type gains ×{N}.', [6, 9, 15]],
+    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation of only two unit types gains ×{N}.', [6, 9, 15]],
     ['b2_brigadier', 'Brigadier', 'rare', 4, 'A formation of five or more units gains ×{N}.', [6, 9, 15]],
     ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest formation gains ×{N} for each different unit type in it.', [1.3, 1.5, 1.8]],
     ['b2_field_marshal', 'The Field Marshal', 'legendary', 4, 'Units in your largest formation count as every unit type, and gain ×{N}.', [2, 3, 4]],
@@ -35548,8 +35620,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // all four sides: a tile with four real neighbours (an edge tile never), each holding a unit
     b2_pike_square: { short: 'Infantry with 4 sides held ×{N}', art: 'pike_master', r: { mult: (L, me, i) => { const o = geo(L).ORTH[i] || []; return isT(L, i, 'inf') && o.length === 4 && o.every((j) => L.isScored(j)) ? me.N : 1; } } },
     b2_serried_ranks: { short: 'Full Infantry rows ×{N}', art: 'lord_foot', r: { mult: (L, me, i) => (isT(L, i, 'inf') && rowFull(L, i, (j) => L.isScored(j) && isT(L, j, 'inf')) ? me.N : 1) } },
-    b2_iron_king: { short: 'All-Infantry formations ×{N}', art: 'iron_king', type: 'inf',
-      r: { memb: (L, me, i) => (isT(L, i, 'inf') ? groupX(L, i, (x) => typesIn(L, x).every((t) => t === TI('inf') || t === OMNI), me.N) : 1) } },
+    // 2026-12-25 (owner on the Colour Sergeant: "this isn't possible"; "re-rule them, use your best judgement"): every start has two
+    // unit types and growth only adds types, so an all-one-type formation never came. The Iron King: more than half Infantry (a unit
+    // The Field Marshal makes every type counts); the Colour Sergeant: at most two types. Numbers kept.
+    b2_iron_king: { short: 'Mostly-Infantry formations ×{N}', art: 'iron_king', type: 'inf',
+      r: { memb: (L, me, i) => (isT(L, i, 'inf') ? groupX(L, i, (x) => { const ts = typesIn(L, x); return ts.filter((t) => t === TI('inf') || t === OMNI).length * 2 > ts.length; }, me.N) : 1) } },
     // ---- Archers
     b2_bowyer_general: { simple: true, short: 'Archers on hills ×{N}', art: 'bowyer_general', r: { mult: (L, me, i) => (isT(L, i, 'arc') && L.terrain(i) === 'hills' ? me.N : 1) } },
     b2_wind_reader: { short: 'Archers alone in row ×{N}', art: 'master_bows', r: { mult: (L, me, i) => (isT(L, i, 'arc') && !wallRow(L, i) && !geo(L).rowLine(i).some((j) => j !== i && L.isScored(j)) ? me.N : 1) } },
@@ -35601,7 +35676,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one002 rules 4: a group that stands for the first time after a play (rules.js endPlay drumNew: a scoring group of tiles not
     // seen yet this battle) - the next hand holds N more cards (once a play, 6 at most as every hand); no score rule
     b2_drum_major: { short: 'Formation: next hand +{N}', art: 'mustering', step: 'turns', drumMajor: true },
-    b2_colour_sergeant: { short: 'One-type formations ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesIn(L, x), rs = ts.filter((t) => t !== OMNI); return ts.length > 0 && rs.every((t) => t === rs[0]); }, me.N) } },
+    b2_colour_sergeant: { short: 'Two-type formations ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesIn(L, x); return ts.length > 0 && new Set(ts.filter((t) => t !== OMNI)).size <= 2; }, me.N) } },
     b2_brigadier: { short: 'Formations of 5 or more ×{N}', art: 'parade_marshal', r: { memb: (L, me, i) => groupX(L, i, (x) => x.slots.length >= 5, me.N) } },
     b2_master_of_combined_arms: { short: 'Formation, per type ×{N}', art: 'mixed_ranks',
       r: { memb: (L, me, i) => { const x = (L.instances || []).find((g) => g.slots.indexOf(i) >= 0 || (g.guns && g.guns.indexOf(i) >= 0)); if (!x) return 1; const ts = typesIn(L, x); return pow(me.N, ts.indexOf(OMNI) >= 0 ? C.TYPES.length : new Set(ts.filter((t) => t >= 0)).size); } } },
@@ -35900,7 +35975,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['o3_muster_master', 'Muster-Master', 'inf', 'uncommon', 'perUnitX', null, 1.12, 0.02, 'recruiting_officer', 'His formation\'s ×, per unit ×{N}', 'His formation\'s × gains ×{N} for each unit in it.', null],
     ['o3_town_major', 'Town Major', 'inf', 'uncommon', 'formX', null, 1.8, 0.2, 'drill_corporal', 'His formation\'s × ×{N}', 'His formation\'s × gains ×{N}.', null],
     ['o3_drill_corporal', 'Drill Corporal', 'inf', 'uncommon', 'xp', null, 1, 0, 'iron_sgt', 'Win: formation experience', 'When his formation scores in a battle you win, it gains 1 more experience.', '+1'],
-    ['o3_captain_of_halberds', 'Captain of Halberds', 'inf', 'uncommon', 'pure', null, 3.5, 0.8, 'rival_officer', 'An all-Infantry formation ×{N}', 'If his formation holds only Infantry, its units gain ×{N}.', null],
+    ['o3_captain_of_halberds', 'Captain of Halberds', 'inf', 'uncommon', 'pure', null, 3.5, 0.8, 'rival_officer', 'A mostly-Infantry formation ×{N}', 'If more than half his formation\'s units are Infantry, its units gain ×{N}.', null],
     ['o3_officer_of_the_day', 'Officer of the Day', 'inf', 'uncommon', 'firstOwn', null, 3, 0.7, 'chaplain', 'His unit on turn 1: Infantry ×{N}', 'If the unit he rides was played on the first turn, Infantry units in his formation gain ×{N}.', null],
     ['o3_corporal_of_the_guard', 'Corporal of the Guard', 'inf', 'rare', 'perOwn', null, 1.37, 0.05, 'rallying_officer', 'Infantry, per Infantry unit ×{N}', 'Infantry units in his formation gain ×{N} for each Infantry unit in it.', null],
     ['o3_knight_banneret', 'Knight Banneret', 'inf', 'rare', 'host', null, 5, 1.2, 'kingsguard_cpt', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
@@ -35947,7 +36022,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['o3_sergeant_of_carpenters', 'Sergeant of Carpenters', 'mac', 'common', 'basic', null, 2.5, 0.6, 'wagon_master', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
     ['o3_petardier', 'Petardier', 'mac', 'uncommon', 'basicHost', null, 4.5, 0.9, 'engine_cpt', 'The basic unit he rides ×{N}', 'If the unit he rides is a basic unit, it gains ×{N}.', null],
     ['o3_captain_of_trebuchets', 'Captain of Trebuchets', 'mac', 'uncommon', 'formX', null, 1.8, 0.2, 'master_artificer', 'His formation\'s × ×{N}', 'His formation\'s × gains ×{N}.', null],
-    ['o3_captain_of_the_park', 'Captain of the Park', 'mac', 'uncommon', 'pure', null, 3.5, 0.8, 'provisioner', 'An all-War Machines formation ×{N}', 'If his formation holds only War Machines, its units gain ×{N}.', null],
+    ['o3_captain_of_the_park', 'Captain of the Park', 'mac', 'uncommon', 'pure', null, 3.5, 0.8, 'provisioner', 'A mostly-War Machines formation ×{N}', 'If more than half his formation\'s units are War Machines, its units gain ×{N}.', null],
     ['o3_master_of_the_siege_train', 'Master of the Siege Train', 'mac', 'uncommon', 'bigX', 7, 2, 0.3, 'trapper_cpt', 'Formation\'s ×, if 7 or more ×{N}', 'If his formation has 7 or more units, its × gains ×{N}.', null],
     ['o3_firemaster', 'Firemaster', 'mac', 'uncommon', 'loneHost', null, 5, 1.2, 'grand_bombardier', 'His unit, the only War Machine ×{N}', 'If the unit he rides is the only War Machines unit in his formation, it gains ×{N}.', null],
     ['o3_master_wright', 'Master Wright', 'mac', 'rare', 'host', null, 5, 1.2, 'chief_artificer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
@@ -36026,7 +36101,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     bigX: (k) => ({ formX: (L, me, inst) => (inst.slots.length >= k ? me.N : 1) }),
     bigOwn: (k) => ({ form: (L, me, i, g) => (g.slots.length >= k && own(L, me, i) ? me.N : 1) }),
     smallOwn: (k) => ({ form: (L, me, i, g) => (g.slots.length <= k && own(L, me, i) ? me.N : 1) }),
-    pure: () => ({ form: (L, me, i, g) => (g.slots.every((s) => isT(L, s, me.def.type)) ? me.N : 1) }),
+    // (2026-12-25, the owner on the Colour Sergeant: "this isn't possible"; "re-rule them": no formation is of one type - more than half)
+    pure: () => ({ form: (L, me, i, g) => (g.slots.filter((s) => isT(L, s, me.def.type)).length * 2 > g.slots.length ? me.N : 1) }),
     allFour: () => ({ form: (L, me, i, g) => (typesIn(L, g) >= 4 ? me.N : 1) }),
     perType: () => ({ form: (L, me, i, g) => lifted(me, pw(me.N, typesIn(L, g))) }),
     perOtherType: () => ({ form: (L, me, i, g) => (own(L, me, i) ? lifted(me, pw(me.N, TYPES.filter((t) => t !== me.def.type && g.slots.some((s) => isT(L, s, t))).length)) : 1) }),
@@ -48202,10 +48278,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const B2_RUN = { b2_lombard_banker: 12, b2_harvest_captain: 12, b2_herald_of_the_wager: 10, b3_drillmaster_of_the_line: 10,
     b2_marshal_of_the_gold_field: 10, b3_master_of_the_purse: 10, b3_captain_of_the_ransom: 8, b3_chandler: 8 };
   const b2Med = (() => { const xs = Object.keys(B2_EV).filter((id) => genDef(id).rarity === 'common').map((id) => B2_EV[id][0]).sort((a, b) => a - b); return xs.length ? xs[xs.length >> 1] : 0; })();
-  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a one-type formation, the
+  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a formation of at most two types, the
    *  Brigadier one of five units or more. */
   const lineTypes = (f, run) => { const n = needs(f, run); return n ? TYPES.filter((t) => n[t] > 0).length : 0; };
-  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) === 1, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
+  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) <= 2, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
   // the opening (openRate): the Captain of Honour, Rolling Thunder, the Colour Sergeant on a one-type start, Combined Arms
   // and the Field Marshal lift it every battle it is completed; the Brigadier needs it grown to five
   Object.assign(EASY_FORM, { b2_captain_of_honour: 1, b2_rolling_thunder: 1, b2_colour_sergeant: 1, b2_master_of_combined_arms: 1, b2_field_marshal: 1 });
@@ -52976,6 +53052,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   var ORDER_RULE_FREE = 'An order takes no tile: hold it, then tap Take order. This one is free: taking it keeps your turn and the rest of your hand, and you pick the orders it gives you, free too.';
   // frm002 rules 3: The King's Wager raises the target the moment it is taken
   var ORDER_RULE_WAGER = 'An order takes no tile: hold it, then tap Take order. Taking it is free. The battle is still won on its own target; reach the Wager’s raised target too for a Gold chest. Win short of it and the battle pays nothing: no gold, no chests. It cannot be taken in a boss battle.';
+  // (polish wave 5: "tap" as the pointer in use says it: L1App.tapSay)
+  var tapSay = function (s) { return globalThis.L1App && L1App.tapSay ? L1App.tapSay(s) : s; };
   var orderRuleOf = function (card) { var d = C.orderDef ? C.orderDef(card && card.id) : null; return d && d.command ? ORDER_RULE_FREE : d && d.wager ? ORDER_RULE_WAGER : ORDER_RULE; };
   function orderIsGold(card) { var d = C.orderDef ? C.orderDef(card && card.id) : null; return !!(d && d.gold); }
   function orderLv(card) { return C.orderLevel ? C.orderLevel(card) : Math.max(1, Math.floor((card && card.level) || 1)); }
@@ -55669,7 +55747,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       h += '<div class="blk"><div class="lab">' + (orderIsGold(x) ? 'Pays when met' : 'Multiplies the battle total when met') + '</div><div class="rulebig"><span class="l1seal big">' + I(orderGlyph(x)) + '</span>' +
         chip(orderPayWords(x), false) + '</div><p>' + emph(sentence(x, T)) + '</p>' +
         (onow && onow.text ? '<p class="live">Now: ' + esc(onow.text) + (onow.taken ? '' : onow.met ? ' (met)' : ' (not met yet)') + '</p>' : '') + '</div>';
-      h += '<div class="blk"><div class="lab">How it is played</div><p>' + esc(orderRuleOf(x)) + '</p></div>';
+      h += '<div class="blk"><div class="lab">How it is played</div><p>' + esc(tapSay(orderRuleOf(x))) + '</p></div>';
       // wmp001 rules 21: its level pips beside the chevrons, as a unit's
       var ost = '';
       for (var oi = 1; oi <= of.per; oi++) ost += '<i class="' + (of.max || oi <= of.pips ? 'on' : '') + '"></i>';
@@ -55756,9 +55834,25 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     var root = ctx.root || document.getElementById('stage') || document.body;
     var el = document.createElement('div');
     el.className = 'l1detail' + (ctx.unit && CARD_KINDS[x.kind] ? ' onfield' : '');
-    el.innerHTML = '<div class="scrim"></div><div class="dwrap">' + detailHtml(x, T, ctx.run, CARD_KINDS[x.kind] ? ctx.unit : null, ctx) + '</div>';
-    var opened = Date.now();
-    el.addEventListener('click', function (e) { e.stopPropagation(); if (Date.now() - opened > 250) close(); });
+    el.innerHTML = '<div class="scrim"></div><div class="dwrap">' + detailHtml(x, T, ctx.run, CARD_KINDS[x.kind] ? ctx.unit : null, ctx) + '</div>' + navHtml(ctx.nav);
+    var opened = Date.now(), nav = ctx.nav || null, sx = null, sy = 0, swiped = false;
+    if (nav && nav.dir) el.className += nav.dir > 0 ? ' from-r' : ' from-l';
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var b = nav && e.target && e.target.closest ? e.target.closest('[data-nav]') : null;
+      if (b) { nav.go(+b.getAttribute('data-nav')); return; }
+      if (swiped) { swiped = false; return; }
+      if (Date.now() - opened > 250) close();
+    });
+    // (polish wave 5: a finger's swipe across goes to the next or the one before)
+    if (nav) {
+      el.addEventListener('pointerdown', function (e) { sx = e.pointerType === 'mouse' ? null : e.clientX; sy = e.clientY; swiped = false; });
+      el.addEventListener('pointerup', function (e) {
+        var d = navSwipe(sx, sy, e.clientX, e.clientY);
+        sx = null;
+        if (d) { swiped = true; nav.go(d); }
+      });
+    }
     // the view owns every pointer event over it: the screen below never sees a tap meant to close it
     ['pointerdown', 'pointerup', 'pointermove', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); e.stopPropagation(); });
@@ -55770,6 +55864,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return el;
   }
   var isOpen = function () { return !!(OPEN && OPEN.parentNode); };
+  // ---- polish wave 5: the one before, the next (the deck view: every card or general it shows, in its order) ----
+  /** The view's two arrows and its place ("3 of 24"); '' with nothing beside it. nav {i, n, go(d), dir}. */
+  function navHtml(nav) {
+    if (!nav || !(nav.n > 1)) return '';
+    var b = function (d, say, off) { return '<button type="button" class="dnv ' + (d < 0 ? 'prev' : 'next') + '" data-nav="' + d + '" data-sfx="none" aria-label="' + say + '"' + (off ? ' disabled' : '') + '>' + I('march') + '</button>'; };
+    return '<div class="dnav">' + b(-1, 'The one before', nav.i <= 0) + '<span class="dnc">' + (nav.i + 1) + ' of ' + nav.n + '</span>' + b(1, 'The next one', nav.i >= nav.n - 1) + '</div>';
+  }
+  /** A swipe from (x0, y0) to (x, y): 1 the next (leftward), -1 the one before, 0 no swipe. Pure. */
+  function navSwipe(x0, y0, x, y) {
+    if (typeof x0 !== 'number') return 0;
+    var dx = x - x0, dy = y - y0;
+    return Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) ? 0 : dx < 0 ? 1 : -1;
+  }
 
   // ---- warming (PLAN 63 P2, PERF-11) -----------------------------------------------------------------
   // A page's first long-press view laid out cold (its zoomed card and type: about four times a later
@@ -55847,7 +55954,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // nothing is left to swallow, so the next tap goes through (PLAN 63 fix wave)
     window.addEventListener('pointercancel', function () { LP.fired = false; }, true);
     window.addEventListener('click', function (e) { if (Date.now() < LP.swallowUntil) { LP.swallowUntil = 0; e.stopPropagation(); e.preventDefault(); } }, true);
-    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
+    window.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') close();
+      else if (OPEN.querySelector && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { var b = OPEN.querySelector(e.key === 'ArrowLeft' ? '.dnv.prev' : '.dnv.next'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+    });
   }
   var SEL = '[data-uid].l1card, [data-uid].l1mini, [data-gid].l1plaque, [data-li].l1card';
   function bindLongPress(root, opts) {
@@ -55866,7 +55977,22 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (li != null && t.getAttribute('data-uid') == null) return { obj: { kind: t.getAttribute('data-lk') === 'ware' ? 'ware' : 'improvement', id: li } };
       var uid = t.getAttribute('data-uid'), gid = t.getAttribute('data-gid'); return REG[uid != null ? 'u:' + uid : 'g:' + gid] || null;
     };
-    var open = function (t) { var rec = lookup(t); if (!rec) return false; detail(rec.obj, ctxOf(rec)); return true; };
+    // (polish wave 5: opts.nav - the view goes on to the others `root` shows, card to card and general to general)
+    var family = function (t) { return t.classList.contains('l1plaque') ? 'g' : 'c'; };
+    var navOf = function (t, dir) {
+      if (!opts.nav) return null;
+      var list = Array.prototype.filter.call(root.querySelectorAll(SEL), function (x) { return family(x) === family(t) && !(x.closest('.l1detail')) && lookup(x); }), i = list.indexOf(t);
+      return i < 0 ? null : { i: i, n: list.length, dir: dir || 0, go: function (d) { if (list[i + d]) open(list[i + d], d); } };
+    };
+    var open = function (t, dir) {
+      var rec = lookup(t);
+      if (!rec) return false;
+      var c = ctxOf(rec), nav = navOf(t, dir);
+      if (nav) c = Object.assign({}, c, { nav: nav });
+      if (dir) sfx('ui');
+      detail(rec.obj, c);
+      return true;
+    };
     var cancel = function () { if (timer) clearTimeout(timer); timer = null; tgt = null; };
     var down = function (e) {
       if (e.button > 0 || isOpen()) return;
@@ -56081,6 +56207,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     var sv = o.run ? formSlotsView(o.run, o.learned) : null;
     // wmp001 rules 8 (Wave 6): The Rival Marshal's battle says his rule and how many kinds already count
     var sub = o.counted ? 'The Rival Marshal: each counts once · ' + nc + ' of ' + n + ' counted' : sv ? formSlotsLine(sv) + ' · tap one for its detail' : n + ' of ' + all.length + ' learned · tap one for its detail';
+    sub = tapSay(sub);
     var grid;
     if (sv) {
       var mine = all.filter(function (x) { return x.on; }).map(formCell)
@@ -56272,7 +56399,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // tri001 (2026-11-30): the top bar’s read-only Generals and Formations views
     ownedHtml: ownedHtml, openOwned: openOwned,
     // the formation reference (var001 2026-12-04; fix001 wave 3: one shape, its line, its × by level)
-    formRefView: formRefView, formRefHtml: formRefHtml, shapeWords: shapeWords, refBoardWords: refBoardWords, formNow: formNow, formShapeName: formShapeName, formBig: fbig, formLineHtml: formLineHtml, formXsHtml: formXsHtml,
+    navHtml: navHtml, navSwipe: navSwipe, formRefView: formRefView, formRefHtml: formRefHtml, shapeWords: shapeWords, refBoardWords: refBoardWords, formNow: formNow, formShapeName: formShapeName, formBig: fbig, formLineHtml: formLineHtml, formXsHtml: formXsHtml,
     formsOpen: function () { return FORMS_UP > 0; },
     // one001 rules 4, UI: the Banner on screen
     isLineId: isLineId, bannerFronts: bannerFronts, bannerView: bannerView, upMarks: upMarks, upMarksHtml: upMarksHtml, fbig: fbig, bannerLiveXs: bannerLiveXs, bannerScoring: bannerScoring, bannerScoringAll: bannerScoringAll, bannerLineHtml: bannerLineHtml, bannerGrowHtml: bannerGrowHtml,
@@ -58095,6 +58222,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const C = globalThis.TTFCore4, R = C.Run;
   const icon = (n, cls) => (globalThis.L1Icons && L1Icons.use ? L1Icons.use(n, cls) : '');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /** The text with "tap" as the pointer in use says it (L1App.tapSay: a mouse clicks). */
+  const tapSay = (s) => (globalThis.L1App && L1App.tapSay ? L1App.tapSay(s) : s);
   const UNDO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9H15a5 5 0 0 1 0 10H9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M2.5 9 9 3.5v11z"/></svg>';
   // rules 15 (2026-11-10, review): the hand at 0.8 scale (its cards 136 x 200 on the stage), at the
   // stage's foot, so the grown board (board.js geom) stays clear of it
@@ -58837,7 +58966,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const n = g ? C.generalValue(T, g.id, g.level || 1) : 1, cost = C.sovCost ? C.sovCost(st) : 5;
     let now = null, paid = null;
     try { const o = (st.choice.options || [])[0]; now = C.total(st); paid = o ? C.total(C.choose(st, { v: o.v })) : null; } catch (e) { now = null; }
-    return 'Pay ' + cost + ' gold for battle total ×' + (Math.round(n * 100) / 100) + (now !== null && paid !== null ? ': ' + now + ' becomes ' + paid : '') + '. Skip to keep your gold';
+    return 'Pay ' + cost + ' gold for battle total ×' + (Math.round(n * 100) / 100) + (now !== null && paid !== null ? ': ' + now + ' becomes ' + paid : '') + '. Or keep your gold';
   }
   /** one002 rules 4 (pure; tests): the status of a turn that stays for more cards (st.multi), or '' - Vespers Captain: one more
    *  card, or end the turn (a button); The Hundred-Handed: the cards still to place this turn. */
@@ -58890,8 +59019,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (lost && C.canSurvey(st)) out.push({ id: 'survey', name: 'a survey' });
     return out.filter((x) => (muted || []).indexOf(x.id) < 0);
   }
+  // (polish wave 5: the button that passes on a choice says what then happens - rules.js skipChoice)
+  /** What passing on choice `c` does, as its button's words. Pure. */
+  function skipLabel(c) {
+    const k = c && c.kind, a = c && c.act;
+    if (k === 'pre') return (c.asks || []).every((q) => q.key === 'survey') ? 'Leave the ground' : 'Decide for me';
+    if (k === 'order') return 'Take no order';
+    if (k === 'put') return a === 'twin' ? 'Place it for me' : 'Place nothing';
+    if (k === 'tile') return a === 'blockhouse' ? 'Build nothing' : a === 'dir' ? 'Pick no direction' : 'Pick no tile';
+    if (k === 'pick') return a === 'line' ? 'Leave the ground' : a === 'pay' || a === 'sovereign' ? 'Keep your gold' : 'Keep the target';
+    return k === 'terrain' ? 'Leave the ground' : k === 'move' ? 'Move nothing' : 'Swap nothing';
+  }
   /** one002 rules 4 (pure; tests): the pre-battle sheet's markup for choice c with picks `pk` ({key: v}): a block a question (its
-   *  title, the general who asks, its options as buttons, the picked one lit), then Skip (the bots' choice) and Begin the
+   *  title, the general who asks, its options as buttons, the picked one lit), then "Decide for me" (skipLabel: the bots' choice) and Begin the
    *  battle (off until every question has its answer). */
   function preSheet(c, pk) {
     // (one002 rules 16: the Surveyors' question is optional - unanswered, the ground stays as it is - and its chips are the
@@ -58907,7 +59047,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (wave 5 UI: the question its own line, who asks it after; the options as light chips that wrap, the one picked gold)
     const qs = (c.asks || []).map((q) => '<div class="pre-q"><b>' + esc(q.title) + (C.libName && C.libName(q.src) ? '<i>' + esc(C.libName(q.src)) + '</i>' : '') + '</b><div class="ktypes">' +
       opts(q) + '</div></div>').join('');
-    return '<div class="pre-qs">' + qs + '</div><div class="kcbtns"><button class="btn ghost" data-a="skip" data-sfx="none">Skip</button><button class="btn' + (all ? '' : ' off') + '" data-a="prego"' + (all ? '' : ' aria-disabled="true"') + '>Begin the battle</button></div>';
+    return '<div class="pre-qs">' + qs + '</div><div class="kcbtns"><button class="btn ghost" data-a="skip" data-sfx="none">' + skipLabel(c) + '</button><button class="btn' + (all ? '' : ' off') + '" data-a="prego"' + (all ? '' : ' aria-disabled="true"') + '>Begin the battle</button></div>';
   }
   /** PC keys: '1'..'6' {hold: k}, Enter / Space 'go', 'z' 'undo', Escape 'esc'; else null. */
   function keyAct(key) {
@@ -60136,7 +60276,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const cg = Cards && Cards.orderGlyph ? Cards.orderGlyph(o) : 'order';
         const lgo = C.isLegendary && C.isLegendary({ kind: 'order', id: o.id });
         // str001 rules 23: an order the King's Command gave wears its crown (kc) and says so
-        return '<div class="ochip' + (o.met ? ' met' : '') + (o.gold ? ' gold' : '') + (lgo ? ' lg' : '') + (o.via ? ' kc' : '') + '" data-k="' + o.k + '" role="button" aria-label="' + esc(o.name + ', ' + o.pay + ', ' + (o.met ? 'met' : 'not met yet') + ', ' + o.text + (o.via ? ', given by The King\'s Command' : '')) + '">' +
+        return '<div class="ochip' + (o.met ? ' met' : '') + (o.gold ? ' gold' : '') + (lgo ? ' lg' : '') + (o.via ? ' kc' : '') + '" data-k="' + o.k + '" role="button" tabindex="0" aria-label="' + esc(o.name + ', ' + o.pay + ', ' + (o.met ? 'met' : 'not met yet') + ', ' + o.text + (o.via ? ', given by The King\'s Command' : '')) + '">' +
           '<span class="osl">' + icon(cg) + '</span><span class="ot"><b>' + esc(o.name) + '</b><span>' + (o.met ? icon('check') : '') + esc(o.text) + '</span></span>' +
           '<span class="op">' + esc(o.pay.replace(' gold', '').replace(/^Gold chest/, 'Gold').replace(/ free orders?$/, ' free').replace(/^a copy, \+(\d+) steps?$/, 'copy +$1').replace(/^a copy$/, 'copy')) + (o.gold ? icon('gold') : '') + '</span></div>';
       }).join('');
@@ -62172,7 +62312,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         line = 'Pick an order to take free' + (of > 1 ? ' (' + (c.n || 1) + ' of ' + of + ')' : '');
         const opts = (c.options || []).map((o, k) => '<button class="kcopt" data-a="kcpick" data-i="' + k + '" aria-label="' + esc('Take ' + C.cardName(o) + ' free') + '">' +
           (Cards && Cards.html ? Cards.html(o, { st: S.st }) : esc(C.cardName(o))) + '</button>').join('');
-        btns = '<div class="kcopts">' + opts + '</div><div class="kcbtns">' + (C.canUndo(S.st) ? '<button class="btn ghost" data-a="undo" data-sfx="none">Undo</button>' : '') + '<button class="btn" data-a="skip">Skip</button></div>';
+        btns = '<div class="kcopts">' + opts + '</div><div class="kcbtns">' + (C.canUndo(S.st) ? '<button class="btn ghost" data-a="undo" data-sfx="none">Undo</button>' : '') + '<button class="btn" data-a="skip">' + skipLabel(c) + '</button></div>';
       } else {
         const mv = S.st.choice && S.st.choice.kind === 'move', ck = S.st.choice && S.st.choice.kind;
         const osrc = S.st.choice && /^order:/.test(String(S.st.choice.src || '')) && C.orderDef ? C.orderDef(String(S.st.choice.src).slice(6)) : null;
@@ -62199,7 +62339,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           : S.st.choice && typeof S.st.choice.anchor === 'number'
             ? (S.mode.first === null ? 'Swap him with a piece touching him: tap him, then it' : 'Now tap the piece to swap with')
             : (S.mode.first === null ? 'Swap two pieces: tap one, then the other' : 'Now tap the piece to swap with');
-        btns = (C.canUndo(S.st) ? '<button class="btn ghost" data-a="undo" data-sfx="none">Undo</button>' : '') + '<button class="btn" data-a="skip">Skip</button>';
+        line = tapSay(line);
+        btns = (C.canUndo(S.st) ? '<button class="btn ghost" data-a="undo" data-sfx="none">Undo</button>' : '') + '<button class="btn" data-a="skip">' + skipLabel(S.st.choice) + '</button>';
         // one001 rules 6: a pick's options as buttons (the Pay Chest's gold, the Challenge Herald's raise)
         if (ck === 'pick') btns = '<div class="ktypes">' + (S.st.choice.options || []).map((o, k) => '<button class="btn ktype" data-a="cpick" data-i="' + k + '">' + esc(o.label || String(o.v)) + '</button>').join('') + '</div>' + btns;
       }
@@ -63523,11 +63664,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       return [{ x: eg.r + 18, y: y0 }, { x: pl.r + 46, y: y0 }, { x: gx, y: Math.min(y0 - 70, sp.b + 40) }, { x: gx, y: ty }, { x: q.x, y: ty }, q];
     }
+    /** polish wave 5: a battle that cannot be scored was a dead end (a message, and the plate stayed). It is saved as it
+     *  stands: a reload - a newer build may be waiting too - scores it again. */
+    function stuck() {
+      if (el.over.querySelector('.stuck')) return;
+      el.over.insertAdjacentHTML('beforeend', '<div class="prompt stuck" role="alertdialog" aria-label="This battle could not be scored"><div class="pt"><b>This battle could not be scored</b>' +
+        (app.saved && !app.saved() ? 'It is not saved: a reload plays it again.' : 'It is saved. Reload the game to score it again.') + '</div><button class="btn" data-stuck="1" data-sfx="none">Reload</button></div>');
+      const b = el.over.querySelector('[data-stuck]');
+      if (b) b.addEventListener('click', (e) => { e.stopPropagation(); try { location.reload(); } catch (err) { /* the page stays */ } });
+    }
     function complete() {
       if (S.done || RP) return;
       S.done = true;
       let run2;
-      try { run2 = R.endBattle(S.run, S.st); } catch (e) { S.done = false; app.toast('This battle could not be scored'); return; }
+      try { run2 = R.endBattle(S.run, S.st); } catch (e) { S.done = false; stuck(); return; }
       // (2026-12-13: and the run as the battle was fought, for the Run Board's replay snapshot: app.js)
       app.battleDone(run2, S.st, S.run);
     }
@@ -64209,7 +64359,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** wmp001 rules 15 (task D): the callout when the Rearguard Marshal's reshuffle fires (once a battle). */
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
-  globalThis.L1Battle = { openUses, lastUses, scoredAt, riderRow, turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
+  globalThis.L1Battle = { skipLabel, openUses, lastUses, scoredAt, riderRow, turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
     bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, closeWin, closeOf, gradeTrack, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, undoOn, plateNext, refusalWhy, orderChips, orderBeats, isOrder, sovLine, multiHtml, preSheet };
 })();
 </script>
@@ -64492,10 +64642,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const end = (fn) => { if (done) return; done = true; m.remove(); fn(); };
     const m = modal(root, {
       w: 1010, top: 60, title: 'Your order slots are full',
-      line: 'Swap one of your orders for this one (the one you swap out is gone), or skip it.',
+      line: 'Swap one of your orders for this one (the one you swap out is gone), or keep yours.',
       body: '<div class="osw-in"><span class="osw-l">New</span>' + face(o.incoming, true) + '</div><div class="osw-arr">' + icon('swap') + '</div>' +
         '<div class="osw-held">' + (o.held || []).map((x, k) => '<button class="pick osw-pick" data-a="swap" data-k="' + k + '" aria-label="' + esc('Swap out ' + ((C.slotOrderDef(x.id) || {}).name || x.id)) + '">' + face({ kind: 'sorder', id: x.id }) + '<span class="osw-v">Swap out</span></button>').join('') + '</div>',
-      buttons: [{ a: 'skip', label: 'Skip', cls: 'ghost' }],
+      buttons: [{ a: 'skip', label: 'Keep your orders', cls: 'ghost' }],
       on: { swap: (n) => end(() => o.onSwap(+n.dataset.k)), skip: () => end(() => o.onSkip()), cancel: (n) => { if (n && n.classList && n.classList.contains('scrim')) return; end(() => o.onSkip()); } }
     });
     m.classList.add('osw');
@@ -69151,6 +69301,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const C = globalThis.TTFCore4, R = C && C.Run;
   const icon = (n, cls) => (globalThis.L1Icons && globalThis.L1Icons.use ? globalThis.L1Icons.use(n, cls) : '');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /** The text with "tap" as the pointer in use says it (L1App.tapSay: a mouse clicks). */
+  const tapSay = (s) => (globalThis.L1App && L1App.tapSay ? L1App.tapSay(s) : s);
   /** tri001 rules 13: a formation set below its level unlocked, in words ("Lv 1 of 2 unlocked: earns no experience"). */
   const actLine = (a, un) => 'Lv ' + a + ' of ' + un + ' unlocked: earns no experience';
   const Cards = () => globalThis.L1Cards || {};
@@ -70076,6 +70228,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     { id: 'skip', what: 'Skip an open pack or chest', how: 'one', sel: '[data-p="skip"]' },
     { id: 'march', what: 'March on (a chest still closed is left: said on the button)', how: 'one', sel: '[data-a="march"]' }
   ];
+  /** A ware's name for a reader (L1Cards.info): "The Old Guard". */
+  function wareSay(c, T) { try { return (Cards().info && Cards().info(c, T).name) || 'A card'; } catch (e) { return 'A card'; } }
+  /** polish wave 5: the store's one receipt - everything the way here paid and took, in one message (it was up to three, each
+   *  over the last): "Battle 12: +6 gold · Lombard Banker: +3 gold · 4 gold to the debt · 9 still owed". Pure. -> parts. */
+  function receipt(run) {
+    const st = (run && run.store) || {}, out = [], pay = st.pay, kept = pay && pay.total ? keptGold(run, pay) : 0, hu = st.upkeep, up = upkeepPaid(run), left = upkeepNote(run);
+    if (fixedOf(run) && kept > 0) out.push('Battle ' + run.battle + ': +' + kept + ' gold');
+    if (st.banker > 0) out.push('Lombard Banker: +' + st.banker + ' gold');
+    if (fixedOf(run)) out.push(...debtWords(run));
+    if (fixedOf(run) && up) out.push('−' + up + ' gold upkeep');
+    if (hu && hu.paid > 0) out.push('The Condottiere: −' + hu.paid + ' gold');
+    if (hu && (hu.left || []).length) out.push('Unpaid, the Condottiere leaves your deck');
+    if (fixedOf(run) && left) out.push(left);
+    return out;
+  }
   function pressedOn(r, down, slack, now) {
     if (!r || !down || typeof down.x !== 'number' || (now !== undefined && down.at !== undefined && now - down.at > 1500)) return true;
     const k = slack || 0;
@@ -70099,7 +70266,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const app0 = ctx.app, T = ctx.T;
     // 2026-11-27 (owner: an owned improvement's line "starts offscreen and is cut off"): every toast the store anchors to a
     // control is kept inside the stage (fitToast: moved across, then down or up), whatever the control's place
-    const app = Object.assign(Object.create(app0), { toast: (text, anchor) => { app0.toast(text, anchor); fitToast(); } });
+    const app = Object.assign(Object.create(app0), { toast: (text, anchor, o) => { app0.toast(text, anchor, o); fitToast(); } });
     function fitToast() {
       const st = app0.stage || (typeof document !== 'undefined' && document.getElementById ? document.getElementById('stage') : null);
       if (!st || !st.querySelectorAll || !st.getBoundingClientRect) return;
@@ -70349,7 +70516,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     function wareHtml(v, x, it, dl) {
       if (x.spent) return '<div class="qm-ware gone"><div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr"></div></div>';
       const ok = R.canBuySlot(v, x.i, it.pick);
-      return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="recruits" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '">' +
+      return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="recruits" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(wareSay(it.item, T)) + '">' +
         '<div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + pill(wareVerb('recruits'), it.price, ok) + '</div></div>';
     }
     function hireHtml(v, x, dl) {
@@ -70391,12 +70558,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (x.spent) return '<div class="qm-ware qm-packw gone">' + obj + '<div class="qm-pside">' + words + '<div class="qm-pr"></div></div></div>';
       // wmp001 rules 11: a chest's button says Open · Free (never a price of 0)
       const pr = x.chest ? '<span class="qm-pill qm-free' + (ok ? '' : ' no') + '"><span class="v">Open</span><span class="p">Free</span></span>' : pill(wareVerb('pack'), x.price, ok);
-      return '<div class="qm-ware qm-packw' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="pack" data-slot="' + x.i + '" data-pick="0" role="button" aria-label="' + esc((x.chest ? x.label + ', free' : p.name) + ', ' + p.line) + '">' +
+      return '<div class="qm-ware qm-packw' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="pack" data-slot="' + x.i + '" data-pick="0" role="button" tabindex="0" aria-label="' + esc((x.chest ? x.label + ', free' : p.name) + ', ' + p.line) + '">' +
         obj + '<div class="qm-pside">' + words + '<div class="qm-pr">' + pr + '</div></div></div>';
     }
     const SVC_ICON = {};
     /** A service button: its round badge, its words, its price pill. */
-    const svcHtml = (x, words, sub) => '<div class="qm-s' + (x.ok ? '' : ' off') + '" data-a="svc" data-s="' + x.id + '" role="button" aria-label="' + esc(words + (sub ? ': ' + sub : '')) + '">' +
+    const svcHtml = (x, words, sub) => '<div class="qm-s' + (x.ok ? '' : ' off') + '" data-a="svc" data-s="' + x.id + '" role="button" tabindex="0" aria-label="' + esc(words + (sub ? ': ' + sub : '')) + '">' +
       '<span class="b">' + icon(SVC_ICON[x.id] || x.id) + '</span><span class="t">' + esc(words) + (sub ? '<span class="u">' + esc(sub) + '</span>' : '') + '</span>' + pill(null, x.price, x.ok, x.from) + '</div>';
     function collegeHtml(v) {
       const pr = services(v).find((x) => x.id === 'promote');
@@ -70410,7 +70577,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const cards = x.items.map((it) => {
         if (it.sold || x.spent) return '<div class="qm-ware gone' + (it.sold ? ' sold' : '') + '"><div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + (it.sold ? '<span class="qm-sold">Taken</span>' : '') + '</div></div>';
         const ok = R.canBuySlot(v, x.i, it.pick);
-        return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="messenger" data-slot="' + x.i + '" data-pick="' + it.pick + '">' +
+        return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="messenger" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(wareSay(it.item, T)) + '">' +
           '<div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + pill(wareVerb('messenger'), it.price, ok) + '</div></div>';
       }).join('');
       if (!kit) return '<div class="qm-msgc">' + cards + '</div>';
@@ -70422,7 +70589,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const ok = !gone && R.canBuySlot(v, x.i, it.pick);
         const foot = gone ? (it.sold ? '<span class="qm-sold">Taken</span>' : '') : pill(wareVerb('messenger'), it.price, ok);
         return '<div class="qm-orow r-' + esc(rar) + (gone ? ' gone' + (it.sold ? ' sold' : '') : ok ? '' : ' no') + (gone ? '' : dl) + '"' +
-          (gone ? '' : ' data-a="ware" data-shelf="messenger" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button"') +
+          (gone ? '' : ' data-a="ware" data-shelf="messenger" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0"') +
           ' aria-label="' + esc(d.name + ', ' + rar + ': ' + text + (it.sold ? ', taken' : gone ? '' : ', ' + it.price + ' gold')) + '">' +
           '<span class="qo-e">' + icon(d.glyph || 'order') + '</span><b class="qo-n' + nameCls(d.name) + '" lang="en">' + esc(d.name) + '</b><span class="qo-t">' + emph(text) + '</span><span class="qo-f">' + foot + '</span></div>';
       }).join('');
@@ -70447,7 +70614,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const ok = !gone && R.canBuySlot(v, x.i, it.pick);
         const foot = gone ? (it.sold ? '<span class="qm-sold">Taken</span>' : '') : pill(wareVerb('recruits'), it.price, ok);
         return '<div class="qm-orow qm-srow r-' + esc(rar) + (gone ? ' gone' + (it.sold ? ' sold' : '') : ok ? '' : ' no') + (gone ? '' : dl) + '"' +
-          (gone ? '' : ' data-a="ware" data-shelf="recruits" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button"') +
+          (gone ? '' : ' data-a="ware" data-shelf="recruits" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0"') +
           ' aria-label="' + esc(d.name + ', ' + rar + ': ' + text + (it.sold ? ', taken' : gone ? '' : ', ' + it.price + ' gold')) + '">' +
           '<span class="qo-e sap">' + icon('engineer') + '</span><b class="qo-n' + nameCls(d.name) + '" lang="en">' + esc(d.name) + ' <span class="sa-rar">' + esc(rar) + '</span></b><span class="qo-t full">' + emph(text) + '</span>' +
           (short ? '<span class="qo-t short">' + esc(short) + ' <button class="qo-rule" data-a="wdetail" data-id="' + esc(c.id || '') + '" data-sfx="none" aria-label="' + esc('The full rule of ' + d.name) + '">Rule</button></span>' : '') + '<span class="qo-f">' + foot + '</span></div>';
@@ -70476,7 +70643,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const st = w.sold ? ' sold' : !w.legal ? ' na' : w.ok ? '' : ' no';
       const foot = w.sold ? '<span class="qm-sold">Taken</span>' : !w.legal ? '<span class="qm-qna">No card fits</span>' : pill(null, w.price, w.ok, !!d.plus);
       // (layout A: his rarity in a word after the name)
-      return '<div class="qm-qw r-' + esc(w.rarity) + st + '" data-a="qmw" data-k="' + w.k + '" role="button" aria-label="' + esc(w.name + ': ' + rule + (w.sold ? ', taken' : ', ' + (d.plus ? 'from ' : '') + w.price + ' gold')) + '">' +
+      return '<div class="qm-qw r-' + esc(w.rarity) + st + '" data-a="qmw" data-k="' + w.k + '" role="button" tabindex="0" aria-label="' + esc(w.name + ': ' + rule + (w.sold ? ', taken' : ', ' + (d.plus ? 'from ' : '') + w.price + ' gold')) + '">' +
         '<span class="qe">' + icon('qm-' + w.id) + '</span><span class="qn">' + esc(w.name) + (rar ? ' <span class="sa-rar">' + esc(w.rarity) + '</span>' : '') + '</span><span class="qr">' + esc(rule) + '</span>' + foot + '</div>';
     }
     function stallHtml(v, x, g, dl) {
@@ -70539,7 +70706,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const peek = m > 1 ? '<span class="sa-pk" data-a="stack" aria-hidden="true">' + (m > 2 ? '<i></i>' : '') + '</span>' : '';
       if (front.spent) return '<div class="qm-ware gone">' + '<div class="qm-med">' + peek + card(it.item, { T, run }) + '</div><div class="qm-pr">' + sw + '</div></div>';
       const ok = R.canBuySlot(v, front.i, it.pick);
-      return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="recruits" data-i="' + it.vi + '" data-slot="' + front.i + '" data-pick="' + it.pick + '">' +
+      return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="recruits" data-i="' + it.vi + '" data-slot="' + front.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(wareSay(it.item, T)) + '">' +
         '<div class="qm-med">' + peek + card(it.item, { T, run }) + '</div><div class="qm-pr">' + pill(wareVerb('recruits'), it.price, ok) + sw + '</div></div>';
     }
     /** Deck's count and the four types (rc: a recruit previewed: the count and its type +1). */
@@ -70557,7 +70724,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
      *  opened as any pack (one press) - never a Troops cell, so the cards keep their size. */
     function chestLineA(v, x) {
       const p = x.pack || {}, ok = R.canBuySlot(v, x.i);
-      return '<div class="sa-line sa-chestl qm-ware qm-packw' + (ok ? '' : ' no') + '" data-a="ware" data-shelf="pack" data-slot="' + x.i + '" data-pick="0" role="button" aria-label="' + esc(x.label + ', free, ' + p.line) + '">' +
+      return '<div class="sa-line sa-chestl qm-ware qm-packw' + (ok ? '' : ' no') + '" data-a="ware" data-shelf="pack" data-slot="' + x.i + '" data-pick="0" role="button" tabindex="0" aria-label="' + esc(x.label + ', free, ' + p.line) + '">' +
         '<span class="sa-cart">' + chestArt(x.chest, p, { cls: 'sm' }) + '</span><span class="t">' + esc(x.label) + '<span class="u">' + esc(p.line) + '</span></span>' +
         '<span class="qm-pill qm-free' + (ok ? '' : ' no') + '"><span class="v">Open</span><span class="p">Free</span></span></div>';
     }
@@ -70570,7 +70737,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // frm002 rules 5 (owner: "legendary improvements ... aren't getting the legendary wow effects"): a legendary one (The
       // King's Own) wears the legendary look (.lg: the gold-and-ember frame of a legendary card) and the Legendary tag
       const lg = !!(C.generalDef && (C.generalDef(o.id) || {}).legendary);
-      return '<div class="sa-io1' + (lg && !o.sold ? ' lg' : '') + (o.sold ? ' spent' : ok ? '' : ' no') + '"' + (o.sold ? '' : ' data-a="imp" data-k="' + k + '"') + ' role="button" aria-label="' + esc(x.name + ', ' + lv + ': ' + x.desc + (o.sold ? ', bought' : ', ' + o.price + ' gold')) + '">' +
+      return '<div class="sa-io1' + (lg && !o.sold ? ' lg' : '') + (o.sold ? ' spent' : ok ? '' : ' no') + '"' + (o.sold ? '' : ' data-a="imp" data-k="' + k + '"') + ' role="button" tabindex="0" aria-label="' + esc(x.name + ', ' + lv + ': ' + x.desc + (o.sold ? ', bought' : ', ' + o.price + ' gold')) + '">' +
         '<span class="sa-ib">' + x.glyph + '</span><span class="n">' + esc(x.name) + '</span><span class="tr">' + (lg ? '<span class="sa-tag r-legendary">Legendary</span> ' : '') + esc(lv) + (o.tier > 1 ? ' · yours at ' + (o.tier - 1) : '') + '</span>' +
         // (frm002 rules 5: its first sentence as the store's short wording, shown only where the whole rule cannot fit; the
         // whole rule stays in its view and the help)
@@ -70646,7 +70813,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const rp = !!(g.reprieve || g.id === 'reprieve');
       const note = rp ? '<span class="qm-rare">' + icon('candle') + 'A rare find</span>' : full ? '<span class="sub">Your seats are full</span>' : '';
       const hire = x.spent ? '' : '<button class="sa-hb" data-a="ware" data-shelf="hire" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '" data-sfx="none" aria-label="' + esc('Hire ' + f.name + ' for ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold' + (full ? ': your seats are full' : '')) + '">' + pill(wareVerb('hire', full) || 'Hire', it.price, ok) + '</button>';
-      return '<div class="sa-off qm-hrow hc' + ((x.items || []).length === 1 ? ' one' : '') + (x.spent ? ' gone' : ok ? '' : ' no') + (rp ? ' rep' : '') + (x.spent ? '' : dl) + '" data-a="gpop" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' +
+      return '<div class="sa-off qm-hrow hc' + ((x.items || []).length === 1 ? ' one' : '') + (x.spent ? ' gone' : ok ? '' : ' no') + (rp ? ' rep' : '') + (x.spent ? '' : dl) + '" data-a="gpop" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' +
         '<div class="hc-p">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky, long: true }) + '</div>' +
         '<div class="hc-t"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + '</div>' +
           (note || hire ? '<div class="hc-f">' + note + hire + '</div>' : '') + '</div></div>';
@@ -70745,7 +70912,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const headBelow = (k, s) => '<div class="sa-ph so-ph below"><span class="lab">' + esc(k) + '</span>' + (s ? '<span class="so-sub">' + esc(s) + '</span>' : '') + '</div>';
     function hirePanel(v, x, dl) {
       const n = (x.items || []).length, mu = !!(x.muster && n > 1);
-      return '<div class="pnl so-p so-hire n' + n + '">' + head(mu ? 'The Royal Muster' : n > 1 ? 'Generals for hire' : 'General for hire', (mu ? 'After the boss: one rarity up · take 1' : n > 1 ? 'Take 1' : 'Joins your generals') + (x.spent ? '' : ' · tap a general for the full rule')) +
+      return '<div class="pnl so-p so-hire n' + n + '">' + head(mu ? 'The Royal Muster' : n > 1 ? 'Generals for hire' : 'General for hire', (mu ? 'After the boss: one rarity up · take 1' : n > 1 ? 'Take 1' : 'Joins your generals') + (x.spent ? '' : ' · ' + tapSay('tap') + ' a general for the full rule')) +
         hireRoom(v, x, x.spent ? '' : dl) + '</div>';
     }
     /** The Military Academy as a stall: the formation's plaque at level 1 (a tap: its view), how far it grows, its whole
@@ -70763,7 +70930,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return '<div class="pnl so-p so-acad' + (a.state === 'learned' ? ' learned' : '') + '" data-slot="' + ai + '">' + headBelow('Military Academy', top > 1 ? 'Wins raise its level and its ×' : 'One level') +
         // frm002 rules 5 (owner: "maybe we keep just the name, circle and formation shape"): the roundel with its shape, drawn
         // larger, the name beside it and its ×N as a badge; the plaque's small line went (the whole rule is written below)
-        '<div class="so-fpl" data-a="formdetail" data-fid="' + esc(a.id) + '" role="button" aria-label="' + esc(a.name + ': ' + a.rule) + '"><span class="so-fr">' + (K.formGlyph ? K.formGlyph(a.vid || a.id, a.level || 1) : '') + '</span>' +
+        '<div class="so-fpl" data-a="formdetail" data-fid="' + esc(a.id) + '" role="button" tabindex="0" aria-label="' + esc(a.name + ': ' + a.rule) + '"><span class="so-fr">' + (K.formGlyph ? K.formGlyph(a.vid || a.id, a.level || 1) : '') + '</span>' +
           '<span class="so-fnm"><b>' + esc(a.name) + '</b>' + (a.state === 'offer' && C.FV && C.FV.rare && C.FV.rare(a.id) ? '<span class="so-fx so-unc">Uncommon</span>' : '') + '<span class="so-fx">×' + (K.fmt ? K.fmt(a.x) : a.x) + '</span></span></div>' +
         (fv && K.formLineHtml ? K.formLineHtml(fv, { cls: 'so-acl', ahead: true }) : '<p class="so-t">' + emph(desc) + '</p>') +
         '<div class="so-foot' + (a.state !== 'learned' && R.formsFull(v) ? ' full' : '') + '"><span class="sub">' + (a.state === 'learned' ? 'Yours from the next battle' : R.formsFull(v) ? 'Your slots are full: one of yours leaves' : 'Joins your formations') + '</span>' + act + '</div></div>';
@@ -70828,7 +70995,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const st = w.sold ? ' sold' : !w.legal ? ' na' : w.ok ? '' : ' no';
       const foot = w.sold ? '<span class="qm-sold">Taken</span>' : !w.legal ? '<span class="qm-qna">No card in your deck fits</span>'
         : '<span class="qm-mb ok qm-tbtn' + (w.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + w.price + '</span></span>';
-      return '<div class="so-ware' + (rar ? ' r-' + esc(rar) : '') + (sure ? ' sure' : '') + (String(w.name || '').length > 14 ? ' ln' : '') + st + '" data-a="qmw" data-k="' + w.k + '" role="button" aria-label="' + esc(w.name + (rar ? ', ' + rar : '') + ': ' + text + (w.sold ? ', taken' : ', ' + w.price + ' gold')) + '">' +
+      return '<div class="so-ware' + (rar ? ' r-' + esc(rar) : '') + (sure ? ' sure' : '') + (String(w.name || '').length > 14 ? ' ln' : '') + st + '" data-a="qmw" data-k="' + w.k + '" role="button" tabindex="0" aria-label="' + esc(w.name + (rar ? ', ' + rar : '') + ': ' + text + (w.sold ? ', taken' : ', ' + w.price + ' gold')) + '">' +
         '<span class="qe" title="' + esc(capW(rar)) + '">' + icon('qm-' + w.id) + '</span><span class="qh"><b>' + esc(w.name) + '</b></span>' +
         '<span class="qd">' + (rar === 'legendary' ? '<span class="sa-tag r-legendary">Legendary</span> ' : '') + (sure ? '<span class="sa-sure">' + icon('star') + 'Sure this visit</span> ' : '') + '<span class="ql">' + emph(text) + (d.plus ? ' Its price adds the card\u2019s own store price.' : '') + '</span><span class="qs">' + emph(C.QM.desc(w.id, tunOf(v), true)) + '</span></span><span class="qf">' + foot + '</span></div>';
     }
@@ -70841,7 +71008,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const sureK = q && rin === 0 ? (q.wares.find((w) => w.sure) || q.wares.find((w) => (w.rarity || ((C.QM.def(w.id) || {}).rarity)) === top) || {}).k : undefined;
       // frm002 rules 3 (2026-11-28, owner): Remove a card drawn as a ware (emblem, name, Choose and its price, its line), the
       // rows sharing the panel's height evenly
-      const rml = rm ? '<div class="so-ware so-rm' + (rm.ok ? '' : ' no') + '" data-a="svc" data-s="remove" data-sfx="none" role="button" aria-label="' + esc('Remove a card for ' + rm.price + ' gold') + '">' +
+      const rml = rm ? '<div class="so-ware so-rm' + (rm.ok ? '' : ' no') + '" data-a="svc" data-s="remove" data-sfx="none" role="button" tabindex="0" aria-label="' + esc('Remove a card for ' + rm.price + ' gold') + '">' +
         '<span class="qe">' + icon('remove') + '</span><span class="qh"><b>Remove a card</b></span><span class="qd">' + esc(rm.can ? 'It leaves your deck for good.' : rm.why) + '</span>' +
         '<span class="qf"><span class="qm-mb ok qm-tbtn' + (rm.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + rm.price + '</span></span></span></div>' : '';
       const ws = q && q.wares.length ? q.wares.map((w) => qmWareRow(v, w, sureK !== undefined && w.k === sureK)) : [];
@@ -70947,7 +71114,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           }
         }
         const g0 = el.querySelector('[data-r="qg"]'), top = g0 ? g0.scrollTop : 0;
-        const grid = shown.map((c) => '<div class="qm-it qm-qc' + (c.uid === selU ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '">' + qmCard(c, { mark: c.uid === selU ? 'pick' : null }) + '</div>').join('');
+        const grid = shown.map((c) => '<div class="qm-it qm-qc' + (c.uid === selU ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '" role="button" tabindex="0" aria-pressed="' + (c.uid === selU) + '">' + qmCard(c, { mark: c.uid === selU ? 'pick' : null }) + '</div>').join('');
         const now = koCard(run), d = C.generalDef('kings_own') || {};
         if (!first) el.classList.remove('anim');
         first = false;
@@ -71066,7 +71233,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const os = R.rentOptions(run), d0 = C.generalDef('day_labour') || {};
         if (sel >= os.length) sel = 0;
         const cards = os.map((o, k) => { const gd = C.generalDef(o.id) || {};
-          return '<div class="qm-it qm-qc rent' + (k === sel ? ' on' : '') + '" data-p="sel" data-k="' + k + '"><div class="rn"><b>' + esc(gd.name || o.id) + '</b><span>' + esc(C.generalShort ? C.generalShort(tunOf(run), o.id, o.level) : '') + '</span></div>' +
+          return '<div class="qm-it qm-qc rent' + (k === sel ? ' on' : '') + '" data-p="sel" data-k="' + k + '" role="button" tabindex="0" aria-pressed="' + (k === sel) + '"><div class="rn"><b>' + esc(gd.name || o.id) + '</b><span>' + esc(C.generalShort ? C.generalShort(tunOf(run), o.id, o.level) : '') + '</span></div>' +
             '<span class="qm-fpay">' + icon('gold') + o.price + '</span></div>'; }).join('');
         const o = os[sel], afford = o && (run.gold || 0) >= o.price;
         el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-qpop rent-pop" ' + mstyle(760) + '>' +
@@ -71125,7 +71292,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const sell = r.sell === null || r.sell === undefined ? '' : '<button class="sa-rb sell" data-a="gsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + r.name + ' for ' + r.sell + ' gold') + '"><span class="v">Sell</span><span class="pp">+' + icon('gold') + '<span class="n">' + r.sell + '</span></span></button>';
       // (tri001 2026-11-30, owner: seven generals must fit) his one-line rule with its number; a tap on the box (not its
       // buttons) opens his pop-up with the whole rule (openOwnGen)
-      return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">' + esc(lvWords(f)) + '</span></div>' +
+      return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">' + esc(lvWords(f)) + '</span></div>' +
         shortRule(f) + (nw ? '<span class="so-gnow">' + esc('now ') + '<b class="x">' + esc(nw.x) + '</b>' + esc(' (' + nw.n + ')') + '</span>' : '') +
         '<div class="so-gf">' + up + (pro || sell ? '<div class="so-pb">' + pro + sell + '</div>' : '') + '</div></div>';
     }
@@ -71521,11 +71688,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         (left ? '<div class="sub qm-left" title="' + esc(left) + '">' + esc(left) + '</div>' : '') + '</div></div>' +
         // hlp001 rules 10: the Quartermaster's wares take the header's middle (a Royal Muster's note gives way: its stall says it)
         (qmOf0 ? qmHtml(v) : mu ? '<div class="qm-muster"><span class="b">' + icon('general') + '</span><span class="t"><span class="k">The Royal Muster</span><span class="u">After the boss: generals one rarity up</span></span></div>' : '<div class="qm-hsp"></div>') +
-        (rs ? '<div class="qm-s qm-rs' + (rs.ok ? '' : ' off') + '" data-a="svc" data-s="restock" role="button" aria-label="Restock">' +
+        (rs ? '<div class="qm-s qm-rs' + (rs.ok ? '' : ' off') + '" data-a="svc" data-s="restock" role="button" tabindex="0" aria-label="Restock">' +
           '<span class="b">' + icon('restock') + '</span><span class="t"><span class="v">Restock</span><span class="u">' + (fx ? 'New wares below' : 'New wares, same stalls') + '</span></span>' + pill(null, rs.price, rs.ok) + '</div>' : '') + '</div>' +
         strip + '<div class="qm-stalls n' + stalls.length + (muRow ? ' mu' : '') + (p2Row ? ' p2' : '') + '">' + html + '</div>' +
-        '<div class="pnl qm-deck" data-a="deck" role="button" aria-label="Your deck">' + deckPanel(null) + '</div>' +
-        '<div class="pnl qm-gens" data-a="gens" role="button" aria-label="Your generals">' + gensPanel() + '</div>' +
+        '<div class="pnl qm-deck" data-a="deck" role="button" tabindex="0" aria-label="Your deck">' + deckPanel(null) + '</div>' +
+        '<div class="pnl qm-gens" data-a="gens" role="button" tabindex="0" aria-label="Your generals">' + gensPanel() + '</div>' +
         // before a campaign boss, March On names it over its label (the boss's red)
         '<button class="btn-go qm-go' + (nb ? ' has-next red' : '') + '" data-a="march" data-sfx="none">' +
         bossStrip(nb, true) + marchLabel() + '</button>';
@@ -72140,11 +72307,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         '<div class="qm-promo" data-r="promo"' + (op.promo && !po ? '' : ' hidden') + '>' + (po ? '' : promoStrip(op)) + '</div>' +
         // one002 rules 8: a Promotion-only opening - Choose (on its card) or Skip; no Take, no gold
         (po
-          ? '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="skip" data-sfx="none"><span class="v">Skip</span></button></div>' +
+          ? '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="skip" data-sfx="none"><span class="v">Skip the Promotion</span></button></div>' +
             '<div class="qm-pkn">Skip it and the Promotion is lost.</div></div>'
           : soleOrder(op)
           ? '<div class="qm-mbtns"><button class="qm-mb ok" data-p="take" data-sfx="none"><span class="v">Take</span></button></div></div>'
-          : '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="skip" data-sfx="none"><span class="v">Skip</span></button>' +
+          : '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="skip" data-sfx="none"><span class="v">' + (ck ? 'Skip the chest' : 'Skip the pack') + '</span></button>' +
         // hlp001 rules 5: a Gold performance chest's gold instead of a card (Run.takeChestGold); review: its own words
         // ("8 gold instead", no price divider) and a quiet look, the card's Take the bright button
         (op.gold > 0 ? '<button class="qm-mb qm-cgold" data-p="gold" data-sfx="none"><span class="v">' + icon('gold') + esc(op.gold + ' gold instead') + '</span></button>' : '') +
@@ -72453,7 +72620,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       el.className = 'qm-pop' + (pk ? ' over' : '') + (calm() || o.again ? '' : ' anim');
       // over the pack pop-up, the pack steps back until this pick closes
       if (pk) pk.el.classList.add('under');
-      const items = () => o.items.map((it) => '<div class="qm-it" data-p="sel" data-k="' + esc(it.key) + '">' + it.html(has(String(it.key))) + '</div>').join('');
+      const items = () => o.items.map((it) => '<div class="qm-it" data-p="sel" data-k="' + esc(it.key) + '" role="button" tabindex="0" aria-pressed="' + has(String(it.key)) + '">' + it.html(has(String(it.key))) + '</div>').join('');
       const mp = (k) => (priceAt(k) == null ? '' : '<span class="qm-mp">' + icon('gold') + priceAt(k) + '</span>');
       el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal' + (o.cls ? ' ' + o.cls : '') + '" ' + mstyle(o.w) + '>' +
         '<div class="qm-mh">' + esc(o.title) + '</div><div class="qm-ms">' + esc(o.line) + '</div>' +
@@ -72625,7 +72792,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const group = (ids, side, k) => '<div class="qm-q2g"><div class="qm-q2l"><b>' + (k + 1) + '</b>' + esc(words[k]) + '</div><div class="qm-qg few n' + ids.length + '" data-r="qg' + side + '">' + ids.map(byU).filter(Boolean).map((c) => {
           const on = (side === 'a' ? a : b) === c.uid, other = side === 'a' ? b : a;
           const dim = !on && other != null && !(side === 'a' ? pairOk(c.uid, other) : pairOk(other, c.uid));
-          return '<div class="qm-it qm-qc' + (on ? ' on' : '') + (dim ? ' dim' : '') + '" data-p="sel" data-k="' + c.uid + '">' + qmCard(c, { mark: on ? (side === 'b' && id === 'merge' ? 'leave' : 'pick') : null }) + '</div>';
+          return '<div class="qm-it qm-qc' + (on ? ' on' : '') + (dim ? ' dim' : '') + '" data-p="sel" data-k="' + c.uid + '" role="button" tabindex="0" aria-pressed="' + !!on + '">' + qmCard(c, { mark: on ? (side === 'b' && id === 'merge' ? 'leave' : 'pick') : null }) + '</div>';
         }).join('') + '</div></div>';
         return '<div class="qm-qstep">' + esc(id === 'merge' ? 'Choose one from each row: two basic units of the same type and level' : 'Choose one from each row: the same kind, the taker at a lower level') + '</div>' +
           '<div class="qm-q2">' + group(sd.a, 'a', 0) + group(sd.b, 'b', 1) + '</div>';
@@ -72667,7 +72834,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const ch = chips(f.ids), leave = f.view === 'leave', purge = d.pick.n === 'purge';
         const its = ch.cards.map((c) => {
           const on = f.sel.indexOf(c.uid) >= 0, back = leave ? backOf(c.uid) : 0;
-          return '<div class="qm-it qm-qc' + (on ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '">' + qmCard(c, { mark: on ? (leave || purge ? 'leave' : 'pick') : null }) +
+          return '<div class="qm-it qm-qc' + (on ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '" role="button" tabindex="0" aria-pressed="' + !!on + '">' + qmCard(c, { mark: on ? (leave || purge ? 'leave' : 'pick') : null }) +
             (back > 0 ? '<span class="qm-fpay qm-refund">+' + back + ' gold back</span>' : '') + '</div>';
         }).join('');
         return line + ch.html + '<div class="qm-qg' + (!leave && ch.cards.length <= 3 ? ' few' : '') + '" data-r="qg">' + (its || '<div class="qm-none">No card</div>') + '</div>';
@@ -72998,7 +73165,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const a = n && layer.contains(n) ? n.dataset.a : null;
       // 2026-11-24: Improve, Sell, Dismiss and an improvement act only on a press that went down on the button itself (not
       // a finger's tap the browser moved onto it: pressedOn)
-      const offPress = (a === 'imp' || a === 'impd' || a === 'gsell' || a === 'gpro' || a === 'fsell') && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now());
+      const offPress = (a === 'imp' || a === 'impd' || a === 'gsell' || a === 'gpro' || a === 'fsell') && e.detail !== 0 && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now());
       // tri001 (2026-11-30): a tab
       if (a === 'tab') setTab(+n.dataset.t);
       // (a general for hire's card, a general's box on tab 2: his pop-up with the full rule)
@@ -73045,25 +73212,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const unbind = Cards().bindLongPress ? Cards().bindLongPress(root, { ctx: () => ({ T, run }) }) : null;
 
     draw({ enter: true });
-    // one001 rules 6: The Condottiere's pay at the store (run.store.upkeep: paid, or he left for want of it)
+    // polish wave 5: what the battle paid, the Banker, the debt, an upkeep, the Condottiere: one receipt under the gold (receipt)
     {
-      const hu = run.store && run.store.upkeep;
-      if (hu && (hu.paid > 0 || (hu.left || []).length)) wait(calm() ? 0 : 1200, () => app.toast((hu.paid > 0 ? 'The Condottiere is paid ' + hu.paid + ' gold' : '') + ((hu.left || []).length ? (hu.paid > 0 ? ' · ' : '') + 'Unpaid, the Condottiere leaves your deck' : '')));
-    }
-    // one002 rules 3: the Lombard Banker's interest at the store's opening (run.store.banker: the gold he paid, once a visit)
-    {
-      const bk = run.store && run.store.banker;
-      if (bk > 0) wait(calm() ? 0 : 1500, () => app.toast('Lombard Banker: +' + bk + ' gold interest', layer.querySelector('.top2 [data-act="gold"]') || undefined));
-    }
-    // (layout A: no gold row: what the battle paid, a pact's upkeep and who left for it show once, under the gold)
-    if (fixedOf(run)) {
-      const pay = run.store && run.store.pay, up = upkeepPaid(run), left = upkeepNote(run), parts = [];
-      // (ptl001 rules 3: the gold kept, then what the debt took, what is still owed and the chests forfeited)
-      if (pay && pay.total && keptGold(run, pay) > 0) parts.push('+' + keptGold(run, pay) + ' gold from Battle ' + run.battle);
-      parts.push(...debtWords(run));
-      if (up) parts.push('−' + up + ' upkeep');
-      if (left) parts.push(left);
-      if (parts.length) wait(calm() ? 0 : 520, () => app.toast(parts.join(' · '), layer.querySelector('.top2 [data-act="gold"]') || undefined));
+      const parts = receipt(run);
+      if (parts.length) wait(calm() ? 0 : 520, () => app.toast(parts.join(' · '), layer.querySelector('.top2 [data-act="gold"]') || undefined, { ms: 1700 + 700 * (parts.length - 1) }));
     }
     if (run.store && (run.store.slots || []).length && !run.store.open) sfx('deal');
     // hlp001 rules 5 (Wave 4): the performance chest opens before the store; 2026-11-24 (owner): so does every other
@@ -73234,7 +73386,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="so-orw n' + n + '">' + Array.from({ length: n }, (x, k) => col(k)).join('') + '</div>' +
       '<p class="so-ofo">An order is used once, in a battle, and does not cost a play.</p></section></div>';
   }
-  globalThis.L1Store = { packTier, packPlan, ordersTabOn, ordersCount, ordersTabHtml, actLine, ONE_PRESS, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { receipt, packTier, packPlan, ordersTabOn, ordersCount, ordersTabHtml, actLine, ONE_PRESS, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
@@ -73575,6 +73727,42 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const S = Store(), sl = (run.store.slots || [])[op.slot] || {};
       return chestPlan(chestTier(S.chestOf ? S.chestOf(sl) : 'chest', ((C.packDef && C.packDef(op.pack)) || {}).grade), op.promoOnly ? [2] : (op.cards || []).map((c) => glowOf(c, T)));
     }
+    /** A card's name (its label for a reader: L1Cards.info). */
+    function nameOf(c) {
+      if (c && c.kind === 'gold') return c.gold + ' gold';
+      try { return (Cards().info && Cards().info(c, T).name) || 'A card'; } catch (e) { return 'A card'; }
+    }
+    // ---- polish wave 5: what was taken flies to the top bar, each to its own number, before the store ----
+    /** Where a taken card goes in the bar. */
+    const chipOf = (c) => (c.kind === 'gold' ? 'gold' : C.isSlotOrder && C.isSlotOrder(c) ? 'ords' : c.kind === 'general' ? 'gens' : 'deck');
+    const CHIP_IC = { gold: 'gold', ords: 'order', gens: 'general', deck: 'deck' };
+    /** list [{at (a spot on the stage: L1Flair.spot), act}]: a token each, one after the other; the chip answers as it lands;
+     *  `then` once, when the last one has landed or at any press. At once under reduced motion, or with no chip in sight. */
+    function flyUp(list, then) {
+      const F = Fl(), h = host(), go = !calm() && F && F.flyTo && F.spot ? list.map((x) => {
+        const chip = root.querySelector('.top2 [data-act="' + x.act + '"]'), to = chip && x.at ? F.spot(h, chip) : null;
+        return to ? { chip, from: x.at, to, act: x.act } : null;
+      }).filter(Boolean) : [];
+      if (!go.length) { then(); return; }
+      const nodes = [];
+      let left = go.length, over = false;
+      const end = () => { if (over) return; over = true; if (typeof removeEventListener === 'function') ['pointerdown', 'keydown'].forEach((t) => removeEventListener(t, end, true)); nodes.forEach((n) => n.remove()); if (!dead) then(); };
+      if (typeof addEventListener === 'function') ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, end, true));
+      go.forEach((g, i) => later.push(setTimeout(() => {
+        if (over || dead) return;
+        const n = document.createElement('span'), half = 21;
+        n.className = 'chx-fly a-' + g.act;
+        n.innerHTML = icon(CHIP_IC[g.act]);
+        nodes.push(n);
+        F.flyTo(h, n, { x: g.from.x - half, y: g.from.y - half }, { x: g.to.x - half, y: g.to.y - half }, { ms: 460, scale: 0.6, calm: false, done: () => {
+          n.remove();
+          if (!over && g.chip.isConnected && g.chip.animate) g.chip.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
+          if (--left <= 0) end();
+        } });
+      }, i * 90)));
+      later.push(setTimeout(end, 460 + go.length * 90 + 400));   // (a throttled tab never waits for more)
+    }
+    const spotOf = (n) => (Fl() && Fl().spot && n ? Fl().spot(host(), n) : null);
     function panelHtml(op, plan) {
       const at = (k) => 'style="--k:' + k + ';--rd:' + plan.out[k] + 'ms;--td:' + plan.turn[k] + 'ms"';
       const S = Store(), sl = (run.store.slots || [])[op.slot] || {}, ck = S.chestOf ? S.chestOf(sl) : 'chest';
@@ -73582,10 +73770,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // one002 rules 8: a Promotion-only chest's one card (promoFace) stands where the cards do; its strip stays hidden
       const cs = po ? [{ kind: 'promo' }] : cs0;
       const backIc = globalThis.L1PackArt && L1PackArt.back ? L1PackArt.back((S.packInfo && S.packInfo(C.packDef(op.pack))) || {}) : 'card';
-      const fan = po ? '<div class="chx-c gl2 chx-pc" data-c="promo" data-k="0" ' + at(0) + '><span class="chx-gl" aria-hidden="true"></span>' +
+      const fan = po ? '<div class="chx-c gl2 chx-pc" data-c="promo" data-k="0" ' + at(0) + ' role="button" tabindex="0" aria-label="Choose the Promotion"><span class="chx-gl" aria-hidden="true"></span>' +
           '<div class="chx-flip"><div class="chx-face">' + promoFace(op, run, !!(pk && pk.promoAsk)) + '</div><div class="chx-back"><span class="m">' + icon(backIc) + '</span></div></div></div>' : cs.map((c, k) => {
         const gl = glowOf(c, T);
-        return '<div class="chx-c' + (gl ? ' gl' + gl : '') + '" data-c="' + (op.all || soleOrder(op) ? 'none' : 'sel') + '" data-k="' + k + '" ' + at(k) + '>' +
+        return '<div class="chx-c' + (gl ? ' gl' + gl : '') + '" data-c="' + (op.all || soleOrder(op) ? 'none' : 'sel') + '" data-k="' + k + '" ' + at(k) + (op.all || soleOrder(op) ? '' : ' role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(nameOf(c)) + '"') + '>' +
           (gl ? '<span class="chx-gl" aria-hidden="true"></span>' : '') +
           // (one001 rules 18 put a slot order's rule again under its card; polish 7, 2026-12-12: the polished order card reads
           // its rule at the fan's size, so the rule shows once, on the card)
@@ -73701,13 +73889,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       // one002 rules 8: a Promotion-only chest - Choose on its card, or Skip; no Take, no gold
       if (op.promoOnly) {
-        a.innerHTML = '<button class="btn ghost chx-b chx-skip" data-c="skip" data-sfx="none">Skip</button><div class="chx-note">Skip it and the Promotion is lost.</div>';
+        a.innerHTML = '<button class="btn ghost chx-b chx-skip" data-c="skip" data-sfx="none">Skip the Promotion</button><div class="chx-note">Skip it and the Promotion is lost.</div>';
         return;
       }
       const ok = pi.all || (pi.n >= 1 && pi.n <= pi.max);
       a.innerHTML = '<button class="btn chx-b chx-takeb' + (ok ? '' : ' off') + '" data-c="take" data-sfx="none">' + esc(soleOrder(op) ? 'Take' : takeLabel(op, pk.picks)) + '</button>' +
         (op.gold > 0 ? '<button class="btn ghost chx-b chx-gold" data-c="gold" data-sfx="none">' + icon('gold') + '<span>' + esc(op.gold + ' gold instead') + '</span></button>' : '') +
-        (soleOrder(op) ? '' : '<button class="btn ghost chx-b chx-skip" data-c="skip" data-sfx="none">Skip</button>') +
+        (soleOrder(op) ? '' : '<button class="btn ghost chx-b chx-skip" data-c="skip" data-sfx="none">Skip the chest</button>') +
         '<div class="chx-note">' + (op.gold > 0 ? (pi.many ? 'Pick cards, or take ' : 'Pick a card, or take ') + op.gold + ' gold instead. ' : '') + (soleOrder(op) ? '' : 'Skip it and the chest is gone.') + '</div>';
     }
     function paintFaces() {
@@ -73717,6 +73905,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const k = +x.dataset.k, sel = pk.picks.indexOf(k) >= 0;
         if (x.classList.contains('sel') !== sel) {
           x.classList.toggle('sel', sel);
+          if (x.setAttribute && x.getAttribute('aria-pressed') !== null) x.setAttribute('aria-pressed', String(sel));
           const f = x.querySelector('.chx-face');
           if (f) f.innerHTML = faceHtml(op.cards[k], sel);
         }
@@ -73891,8 +74080,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       try { r = R.takeChestGold(run); } catch (err) { sfx('refuse'); return; }
       pk.busy = true;
       sfx('coin', { n: 3 });
+      const from = spotOf(pk.el.querySelector('[data-c="gold"]')), n = Math.max(1, Math.min(6, (run.store.open || {}).gold || 1));
       set(r);
-      leave();
+      flyUp(Array.from({ length: n }, () => ({ at: from, act: 'gold' })), leave);
     }
     /** The open chest is closed: the panel steps down, the next chest (or the end) follows. */
     function leave() {
@@ -73928,11 +74118,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       pk.busy = true;
       const first = op.cards[picks[0]] || {};
       sfx(first.kind === 'general' ? 'target' : 'buy');
+      // (a legendary flies in its own moment: legendThen)
+      const ups = tk.length && pk.el ? picks.map((i) => ({ c: op.cards[i], at: spotOf(pk.el.querySelector('.chx-c[data-k="' + i + '"]')) })).filter((x) => x.c && !(C.isLegendary && C.isLegendary(x.c))).map((x) => ({ at: x.at, act: chipOf(x.c) })) : [];
       if (pk.el) pk.el.querySelectorAll('.chx-c.sel').forEach((x) => x.classList.add('taken'));
       set(r);
       const e = ((r.log || [])[(r.log || []).length - 1]) || {}, back = (e.back || 0) - (e.toDebt || 0);
       if (back > 0) says.push('+' + back + ' gold back for ' + ((e.removed || []).length > 1 ? 'the cards that left' : 'the card that left'));
-      legendThen(was, () => { says.forEach((x) => app.toast(x)); wait(calm() ? 0 : 380, leave); });
+      // (polish wave 5: one message for the whole take; the cards taken fly to the bar, then the next chest or the store)
+      legendThen(was, () => { if (says.length) app.toast(says.join(' · ')); if (calm() || !ups.length) wait(calm() ? 0 : 380, leave); else flyUp(ups, () => wait(120, leave)); });
     }
 
     // ---- the picks over the panel: who leaves a full deck, who leaves a full staff ----
@@ -73945,7 +74138,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const ready = () => (multi ? sel.length === multi : sel !== null);
       const el = document.createElement('div');
       el.className = 'chx-pop' + (calm() ? '' : ' anim');
-      const items = () => o.items.map((it) => '<div class="chx-it" data-p="sel" data-k="' + esc(it.key) + '">' + it.html(has(String(it.key))) + '</div>').join('');
+      const items = () => o.items.map((it) => '<div class="chx-it" data-p="sel" data-k="' + esc(it.key) + '" role="button" tabindex="0" aria-pressed="' + has(String(it.key)) + '">' + it.html(has(String(it.key))) + '</div>').join('');
       el.innerHTML = '<div class="chx-scrim" data-p="cancel"></div><div class="pnl chx-modal' + (o.cls ? ' ' + o.cls : '') + '" role="dialog" aria-label="' + esc(o.title) + '">' +
         '<div class="chx-mh">' + esc(o.title) + '</div><div class="chx-ms">' + esc(o.line) + '</div>' +
         '<div class="chx-mrow">' + (o.pre || '') + '<div class="chx-its">' + items() + '</div></div>' +
@@ -74191,7 +74384,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** wmp001 rules 4: a formation by id, or null; a draft option's name (a formation's or a general's). */
   const formDef = (id) => (C.FORMATIONS || []).find((f) => f.id === id) || null;
   const optName = (id) => (formDef(id) ? formDef(id).name : genName(id));
-  const reduced = (ctx) => !!(ctx && ctx.app && ctx.app.reducedMotion && ctx.app.reducedMotion());
+  // (polish wave 5: ctx.back - an end screen shown again after its replay stands as it was: no entrance, no finale)
+  const reduced = (ctx) => !!(ctx && (ctx.back || (ctx.app && ctx.app.reducedMotion && ctx.app.reducedMotion())));
+  /** 'Tap' / 'Click' for the pointer in use (app.js tapWord). */
+  const tapW = (lower) => (G.L1App && G.L1App.tapWord ? G.L1App.tapWord(lower) : lower ? 'tap' : 'Tap');
   /** A sound (ui/sfx.js, docs/LOOP001-UX.md §1): a no-op without L1Sfx; never throws. */
   const sfx = (name, o) => { try { if (G.L1Sfx && G.L1Sfx.play) G.L1Sfx.play(name, o); } catch (e) { /* sound only */ } };
   /** A one-time coach tip (ui/coach.js, §2): false without L1Coach. */
@@ -74843,7 +75039,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       (isForm ? '<div class="mo-sub mo-fgrow mo-rise" style="--d:30ms">' + esc(FORM_GROW) + '</div>' : '') +
       // str001 rules 29 (2026-11-17, user): the "Targets may rise too" box (rules 11-28) is gone
       '<div class="mo-steps mo-rise" style="--d:60ms">' + stepsHtml + '</div>' +
-      '<div class="mo-opts' + (opts.length > 3 ? ' n5' : '') + '" data-r="opts">' + opts.map((o, i) => '<div class="mo-opt mo-rise" style="--d:' + (110 + i * 70) + 'ms" data-a="pick" data-id="' + esc(o.id) + '" role="button" aria-label="' + esc(optName(o.id)) + (best && best.id === o.id ? ', recommended' : '') + '">' +
+      '<div class="mo-opts' + (opts.length > 3 ? ' n5' : '') + '" data-r="opts">' + opts.map((o, i) => '<div class="mo-opt mo-rise" style="--d:' + (110 + i * 70) + 'ms" data-a="pick" data-id="' + esc(o.id) + '" role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(optName(o.id)) + (best && best.id === o.id ? ', recommended' : '') + '">' +
         (best && best.id === o.id ? '<span class="mo-rec">Recommended</span>' : '') +
         (o.kind === 'formation' && Cards().formPlaque ? Cards().formPlaque(o.id, { T, size: 'big', offer: true }) : plaque(o, { T, size: 'big', run, long: true })) + '</div>').join('') + '</div>' +
       // 2026-11-27 (the starting deck's officers and heroes in full under them): the why line and Confirm share a row
@@ -74908,6 +75104,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         optsEl.querySelectorAll('.mo-opt').forEach((x) => {
           const me = x === n;
           x.classList.toggle('on', me);
+          if (x.setAttribute) x.setAttribute('aria-pressed', String(me));
           const p = x.querySelector('.l1plaque');
           if (p) p.classList.toggle('sel', me);
         });
@@ -75114,7 +75311,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       if (stage === 'slot') {
         return '<div class="up-pick mo-rise" data-r="opts"><div class="up-q">' + esc(UP_SLOT_WORD[kind] + ': ' + o.text) + '</div>' + upGrid(o, slot !== null ? { j: slot, k: kind } : null, true, slot) +
-          '<div class="up-hint">' + esc(slot === null ? 'Tap a slot of your formation.' : 'Slot ' + (slot + 1) + ' chosen.') + '</div></div>';
+          '<div class="up-hint">' + esc(slot === null ? tapW() + ' a slot of your formation.' : 'Slot ' + (slot + 1) + ' chosen.') + '</div></div>';
       }
       return '<div class="mo-opts n' + o.adds.length + (o.adds.length > 3 ? ' n5' : '') + ' vp-opts" data-r="opts">' + o.adds.map((x, i) => {
         const lab = (x.name || 'Your formation') + ': ' + x.size + ' units' + (x.added ? ', adds ' + VP_ONE[VP_T[x.added.t]] : '') + ', ×' + x.x;
@@ -75288,7 +75485,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           (formUses(run, o.id).length ? '<span class="pk-uf">' + icon('towers') + esc('Your ' + formUses(run, o.id).join(', ')) + '</span>' : '') + '</div></div>'
           : plaque(o, { T, size: 'big', run, long: true });
       const lab = isUnit ? TYPE_NAMES[o.id] : isShape ? (o.name || 'Your formation') + ': ' + o.size + ' units' + (o.added ? ', adds ' + VP_ONE[VP_T[o.added.t]] : o.type ? ', ' + TYPE_NAMES[o.type] : '') + ', ×' + o.x : optName(o.id);
-      return '<div class="mo-opt mo-rise' + (isShape ? ' vp-opt' : '') + '" style="--d:' + (110 + i * 70) + 'ms" data-a="pick" data-id="' + esc(o.id) + '" role="button" aria-label="' + esc(lab) + (rec ? ', recommended' : '') + '">' +
+      return '<div class="mo-opt mo-rise' + (isShape ? ' vp-opt' : '') + '" style="--d:' + (110 + i * 70) + 'ms" data-a="pick" data-id="' + esc(o.id) + '" role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(lab) + (rec ? ', recommended' : '') + '">' +
         (rec ? '<span class="mo-rec">Recommended</span>' : '') + body + '</div>';
     };
     // (one001 rules 34: a growth by type - one card a type, up to four; its sub-line says the role sets the place)
@@ -75324,6 +75521,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     bindDeck(root.querySelector('[data-r="deck"]'), run, T);
     const timers = [];
     let grown = null;   // (2026-12-24: a growth taken - its moment showing, growOn)
+    // polish wave 5: the run's very first choice, the opening formation, has a tip as every later first has (once; new
+    // players only: coach.js), once the cards have risen; done by the pick
+    const tipForm = opening && isLine;
+    if (tipForm) timers.push(setTimeout(() => {
+      const first = optsEl.querySelector('.mo-opt');
+      if (first && first.isConnected && !sel) coach('tip', 'd-form', { anchor: first, text: tapW() + ' a shape to choose it, then Confirm', place: 'above', avoid: '.mo-title, .vp-sub, .mo-step, .mo-opt, .mo-confirm' });
+    }, reduced(ctx) ? 0 : 700));
     const handlers = {
       nok: () => {
         if (sel) return;
@@ -75335,11 +75539,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       },
       pick: (n) => {
         sfx('pick');
+        if (tipForm) coach('done', 'd-form');
         sel = n.dataset.id;
         optsEl.classList.add('has-sel');
         optsEl.querySelectorAll('.mo-opt').forEach((x) => {
           const me = x === n;
           x.classList.toggle('on', me);
+          if (x.setAttribute) x.setAttribute('aria-pressed', String(me));
           const pl = x.querySelector('.l1plaque, .pk-unit');
           if (pl) pl.classList.toggle('sel', me);
         });
@@ -75423,7 +75629,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const fx = key && C.FV && C.FV.lineX ? C.FV.lineX(key, T, path[0]) : null;
     const fName = C.lineNameOf ? C.lineNameOf(run) : 'Your formation';
     const nUnits = key ? String(key).replace(/[^a-z]/g, '').length : 0;
-    const formHtml = key ? '<div class="ar-form" data-a="form" role="button" aria-label="' + esc('Your formation: ' + fName + ', ' + nUnits + ' units' + (fx ? ', ×' + fmtX(fx) : '')) + '">' +
+    const formHtml = key ? '<div class="ar-form" data-a="form" role="button" tabindex="0" aria-label="' + esc('Your formation: ' + fName + ', ' + nUnits + ' units' + (fx ? ', ×' + fmtX(fx) : '')) + '">' +
       '<span class="ar-fg">' + vpGrid(key) + '</span><span class="ar-ft"><span class="ar-k">Your formation</span><b>' + esc(fName) + '</b>' +
       '<span class="ar-fl">' + nUnits + ' units' + (fx ? '<span class="l1fx form">×' + esc(fmtX(fx)) + '</span>' : '') + '</span></span></div>' : '<div class="ar-form"></div>';
     const g = (run.generals || [])[0];
@@ -75433,7 +75639,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (g && K.generalLine && K.portrait && K.figure) {
       if (K.genChip) K.genChip(g, { T, run });
       const d = (C.generalDef && C.generalDef(g.id)) || {}, ln = K.generalLine(g, T) || {};
-      genHtml = '<div class="ar-gen"><div class="l1plaque ar-gp" data-gid="' + esc(g.id) + '" role="button" aria-label="' + esc('Your general: ' + (d.name || g.id)) + '"><span class="gp">' + K.portrait(K.figure(g), 2) + '</span>' +
+      genHtml = '<div class="ar-gen"><div class="l1plaque ar-gp" data-gid="' + esc(g.id) + '" role="button" tabindex="0" aria-label="' + esc('Your general: ' + (d.name || g.id)) + '"><span class="gp">' + K.portrait(K.figure(g), 2) + '</span>' +
         '<span class="ar-ft"><span class="ar-k">Your general</span><b>' + esc(d.name || g.id) + '</b><span class="ar-gl">' + (ln.words ? '<span>' + esc(ln.words) + '</span>' : '') +
         (ln.chip ? '<span class="l1fx' + (ln.form ? ' form' : '') + '">' + esc(String(ln.chip).replace(/<[^>]+>/g, '')) + '</span>' : '') + '</span></span></div></div>';
     }
@@ -75441,7 +75647,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const v = armyView(run, T), deckCards = [];
     const cardBtn = (g) => {
       const c = g.card, k = deckCards.push(c) - 1, nf = K.info ? K.info(c, T) : { name: '' };
-      const say = nf.name + ', ' + armyKind(c) + (g.n > 1 ? ', ' + g.n + ' in your deck' : '') + '. Tap to read it.';
+      const say = nf.name + ', ' + armyKind(c) + (g.n > 1 ? ', ' + g.n + ' in your deck' : '') + '. ' + tapW() + ' to read it.';
       return '<div class="ar-cd" data-k="' + k + '" role="button" tabindex="0" aria-label="' + esc(say) + '">' + (K.html ? K.html(c, { T, run }) : '') +
         (g.n > 1 ? '<b class="ar-xn" aria-hidden="true">×' + g.n + '</b>' : '') + '</div>';
     };
@@ -75469,7 +75675,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         '<div class="mo-steps">' + stepsHtml + '</div></div>' + genHtml + '</div>' +
       '<div class="ar-types mo-rise" style="--d:90ms" data-r="deck">' + cols + '</div>' +
       '<div class="ar-bot mo-rise" style="--d:170ms" data-r="bot">' + sapHtml + buHtml + '</div>' +
-      '<div class="ar-go mo-rise" style="--d:240ms"><span class="ar-hint">Tap a card to read it.</span><button class="btn mo-ok" data-a="ok" data-sfx="none">March on' + icon('march') + '</button></div>' +
+      '<div class="ar-go mo-rise" style="--d:240ms"><span class="ar-hint">' + tapW() + ' a card to read it.</span><button class="btn mo-ok" data-a="ok" data-sfx="none">March on' + icon('march') + '</button></div>' +
       '</div>';
     app.bindTop(root);
     // a card: a tap, a click, Enter or Space opens its detail (Escape or a tap closes it); a long-press or a right-click too
@@ -76494,9 +76700,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const CROWN_AT = 1900;
   /** The war won's gold: a still fan of light behind the chart (css fades it in), flecks falling once with the crown, a
    *  phone's pulse as it lands. -> {finish() (a tap: what falls is gone), destroy()}. */
-  function wonGold(root, app, calm) {
+  function wonGold(root, app, calm, back) {
     const F = G.L1Flair, timers = [];
-    let fl = null, felt = false;
+    let fl = null, felt = !!back;
     const pulse = () => { if (felt) return; felt = true; try { if (G.L1Haptics) G.L1Haptics.pulse(); } catch (e) { /* a buzz only */ } };
     const end = () => { clearAll(timers); if (fl) fl.end(); fl = null; };
     try {
@@ -76506,6 +76712,33 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (calm) pulse();
     else timers.push(setTimeout(() => { pulse(); const s = app.stageSize ? app.stageSize() : { w: 1180, h: 820 }; if (F) fl = F.flecks(root, { w: s.w, h: s.h, n: 44, ms: 3200, calm: false }); }, CROWN_AT));
     return { finish: () => { end(); pulse(); }, destroy: end };
+  }
+  // ---- polish wave 5: what a finished run can still do ----
+  const myName = () => { try { return G.L1RunName && G.L1RunName.get ? G.L1RunName.get() : ''; } catch (e) { return ''; } };
+  /** The run's own best battle kept (app.js bestReplay), or null. */
+  const bestOf = (app, run) => { try { return app && app.bestReplay ? app.bestReplay(run) : null; } catch (e) { return null; } };
+  /** The end screens' quieter buttons (html), two a row: its best battle watched again and its picture (both only with that
+   *  battle kept), the deck, and - lost - the title screen. */
+  function endBtns(app, run, lostRun) {
+    const best = bestOf(app, run), P = G.L1SharePic, n = (run.deck || []).length;
+    const b = (a, html, cls, tip) => '<button class="btn ghost mo-alt mo-eb' + (cls || '') + '" data-a="' + a + '"' + (a === 'deck' ? ' data-sfx="open"' : '') + (tip ? ' title="' + tip + '"' : '') + '>' + html + '</button>';
+    return '<div class="mo-ebs">' + (best ? b('watch', 'Watch your best battle', '', 'Battle ' + best.b) : '') +
+      b('deck', icon('deck') + '<span>Your deck<small>' + n + (n === 1 ? ' card' : ' cards') + '</small></span>', ' mo-deckb') +
+      (best && P ? b('pic', P.canShare() ? 'Share a picture' : 'Save a picture', '', 'Your best battle as a picture') : '') +
+      (lostRun ? b('home', 'Title screen') : '') + '</div>';
+  }
+  /** Their acts (on). `end`: the run's end screen a replay comes back to. */
+  function endActs(app, run, T, root, end) {
+    return {
+      deck: () => { if (G.L1Screens.deck) G.L1Screens.deck(app.stage || root, { run, T, app }); },
+      watch: () => { const r = bestOf(app, run); if (r && !app.replay({ rp: r.rp, name: '' }, end) && app.toast) app.toast('This battle cannot be shown again'); },
+      pic: (n) => {
+        const r = bestOf(app, run), P = G.L1SharePic;
+        if (!r || !P || (n && n.disabled)) return;
+        if (n) n.disabled = true;
+        P.save(run, r, { name: myName(), T }).then((ok) => { if (ok === 'saved' && app.toast) app.toast('Picture saved'); }, () => { if (app.toast) app.toast('The picture could not be made'); }).then(() => { if (n) n.disabled = false; });
+      }
+    };
   }
   function won(root, ctx) {
     const app = ctx.app, run = ctx.run, T = ctx.T;
@@ -76539,16 +76772,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       (rec ? '<div class="mo-march mo-rise" style="--d:180ms">' + rec + '</div>' : '') +
       '<div class="mo-sec mo-rise" style="--d:220ms">Your generals</div>' +
       '<div class="mo-gens mo-rise" style="--d:240ms" data-r="gens">' + run.generals.map((g) => plaque(g, { T, size: 'm', run })).join('') + '</div>' +
-      '<div class="mo-foot mo-two">' + goBtn('Continue', 'home') +
-        '<button class="btn ghost mo-alt mo-deckb" data-a="deck" data-sfx="open">' + icon('deck') + 'Your deck · ' + n + ' cards</button></div></div></div>';
+      '<div class="mo-foot mo-two">' + goBtn('Continue', 'home') + endBtns(app, run) + '</div></div></div>';
     app.bindTop(root);
     if (Cards().bindLongPress) Cards().bindLongPress(root.querySelector('[data-r="gens"]'), { ctx: () => ({ T, run }), tap: true });
-    on(root, {
-      home: () => (app.toHome ? app.toHome() : app.newRun()),
-      deck: () => { if (G.L1Screens.deck) G.L1Screens.deck(app.stage || root, { run, T, app }); }
-    });
+    on(root, Object.assign({ home: () => (app.toHome ? app.toHome() : app.newRun()) }, endActs(app, run, T, root, 'won')));
     // (polish wave 5: the war won has its own finale, 'runWon'; it played the battle's victory before)
-    sfx('runWon');
+    if (!ctx.back) sfx('runWon');
     // about 40 gold flecks fall for 3 s, then leave the page; none under reduced motion
     const timers = [];
     const fx = root.querySelector('[data-r="flecks"]');
@@ -76754,16 +76983,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       top: app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }), cls: 'mo-won', rec,
       under: '<div class="mo-fxb" aria-hidden="true"></div>', hon: honoursHtml(app, run), settled: () => { if (gold) gold.finish(); },
       extra: paradeHtml(run, (app.stageSize ? app.stageSize() : { w: 1180 }).w),
-      side: (disp ? '<div class="mo-disp">' + paperOf('won-disp') + '<span class="sr-pin" aria-hidden="true"></span>' + disp + '</div>' : '') + goBtn('Continue', 'home') +
-        '<button class="btn ghost mo-alt mo-deckb" data-a="deck" data-sfx="open">' + icon('deck') + 'Your deck · ' + n + ' cards</button>',
-      acts: {
-        home: () => (app.toHome ? app.toHome() : app.newRun()),
-        deck: () => { if (G.L1Screens.deck) G.L1Screens.deck(app.stage || root, { run, T, app }); }
-      }
+      side: (disp ? '<div class="mo-disp">' + paperOf('won-disp') + '<span class="sr-pin" aria-hidden="true"></span>' + disp + '</div>' : '') + goBtn('Continue', 'home') + endBtns(app, run),
+      acts: Object.assign({ home: () => (app.toHome ? app.toHome() : app.newRun()) }, endActs(app, run, T, root, 'won'))
     });
-    // (polish wave 5: the war won's own finale)
-    sfx('runWon');
-    gold = wonGold(root, app, reduced(ctx));
+    // (polish wave 5: the war won's own finale; back from its replay: the light alone, no sound, no buzz)
+    if (!ctx.back) sfx('runWon');
+    gold = wonGold(root, app, reduced(ctx), ctx.back);
     return { destroy: () => { off(); gold.destroy(); } };
   }
   /** The chart's arrival (the last leg inking in, the end stamped, and what comes after it) cut short by any tap or key;
@@ -76815,12 +77040,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           '<div class="c"><span class="k">Target</span><b>' + icon('target') + shortN(target) + '</b></div></div>' +
           '<div class="mo-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
           '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div>' + was + '</div>' +
-          goBtn('New run', 'again') + '<button class="btn ghost mo-alt" data-a="home">Title screen</button>',
-        acts: { again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }
+          goBtn('New run', 'again') + endBtns(app, run, true),
+        acts: Object.assign({ again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }, endActs(app, run, ctx.T, root, 'lost'))
       });
-      sfx('page');
       // (one tick on a phone: a defeat had none)
-      try { if (G.L1Haptics) G.L1Haptics.tick(); } catch (e) { /* a buzz only */ }
+      if (!ctx.back) { sfx('page'); try { if (G.L1Haptics) G.L1Haptics.tick(); } catch (e) { /* a buzz only */ } }
       const timers0 = [];
       if (canCount(ctx)) countUp(root.querySelector('[data-r="you"]'), total, LOST_COUNT_DL, 600, timers0, shortN);
       return { destroy: () => { off(); clearAll(timers0); } };
@@ -76838,10 +77062,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         '<div class="mo-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
         '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '</div>' +
       // 2026-11-07 (user): New run straight from the defeat, the title screen beside it
-      '<div class="mo-foot mo-two">' + goBtn('New run', 'again') + '<button class="btn ghost mo-alt" data-a="home">Title screen</button></div></div></div>';
+      '<div class="mo-foot mo-two">' + goBtn('New run', 'again') + endBtns(app, run, true) + '</div></div></div>';
     app.bindTop(root);
-    on(root, { again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) });
-    sfx('page');
+    on(root, Object.assign({ again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }, endActs(app, run, ctx.T, root, 'lost')));
+    if (!ctx.back) sfx('page');
     // the score counts up from 0 as its bar grows (css .mo-bar i: 600 ms after the panel's rise),
     // then "N short" fades in (css); reduced motion: all at once
     const timers = [];
@@ -76929,6 +77153,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const R = C && C.Run;
   const icon = (n, cls) => (globalThis.L1Icons && L1Icons.use ? L1Icons.use(n, cls) : '');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /** The text with "tap" as the pointer in use says it (L1App.tapSay: a mouse clicks). */
+  const tapSay = (s) => (globalThis.L1App && L1App.tapSay ? L1App.tapSay(s) : s);
   const Cards = () => globalThis.L1Cards || {};
   const Board = () => globalThis.L1Board || null;
   // var001 rules 6 (display): up to two decimals, as every shown multiplier (C.fmtX)
@@ -77098,16 +77324,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** A card's type for the deck view's type chips (a unit's, an officer's, a hero's), '' for a card with none. */
   const filterType = (c) => (c && (c.kind === 'unit' || c.kind === 'officer' || c.kind === 'hero') ? (C && C.cardTypeOf ? C.cardTypeOf(c) : c.type) || '' : '');
+  /** The deck view's Marked chip's key, and a card that holds a mark. */
+  const MARKED = 'marked', isMarked = (c) => !!c && markSig(c).length > 0;
   /** The deck view's kind chips, in the deck's order: plain units first. */
   const KIND_CHIPS = [{ key: 'unit', label: 'Basic units', icon: 'card' }].concat(GROUPS.filter((g) => TYPES.indexOf(g.key) < 0).map((g) => ({ key: g.key, label: g.many, icon: g.icon })));
   /** 2026-11-25 (owner: "I want the filters to be additive, as in, if I select archer and officer, I only see officers
    *  that are also archers"): the cards a list of chip keys keeps. The type keys (C.TYPES) and the kind keys (unit,
    *  officer, hero, engineer, order, engine) narrow each other: a card must be of one of the chosen types (when any is
    *  chosen) AND of one of the chosen kinds (when any is). Two types together are either; so are two kinds. */
+  // 2026-12-25 (owner: "add a filter for marked units to the deck view"): the key 'marked' narrows too - only the cards
+  // that hold a mark (the Quartermaster's wax seals, markSig), of the chosen types and kinds.
   function filterDeck(cards, keys) {
-    const ks = keys || [], ts = ks.filter((k) => TYPES.indexOf(k) >= 0), kd = ks.filter((k) => TYPES.indexOf(k) < 0);
-    if (!ts.length && !kd.length) return (cards || []).slice();
-    return (cards || []).filter((c) => !!c && (!ts.length || ts.indexOf(filterType(c)) >= 0) && (!kd.length || kd.indexOf(c.kind) >= 0));
+    const ks = keys || [], mk = ks.indexOf(MARKED) >= 0, ts = ks.filter((k) => TYPES.indexOf(k) >= 0), kd = ks.filter((k) => TYPES.indexOf(k) < 0 && k !== MARKED);
+    if (!ts.length && !kd.length && !mk) return (cards || []).slice();
+    return (cards || []).filter((c) => !!c && (!ts.length || ts.indexOf(filterType(c)) >= 0) && (!kd.length || kd.indexOf(c.kind) >= 0) && (!mk || isMarked(c)));
   }
   /** The groups the deck view draws for filter (a GROUPS key or 'all': that one group; or a list of chip keys: the cards
    *  filterDeck keeps, an empty list is all) and sort (a SORTS key). */
@@ -77219,8 +77449,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * Last the Sappers and works, then the orders held (`held`: the run's, no cards of the deck). Every card once.
    */
   function deckRows(cards, held, filter, sort, T0) {
-    const T = T0 || (C && C.TUN_DEFAULT) || {}, f = filter || [], ts = f.filter((k) => TYPES.indexOf(k) >= 0), kd = f.filter((k) => TYPES.indexOf(k) < 0);
-    const ords = !ts.length && (!kd.length || kd.indexOf('order') >= 0) ? held || [] : [];
+    const T = T0 || (C && C.TUN_DEFAULT) || {}, f = filter || [], ts = f.filter((k) => TYPES.indexOf(k) >= 0), kd = f.filter((k) => TYPES.indexOf(k) < 0 && k !== MARKED);
+    const ords = !ts.length && f.indexOf(MARKED) < 0 && (!kd.length || kd.indexOf('order') >= 0) ? held || [] : [];
     const rows = [], row = (key, ic, label, sub, stacks, leads) => rows.push({ key, icon: ic, label, sub, stacks: stacks || [], leads: leads || [] });
     if (sort === 'power' || sort === 'next') {
       for (const g of deckSections(cards, f, sort, T)) {
@@ -77255,7 +77485,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const ADJ = { inf: 'Infantry', arc: 'Archer', cav: 'Cavalry', mac: 'War Machine' };
     const NOUN = { unit: 'basic units', officer: 'officers', hero: 'heroes', engineer: 'sappers', artillery: 'guns', order: 'orders' };
     const ts = (filter || []).filter((k) => ADJ[k]).map((k) => ADJ[k]), ks = (filter || []).filter((k) => NOUN[k]).map((k) => NOUN[k]);
-    const w = ts.join(' or ') + (ts.length ? ' ' : '') + (ks.join(' or ') || 'cards');
+    const w = ((filter || []).indexOf(MARKED) >= 0 ? 'marked ' : '') + ts.join(' or ') + (ts.length ? ' ' : '') + (ks.join(' or ') || 'cards');
     return 'No ' + w + ' ' + (where || 'in your deck');
   }
   /** The largest px (from down to min by .5) at which `s` wraps into `lines` lines of `w` px (L1Cards.fit.textW: no layout
@@ -77930,6 +78160,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** A run still to be played (the draft, a battle, a store; s-home.js L1Records.inProgress): only
    *  then does New run ask first. Lost or won, the run is already over (PLAN 63 fix wave). */
   const runLive = (run) => !!run && (run.phase === 'draft' || run.phase === 'map' || run.phase === 'battle' || run.phase === 'store');
+  /** polish wave 5: the line under Title screen: the run in progress is kept (or, the browser's storage full, is not). */
+  const savedHtml = (app, live) => (!live ? '' : app.saved && !app.saved() ? '<div class="h-saved no">Your run is not saved: this browser\u2019s storage is full</div>' : '<div class="h-saved">Your run is saved</div>');
   /** The menu's rows for the screen it is opened over: {home: the Title screen row (not on the title
    *  itself), ask: New run asks first}. */
   const menuRows = (screen, run, canHome) => ({ home: !!canHome && screen !== 'home', ask: runLive(run) });
@@ -78053,7 +78285,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let syncT = 0;
     // between the menu and the Sound panel the panel slides in (none under reduced motion:
     // help.css); a redraw in place keeps the class, so its entrance never replays
-    const turn = (dir) => { pnl.classList.remove('h-tight'); pnl.classList.remove('h-tighter'); if (!dir) return; pnl.classList.remove('h-from-r', 'h-from-l'); void pnl.offsetWidth; pnl.classList.add(dir); };
+    const turn = (dir) => { pnl.classList.remove('h-tight'); pnl.classList.remove('h-tighter'); pnl.classList.remove('h-main'); if (!dir) return; pnl.classList.remove('h-from-r', 'h-from-l'); void pnl.offsetWidth; pnl.classList.add(dir); };
     const rows = () => menuRows(screenOf(root), app.run || ctx.run, !!app.toHome);
     const inDaily = () => !!(app.daily && app.daily.active && app.daily.active() && runLive(app.run));
     const growRow = () => (app.growPref && app.setGrowPref && screenOf(root) === 'home' && globalThis.L1Home && L1Home.GROW_LABEL ? { label: L1Home.GROW_LABEL, line: L1Home.GROW_LINE } : null);
@@ -78065,12 +78297,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       pnl.classList.remove('h-q');
       // Resume, Help and Title screen sound through their own overlay ('close', help's 'open');
       // over the title screen there is no Title screen row (Resume closes the menu)
-      pnl.innerHTML = '<div class="mh">Menu</div>' +
+      // polish wave 5: in groups (css .h-main: two columns on the landscape stage, one below the other elsewhere) - the game,
+      // the player; the battle, the screen and its sounds
+      const grp = (name, html) => (html ? '<div class="h-g"><div class="lab">' + name + '</div>' + html + '</div>' : '');
+      pnl.classList.add('h-main');
+      pnl.innerHTML = '<div class="mh">Menu</div><div class="h-cols"><div class="h-col">' + grp('Game',
         '<button class="btn" data-h="close"' + NOSFX + '>Resume</button>' +
         '<button class="btn ghost" data-h="help"' + NOSFX + '>' + icon('help') + 'Help</button>' +
-        (rows().home ? '<button class="btn ghost" data-h="home"' + NOSFX + '>' + icon('home') + 'Title screen</button>' : '') +
-        '<div class="lab">Settings</div>' +
-        toggle('calm', 'Reduced motion', m.on, m.forced ? 'On in your system settings' : '', m.forced) +
+        (rows().home ? '<button class="btn ghost" data-h="home"' + NOSFX + '>' + icon('home') + 'Title screen</button>' + savedHtml(app, rows().ask) : '') +
+        (inDaily() ? '<button class="btn red" data-h="quit">Abandon daily</button>' : '<button class="btn red" data-h="new"' + (rows().ask ? '' : NOSFX) + '>New run</button>')) +
+        grp('You',
+        // polish wave 4 (2026-12-11): the Run Board name (ui/runname.js), changed here with the same plate and a Cancel
+        (globalThis.L1RunName ? '<button class="h-set h-row-go" data-h="rname"><span class="t">Your name</span><span class="h-val">' + esc(L1RunName.get() || 'Not set') + icon('chev') + '</span></button>' : '') +
+        (app.daily && app.daily.name && app.daily.name() && globalThis.L1Daily ? '<button class="h-set h-row-go" data-h="dname"><span class="t">Leaderboard name</span><span class="h-val">' + esc(app.daily.name()) + icon('chev') + '</span></button>' : '') +
+        (globalThis.L1Share && L1Share.available ? toggle('share', 'Share play data', app.setting('share') !== false) : '')) +
+        '</div><div class="h-col">' + grp('Play',
         toggle('hint', 'Draft hint', app.setting('draftHint') !== false, 'Marks the recommended general') +
         // polish wave 3 (2026-12-11): the end count's pace (settings field 'countSpeed': 'fast' | 'normal'; missing: Normal)
         countSpeedHtml(app.setting('countSpeed') === 'fast') +
@@ -78081,15 +78322,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         (globalThis.L1Count && L1Count.setExamine ? toggle('exam', L1Count.EXAMINE_LABEL, L1Count.examineOn(), L1Count.EXAMINE_LINE) : '') +
         // one001 polish 2 (2026-12-11): the title screen's "Choose the type when your formation grows" box moves here,
         // shown over the title screen as it was (the same app.growPref key; a run in progress keeps its own way)
-        (growRow() ? toggle('grow', growRow().label, app.growPref() !== 'shape', growRow().line) : '') +
+        (growRow() ? toggle('grow', growRow().label, app.growPref() !== 'shape', growRow().line) : '')) +
+        grp('Sound and motion',
         '<button class="h-set h-row-go" data-h="sound"><span class="t">Sound</span><span class="h-val">' + (S.on ? 'On' : 'Off') + icon('chev') + '</span></button>' +
         // 2026-12-12 (phone wave 6; ui/haptics.js): on a phone that can buzz only, Haptics (stored under L1Haptics.KEY; missing: on)
         (globalThis.L1Haptics && L1Haptics.available() ? toggle('hap', L1Haptics.LABEL, L1Haptics.on(), L1Haptics.LINE) : '') +
-        (globalThis.L1Share && L1Share.available ? toggle('share', 'Share play data', app.setting('share') !== false) : '') +
-        // polish wave 4 (2026-12-11): the Run Board name (ui/runname.js), changed here with the same plate and a Cancel
-        (globalThis.L1RunName ? '<button class="h-set h-row-go" data-h="rname"><span class="t">Your name</span><span class="h-val">' + esc(L1RunName.get() || 'Not set') + icon('chev') + '</span></button>' : '') +
-        (app.daily && app.daily.name && app.daily.name() && globalThis.L1Daily ? '<button class="h-set h-row-go" data-h="dname"><span class="t">Leaderboard name</span><span class="h-val">' + esc(app.daily.name()) + icon('chev') + '</span></button>' : '') +
-        (inDaily() ? '<button class="btn red" data-h="quit">Abandon daily</button>' : '<button class="btn red" data-h="new"' + (rows().ask ? '' : NOSFX) + '>New run</button>');
+        toggle('calm', 'Reduced motion', m.on, m.forced ? 'On in your system settings' : '', m.forced)) + '</div></div>';
       // (2026-12-12: with the Examine the board row a full menu is taller than the 820 px stage - its rows then stand closer,
       // .h-tight, so it stays whole on screen; a menu that fits is drawn as before. The portrait menu scrolls instead)
       if (!phoneOn() && pnl.offsetHeight > 820 - 48) pnl.classList.add('h-tight');
@@ -78507,7 +78745,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       box.innerHTML = '<div class="h-in" data-page="' + p.id + '">' +
         '<div class="h-hd">' + (p.id === 'contents' ? '<span></span>' : '<button class="h-tocb" data-h="toc"' + NOSFX + '>' + icon('menu') + '<span>Contents</span></button>') + '<div class="mh">' + esc(p.title) + '</div><span></span></div>' +
         '<div class="h-body">' + toc + (a ? '<div class="h-art">' + a + '</div>' : '') +
-        (p.lines.length ? '<div class="h-lines">' + p.lines.map((l, i) => '<p' + (p.id === 'turn' && i < 2 ? ' class="st"' : '') + '>' + (p.id === 'turn' && i < 2 ? step(i + 1) : '') + '<span>' + esc(l) + '</span></p>').join('') + '</div>' : '') + '</div>' +
+        (p.lines.length ? '<div class="h-lines">' + p.lines.map((l, i) => '<p' + (p.id === 'turn' && i < 2 ? ' class="st"' : '') + '>' + (p.id === 'turn' && i < 2 ? step(i + 1) : '') + '<span>' + esc(tapSay(l)) + '</span></p>').join('') + '</div>' : '') + '</div>' +
         '<button class="h-mb" data-h="more" hidden' + NOSFX + '>' + icon('march') + '<span>More below</span></button></div>';
       mountBoards(box, T);
       return (built[k] = box.firstChild);
@@ -78589,7 +78827,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!Array.isArray(deckView.filter)) deckView.filter = deckView.filter && deckView.filter !== 'all' ? [deckView.filter] : [];
     const types = typeTally(cards).filter((t) => t.n > 0);
     const kinds = KIND_CHIPS.map((k) => ({ key: k.key, label: k.key === 'engineer' ? 'Sappers' : k.label, n: cards.filter((c) => c && c.kind === k.key).length + (k.key === 'order' ? held.length : 0) })).filter((k) => k.n > 0);
-    deckView.filter = deckView.filter.filter((k) => types.concat(kinds).some((x) => x.key === k));
+    const nMarked = cards.filter(isMarked).length;   // (the Marked chip: drawn only where a card holds a mark)
+    deckView.filter = deckView.filter.filter((k) => (k === MARKED ? nMarked > 0 : types.concat(kinds).some((x) => x.key === k)));
     const isOn = (key) => deckView.filter.indexOf(key) >= 0;
     // (phone wave 5: a portrait stage; there a row's name stands over its cards, not beside them. css/phone-deck.css: --z)
     const PCL = (() => { const st = (app && app.stage) || (typeof document !== 'undefined' ? document.getElementById('stage') : null); return (st && st.dataset && st.dataset.portrait) || ''; })();
@@ -78669,7 +78908,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // ---- the head, the strip, the leaders ----
     const f = deckFacts(cards, T), kindChip = (k) => '<button class="dk-kind" data-f="' + k.key + '" aria-pressed="false">' + esc(k.label) + '<b>' + k.n + '</b></button>';
     const head = '<div class="dk-head"><div class="mh">' + esc(o.title || 'Your deck') + '<b class="h-count">' + cards.length + '</b></div>' +
-      (kinds.length ? '<div class="dk-kinds" role="group" aria-label="Show only">' + kinds.map(kindChip).join('') + '</div>' : '') +
+      (kinds.length ? '<div class="dk-kinds" role="group" aria-label="Show only">' + kinds.map(kindChip).join('') + (nMarked ? kindChip({ key: MARKED, label: 'Marked', n: nMarked }) : '') + '</div>' : '') +
       (cards.length ? '<button class="dk-vb" data-v="1" aria-expanded="false">View' + icon('chev') + '</button>' +
         '<div class="dk-view"><div class="dk-sorts" role="radiogroup" aria-label="Sort"><span>Sort</span>' + SORTS.map((x) => '<button class="dk-sort" data-s="' + x.key + '" role="radio" aria-checked="false"><i>' + esc(x.label) + '</i></button>').join('') + '</div>' +
         '<button class="dk-upb" data-u="1" role="switch" aria-checked="false">Show upgrades<i></i></button></div>' : '') + '</div>';
@@ -78755,13 +78994,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }, true);
     // the fade's first cue runs as the first frame lays out (before it paints), once the fonts and art have laid out
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(cue); else cue();
-    if (K.bindLongPress) K.bindLongPress(pnl, { ctx: () => ({ T, run: (app && app.run) || run, gens }), tap: true });
+    if (K.bindLongPress) K.bindLongPress(pnl, { ctx: () => ({ T, run: (app && app.run) || run, gens }), tap: true, nav: true });
     if (form) ov.on({ forms: () => K.openForms({ root: ov.el, T, run, learned: run.formations || [], side: 'mid' }) });
     return ov.el;
   }
 
   globalThis.L1Help = { TOC, tocOf, newPages, worksRows, qmPage, qmRows, scenPages, scenArtState, groupDeck, filterDeck, arrangeDeck, deckSections, deckRows, deckFacts, upTag, tabWord, emptyWords, fitPx, capPx, stackCards, typeTally, SORTS, pages, orderRows, orderSpan, legendRows, motionState, soundState, withSfxOff, artState, mountArt, chainOf, pageIndex, pageFor, ART, PAGE_IDS, GROUPS,
-    SOUND_GROUPS, VOLUMES, runLive, menuRows, moreBelow, art };
+    SOUND_GROUPS, VOLUMES, runLive, menuRows, savedHtml, moreBelow, art };
   globalThis.L1Screens = Object.assign(globalThis.L1Screens || {}, { menu, help, deck, askNewRun });
 })();
 </script>
@@ -79647,7 +79886,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const v = cur && cur !== 'Anonymous' ? cur : '';
     return '<div class="pnl h-menu dy-name" data-r="pnl"><div class="mh">Leaderboard name</div>' +
       '<input class="dy-in" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" aria-label="Leaderboard name" placeholder="Anonymous" value="' + esc(v) + '">' +
-      '<div class="mbtns"><button class="btn ghost" data-a="skip">' + (edit ? 'Cancel' : 'Skip') + '</button><button class="btn" data-a="ok">OK</button></div></div>';
+      '<div class="mbtns"><button class="btn ghost" data-a="skip">' + (edit ? 'Cancel' : 'Stay anonymous') + '</button><button class="btn" data-a="ok">OK</button></div></div>';
   }
   /** The name plate over `root`; cb(name) with the cleaned name (Skip: 'Anonymous'); edit: Cancel calls nothing. */
   function askName(root, cur, cb, edit) {
@@ -80298,6 +80537,137 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const keep = (seed, x) => ({ seed, b: x.b, t: x.t, snap: x });
 
   G.L1Replay = { V, MAX, snap, size, valid, restore, better, keep, diff, patch };
+})();
+</script>
+<script>
+/*
+ * one003/ui/sharepic.js - L1SharePic: a finished run's picture (polish wave 5, 2026-12-25; the plan's "a share picture (score,
+ * board, formation, name)"). Look only: it reads the run's kept best battle (app.js bestReplay, ui/replay.js), keeps nothing
+ * and sends nothing by itself. The player's press makes a PNG on this device: a touch device that can share files opens its
+ * share sheet, anything else downloads it.
+ *   canShare()                      this device has a share sheet that takes a picture (a finger's device only)
+ *   facts(run, best, o)             what the picture says -> {won, head, total, line, cols, rows, cells: [{t, kind, lv, v, on}
+ *                                   | {off} | {}], form: {name, line, rows} | null, name}, or null. Pure
+ *   draw(f)                         -> {w, h, shapes (svg inside), texts: [{x, y, s, px, f ('label' | 'body'), c, a, w}]}. Pure
+ *   svg(f)                          the whole picture as one SVG (its words in stand-in fonts: tests)
+ *   save(run, best, {name, T})      -> Promise 'shared' | 'saved' | 'left' (the share sheet closed)
+ */
+(function () {
+  'use strict';
+  const G = globalThis, W = 1080, H = 1350;
+  const COL = { inf: '#c4573f', arc: '#66a04b', cav: '#4f7fc2', mac: '#d3b085', gun: '#9a8f80', engineer: '#5cbfb1' };
+  const LET = { i: 'inf', a: 'arc', c: 'cav', m: 'mac' };
+  const INK = '#f6e6c0', GOLD = '#f3d58e', DIM = '#cdbf9f';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const K = () => G.L1Cards || {};
+  const short = (v) => (K().short ? K().short(v) : String(v));
+
+  function facts(run, best, o) {
+    const C = G.TTFCore4, X = G.L1Replay, s = X && best ? X.restore(best.rp) : null;
+    if (!C || !s || !run) return null;
+    const x = o || {}, geo = C.geoOf(s.st), sc = C.score(s.st), at = {}, on = new Set();
+    (sc.units || []).forEach((u) => { at[u.slot] = u; });
+    (sc.formations || []).forEach((g) => (g.slots || []).forEach((i) => on.add(i)));
+    const closed = C.blockedOf ? C.blockedOf(s.st) : [];
+    const cells = Array.from({ length: geo.cols * geo.rows }, (_, i) => {
+      const p = s.st.pieces[i];
+      if (!p) return geo.mask && !geo.mask[i] ? { off: true } : closed.indexOf(i) >= 0 ? { shut: true } : {};
+      return { t: p.type || p.kind, kind: p.kind, lv: p.rank || 1, v: at[i] ? at[i].final : null, on: on.has(i) };
+    });
+    let form = null;
+    try {
+      const v = K().bannerView ? K().bannerView(s.run, { T: s.run.tun || x.T, run: s.run }) : null;
+      if (v) form = { name: v.name, line: v.size + ' units · ×' + K().fmt(v.x), rows: v.rows };
+    } catch (e) { form = null; }
+    const won = run.phase === 'won', last = (run.results || [])[(run.results || []).length - 1] || {};
+    return { won, head: won ? 'The war is won' : 'Fell at battle ' + (run.reached || last.battle || run.battle), total: short(best.t),
+      line: 'Best battle: battle ' + best.b + (best.rp.tg ? ', target ' + short(best.rp.tg) : ''), cols: geo.cols, rows: geo.rows, cells, form, name: String(x.name || '') };
+  }
+
+  function draw(f) {
+    const texts = [], put = (t, y, px, o) => texts.push(Object.assign({ x: W / 2, y, s: t, px, f: 'label', c: INK, a: 'middle', w: 700 }, o));
+    let s = '<rect width="' + W + '" height="' + H + '" fill="#21150b"/><rect x="24" y="24" width="' + (W - 48) + '" height="' + (H - 48) + '" fill="none" stroke="#8a6226" stroke-width="3"/>';
+    put('The Banner III', 92, 34, { c: DIM });
+    put(f.head, 172, 62, { c: f.won ? GOLD : INK });
+    put(f.total, 292, 116, { c: GOLD });
+    put(f.line, 344, 34, { f: 'body', w: 500, c: DIM });
+    // the board: every tile the same size, as large as its box takes
+    const box = { x: 90, y: 384, w: 900, h: 680 }, gap = 10, c = Math.min((box.w - gap * (f.cols - 1)) / f.cols, (box.h - gap * (f.rows - 1)) / f.rows, 180);
+    const x0 = W / 2 - (f.cols * c + (f.cols - 1) * gap) / 2, y0 = box.y + (box.h - (f.rows * c + (f.rows - 1) * gap)) / 2;
+    f.cells.forEach((q, i) => {
+      if (q.off) return;
+      const x = x0 + (i % f.cols) * (c + gap), y = y0 + Math.floor(i / f.cols) * (c + gap), r = (v) => v.toFixed(1);
+      const col = q.t ? COL[q.t] || COL.engineer : null;
+      s += '<rect x="' + r(x) + '" y="' + r(y) + '" width="' + r(c) + '" height="' + r(c) + '" rx="' + r(c * 0.09) + '" fill="' + (col || (q.shut ? '#191009' : '#33241a')) + '"' + (q.on ? ' stroke="' + GOLD + '" stroke-width="6"' : ' stroke="#4a3622" stroke-width="2"') + '/>';
+      if (!col) return;
+      const dark = q.t === 'mac', ink = dark ? '#2a1a0a' : '#fff6e0', ic = q.kind === 'hero' || q.kind === 'officer' ? q.kind : q.t, sym = G.L1Icons && L1Icons.symbol ? L1Icons.symbol(ic) || L1Icons.symbol(q.kind) || '' : '';
+      const k = c * (q.v === null ? 0.5 : 0.36) / 24;
+      s += '<g transform="translate(' + r(x + c / 2 - 12 * k) + ' ' + r(y + c * (q.v === null ? 0.25 : 0.12)) + ') scale(' + k.toFixed(3) + ')" fill="' + ink + '" color="' + ink + '">' + sym + '</g>';
+      if (q.v !== null) texts.push({ x: x + c / 2, y: y + c * 0.74, s: short(q.v), px: Math.round(c * 0.21), f: 'label', c: ink, a: 'middle', w: 700 });
+      texts.push({ x: x + c / 2, y: y + c * 0.92, s: 'Level ' + q.lv, px: Math.round(c * 0.13), f: 'body', c: ink, a: 'middle', w: 500 });
+    });
+    // the formation: its shape and its ×, and whose run it was
+    if (f.form) {
+      const nr = f.form.rows.length, nc = Math.max.apply(null, f.form.rows.map((z) => z.length)), q = Math.min(36, 120 / nr, 220 / nc), sx = 90, sy = 1192 - nr * q / 2;
+      f.form.rows.forEach((row, j) => row.split('').forEach((ch, i) => { if (LET[ch]) s += '<rect x="' + (sx + i * q).toFixed(1) + '" y="' + (sy + j * q).toFixed(1) + '" width="' + (q - 4).toFixed(1) + '" height="' + (q - 4).toFixed(1) + '" rx="4" fill="' + COL[LET[ch]] + '"/>'; }));
+      const tx = sx + nc * q + 24;
+      texts.push({ x: tx, y: 1184, s: f.form.name, px: 36, f: 'label', c: INK, a: 'start', w: 700 });
+      texts.push({ x: tx, y: 1226, s: f.form.line, px: 32, f: 'body', c: DIM, a: 'start', w: 500 });
+    }
+    if (f.name) texts.push({ x: W - 90, y: 1292, s: f.name, px: 40, f: 'label', c: GOLD, a: 'end', w: 700 });
+    return { w: W, h: H, shapes: s, texts };
+  }
+  const wrap = (inner) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + inner + '</svg>';
+  const svg = (f) => { const d = draw(f); return wrap(d.shapes + d.texts.map((t) => '<text x="' + t.x.toFixed(1) + '" y="' + t.y.toFixed(1) + '" font-size="' + t.px + '" font-weight="' + t.w + '" font-family="' + (t.f === 'label' ? 'Georgia, serif' : 'Arial, sans-serif') + '" text-anchor="' + t.a + '" fill="' + t.c + '">' + esc(t.s) + '</text>').join('')); };
+
+  /** The picture as a PNG blob: the shapes as an image, the words in the game's own fonts over them. */
+  function png(f) {
+    const d = draw(f), cv = document.createElement('canvas');
+    cv.width = d.w; cv.height = d.h;
+    const g = cv.getContext('2d');
+    return new Promise((ok, no) => {
+      const im = new Image();
+      im.onerror = () => no(new Error('no picture'));
+      im.onload = () => {
+        try {
+          g.drawImage(im, 0, 0, d.w, d.h);
+          d.texts.forEach((t) => {
+            g.font = t.w + ' ' + t.px + 'px ' + (t.f === 'label' ? "'Cinzel', Georgia, serif" : "'Barlow Condensed', Arial, sans-serif");
+            g.textAlign = t.a === 'middle' ? 'center' : t.a; g.fillStyle = t.c;
+            g.fillText(t.s, t.x, t.y, t.a === 'middle' ? d.w - 120 : 700);
+          });
+          cv.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/png');
+        } catch (e) { no(e); }
+      };
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(wrap(d.shapes));
+    });
+  }
+  const FILE = 'the-banner-iii.png';
+  const fileOf = (b) => new File([b], FILE, { type: 'image/png' });
+  function canShare() {
+    try {
+      const n = G.navigator;
+      return !!(n && n.share && n.canShare && n.maxTouchPoints > 0 && !(G.L1App && L1App.mouse && L1App.mouse()) && n.canShare({ files: [fileOf(new Blob(['x']))] }));
+    } catch (e) { return false; }
+  }
+  function download(b) {
+    const u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = FILE;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 10000);
+    return 'saved';
+  }
+  function save(run, best, o) {
+    return Promise.resolve().then(() => {
+      const f = facts(run, best, o);
+      if (!f) throw new Error('no picture');
+      return png(f);
+    }).then((b) => {
+      if (!canShare()) return download(b);
+      return G.navigator.share({ files: [fileOf(b)] }).then(() => 'shared', (e) => (e && e.name === 'AbortError' ? 'left' : download(b)));
+    });
+  }
+  G.L1SharePic = { canShare, facts, draw, svg, save, W, H };
 })();
 </script>
 <!-- 2026-12-12: the Run Board on the title screen (L1RunBoard; reads the play-data web app, L1Share.URL) -->
@@ -82187,37 +82557,77 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /**
    * A short message. With `anchor` (an element on the stage: the tapped price, tile, chip) it sits
    * just above that element (below it when the element is near the top bar), where the eye already
-   * is; without, at the top centre as before. One anchored toast at a time, and one unanchored
-   * (a new one replaces the one showing). Each fades in and, after 1.7 s, out (tokens.css).
+   * is; without, at the top centre as before. One anchored toast at a time: it answers the press just made, so a new one
+   * takes its place. The unanchored wait their turn (polish wave 5: a new one replaced the one showing, unread): one at a
+   * time, each leaving a little sooner while another waits, the same words never twice in a row; those still waiting go on
+   * over a screen change (show). Each fades in and, after 1.7 s, out (tokens.css).
    */
+  let tNow = null, tWait = [];
+  /** How long a message must stand before the next may take its place: by its length; a notice (o.ms) its whole time. */
+  const toastLeast = (x) => (x.o.ms > 1700 ? x.o.ms : Math.max(1000, Math.min(1700, 500 + 26 * String(x.text).length)));
+  function toastNext() {
+    if (tNow || !tWait.length || !stage) return;
+    const x = tWait.shift();
+    tNow = { text: x.text, o: x.o, at: Date.now(), node: toastEl(x.text, null, x.o), timer: 0 };
+    toastTime();
+  }
+  /** (Re)set when the message showing leaves: its time, or its least time once another waits. */
+  function toastTime() {
+    const x = tNow;
+    if (!x) return;
+    clearTimeout(x.timer);
+    const hold = tWait.length ? toastLeast(x) : x.o.ms > 1700 ? x.o.ms : 1700, still = A.reducedMotion();
+    x.timer = setTimeout(() => {
+      if (!still) x.node.classList.add('out');
+      x.timer = setTimeout(() => { x.node.remove(); if (tNow === x) tNow = null; toastNext(); }, still ? 0 : 200);
+    }, Math.max(0, hold - (still ? 0 : 180) - (Date.now() - x.at)));
+  }
+  /** A screen change: the message showing goes with its screen, unless it is one to keep (o.keep) barely read; the waiting
+   *  ones go on over the next screen. */
+  function toastCut() {
+    const x = tNow;
+    tNow = null;
+    if (!x) return;
+    clearTimeout(x.timer);
+    x.node.remove();
+    if (x.o.keep && Date.now() - x.at < toastLeast(x)) tWait.unshift({ text: x.text, o: x.o });
+  }
   // var001 rules 10 (screens): o.ms holds it longer (a notice to read: the folded formations), o.cls adds a class
   A.toast = (text, anchor, o) => {
     o = o || {};
+    let at = null;
+    try { at = anchor && anchor.getBoundingClientRect && stage.contains(anchor) ? anchor.getBoundingClientRect() : null; } catch (e) { at = null; }
+    if (!at || !(at.width || at.height)) {
+      if ((tNow && tNow.text === text) || tWait.some((x) => x.text === text)) return;
+      tWait.push({ text, o });
+      if (tNow) toastTime(); else toastNext();
+      return;
+    }
+    const t = toastEl(text, at, o), still = A.reducedMotion();
+    const hold = typeof o.ms === 'number' && o.ms > 1700 ? o.ms : 1700;
+    setTimeout(() => { if (still) t.remove(); else t.classList.add('out'); }, still ? hold : hold - 180);
+    if (!still) setTimeout(() => t.remove(), hold + 20);
+  };
+  /** The message on the stage (r: its anchor's rectangle, or null: the top centre) -> its element. */
+  function toastEl(text, r, o) {
     const t = document.createElement('div');
     t.className = 'toast' + (o.cls ? ' ' + o.cls : '');
     t.textContent = text;
-    let r = null;
-    try { r = anchor && anchor.getBoundingClientRect && stage.contains(anchor) ? anchor.getBoundingClientRect() : null; } catch (e) { r = null; }
-    if (r && (r.width || r.height)) {
+    if (r) {
       stage.querySelectorAll('.toast.at').forEach((x) => x.remove());
       const a = A.toStage(r.left, r.top), b = A.toStage(r.right, r.bottom);
       const below = a.y < 150;
       t.classList.add('at', below ? 'below' : 'above');
       t.style.left = Math.round(Math.max(130, Math.min(shape.w - 130, (a.x + b.x) / 2))) + 'px';
       t.style.top = Math.round(below ? b.y + 12 : a.y - 12) + 'px';
-    } else {
-      stage.querySelectorAll('.toast:not(.at)').forEach((x) => x.remove());
-      t.classList.add('top');
-    }
+    } else t.classList.add('top');
     stage.appendChild(t);
     // (board pass, 2026-12-13: on the portrait stage an anchored toast is kept inside the stage by its own width -
     // L1Phone.keepIn; its 130 px clamp is the landscape's)
     if (r && stage.dataset.portrait && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, stage.offsetWidth);
-    const still = A.reducedMotion();
-    const hold = typeof o.ms === 'number' && o.ms > 1700 ? o.ms : 1700;
-    setTimeout(() => { if (still) t.remove(); else t.classList.add('out'); }, still ? hold : hold - 180);
-    if (!still) setTimeout(() => t.remove(), hold + 20);
-  };
+    else if (r && o.fit && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, shape.w);   // (a long one by the bar's end)
+    return t;
+  }
   // ---- var001 rules 10 (screens): the folded formations' notice --------------------------------------------------------
   /** Once a run (its seed and its fold entries), on the first screen shown after the load that folded them (its words:
    *  L1Cards.foldNotice). */
@@ -82238,6 +82648,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** 'Tap' / 'Click' (lower: 'tap' / 'click') for the pointer in use. (2026-12-12, phone wave 3: the portrait stage always
    *  says Tap - it is drawn for a finger; portW is set while it is up) */
   A.tapWord = (lower) => (A.mouse() && !portW ? (lower ? 'click' : 'Click') : (lower ? 'tap' : 'Tap'));
+  /** polish wave 5: a text's "tap" / "Tap" as the pointer in use says it (a mouse: "click"). */
+  A.tapSay = (s) => String(s).replace(/\b([Tt])ap\b/g, (m, t) => A.tapWord(t === 't'));
   A.reducedMotion = () => !!pref('calm') || !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   A.setting = (k) => pref(k);
   A.setSetting = (k, v) => {
@@ -82358,7 +82770,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const dl = run.daily || null;
     const cname = dl ? (dl.practice ? 'Practice' : 'Daily #' + dl.n) : (C.CAMPAIGNS[camp - 1] || {}).name || '';
     const fill = o.allDone ? 100 : Math.max(0, Math.min(100, ((now - 0.6) / 10) * 100));
-    let h = '<div class="top2"><div class="where"><b>' + (o.title || '') + '</b><span>' + (o.sub || cname) + '</span></div>' +
+    let h = '<div class="top2"><div class="where' + (unsaved || unsavedB ? ' uns' : '') + '"><b>' + (o.title || '') + '</b><span>' + (o.sub || cname) + '</span>' + (unsaved || unsavedB ? unsavedHtml() : '') + '</div>' +
       '<div class="track" style="--fill:' + fill.toFixed(1) + '%"><span class="camp">' + (ROMAN[camp - 1] || camp) + '</span>';
     // war050 rules 4 (2026-11-14): a scenario battle's pip wears a gold flag (L1Moments.trackScen: as
     // played, or as the gate gives it now)
@@ -82380,11 +82792,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // 2026-11-24 (store layout A): o.noDeck drops the deck chip (the store shows the deck in its own column), o.pre is
       // html before the gold (the store's Restock), o.goldCls a class on the gold chip (the store's: larger); 2026-11-27:
       // o.deckWord a word on the deck chip after its count (the store's "View deck")
-      '<div class="res">' + (o.noDeck ? '' : '<button class="chip2" data-act="deck" data-sfx="open" aria-label="' + (o.deckTitle || 'Deck') + '">' + icon('deck') + '<span class="n">' + (o.deck !== undefined ? o.deck : (run.deck || []).length) + '</span>' + (o.deckWord ? '<span class="dkw">' + o.deckWord + '</span>' : '') + '</button>') +
+      '<div class="res">' + (o.noDeck ? '' : '<button class="chip2" data-act="deck" data-sfx="open" aria-label="' + (o.deckTitle || 'Deck') + '" title="' + (o.deckTitle || 'Your deck') + '">' + icon('deck') + '<span class="n">' + (o.deck !== undefined ? o.deck : (run.deck || []).length) + '</span>' + (o.deckWord ? '<span class="dkw">' + o.deckWord + '</span>' : '') + '</button>') +
       // tri001 (2026-11-30, owner): beside the deck, Generals and Formations - read-only views of what the run holds
       (o.noDeck ? '' : A.ownChips(run)) +
       (o.pre || '') +
-      '<span class="chip2' + (o.goldCls ? ' ' + o.goldCls : '') + '" data-act="gold" data-sfx="none" aria-label="Your gold">' + icon('gold') + '<span class="n">' + (o.gold !== undefined ? o.gold : run.gold || 0) + '</span></span>' +
+      '<span class="chip2' + (o.goldCls ? ' ' + o.goldCls : '') + '" data-act="gold" data-sfx="none" role="button" tabindex="0" aria-label="Your gold" title="Your gold">' + icon('gold') + '<span class="n">' + (o.gold !== undefined ? o.gold : run.gold || 0) + '</span></span>' +
       // ptl001 rules 3: a run in debt (a company hired on credit) shows it beside the gold, red
       A.debtChip(run && run.debt) +
       '<button class="btn-round" data-act="help" data-sfx="open" aria-label="Help">' + icon('help') + '</button>' +
@@ -82453,7 +82865,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** ptl001 rules 3: the debt chip beside the gold ('' with no debt). tri001 (2026-11-30, owner): drawn as the gold chip
    *  is, in red - a dark red coin with a lighter red glow and the amount owed in red, no word. */
-  A.debtChip = (n) => (n > 0 ? '<span class="chip2 debt" data-act="debt" aria-label="' + 'Debt ' + n + ': every gold piece earned goes to it' + '" title="Debt: ' + n + '">' + icon('gold') + '<span class="n">' + n + '</span></span>' : '');
+  A.debtChip = (n) => (n > 0 ? '<span class="chip2 debt" data-act="debt" role="button" tabindex="0" aria-label="' + 'Debt ' + n + ': every gold piece earned goes to it' + '" title="Debt: ' + n + '">' + icon('gold') + '<span class="n">' + n + '</span></span>' : '');
   /** ptl001 rules 3: set the top bar's debt chip in `root` to n (added after the gold chip, or removed at 0). */
   A.setDebt = (root, n) => {
     const top = root && root.querySelector('.top2 .res');
@@ -82474,8 +82886,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     on('ords', () => A.openOwned('ords'));
     on('help', () => L1Screens.help(stage, ctx(), { page: A.helpPage(stage.querySelector('.chx-layer') ? 'chests' : stage.dataset.screen) }));
     on('menu', () => L1Screens.menu(stage, ctx()));
+    // (polish wave 5: the two chips that open nothing say what their number is; delegated, as the store redraws them)
+    const top = root.querySelector('.top2');
+    if (top) top.addEventListener('click', (e) => {
+      const n = e.target && e.target.closest ? e.target.closest('[data-act="gold"], [data-act="debt"]') : null;
+      if (n) A.toast(chipSays(n.dataset.act, A.run), n, { fit: true });
+    });
     try { march(root); } catch (e) { /* motion only */ }
   };
+  const chipSays = (act, run) => (act === 'debt' ? 'Your debt: every gold piece you earn goes to it first' : 'Your gold: spend it in the store' + (run && run.phase === 'battle' ? ' after this battle' : ''));
+  A.chipSays = chipSays;
   /** The help page (0-based, s-help.js's order) for a screen (its pageFor: one table for the bar's Help and the menu's). */
   A.helpPage = (name) => {
     const ids = (globalThis.L1Help && L1Help.PAGE_IDS) || [];
@@ -82549,8 +82969,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   A.packSt = packSt;
   A.unpackSt = unpackSt;
-  let saveWarned = null;
+  let saveWarned = null, unsavedB = false;
   function putBattle(run, st) {
+    const ok = putBattle0(run, st);
+    if (unsavedB === ok) { unsavedB = !ok; unsavedChip(); }
+    return ok;
+  }
+  function putBattle0(run, st) {
     const key = saveKey(run);
     if (store.set(battleStore(), { key, pk: packSt(st) })) return true;
     const short = st.prev ? Object.assign({}, st, { prev: Object.assign({}, st.prev, { prev: null }) }) : st;
@@ -82586,9 +83011,32 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   A.savedSt = (run) => savedSt(run || A.run);
   // (2026-12-23: a run that cannot be saved says so, as a battle does: putBattle; 2026-12-25: on every screen until it is
   // saved - the notice went with the screen it was shown on, so a run just won never showed it)
-  let unsaved = false;
-  const putRun = (run) => { unsaved = !store.set(runKey(), run); return !unsaved; };
-  const unsavedNote = () => { if (unsaved) { try { A.toast('This browser\u2019s storage is full: your run cannot be saved. Do not reload or close the game.', null, { ms: 9000, cls: 'note' }); } catch (e) { /* a notice only */ } } };
+  // (polish wave 5: the notice once a spell, carried over a screen change (o.keep); the chip "Not saved" stands on every
+  // screen for as long as it lasts, in the bar in place of the campaign's name, else in the corner)
+  let unsaved = false, noted = false;
+  const putRun = (run) => {
+    unsaved = !store.set(runKey(), run);
+    if (!unsaved) noted = false;
+    unsavedChip();
+    return !unsaved;
+  };
+  A.saved = () => !unsaved && !unsavedB;
+  const unsavedSays = () => (unsaved ? 'This browser\u2019s storage is full: your run cannot be saved. Do not reload or close the game.' : 'This browser\u2019s storage is full: the battle cannot be saved. Do not reload until it is over.');
+  const unsavedHtml = () => '<button type="button" class="notsaved" data-act="unsaved" title="' + unsavedSays() + '">Not saved</button>';
+  function unsavedChip() {
+    if (!stage || !stage.querySelectorAll) return;
+    const on = unsaved || unsavedB;
+    stage.querySelectorAll('.notsaved').forEach((n) => { if (n.parentNode && n.parentNode.classList) n.parentNode.classList.remove('uns'); n.remove(); });
+    if (!on) return;
+    const w = stage.querySelector('.screen:not(.l1-out) .top2 .where');
+    if (w) { w.classList.add('uns'); w.insertAdjacentHTML('beforeend', unsavedHtml()); return; }
+    const d = document.createElement('div');
+    d.className = 'notsaved-c';
+    d.innerHTML = unsavedHtml();
+    stage.querySelectorAll('.notsaved-c').forEach((n) => n.remove());
+    stage.appendChild(d);
+  }
+  const unsavedNote = () => { if (unsaved && !noted) { noted = true; try { A.toast('This browser\u2019s storage is full: your run cannot be saved. Do not reload or close the game.', null, { ms: 9000, cls: 'note', keep: true }); } catch (e) { /* a notice only */ } } };
   A.setRun = (run) => {
     A.run = run;
     // the battle's save goes only once the run it led to is kept (its own room given up first, if that is what it takes):
@@ -82596,6 +83044,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let was = null;
     if (!put(runKey(), JSON.stringify(run))) { try { was = localStorage.getItem(battleStore()); } catch (e) { was = null; } }
     store.del(battleStore());
+    unsavedB = false;
     if (!putRun(run) && was) put(battleStore(), was);
     unsavedNote();
     keepRecords(run);
@@ -82764,6 +83213,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // every screen draws into a fresh layer: the old one leaves (a moment's fade, no taps), and
     // everything else on the stage (overlays, toasts, a tip) goes at once
     const still = A.reducedMotion();
+    toastCut();
     const old = stage.querySelector('#stage > .screen:not(.l1-out)');
     for (const n of Array.from(stage.children)) if (n !== old && !n.classList.contains('l1-out')) n.remove();
     // a screen change that turns the stage (the store on a portrait window, to or from a landscape
@@ -82795,7 +83245,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // one002 rules 10: a battle saved inside an old boss restarts as the new one: one line says so (once a battle)
       if (A.rebuiltNote) { if (A.uiSeen('rebuilt') !== battleKey(A.run)) { A.toast(A.rebuiltNote, null, { ms: 6000, cls: 'note' }); A.uiSeen('rebuilt', battleKey(A.run)); } A.rebuiltNote = null; }
       warmSoon(current);
-    } else current = L1Screens[name](root, name === 'daily' ? Object.assign(ctx(), { daily: dailyOpts }) : ctx()) || null;
+    } else current = L1Screens[name](root, name === 'daily' ? Object.assign(ctx(), { daily: dailyOpts }) : rp && rp.back ? Object.assign(ctx(), { back: true }) : ctx()) || null;
     // the phone layer (ui/phone.js) takes the new screen: on the portrait stage it lays the battle out for it
     if (globalThis.L1Phone && L1Phone.mounted) { try { L1Phone.mounted(name, root, current, A); } catch (e) { /* layout only */ } }
     // var001 rules 10 (screens): a save whose formations were folded on load says so, once, on the first screen
@@ -82806,7 +83256,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // the incoming top bar sits where the old one is: the old one's contents go at once (no double print)
     if (out && root.querySelector('.top2')) out.classList.add('l1-notop');
     if (old) entered(root, out);
+    unsavedChip();
     unsavedNote();
+    toastNext();
   }
   /**
    * PLAN 63 P2 (PERF-11): once a battle's first hand is dealt, idle moments warm a hand card's and a
@@ -82903,11 +83355,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * viewer's run, battle, records, ui marks and play data are never touched. -> false when the row has no replay.
    */
   let boardBack = false;
-  A.replay = (row) => {
+  // (polish wave 5: `back` the run's end screen, 'won' or 'lost', a replay opened there goes back to, as it stood)
+  A.replay = (row, back) => {
     const X = globalThis.L1Replay, got = X && row && row.rp ? X.restore(row.rp) : null;
     if (!got) return false;
-    show('battle', Object.assign({ name: String((row && row.name) || ''), battle: +row.rp.b || got.run.battle || 1 }, got));
+    show('battle', Object.assign({ name: String((row && row.name) || ''), battle: +row.rp.b || got.run.battle || 1, back: back || null }, got));
     return true;
+  };
+  /** The run's own best battle ({rp: its snapshot, b, t}), or null: none kept (a run begun before the replays, a full
+   *  storage) or another run's. */
+  A.bestReplay = (run) => {
+    const X = globalThis.L1Replay, k = run && !run.daily ? store.get(KEY.best) : null;
+    return X && k && k.seed === run.seed && k.snap && X.valid(k.snap) ? { rp: k.snap, b: +k.b || 0, t: +k.t || 0 } : null;
   };
   /** The app the replay's battle screen sees: the real one, with every write a no-op and its own top bar. */
   function replayApp(rp, ctl) {
@@ -82919,7 +83378,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       topbar: () => {
         const who = rp.name ? globalThis.L1Share && L1Share.cleanName ? L1Share.cleanName(rp.name) : rp.name : '';
         const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        return '<div class="top2 rp-top"><div class="where"><b>Battle ' + rp.battle + '</b><span>' + (who ? esc(who) + '\u2019s best battle' : 'Best battle') + '</span></div>' +
+        return '<div class="top2 rp-top"><div class="where"><b>Battle ' + rp.battle + '</b><span>' + (who ? esc(who) + '\u2019s best battle' : rp.back ? 'Your best battle' : 'Best battle') + '</span></div>' +
           '<div class="res"><span class="rp-tag">Replay</span><button type="button" class="btn ghost rp-x" data-act="rp-close" data-sfx="close">Close</button></div></div>';
       },
       bindTop: (root) => {
@@ -82937,6 +83396,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       close: () => {
         if (current !== m) return;
         if (boardBack) { boardBack = false; try { if (history.length > 1) { history.back(); return; } location.replace('index.html'); return; } catch (e) { /* stay */ } }
+        // (from the run's end: back to that screen as it stood, its finale not played again; a tab that lost the run: the title)
+        if (rp.back && A.run && A.run.phase === rp.back) { show(rp.back, { back: true }); return; }
         show('home');
       }
     };
@@ -83099,6 +83560,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (globalThis.visualViewport && visualViewport.addEventListener) visualViewport.addEventListener('resize', fitSoon);
     addEventListener('pageshow', fitSoon);
     stage.addEventListener('click', onPress, true);
+    stage.addEventListener('click', (e) => { const n = e.target && e.target.closest ? e.target.closest('[data-act="unsaved"]') : null; if (n) A.toast(unsavedSays(), n, { ms: 5000, cls: 'note', fit: true }); });
+    keyReach();
     // 2026-12-14 (owner: the replay from the dev home's Run Board too): that page leaves the row it was asked for in this
     // game's storage (replayOpen: {at, row}) and opens the game with ?replay=1; the row is taken once (a minute old at
     // most), the switch leaves the address, and Close goes back to that page (boardBack)
@@ -83115,6 +83578,36 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (globalThis.L1Share) { try { L1Share.flush(); } catch (e) { /* play data only */ } }
   }
   A.setRunQuiet = (run) => { A.run = run; putRun(run); keepRecords(run); };
+  // ---- polish wave 5: the keyboard's reach -----------------------------------------------------------
+  // Tab moves over the buttons and everything marked role="button" tabindex="0" (the picks, the wares, the chest's cards,
+  // the orders); Enter or Space then presses it. Only while the focus was moved by the keyboard (a mouse press leaves it on
+  // a card too, and there Enter is the battle's own key: place). A screen redrawn by the press gets the focus back on the
+  // same control. Real buttons are pressed by the browser.
+  let tabbing = false;
+  const sameAs = (el) => {
+    const ds = Object.keys(el.dataset || {}).map((k) => [k, el.dataset[k]]), tag = el.tagName;
+    return ds.length ? (x) => x.tagName === tag && ds.every(([k, v]) => k === 'sfx' || x.dataset[k] === v) : null;
+  };
+  function keyReach() {
+    if (typeof addEventListener !== 'function') return;
+    addEventListener('pointerdown', () => { tabbing = false; }, true);
+    addEventListener('keydown', (e) => { if (e && e.key === 'Tab') tabbing = true; }, true);
+    stage.addEventListener('keydown', (e) => {
+      if (!tabbing || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'Enter' && e.key !== ' ')) return;
+      const n = e.target && e.target.closest ? e.target.closest('button, [role="button"][tabindex="0"]') : null;
+      if (!n || n !== e.target) return;
+      const same = sameAs(n), box = n.closest('.l1ov, .qm-pop, .chx-layer') || stage;
+      if (n.tagName !== 'BUTTON') { e.preventDefault(); if (e.repeat) return; n.click(); }
+      // (a real button is pressed by the browser; no screen's own Enter key acts as well)
+      e.stopPropagation();
+      if (same) setTimeout(() => {
+        const a = document.activeElement;
+        if (n.isConnected || (a && a !== document.body)) return;
+        const x = Array.from((box.isConnected ? box : stage).querySelectorAll(n.tagName)).find((y) => same(y) && y.offsetWidth);
+        if (x) x.focus({ preventScroll: true });
+      }, 120);
+    });
+  }
   // ---- the press sound (one listener for every screen and overlay) ---------------------------------
   const PRESS = 'button, .btn, .btn-go, .btn-round, .chip2, [data-act]';
   function onPress(e) {

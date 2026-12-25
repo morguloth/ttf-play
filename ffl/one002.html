@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="19">
-<script>(function(){var B="5ef921eae7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="00aa71f90a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33772,7 +33772,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_shield_sergeant', 'Shield Sergeant', 'uncommon', 0, 'Infantry touching another Infantry unit gain ×{N}.', [5, 7.5, 12]],
     ['b2_pike_square', 'Pike Square', 'uncommon', 0, 'An Infantry unit with your units on all four sides gains ×{N}.', [10, 15, 25]],
     ['b2_serried_ranks', 'Serried Ranks', 'rare', 0, 'Infantry in a row filled with Infantry gain ×{N}.', [12, 18, 30]],
-    ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry in a group made only of Infantry gain ×{N}.', [15, 22, 36]],
+    ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry in a group that is more than half Infantry gain ×{N}.', [15, 22, 36]],
     ['b2_bowyer_general', 'Bowyer General', 'common', 1, 'Archers on hills gain ×{N}.', [4, 6, 10]],
     ['b2_wind_reader', 'Wind Reader', 'common', 1, 'An Archers unit that is the only unit in its row gains ×{N}.', [8, 12, 20]],
     ['b2_captain_of_the_rear_rank', 'Captain of the Rear Rank', 'uncommon', 1, 'Archers in the back row gain ×{N}.', [5, 7.5, 12]],
@@ -33793,7 +33793,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_siege_royal', 'The Siege Royal', 'legendary', 3, 'Every unit in a row with a War Machines unit gains ×{N}.', [10, 15, 25]],
     ['b2_captain_of_honour', 'Captain of Honour', 'common', 4, 'Your largest group gains ×{N}.', [1.5, 2, 3]],
     ['b2_drum_major', 'Drum-Major', 'common', 4, 'When you complete a group, your next hand has {N} more cards.', [2, 3, 4]],
-    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A group made of one unit type gains ×{N}.', [6, 9, 15]],
+    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A group of only two unit types gains ×{N}.', [6, 9, 15]],
     ['b2_brigadier', 'Brigadier', 'rare', 4, 'A group of five or more units gains ×{N}.', [6, 9, 15]],
     ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest group gains ×{N} for each different unit type in it.', [1.3, 1.5, 1.8]],
     ['b2_field_marshal', 'The Field Marshal', 'legendary', 4, 'Units in your largest group count as every unit type, and gain ×{N}.', [2, 3, 4]],
@@ -33875,8 +33875,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // all four sides: a tile with four real neighbours (an edge tile never), each holding a unit
     b2_pike_square: { short: 'Infantry boxed in ×{N}', art: 'pike_master', r: { mult: (L, me, i) => { const o = geo(L).ORTH[i] || []; return isT(L, i, 'inf') && o.length === 4 && o.every((j) => L.isScored(j)) ? me.N : 1; } } },
     b2_serried_ranks: { short: 'Full Infantry rows ×{N}', art: 'lord_foot', r: { mult: (L, me, i) => (isT(L, i, 'inf') && rowFull(L, i, (j) => L.isScored(j) && isT(L, j, 'inf')) ? me.N : 1) } },
-    b2_iron_king: { short: 'All-Infantry groups ×{N}', art: 'iron_king', type: 'inf',
-      r: { memb: (L, me, i) => (isT(L, i, 'inf') ? groupX(L, i, (x) => typesIn(L, x).every((t) => t === TI('inf') || t === OMNI), me.N) : 1) } },
+    // 2026-12-25 (owner on the Colour Sergeant: "this isn't possible"; "re-rule them, use your best judgement"): every start has two
+    // unit types and growth only adds types, so an all-one-type group never came. The Iron King: more than half Infantry (a unit
+    // The Field Marshal makes every type counts); the Colour Sergeant: at most two types. Numbers kept.
+    b2_iron_king: { short: 'Mostly-Infantry groups ×{N}', art: 'iron_king', type: 'inf',
+      r: { memb: (L, me, i) => (isT(L, i, 'inf') ? groupX(L, i, (x) => { const ts = typesIn(L, x); return ts.filter((t) => t === TI('inf') || t === OMNI).length * 2 > ts.length; }, me.N) : 1) } },
     // ---- Archers
     b2_bowyer_general: { simple: true, short: 'Archers on hills ×{N}', art: 'bowyer_general', r: { mult: (L, me, i) => (isT(L, i, 'arc') && L.terrain(i) === 'hills' ? me.N : 1) } },
     b2_wind_reader: { short: 'Archers alone in row ×{N}', art: 'master_bows', r: { mult: (L, me, i) => (isT(L, i, 'arc') && !wallRow(L, i) && !geo(L).rowLine(i).some((j) => j !== i && L.isScored(j)) ? me.N : 1) } },
@@ -33928,7 +33931,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one002 rules 4: a group that stands for the first time after a play (rules.js endPlay drumNew: a scoring group of tiles not
     // seen yet this battle) - the next hand holds N more cards (once a play, 6 at most as every hand); no score rule
     b2_drum_major: { short: 'Group: next hand +{N}', art: 'mustering', step: 'turns', drumMajor: true },
-    b2_colour_sergeant: { short: 'One-type groups ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesIn(L, x), rs = ts.filter((t) => t !== OMNI); return ts.length > 0 && rs.every((t) => t === rs[0]); }, me.N) } },
+    b2_colour_sergeant: { short: 'Two-type groups ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesIn(L, x); return ts.length > 0 && new Set(ts.filter((t) => t !== OMNI)).size <= 2; }, me.N) } },
     b2_brigadier: { short: 'Groups of 5 or more ×{N}', art: 'parade_marshal', r: { memb: (L, me, i) => groupX(L, i, (x) => x.slots.length >= 5, me.N) } },
     b2_master_of_combined_arms: { short: 'Big group, per type ×{N}', art: 'mixed_ranks',
       r: { memb: (L, me, i) => { const x = (L.instances || []).find((g) => g.slots.indexOf(i) >= 0 || (g.guns && g.guns.indexOf(i) >= 0)); if (!x) return 1; const ts = typesIn(L, x); return pow(me.N, ts.indexOf(OMNI) >= 0 ? C.TYPES.length : new Set(ts.filter((t) => t >= 0)).size); } } },
@@ -45625,10 +45628,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  of the Wager a few gold when a battle doubles its target, the Herald of Dispatches the orders the run holds working again. */
   const B2_RUN = { b2_lombard_banker: 12, b2_harvest_captain: 12, b2_herald_of_the_wager: 10 };
   const b2Med = (() => { const xs = Object.keys(B2_EV).filter((id) => genDef(id).rarity === 'common').map((id) => B2_EV[id][0]).sort((a, b) => a - b); return xs.length ? xs[xs.length >> 1] : 0; })();
-  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a one-type formation, the
+  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a formation of at most two types, the
    *  Brigadier one of five units or more. */
   const lineTypes = (f, run) => { const n = needs(f, run); return n ? TYPES.filter((t) => n[t] > 0).length : 0; };
-  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) === 1, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
+  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) <= 2, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
   // the opening (openRate): the Captain of Honour, Rolling Thunder, the Colour Sergeant on a one-type start, Combined Arms
   // and the Field Marshal lift it every battle it is completed; the Brigadier needs it grown to five
   Object.assign(EASY_FORM, { b2_captain_of_honour: 1, b2_rolling_thunder: 1, b2_colour_sergeant: 1, b2_master_of_combined_arms: 1, b2_field_marshal: 1 });
