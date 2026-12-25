@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="19">
-<script>(function(){var B="f5a9be73e2";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="5ef921eae7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=19;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one002:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one002-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -73729,9 +73729,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   const raw = {
     get(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(P + k, v); } catch (e) { /* storage blocked */ } }
+    // (2026-12-25: a full storage makes room as the run's own save does: ui/app.js keepIn) -> kept
+    set(k, v) { try { localStorage.setItem(P + k, v); return true; } catch (e) { try { return !!(globalThis.L1App && L1App.keepIn && L1App.keepIn(P + k, v)); } catch (e2) { return false; } } }
   };
   const readList = (k) => { try { const a = JSON.parse(raw.get(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  // the rows waiting: in storage, or in this page's memory when they cannot be kept (sent all the same)
+  let memBox = null;
+  const readBox = () => memBox || readList('outbox');
+  const writeBox = (rows) => { memBox = raw.set('outbox', JSON.stringify(rows)) ? null : rows; };
   const loc = typeof location !== 'undefined' ? location : null;
   const PUBLISHED = !!loc && loc.protocol === 'https:' && /\.github\.io$/.test(loc.hostname);
   const SHAREABLE = !!loc && /^(https?|file):$/.test(loc.protocol) && loc.hostname !== '127.0.0.1' &&
@@ -73859,7 +73864,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const sent = readList('sent');
     if (sent.indexOf(it.key) >= 0) return false;
     raw.set('sent', JSON.stringify(sent.concat([it.key]).slice(-120)));
-    raw.set('outbox', JSON.stringify(readList('outbox').concat([it]).slice(-40)));
+    writeBox(readBox().concat([it]).slice(-40));
     flush();
     return true;
   }
@@ -73894,9 +73899,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const it = item(run, replay);
     if (!it) return;
     const sent = readList('sent');
-    if (sent.indexOf(it.key) >= 0) return;
-    raw.set('sent', JSON.stringify(sent.concat([it.key]).slice(-120)));
-    raw.set('outbox', JSON.stringify(readList('outbox').concat([it]).slice(-40)));
+    // (2026-12-25: a run won goes even when its last battle's key is there: marked sent on a full storage that could not hold
+    // its row, or lost, then revived; the board reads a run's best battle, so twice is no harm)
+    const was = sent.indexOf(it.key) >= 0;
+    if (was && run.phase !== 'won') return;
+    if (!was) raw.set('sent', JSON.stringify(sent.concat([it.key]).slice(-120)));
+    writeBox(readBox().filter((x) => x.key !== it.key).concat([it]).slice(-40));
     flush();
     // 2026-12-21: a name this browser keeps from another version reaches the Run Board for this game's id too
     if (globalThis.L1RunName && globalThis.L1RunName.resend) globalThis.L1RunName.resend();
@@ -73924,7 +73932,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   };
   function flush() {
     if (!enabled() || flushing || typeof fetch !== 'function') return;
-    const box = readList('outbox');
+    const box = readBox();
     if (!box.length) return;
     flushing = true;
     const it = box[0];
@@ -73935,9 +73943,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (tm && typeof tm.unref === 'function') tm.unref();
     const done = (ok) => {
       if (tm) clearTimeout(tm);
-      const now = readList('outbox'), tries = (it.tries || 0) + 1;
-      if (ok || tries >= MAX_TRIES) raw.set('outbox', JSON.stringify(now.filter((x) => x.key !== it.key)));
-      else raw.set('outbox', JSON.stringify(now.map((x) => (x.key === it.key ? Object.assign({}, x, { tries }) : x))));
+      const now = readBox(), tries = (it.tries || 0) + 1;
+      if (ok || tries >= MAX_TRIES) writeBox(now.filter((x) => x.key !== it.key));
+      else writeBox(now.map((x) => (x.key === it.key ? Object.assign({}, x, { tries }) : x)));
       flushing = false;
       if (ok || tries >= MAX_TRIES) flush();
       else later(RETRY_MS[Math.min(RETRY_MS.length - 1, tries - 1)]);
@@ -74260,7 +74268,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const NODE = typeof process !== 'undefined' && !!(process.versions && process.versions.node);
   const LS = () => { try { return G.localStorage || null; } catch (e) { return null; } };
   const read = (k) => { const s = LS(); try { return s ? s.getItem(k) : null; } catch (e) { return null; } };
-  const write = (k, v) => { const s = LS(); try { if (s) s.setItem(k, v); } catch (e) { /* storage blocked */ } };
+  // (2026-12-25: a list that does not fit takes the older one with it, else that one shows first on every visit)
+  const write = (k, v) => { const s = LS(); try { if (s) s.setItem(k, v); } catch (e) { try { s.removeItem(k); } catch (e2) { /* storage blocked */ } } };
   const rulesNow = () => { const C = G.TTFCore4; return C && C.RULES_VERSION != null ? +C.RULES_VERSION : null; };
   const short = (n) => (G.L1Cards && G.L1Cards.short ? G.L1Cards.short(n) : String(Math.round(+n || 0)));
 
@@ -75734,9 +75743,32 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   const store = {
     get(k) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    set(k, v) { return keepIn(k, JSON.stringify(v), CACHES.indexOf(k) >= 0); },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage blocked */ } }
   };
+  // 2026-12-25 (the owner: "I finished my run and now when I go back it's telling me to continue on 70"): every version on both
+  // sites shares this origin's one storage. Full, the won run's save failed, its battle was dropped all the same, and the
+  // unfought battle came back. A save that does not fit now makes room and tries again, a step at a time: what can be fetched
+  // or made again goes first. No version's run, battle, records or settings are ever touched.
+  const CACHES = [KEY.board, KEY.dailyBoard, KEY.best, KEY.dailyBest];   // (they never push anything else out)
+  const keysOf = (re) => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (re.test(k)) out.push(k); } } catch (e) { /* storage blocked */ } return out; };
+  const drop = (re) => keysOf(re).forEach((k) => store.del(k));
+  /** A kept final board without its undo chain (`prev`: a copy of the whole battle for every play, about 600 KB late in a run). */
+  const slim = (re) => keysOf(re).forEach((k) => { try { const v = JSON.parse(localStorage.getItem(k)); if (v && v.st && v.st.prev) { v.st.prev = null; localStorage.setItem(k, JSON.stringify(v)); } } catch (e) { /* left as it is */ } });
+  const OWN_BOARDS = /^ttf-one002:(dev:)?(l|dailyL)astBoard$/;
+  const ROOM = [
+    () => drop(/^ttf-one002:runBoard$/),
+    () => slim(/^ttf-[a-z0-9]+:(dev:)?(l|dailyL)astBoard$/),
+    () => drop(OWN_BOARDS),
+    () => drop(/^ttf-[a-z0-9]+:runBoard$/),
+    () => drop(/^ttf-one002:(dev:)?(b|dailyB)estBattle$/)
+  ];
+  const put = (k, s) => { try { localStorage.setItem(k, s); return true; } catch (e) { return false; } };
+  /** Text s kept under k, making room when it does not fit (cache: it only tries). -> kept */
+  function keepIn(k, s, cache) {
+    if (put(k, s)) return true;
+    return !cache && ROOM.some((step) => { try { step(); } catch (e) { /* the next one */ } return put(k, s); });
+  }
 
   // ---- the settings (var001 display notes, 2026-12-02) ---------------------------------------------
   // The three sound settings live in one key every version and both sites read, 'ttf:sound' {sound, sfxVol, sfxOff}: a
@@ -75794,6 +75826,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   const A = globalThis.L1App = {};
   A.makePrefs = makePrefs;
+  A.keepIn = keepIn;   // (ui/share.js: a finished battle's row)
   A.SOUND_KEY = SOUND_KEY;
   let stage = null, current = null, ui = {}, records = null;
   let prefs = null;
@@ -76418,7 +76451,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   A.saveRunBattle = (run, st) => {
     if (!run) return;
     A.run = run;
-    store.set(runKey(), run);
+    putRun(run);
     if (st) putBattle(run, st);
   };
   /** str001 rules 11: the saved battle of the run's current battle (its state), or null. */
@@ -76438,13 +76471,32 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return m && C.wagerState ? C.wagerState(m) : m;
   }
   A.savedSt = (run) => savedSt(run || A.run);
+  // (2026-12-23: a run that cannot be saved says so, as a battle does: putBattle; 2026-12-25: on every screen until it is
+  // saved - the notice went with the screen it was shown on, so a run just won never showed it)
+  let unsaved = false;
+  const putRun = (run) => { unsaved = !store.set(runKey(), run); return !unsaved; };
+  const unsavedNote = () => { if (unsaved) { try { A.toast('This browser\u2019s storage is full: your run cannot be saved. Do not reload or close the game.', null, { ms: 9000, cls: 'note' }); } catch (e) { /* a notice only */ } } };
   A.setRun = (run) => {
     A.run = run;
-    // (2026-12-23: a run that cannot be saved says so, as a battle does: putBattle)
-    if (!store.set(runKey(), run)) { try { A.toast('This browser\u2019s storage is full: your run cannot be saved. Do not reload or close the game.', null, { ms: 9000, cls: 'note' }); } catch (e) { /* a notice only */ } }
+    // the battle's save goes only once the run it led to is kept (its own room given up first, if that is what it takes):
+    // else it stays, and Continue counts the finished battle again
+    let was = null;
+    if (!put(runKey(), JSON.stringify(run))) { try { was = localStorage.getItem(battleStore()); } catch (e) { was = null; } }
     store.del(battleStore());
+    if (!putRun(run) && was) put(battleStore(), was);
+    unsavedNote();
     keepRecords(run);
   };
+  /** 2026-12-25: a run saved in a battle its best-battle snapshot shows won (the win's save had failed on a full storage, the
+   *  snapshot's had not) and with no play of it saved: the battle as it ended is put back, so Continue counts it. */
+  function wonBack(run) {
+    const X = globalThis.L1Replay, b = store.get(KEY.best), x = b && b.snap;
+    if (!X || !run || run.phase !== 'battle' || !x || !x.w || b.seed !== run.seed || +b.b !== run.battle) return;
+    const s = savedSt(run);
+    if (s && Object.keys(s.pieces || {}).some((k) => s.pieces[k])) return;
+    const y = X.restore(x);
+    try { if (y && y.st.seed === R.battleSeed(run.seed, run.battle, R.partOf(run)) && R.standing(run, y.st).won) putBattle(run, y.st); } catch (e) { /* the battle is fought again */ }
+  }
   /** Out of the daily mode (the daily run stays saved): L1App.run is the normal run again. */
   function leaveDaily() {
     if (!dailyMode) return;
@@ -76495,7 +76547,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const chestsDue = (run) => !!(run && run.phase === 'store' && globalThis.L1Store && L1Store.chestStage && L1Store.chestStage(run, (dailyMode ? dailyUi : ui).ch === boardKey(run)));
   A.chestsDue = (run) => chestsDue(run || A.run);
   A.battleDone = (run, st, run0) => {
-    if (st && run && run.phase === 'store') store.set(boardStore(), { key: boardKey(run), st });
+    if (st && run && run.phase === 'store') store.set(boardStore(), { key: boardKey(run), st: Object.assign({}, st, { prev: null }) });   // (no undo chain: it is only drawn)
     A.setRun(run);
     // 2026-12-13 (the Run Board's battle replay): a finished battle whose total beats the run's best so far is kept as a
     // snapshot (ui/replay.js) and rides with its play-data row
@@ -76641,6 +76693,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // the incoming top bar sits where the old one is: the old one's contents go at once (no double print)
     if (out && root.querySelector('.top2')) out.classList.add('l1-notop');
     if (old) entered(root, out);
+    unsavedNote();
   }
   /**
    * PLAN 63 P2 (PERF-11): once a battle's first hand is dealt, idle moments warm a hand card's and a
@@ -76869,6 +76922,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const direct = fresh || seedQ !== null;
     addressStart = direct;
     records = store.get(KEY.records);
+    slim(OWN_BOARDS);   // (2026-12-25: the boards kept before with their undo chains)
     let saved = store.get(KEY.run);
     if (saved) { try { saved = R.migrate(saved); } catch (e) { saved = null; } }
     let run = fresh ? null : saved;
@@ -76904,6 +76958,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     if (run) A.setRunQuiet(run);
     else A.run = null;
+    if (!revQ) wonBack(run);
     // ?new and ?debugBattle, once their run is made and saved, leave the address: a reload resumes
     // that run (its ?seed stays, so it opens straight on it)
     if ((fresh || dbg || revQ) && run && history.replaceState) {
@@ -76940,7 +76995,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (asked && !direct) { try { boardBack = A.replay(asked) === true; } catch (e) { boardBack = false; } }
     if (globalThis.L1Share) { try { L1Share.flush(); } catch (e) { /* play data only */ } }
   }
-  A.setRunQuiet = (run) => { A.run = run; store.set(KEY.run, run); keepRecords(run); };
+  A.setRunQuiet = (run) => { A.run = run; putRun(run); keepRecords(run); };
   // ---- the press sound (one listener for every screen and overlay) ---------------------------------
   const PRESS = 'button, .btn, .btn-go, .btn-round, .chip2, [data-act]';
   function onPress(e) {
