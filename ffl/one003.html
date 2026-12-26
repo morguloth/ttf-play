@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="14">
-<script>(function(){var B="c84c851530";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=14;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="bd9a1dd078";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=14;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37781,7 +37781,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const own = TYPES.filter((t) => need[t] > 0), lack = TYPES.filter((t) => !need[t]);
     const g = (out.generals || [])[0], gt = g && A && A.favType ? A.favType(g.id) : null;
     const count = (t) => out.deck.filter((c) => basicUnit(c) && c.type === t).length;
-    const low = (t) => { for (let i = out.deck.length - 1; i >= 0; i--) { const c = out.deck[i]; if (basicUnit(c) && c.type === t && (c.rank || 1) === 1) return c; } return null; };
+    // (one003, 2026-12-26: start.shapeFrom, the level of the units it moves - the Daily's Seasoned Companies, all at 3; else 1)
+    const at = num(S.shapeFrom) || 1;
+    const low = (t) => { for (let i = out.deck.length - 1; i >= 0; i--) { const c = out.deck[i]; if (basicUnit(c) && c.type === t && (c.rank || 1) === at) return c; } return null; };
     const swap = (from, to) => { const c = count(from) > SHAPE_FLOOR ? low(from) : null; if (c) c.type = to; return !!c; };
     if (own.length && lack.length) {
       const nS = num(S.shapeSwap), give = splitBy(nS, lack.map(() => 1)), take = splitBy(nS, own.map((t) => need[t]));
@@ -38059,7 +38061,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one001 rules 25: the army step (the deck screen) - nothing changes, nothing logged; on to battle 1 (or the next pick)
     if (p.kind === 'army') {
       if (!out.picks) out.phase = run.phase === 'draft' ? (hasMap(out) ? 'map' : 'battle') : out.phase;
-      return out;
+      return groundOne(out);
     }
     // fix001 rules 6: logged at the pick's battle (0: the opening's, before battle 1; a store's pick is its own battle's)
     const e = { battle: typeof p.battle === 'number' ? p.battle : run.battle, kind: 'pick', what: p.kind, id, options: opts.map((x) => x.id) };
@@ -38116,7 +38118,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one001 rules 25: the army step next - the start deck takes its final shape now, from the two picks (shapeDeck)
     if (out.shapeDeck && out.picks && out.picks[0].kind === 'army') shapeDeck(out);
     // fix001 rules 6: the opening's last pick leads to battle 1 (its node on the map first), as the draft's did
-    if (run.phase === 'draft') { if (!out.picks) out.phase = hasMap(out) ? 'map' : 'battle'; return out; }
+    if (run.phase === 'draft') { if (!out.picks) out.phase = hasMap(out) ? 'map' : 'battle'; return groundOne(out); }
     // tri001 rules 4: a visit of picks alone (before the general pick) marches on after its last pick; the gold carries
     if (!out.picks && out.store && out.store.picksOnly) next(out);
     return out;
@@ -38167,7 +38169,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const list = Object.prototype.hasOwnProperty.call(P, b) ? P[b] : K && b >= 1 && b <= (K.through || 0) && !volunteersStop(run, b) ? ['unit'] : undefined;
     // (one001 rules 3: + 'line', the Banner's start shape)
     // (one001 rules 25: + 'army', the deck screen before battle 1 - the opening's only)
-    return (Array.isArray(list) ? list : []).filter((k) => k === 'formation' || k === 'unit' || k === 'general' || k === 'line' || (k === 'army' && b === 0)).map((kind) => ({ kind, battle: b }));
+    // (one003, 2026-12-26: + 'grow', the Daily's Early Drill - a growth pick in the opening; no other run lists it)
+    return (Array.isArray(list) ? list : []).filter((k) => k === 'formation' || k === 'unit' || k === 'general' || k === 'line' || ((k === 'army' || k === 'grow') && b === 0)).map((kind) => ({ kind, battle: b }));
   }
   /** var001 rules 6 (2026-12-03, the owner: "you are no longer accepting volunteers"): the free company after won battle b
    *  (opening.companies, a battle opening.picks does not list, up to `through`) is given only while the whole deck (every
@@ -39614,6 +39617,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     out.ground = { battle: b, v: 2, nodes };
     if (miss.length) out.ground.none = miss;
     return out;
+  }
+  /** one003 (2026-12-26, the Daily's Rough Country): the opening's picks done, battle 1's roads get their broken ground where
+   *  the map announces any (a normal run has none at battle 1: the run is left as it is). Returns `out`. */
+  function groundOne(out) {
+    return out && out.phase === 'map' && hasMap(out) && groundTun(tunOf(out)) && mapRoads(out).some((u) => groundPlan(out, u.id)) ? stampGround(out) : out;
   }
   /** gnd001 rules 1: the ground stamped for node `id` at the run's battle (a copy), or null. */
   function groundOf(run, id) {
@@ -45844,10 +45852,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       rec.gained = d.id;
     } else if (id === 'muster_roll') {
       const got = [];
+      // (one003, 2026-12-26: the Daily's Parade Drill, tun.ranks.frozen, stops the levels gained in battle only: the ware works)
+      const TT = (T.ranks || {}).frozen ? Object.assign({}, T, { ranks: Object.assign({}, T.ranks, { frozen: false }) }) : T;
       out.deck = out.deck.map((c) => {
         if (!(isUnit(c) && !legend(c) && c.type === p.type && rankOf(T, c) < top(T, c))) return c;
         got.push(c.uid);
-        return C.gainPips(T, c, 1).card;
+        return C.gainPips(TT, c, 1).card;
       });
       rec.changed = got;
     } else if (id === 'commission') {
@@ -46592,10 +46602,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   C.Daily.number(date)       #N: days since EPOCH + 1
  *   C.Daily.addDays(date, k)   the UTC date k days after `date` (k may be negative)
  *   C.Daily.daySeed(date)      RNG.seedFrom('daily', date, C.RULES_VERSION) (uint32)
- *   C.Daily.modsOf(seed)       the day's three modifier ids (seedFrom(seed, 'mods'))
+ *   C.Daily.modsOf(seed, T?, date?) the day's three modifier ids (seedFrom(seed, 'mods')); a date before POOL_FROM
+ *                              (2026-12-27) draws from the sixteen modifiers of then, any other (or none) from all
  *   C.Daily.day(date?, T?, mods?) the day (mods: these in place of the draw; tests and tools) (pure; deep-equal for the same date and rules): {date, n, seed, rules, mods: [id x3],
  *                              deck: [card without uid] (the start deck: the four companies unless a Start modifier
- *                              changes it), generals: [{id, level: 1}], formations: [id], type? (Single Arm's)}
+ *                              changes it), generals: [{id, level: 1}], formations: [id], type? (Single Arm's), orders? ([id], Sealed Orders')}
  *   C.Daily.tunFor(mods, T?)   the Daily's tunables: T (default the defaults) + {run: {battles: 30}} + each modifier's patch
  *   C.Daily.lines(d)           the day's modifiers as {id, name, text} (text with the day's own pick: the type, the general,
  *                              the formation), for the screens, the share text and the help
@@ -46637,12 +46648,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // never says rank) -> Rare Finds, Parade Ground (a general) -> Clear Ground, Forced March (a twist) -> Quick March).
   const halve = (xs) => xs.map((x) => Math.max(1, Math.ceil(x / 2)));
   const mapObj = (o, f) => Object.keys(o || {}).reduce((m, k) => { m[k] = f(o[k], k); return m; }, {});
+  /** Sealed Orders: the order slots and the orders the day starts with. */
+  const SEALED = 3;
+  /** Rough Country: the impassable tiles [least, most] by board where a campaign's own row has none (campaign I: 4x4 only, in
+   *  its bands), under the campaign's own row. */
+  const ROUGH = [() => ({ '4x4': [1, 2], '5x4': [2, 3], '5x5': [3, 5] }), () => ({ '4x4': [2, 2], '5x4': [3, 4], '5x5': [4, 6] })];
   const MODS = [
     // var001 rules 2 (2026-12-03): the Start modifiers on the twelve-card start (three basic units of each type, one at
     // power 2): Seasoned Companies all twelve at power 3; Single Arm twelve of one type at the same powers (one in three at
     // power 2) in place of three of each; Motley Host's 20 cards in place of the twelve
     // one001 rules 3 (2026-12-07): on the 50-card start deck - the texts no longer count twelve
-    { id: 'seasoned', name: 'Seasoned Companies', group: 'start', text: 'Your starting basic units all begin at power 3.' },
+    { id: 'seasoned', name: 'Seasoned Companies', group: 'start', text: 'Your starting basic units all begin at level 3.',
+      // one003 (2026-12-26, the audit): the deck is shaped by the opening's picks as any run's (Run.shapeDeck moves its lowest
+      // units, here the level 3 ones: start.shapeFrom); kept as dealt it scored below a normal start
+      tun: () => ({ run: { start: { shapeFrom: 3 } } }) },
     { id: 'borrowed', name: 'Borrowed General', group: 'start', text: 'Start with a rare general already seated.' },
     { id: 'single_arm', name: 'Single Arm', group: 'start', text: 'Start with basic units of one type only, in place of some of each type.' },
     { id: 'motley', name: 'Motley Host', group: 'start', text: 'Start with a random deck of 20 cards in place of the start deck.' },
@@ -46652,25 +46671,33 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // (one002 rules 5: the store never promotes; Double Pay now turns off the Promotions found in chests and packs: promo.odds 0)
         const out = { promo: Object.assign({}, T.promo || {}, { odds: 0 }), store: { noPromote: true, pay: { win: d(P.win || 0), boss: d(P.boss || 0), margin: (P.margin || []).map((b) => [b[0], d(b[1])]), warChest: (P.warChest || []).map((b) => [b[0], d(b[1])]) } },
           bosses: { skirmishPay: d(B.skirmishPay || 0) } };
+        // one003 (2026-12-26, the audit): an objective's gold is a battle's too (it was left at ×1)
+        if (T.objectives && Array.isArray(T.objectives.gold)) out.objectives = { gold: T.objectives.gold.map(d) };
         // fix001 rules 9 (bug sweep): the broken ground's pay row doubles too (it was the one row left at ×1)
         if (G) out.ground = { pay: { per: d(G.per || 0), perBy: Array.isArray(G.perBy) ? G.perBy.map(d) : G.perBy, min: d(G.min || 0) } };
         return out; } },
-    { id: 'full_muster', name: 'Full Muster', group: 'store', text: 'Every unit bought at the Recruit comes with two more copies. No Remove.',
+    { id: 'full_muster', name: 'Full Muster', group: 'store', text: 'Each Recruit you buy brings two more copies; the Quartermaster has no Remove a card.',
       tun: () => ({ store: { hireCopies: 2, noRemove: true } }) },
-    { id: 'short_shelves', name: 'Short Shelves', group: 'store', text: 'The free picks and the store’s shelves each show one fewer choice.',
+    { id: 'short_shelves', name: 'Short Shelves', group: 'store', text: 'One choice fewer for the first general, Orders, the Sappers and the Quartermaster.',
+      // one003 (2026-12-26, the audit): the Orders stall, the Sappers' Camp and the Quartermaster's wares too (the recruits and
+      // messenger numbers below are read by no store of the Banner's; the formation offer only by a run without it)
       tun: (T) => { const O = (T.run || {}).opening || {}, S = T.store || {}, Q = T.quartermaster || {}, less = (x, lo) => Math.max(lo || 1, (x || 0) - 1);
         return { run: { opening: { formation: { offer: less((O.formation || {}).offer || 3) }, general: { offer: less((O.general || {}).offer || 5) } } },
-          store: { recruits: less(S.recruits || 4), choices: less(S.choices || 3), messenger: { count: less((S.messenger || {}).count || 2) } },
-          quartermaster: { offer: less(Q.offer || 3, 2) } }; } },
-    { id: 'rare_finds', name: 'Rare Finds', group: 'store', text: 'Rare pieces turn up from the first store as often as in campaign III.',
-      tun: (T) => { const rs = (T.run || {}).rarity || [], c3 = rs[2]; return c3 ? { run: { rarity: rs.map((r, k) => (k < 2 ? clone(c3) : r)) } } : {}; } },
+          store: { recruits: less(S.recruits || 4), choices: less(S.choices || 3), messenger: { count: less((S.messenger || {}).count || 2) }, slots: { sappers: { count: less(((S.slots || {}).sappers || {}).count || 2) } } },
+          orders: { count: less((T.orders || {}).count || 2) }, quartermaster: { offer: less(Q.offer || 3, 2), wares: less(Q.wares || 2) } }; } },
+    { id: 'rare_finds', name: 'Rare Finds', group: 'store', text: 'Rare cards turn up from the first store as often as in campaign III.',
+      // one003 (2026-12-26, the audit): the general for hire too (campaign I's hire odds are its own, store.hireOffer.odds)
+      tun: (T) => { const rs = (T.run || {}).rarity || [], c3 = rs[2]; if (!c3) return {};
+        const out = { run: { rarity: rs.map((r, k) => (k < 2 ? clone(c3) : r)) } };
+        if (((T.store || {}).hireOffer || {}).odds) out.store = { hireOffer: { odds: clone(c3) } };
+        return out; } },
     { id: 'kings_road', name: 'The King’s Road', group: 'map', text: 'One road only: no choice of battle, but the Hard Road still turns off it.', not: ['free_march', 'hard_roads'],
       tun: () => ({ map: { oneRoad: true } }) },
-    { id: 'free_march', name: 'Free March', group: 'map', text: 'The scouts report every battle you could reach next: any of them can be chosen.', not: ['kings_road'],
+    { id: 'free_march', name: 'Free March', group: 'map', text: 'Every town of the next day is open to your army, by road or not.', not: ['kings_road'],
       tun: () => ({ map: { freeMarch: true } }) },
     { id: 'hard_roads', name: 'Hard Roads', group: 'map', text: 'A Hard Road turns off your road in every campaign, not only campaign III.', not: ['kings_road'],
       tun: (T) => { const S = (T.map || {}).sideRoad; return S ? { map: { sideRoad: { campaigns: [1, 2, 3] } } } : {}; } },
-    { id: 'clear_ground', name: 'Clear Ground', group: 'map', text: 'No broken ground anywhere, and no battle has the fog.',
+    { id: 'clear_ground', name: 'Clear Ground', group: 'map', text: 'No broken ground anywhere, and no fog in any battle.',
       tun: (T) => { const B = T.bosses || {}, nofog = (xs) => (xs || []).filter((x) => x !== 'fog');
         // (gnd001 rules 10: the Hard Road's battles keep only their twist)
         const S = (T.map || {}).sideRoad, holds = S && Array.isArray(S.holds) ? S.holds.map((h) => (h || []).filter((x) => x === 'twist')) : null;
@@ -46685,11 +46712,39 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (F.lineXp) out.formations.lineXp = mapObj(F.lineXp, (v) => Math.max(1, Math.ceil(v / 2)));
         // (one003 rules 4: and each level past 8 units, up.xp 6 -> 3)
         if (F.up && F.up.xp > 0) out.formations.up = { xp: Math.max(1, Math.ceil(F.up.xp / 2)) };
-        return out; } }
+        return out; } },
+    // ---- one003 (2026-12-26, the owner: "Check all modifiers against banner 3 and then add 10 more for good measure.") ----
+    // drawn from POOL_FROM on (modsOf). Each a patch of tunables the engine already reads, but for Sealed Orders' three orders
+    // (startOf) and Early Drill's growth pick before battle 1 (Run.picksAfter)
+    { id: 'hero_band', name: 'Band of Heroes', group: 'start', text: 'Start with three heroes of each type, not one, and eight fewer basic units.',
+      tun: (T) => { const S = (T.run || {}).start || {}, n = S.heroes || 1; return { run: { start: { heroes: n + 2, units: Math.max(1, (S.units || 9) - 2) } } }; } },
+    { id: 'sealed_orders', name: 'Sealed Orders', group: 'start', text: 'Start with three order slots, each holding an order.',
+      tun: () => ({ orders: { slots: { start: SEALED } } }) },
+    { id: 'early_drill', name: 'Early Drill', group: 'start', text: 'Your formation starts one unit larger: pick its next shape before battle 1.',
+      tun: (T) => { const P = ((T.run || {}).opening || {}).picks || {}, p0 = P[0] || [], i = p0.indexOf('line'); return i < 0 ? {} : { run: { opening: { picks: { 0: p0.slice(0, i + 1).concat(['grow'], p0.slice(i + 1)) } } } }; } },
+    { id: 'camp_quarter', name: 'Camp Quartermaster', group: 'store', text: 'The Quartermaster is in every store, in place of another stall.',
+      tun: () => ({ store: { slots: { qmSure: { every: 1, through: 999 } } } }) },
+    { id: 'prize_money', name: 'Prize Money', group: 'store', text: 'A win pays ×0.5 gold, but the margin gold for ×2 the target or more pays ×3.', not: ['double_pay'],
+      tun: (T) => { const P = (T.store || {}).pay || {}; return { store: { pay: { win: Math.round((P.win || 0) / 2), boss: Math.round((P.boss || 0) / 2), margin: (P.margin || []).map((b) => [b[0], b[1] * 3]) } } }; } },
+    { id: 'contested_roads', name: 'Contested Roads', group: 'map', text: '+5 clashes: 13 towns hold one, not 8.',
+      // (a stage holds one clash at most, so 3 / 5 / 5 a campaign is the most campaigns I-III have room for)
+      tun: (T) => { const W = (T.map || {}).towns || {}; return { map: { towns: { clash: (W.clash || []).map((n, k) => n + (k ? 2 : 1)) } } }; } },
+    { id: 'high_country', name: 'High Country', group: 'map', text: '×2 as many heightened tiles, and they start at battle 1, not battle 6.',
+      tun: (T) => { const H = (T.terrain || {}).high || {}; return { terrain: { high: { n: (H.n || 0) * 2, from: 1 } } }; } },
+    { id: 'rough_country', name: 'Rough Country', group: 'map', text: 'Every plain battle is fought on broken ground.', not: ['clear_ground'],
+      tun: (T) => ({ ground: { campaigns: ((T.ground || {}).campaigns || []).map((c, k) => { const o = Object.assign({}, c, { share: 1, one: false, open: false, from: 1, to: 999 }); delete o.bands; return Object.assign(ROUGH[Math.min(k, ROUGH.length - 1)](), o); }) } }) },
+    { id: 'full_staff', name: 'Full Staff', group: 'battle', text: 'Start with four general seats, not two; every target is ×1.25.',
+      tun: (T) => { const X = T.run || {}, n = X.startGenerals || 2; return { run: { startGenerals: Math.min(X.maxGenerals || 6, n + 2), target: (X.target || []).map((x) => Math.round(x * 1.25)) }, store: { genSlot: ((T.store || {}).genSlot || []).slice(2) } }; } },
+    { id: 'wide_fields', name: 'Wide Fields', group: 'battle', text: 'Plain battles and clashes have boards of 5 by 4 tiles and 8 plays.',
+      tun: () => ({ run: { phases: [{ from: 1, turns: 8, geo: { cols: 5, rows: 4 } }] } }) }
   ];
+  /** The Daily's modifiers before the ten of 2026-12-26: a date before POOL_FROM draws from these alone, in this order, so its
+   *  three stay the ones it was played with. */
+  const POOL_FROM = '2026-12-27';
+  const POOL_OLD = ['seasoned', 'borrowed', 'single_arm', 'motley', 'drill_book', 'double_pay', 'full_muster', 'short_shelves', 'rare_finds', 'kings_road', 'free_march', 'hard_roads', 'clear_ground', 'blood_up', 'quick_march', 'parade_drill'];
   const mod = (id) => MODS.find((m) => m.id === id) || null;
   /** one001 rules 25: the Start modifiers that deal a deck of their own recipe (never shaped by the opening's picks). */
-  const DECK_MODS = ['seasoned', 'single_arm', 'motley'];
+  const DECK_MODS = ['single_arm', 'motley'];   // (2026-12-26: Seasoned Companies is shaped now, start.shapeFrom)
   /** Do modifiers a and b contradict (either names the other in `not`)? */
   const clash = (a, b) => ((mod(a) || {}).not || []).indexOf(b) >= 0 || ((mod(b) || {}).not || []).indexOf(a) >= 0;
 
@@ -46716,9 +46771,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // one001 rules 3 (2026-12-07): with the Banner (tun.formations.lineCap) the Drill Book is never drawn - no formation of
   // the fifteen is learned in a run
   const banner = (T) => ((((T || C.TUN_DEFAULT || {}).formations) || {}).lineCap || 0) > 0;
-  function modsOf(seed, T) {
-    const out = [];
-    for (const m of RNG().shuffle(RNG().seedFrom(seed, 'mods'), MODS.map((x) => x.id)).value) {
+  // one003 (2026-12-26): `date` before POOL_FROM draws from the sixteen modifiers of then (POOL_OLD); no date: all of them
+  function modsOf(seed, T, date) {
+    const out = [], ids = date && String(date) < POOL_FROM ? POOL_OLD : MODS.map((x) => x.id);
+    for (const m of RNG().shuffle(RNG().seedFrom(seed, 'mods'), ids).value) {
       if (out.length >= 3) break;
       if (m === 'drill_book' && banner(T)) continue;
       // one003 (2026-12-26, the Daily back on the FFL page): nor Single Arm - every start shape is of two unit types, so a deck of
@@ -46759,6 +46815,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         out.formations.push(pool[k]);
       }
     }
+    // one003 (2026-12-26): Sealed Orders - SEALED different orders by the chests' odds, never a legendary one
+    if (mods.indexOf('sealed_orders') >= 0) {
+      const W = Object.assign({ common: 4, uncommon: 3, rare: 2 }, (tunOf(T).orders || {}).chestOdds || {});
+      const pool = (C.SLOT_ORDERS || []).filter((d) => d.rarity !== 'legendary' && W[d.rarity] > 0);
+      out.orders = [];
+      while (out.orders.length < SEALED && pool.length) {
+        let x = R.next() * pool.reduce((a, d) => a + W[d.rarity], 0), k = 0;
+        while (k < pool.length - 1 && x >= W[pool[k].rarity]) x -= W[pool[k++].rarity];
+        out.orders.push(pool.splice(k, 1)[0].id);
+      }
+    }
     out.deck = deck;
     return out;
   }
@@ -46772,9 +46839,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The day's setup, pure: the same date (and rules) gives a deep-equal day. `mods0` (tests, tools): these modifiers in
    *  place of the day's draw. */
   function day(date0, T, mods0) {
-    const date = date0 || today(), seed = daySeed(date), mods = Array.isArray(mods0) ? mods0.filter(mod) : modsOf(seed, T), s = startOf(seed, mods, tunFor(mods, T));
+    const date = date0 || today(), seed = daySeed(date), mods = Array.isArray(mods0) ? mods0.filter(mod) : modsOf(seed, T, date), s = startOf(seed, mods, tunFor(mods, T));
     const d = { date, n: number(date), seed, rules: C.RULES_VERSION, mods, deck: s.deck, generals: s.generals, formations: s.formations };
     if (s.type) d.type = s.type;
+    if (s.orders) d.orders = s.orders;
     return d;
   }
   /** The day's modifiers as {id, name, text}: the Start modifier's text names the day's pick. */
@@ -46785,6 +46853,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (m.id === 'single_arm' && d.type) { const n = (d.deck || []).filter((c) => c && c.kind === 'unit').length; const W = { 3: 'three', 9: 'nine', 10: 'ten', 12: 'twelve', 36: 'thirty-six', 40: 'forty' }; text = 'Start with ' + (W[n] || n || 'twelve') + ' ' + TN(d.type) + ' basic units in place of ' + (n && n % 4 === 0 ? W[n / 4] || n / 4 : 'some') + ' of each type.'; }
       if (m.id === 'borrowed' && d.generals && d.generals[0]) text = 'Start with a rare general already seated: ' + ((C.generalDef(d.generals[0].id) || {}).name || d.generals[0].id) + '.';
       if (m.id === 'drill_book' && d.formations && d.formations[0]) text = 'Start with a formation already learned: ' + (((C.FORMATIONS || []).find((f) => f.id === d.formations[0]) || {}).name || d.formations[0]) + '.';
+      if (m.id === 'sealed_orders' && Array.isArray(d.orders)) text = 'Three order slots: ' + d.orders.map((id) => (C.slotOrderDef(id) || {}).name || id).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
       return { id: m.id, name: m.name, text };
     });
   }
@@ -46827,6 +46896,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (d.mods.some((m) => DECK_MODS.indexOf(m) >= 0)) delete run.shapeDeck;
     for (const g of d.generals || []) if (!run.generals.some((x) => x.id === g.id)) run.generals.push({ id: g.id, level: 1 });
     for (const f of d.formations || []) if (run.formations.indexOf(f) < 0) run.formations.push(f);
+    if ((d.orders || []).length) run.orders = d.orders.map((id) => ({ id }));
     // fix001 rules 6: the Daily opens with the formation pick as any run (Run.startRun: phase 'draft', seeded by the day),
     // unless the day gives its own formation (Drill Book): then no pick, straight to battle 1's map
     if ((d.formations || []).length && run.phase === 'draft' && Array.isArray(run.picks)) {
@@ -46889,7 +46959,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { recs, first: true };
   }
 
-  C.Daily = { EPOCH, BATTLES, MODS, mod, clash, today, number, addDays, daySeed, modsOf, day, tunFor, lines, startRun, buildable, isDaily, legacy, isOver, abandon, resumable, result, score, better, record, recKey };
+  C.Daily = { EPOCH, BATTLES, MODS, POOL_FROM, POOL_OLD, mod, clash, today, number, addDays, daySeed, modsOf, day, tunFor, lines, startRun, buildable, isDaily, legacy, isOver, abandon, resumable, result, score, better, record, recKey };
   if (typeof module !== 'undefined') module.exports = C.Daily;
 })();
 </script>
@@ -67965,6 +68035,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     while (q.length) { const id = q.shift(); for (const x of nextOf(m, id)) if (!out[x]) { out[x] = out[id] + 1; q.push(x); } }
     return out;
   }
+  /** The road from x to y on the sheet; the Daily's Free March (tun.map.freeMarch) may march where none is drawn: straight
+   *  across country. undefined: no road (any other run). */
+  const legAt = (m, RD, x, y) => {
+    const P = RD.legs[x + '>' + y];
+    if (P || !((((m.run || {}).tun || {}).map || {}).freeMarch)) return P;
+    const a = ptOf(m, x), b = ptOf(m, y), n = 16;
+    return a && b ? Array.from({ length: n + 1 }, (_, i) => ({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n })) : undefined;
+  };
   const ptOf = (m, id) => (id === 'home' ? m.sheet.home : id === m.sheet.capital.id ? m.sheet.capital : m.byId[id]);
 
   // ---- geometry ----
@@ -68544,7 +68622,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // with, for drawIn; the marks are left off every other sheet)
     const stepOf = (id) => (id === 'home' ? 0 : id === capId ? 10 : (m.byId[id] || {}).step || 0), by = (st, s, p) => (o.draw ? '<g class="tw-d" data-d="' + st + '"' + (p ? ' data-x="' + f1(p.x) + '" data-y="' + f1(p.y) + '"' : '') + '>' + s + '</g>' : s);
     // the roads: each on the sheet, the great ones a double line, the lanes a single one; out of the army's reach paler
-    const RD = roadsOf(m), legOf = (x, y) => (RD.legs[x + '>' + y] ? cutLeg(RD.legs[x + '>' + y], [cutOf(x), cutOf(y)]) : []);
+    const RD = roadsOf(m), legOf = (x, y) => { const P = legAt(m, RD, x, y); return P ? cutLeg(P, [cutOf(x), cutOf(y)]) : []; };
     const walked = {}, roads = [];
     for (let k = 1; k < route.length; k++) walked[route[k - 1] + '>' + route[k]] = 1;
     for (const key of Object.keys(RD.legs)) {
@@ -68893,7 +68971,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!sv || !sv.animate) return null;
     try {
       return onFrame(m0, o, (m) => {
-        const P = roadsOf(m).legs[m.army + '>' + id], isCap = id === m.sheet.capital.id, big = bigOf(o), v = o.view || { x: 0, y: 0, w: FR.W, h: FR.H }, k = o.k || 1, ms = o.ms || MARCH.ms;
+        const P = legAt(m, roadsOf(m), m.army, id), isCap = id === m.sheet.capital.id, big = bigOf(o), v = o.view || { x: 0, y: 0, w: FR.W, h: FR.H }, k = o.k || 1, ms = o.ms || MARCH.ms;
         if (!P || P.length < 2) return null;
         const cut = [m.army === 'home' ? CUT.home : CUT.taken, isCap ? CUT.capital : CUT.army], ink = cutLeg(P, cut), full = legLen(P), L = legLen(ink), Z = P[P.length - 1];
         const army = sv.querySelector('.tw-army'), trail = sv.querySelector('.tw-trail'), hits = sv.querySelector('.tw-hits');
@@ -75201,6 +75279,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  any other pick past it: none). */
   const storyOf = (p) => {
     if (!p) return '';
+    if (p.kind === 'grow' && p.battle === 0) return 'Your formation drilled before the war: it starts one unit larger.';   // (the Daily's Early Drill)
     if (p.kind === 'grow') return typeof p.price === 'number' ? 'Gold spent on drill: your formation grows now.' : 'Your formation has drilled long enough to grow.';
     return STORY[PICK_KEY[p.kind] + p.battle] || (p.kind === 'unit' && p.battle >= 4 ? STORY.unitN : '');
   };
