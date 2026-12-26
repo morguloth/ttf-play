@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="15">
-<script>(function(){var B="3c3624a0ab";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="06a6cf090a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12861,6 +12861,42 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .mo.mo-pick.mo-draft .up-pick .up-q { font-size: var(--pf-md); }
 #stage[data-portrait] .mo.mo-pick.mo-draft .up-grid.big { --vt: 56px; gap: 6px; padding: 10px; }
 #stage[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts.vp-opts.n3 .vp-card.up-card .up-t { text-align: center; }
+
+/* ---------- the Daily Challenge (2026-12-26, the owner's phone: "Daily challenge on portrait phone" - the landscape
+   screen's 600 px column and its panel at the right ran off the upright stage) ----------
+   one scrolling column: the day, its modifiers one under the other, the generals, Play, then the leaderboard */
+#stage[data-portrait] .mo.hm.dy { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; box-sizing: border-box; padding: calc(62px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
+#stage[data-portrait] .mo.dy .mo-glow { left: 50%; top: 30%; }
+#stage[data-portrait] .dy-back { top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px; width: 44px; height: 44px; }
+#stage[data-portrait] .dy .dy-col, #stage[data-portrait] .dy.dy-end .dy-col { position: relative; left: auto; top: auto; bottom: auto; flex: none; width: 100%; max-width: 520px; justify-content: flex-start; }
+#stage[data-portrait] .dy .mo-kick { font-size: var(--pf-xs); }
+#stage[data-portrait] .dy-n { margin-top: 6px; font-size: var(--pf-score); text-align: center; }
+#stage[data-portrait] .dy-date { font-size: var(--pf-lg); text-align: center; }
+#stage[data-portrait] .dy-rule { font-size: var(--pf-md); text-align: center; line-height: 1.25; }
+#stage[data-portrait] .dy-mods, #stage[data-portrait] .dy-disp .dy-mods { width: 100%; margin-top: 12px; }
+#stage[data-portrait] .dy-mod, #stage[data-portrait] .dy-end .dy-disp .dy-mod { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 7px 4px; }
+#stage[data-portrait="tablet"] .dy-mod, #stage[data-portrait="tablet"] .dy-end .dy-disp .dy-mod { grid-template-columns: 190px minmax(0, 1fr); gap: 12px; }
+#stage[data-portrait] .dy-mod b, #stage[data-portrait] .dy-mod span, #stage[data-portrait] .dy-disp .dy-mod b, #stage[data-portrait] .dy-disp .dy-mod span { font-size: var(--pf-md); }
+#stage[data-portrait] .dy-gens { flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 100%; }
+#stage[data-portrait] .dy-res { flex-direction: column; gap: 8px; max-width: 100%; box-sizing: border-box; padding: 10px 14px; }
+#stage[data-portrait] .dy-rh { align-items: center; font-size: var(--pf-xl); white-space: normal; text-align: center; }
+#stage[data-portrait] .dy-rv { gap: 16px; }
+#stage[data-portrait] .dy-rv span { font-size: var(--pf-xs); letter-spacing: 1px; }
+#stage[data-portrait] .dy-act { width: 100%; max-width: 360px; margin-top: 18px; flex-direction: column; align-items: stretch; gap: 10px; }
+#stage[data-portrait] .btn-go.mo-go.dy-go { width: 100%; height: 60px; font-size: var(--pf-xl); }
+#stage[data-portrait] .btn.dy-deck { margin-top: 12px; min-height: 48px; font-size: var(--pf-md); }
+#stage[data-portrait] .dy-act .btn.dy-deck { margin-top: 0; }
+#stage[data-portrait] .dy .pnl.dy-board, #stage[data-portrait] .dy-end .pnl.dy-board, #stage[data-portrait] .dy-end .dy-side .pnl.dy-board { position: relative; left: auto; top: auto; flex: none; width: 100%; max-width: 520px;
+  height: auto; min-height: 120px; margin-top: 20px; padding: 14px 12px; }
+#stage[data-portrait] .dy-row { grid-template-columns: 30px minmax(0, 1fr) 50px 64px; height: 40px; }
+#stage[data-portrait] .dy-row > b, #stage[data-portrait] .dy-row > span, #stage[data-portrait] .dy-row > em { font-size: var(--pf-md); }
+#stage[data-portrait] .dy-note { padding: 24px 0; font-size: var(--pf-md); }
+/* the day's end: the head, the chart at the column's width, the dispatch, then Practice, the deck and the leaderboard */
+#stage[data-portrait] .dy-end .dy-head { flex-direction: column; align-items: center; gap: 2px; }
+#stage[data-portrait] .dy-end .dy-march, #stage[data-portrait] .dy-end .dy-disp { width: 100%; box-sizing: border-box; }
+#stage[data-portrait] .dy-end .dy-disp { padding: 16px 16px 12px; }
+#stage[data-portrait] .dy-end .dy-side { position: relative; right: auto; top: auto; bottom: auto; flex: none; width: 100%; max-width: 520px; margin-top: 14px; align-items: center; }
 </style>
 <style>
 /*
@@ -35722,7 +35758,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_vacant_chair', 'The Vacant Chair', 'uncommon', 13, 'Battle total ×{N} for each empty general seat.', [2, 2.5, 3]],
     ['b2_marshal_of_veterans', 'Marshal of Veterans', 'rare', 13, 'Battle total ×{N} for each rare general you hold.', [1.5, 1.8, 2.4]],
     ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.5, 2, 3]],
-    ['b2_strategist', 'The Strategist', 'legendary', 13, 'Before each battle you choose one of your other generals. The Strategist copies it, {W}.', [1, 2, 3], ['at level I', 'at level II', 'at level III']]
+    ['b2_strategist', 'The Strategist', 'legendary', 13, 'Before each battle you choose one of your other generals. The Strategist copies it {W}, whatever level it holds.', [1, 2, 3], ['at his own level (I)', 'at his own level (II)', 'at his own level (III)']]
   ];
 
   // simple: the first-run subset's plain pieces (run.starter; the old set's simple ten retired with it): ten plain commons, a
