@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="15">
-<script>(function(){var B="29be713f6f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="3c3624a0ab";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -81855,8 +81855,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // The rules number whose Run Board reset is announced: the engine's, read at each check (every rules bump clears the board).
   // No engine loaded: null, and nothing is shown or written.
   const rules = () => { const v = G.TTFCore4 && G.TTFCore4.RULES_VERSION; return v == null ? null : String(v); };
-  const TITLE = 'The Run Board starts again';
-  const BODY = 'The rules changed, so the Run Board has been cleared. Earlier runs no longer appear on it. Good luck.';
+  // (2026-12-26, the owner: "fix the board cleared notice wording": the rules 15 board was carried over, every listed score
+  // worked out again, so the notice says that. CARRIED lists the rules numbers whose board was carried; any other bump clears.)
+  const CARRIED = ['15'];
+  const carried = () => CARRIED.indexOf(rules()) >= 0;
+  const TITLE_CLEAR = 'The Run Board starts again', TITLE_KEPT = 'The Run Board was scored again';
+  const BODY_CLEAR = 'The rules changed, so the Run Board has been cleared. Earlier runs no longer appear on it. Good luck.';
+  const BODY_KEPT = 'The rules changed, so every score on the Run Board was worked out again under the new rules. Some scores moved. Good luck.';
+  const title = () => (carried() ? TITLE_KEPT : TITLE_CLEAR), body = () => (carried() ? BODY_KEPT : BODY_CLEAR);
   const OK = 'Understood';
   const EVIDENCE = ['ttf-one003:player', 'ttf-one003:run', 'ttf-one003:records', 'ttf-one003:dev:run', 'ttf-one003:dev:records'];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -81878,7 +81884,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   function plateHtml() {
     return '<div class="scrim" data-a="ok"></div><div class="pnl h-menu h-q br-plate" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="br-h" aria-describedby="br-l">' +
-      '<div class="mh" id="br-h">' + esc(TITLE) + '</div><div class="ms" id="br-l">' + esc(BODY) + '</div>' +
+      '<div class="mh" id="br-h">' + esc(title()) + '</div><div class="ms" id="br-l">' + esc(body()) + '</div>' +
       '<div class="mbtns"><button class="btn" data-a="ok">' + esc(OK) + '</button></div></div>';
   }
   /** The plate over `stage` (a direct child: the portrait rules read `#stage > .l1menu`). */
@@ -81922,7 +81928,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   init();
-  G.L1BoardReset = { KEY, rules, TITLE, BODY, OK, played, due, seen, plateHtml, show, maybe, init };
+  G.L1BoardReset = { KEY, rules, get TITLE() { return title(); }, get BODY() { return body(); }, CARRIED, carried, OK, played, due, seen, plateHtml, show, maybe, init };
 })();
 </script>
 <!-- 2026-12-12: the portrait layout (L1Phone: the stage's portrait decision, the sheets, the portrait battle) -->
