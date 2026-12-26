@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="14">
-<script>(function(){var B="ec3f43dc4f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=14;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
+<script>(function(){var B="c84c851530";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=14;if(location.protocol==="file:")return;var last=0,want=null,obs=null;function fight(){var s=document.getElementById("stage");return !!(s&&s.dataset.screen==="battle")}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function wait(b){want=b;var s=document.getElementById("stage");if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!fight())go(want)});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function chk(){if(Date.now()-last<60000)return;last=Date.now();try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;if(fight())wait(v.build);else go(v.build)}).catch(function(){})}catch(e){}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46721,6 +46721,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     for (const m of RNG().shuffle(RNG().seedFrom(seed, 'mods'), MODS.map((x) => x.id)).value) {
       if (out.length >= 3) break;
       if (m === 'drill_book' && banner(T)) continue;
+      // one003 (2026-12-26, the Daily back on the FFL page): nor Single Arm - every start shape is of two unit types, so a deck of
+      // one type forms nothing
+      if (m === 'single_arm' && banner(T)) continue;
       if (mod(m).group === 'start' && out.some((x) => mod(x).group === 'start')) continue;
       if (out.some((x) => clash(x, m))) continue;
       out.push(m);
@@ -79595,7 +79598,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let dly = '';
     // tri001 rules 2: tun.run.daily.hidden hides it (gnd001 rules 9: shown again); gnd001 rules 9: a second line names the
     // day's three modifiers (L1Daily.modNames)
-    const dHidden = !!(((T.run || {}).daily || {}).hidden);
+    // 2026-12-26 (the owner: "Add a daily challenge button to Banner 3, but publish that only to FFL for now"): on the FFL page
+    // (its address holds /ffl/) the button shows whatever the tunable says; ?daily=1 (app.js's dev aid) shows it anywhere
+    const dFfl = (() => { try { const l = G.location || {}; return /\/ffl\//.test(String(l.pathname || '')) || /[?&]daily=1\b/.test(String(l.search || '')); } catch (err) { return false; } })();
+    const dHidden = !dFfl && !!(((T.run || {}).daily || {}).hidden);
     if (!dHidden && app.daily && G.L1Daily && canDaily(app.records ? app.records() : null)) {
       let line = '', mods = '';
       try { const dv = app.daily.view(); line = G.L1Daily.homeLabel(dv); mods = G.L1Daily.modNames ? G.L1Daily.modNames(dv.day) : ''; } catch (err) { line = ''; }
