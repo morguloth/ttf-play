@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="ee030dcf1d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="274d44143f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -82130,13 +82130,27 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           if (all <= seen + 1 || h > seen) drop = Math.max(0, floor - b.bottom);
         }
       }
-      for (const step of [0, 1, 2]) {
-        side.classList.toggle('rb-tight', step >= 1);
-        side.classList.toggle('rb-snug', step >= 2);
-        const over = b.top + pnl.getBoundingClientRect().height - b.bottom;
-        if (over <= SLACK * k) return true;
-        const lift = Math.min(over, Math.max(0, b.top - ceil));
-        if (over - lift <= SLACK * k + drop) { side.style.top = -Math.round(lift / k) + 'px'; return true; }
+      // 2026-12-27 (owner: "the coalition panel, the new run button and the board should all have their tops aligned"): a panel
+      // taller than the block keeps its top on the buttons' and runs down past the block's foot, as far as the stage's foot (or
+      // whatever sits under it there) allows - at full size, then tight, then snug. Only when none of those fits is it lifted, as
+      // before (was: lifted first, its foot on the block's).
+      let below = s.bottom - 14 * k;
+      for (const n of [...((col && col.children) || []), ...(root.querySelectorAll ? root.querySelectorAll('.hm-snd, .hm-menu') : [])]) {
+        if (n === btns || !n.getBoundingClientRect) continue;
+        const r = n.getBoundingClientRect();
+        if (r.width && r.top >= b.bottom - 1 && r.left < x1 && r.right > x0) below = Math.min(below, r.top - 8 * k);
+      }
+      const down = Math.max(0, below - b.bottom);
+      for (const lifted of [false, true]) {
+        for (const step of [0, 1, 2]) {
+          side.classList.toggle('rb-tight', step >= 1);
+          side.classList.toggle('rb-snug', step >= 2);
+          const over = b.top + pnl.getBoundingClientRect().height - b.bottom;
+          if (over <= SLACK * k + (lifted ? 0 : down)) return true;
+          if (!lifted) continue;
+          const lift = Math.min(over, Math.max(0, b.top - ceil));
+          if (over - lift <= SLACK * k + Math.max(drop, down)) { side.style.top = -Math.round(lift / k) + 'px'; return true; }
+        }
       }
       if (rows && rows.style) rows.style.maxHeight = '';
       side.classList.remove('rb-tight', 'rb-snug');
