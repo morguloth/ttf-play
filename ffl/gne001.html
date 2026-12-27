@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="c2e25a245c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="47222b4a79";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13276,11 +13276,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .hm-btns > .rb-side { top: -3px; min-height: calc(100% + 3px); }
 /* the one-row lines (s-home.js setCoal: seven lines of two rows would reach the Sound switch) */
 .hm-btns > .co-box.co-tight { width: 364px; }
-.co-tight .co-l { gap: 7px; padding: 0; min-height: 19px; }
+.co-tight .co-seg { margin: 4px 0 3px; }
+.co-tight .co-b { height: 32px; }
+.co-tight .co-cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-tight .co-l { gap: 7px; padding: 0; min-height: 18px; }
+.co-tight .co-sh { display: inline; }
+.co-tight .co-lf { display: none; }
 .co-tight .co-ic { width: 18px; font-size: 15px; }
 .co-tight .co-t { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.co-tight .co-t b, .co-tight .co-cw { display: none; }
-.co-tight .co-t i { float: none; flex: none; width: 22px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 13px; }
+.co-tight .co-t b { display: none; }
+.co-tight .co-t i { float: none; flex: none; width: 66px; font-size: 13px; }
 .co-tight .co-t small { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .co-box { padding: 8px 14px 7px; border-radius: 12px; text-align: left; font-family: var(--body, 'Barlow Condensed', sans-serif); color: #e9dcc0;
   background: rgba(18,12,7,.9); box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.55), 0 4px 10px rgba(0,0,0,.5); }
@@ -13292,7 +13297,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .co-b.in { color: #f3d58e; background: rgba(122,34,22,.55); }
 .co-b.on { color: #241608; background: #c9a764; box-shadow: inset 0 0 0 1.5px #f1dfb2; }
 .co-b:focus-visible { outline: 3px solid rgba(243,213,142,.7); outline-offset: 1px; }
-.co-none { font-size: var(--fs-sm, 15px); line-height: 1.2; color: #cdbf9f; }
+.co-h { display: flex; align-items: baseline; justify-content: space-between; }
+.co-h small { font-size: var(--fs-xs, 13px); letter-spacing: 1.4px; color: #c9a764; }
+.co-cap { font-size: 14px; /* off-step: one line beside the buttons */ line-height: 1.2; color: #cdbf9f; text-wrap: pretty; }
+.co-cap b { font-weight: 700; color: #f1dfb2; }
+.co-cap + .co-l { margin-top: 2px; }
+.co-sh { display: none; }
 .co-l { display: flex; align-items: center; gap: 9px; padding: 1px 0; border-top: 1px solid rgba(201,164,90,.18); }
 .co-l:first-child { border-top: 0; }
 .co-ic { flex: none; width: 22px; display: grid; place-items: center; font-size: 19px; color: #d9893f; }
@@ -13304,7 +13314,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-shape="tall"] .hm-btns > .co-box { width: 440px; }
 #stage[data-shape="tall"] .co-l, #stage[data-portrait] .co-l { padding: 3px 0; }
 #stage[data-shape="tall"] .co-t small { font-size: var(--fs-sm, 15px); }
-#stage[data-portrait] .co-t, #stage[data-portrait] .co-t small, #stage[data-portrait] .co-none { font-size: var(--pf-sm); }
+#stage[data-portrait] .co-t, #stage[data-portrait] .co-t small, #stage[data-portrait] .co-cap { font-size: var(--pf-sm); }
 
 /* the hostage's seat, among the generals */
 .seat.co-host { opacity: .72; filter: grayscale(.6); }
@@ -58413,7 +58423,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /*
  * gne001/ui/coalition.js - the Coalition on the screens (levels 0 to 7; the engine: C.COALITIONS, Run.coalitionAt).
  * L1Coalition = {
- *   pickHtml(n)      the title's picker beside New run: the levels 0 to 7, then a line a power in it (level 0: "No coalition")
+ *   pickHtml(n)      the title's picker beside New run: the levels 0 to 7, a caption (what the level is), then a line a power in it
  *   linesHtml(n)     those lines alone
  *   chipHtml(id)     the battle's chip: the rule in force in this campaign (as a skirmish kind's, .sk-kind); '' for none
  *   word(run)        "Coalition 3", or '' at level 0
@@ -58428,8 +58438,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = (id) => (G.L1Icons && G.L1Icons.use ? G.L1Icons.use(GLYPH[id] || 'boss') : '');
-  const linesHtml = (n) => (n > 0 ? C.COALITIONS.slice(0, n).map((x) => '<div class="co-l" title="' + esc(x.name + ', campaign ' + ROMAN[x.campaign]) + '"><span class="co-ic">' + icon(x.id) + '</span><span class="co-t"><b>' + esc(x.name) + '</b><i><span class="co-cw">Campaign </span>' + ROMAN[x.campaign] + '</i><small>' + esc(x.line) + '</small></span></div>').join('') : '<div class="co-none">No coalition</div>');
-  const pickHtml = (n) => '<div class="co-box" data-n="' + n + '"><div class="co-h" id="co-h">Coalition</div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' +
+  // 2026-12-27 (owner: "make it clearer that Coalitions are difficulty tiers ... that as you go up in level all the conditions
+  // stack ... that the conditions apply to a specific campaign"): the head says Difficulty; a caption under the numbers says
+  // what the level is (how many rules, all of them at once, each in its own campaign); every rule's line starts with its
+  // campaign. The one-row lines (css .co-tight) have less width: the three longest rules in fewer words there.
+  const SHORT = { kings_guard: 'Three champions: units touching one score \u00d70.5', marcher_lords: 'A general of your choice is held hostage', high_king: 'Start: 48 basic units, 12 a type, all level 1' };
+  const capHtml = (n) => '<div class="co-cap">' + (n > 0
+    ? '<b>Level ' + n + ':</b> ' + (n === 1 ? 'this rule applies, in its campaign only.' : 'all ' + n + ' rules apply, each in its own campaign.')
+    : '<b>Level 0:</b> the standard war. Each level up adds one rule.') + '</div>';
+  const linesHtml = (n) => capHtml(n) + C.COALITIONS.slice(0, Math.max(0, n)).map((x) => '<div class="co-l" title="' + esc(x.name + ', campaign ' + ROMAN[x.campaign] + ': ' + x.line) + '"><span class="co-ic">' + icon(x.id) + '</span><span class="co-t"><b>' + esc(x.name) + '</b><i>Campaign ' + ROMAN[x.campaign] + '</i><small><span class="co-lf">' + esc(x.line) + '</span><span class="co-sh">' + esc(SHORT[x.id] || x.line) + '</span></small></span></div>').join('');
+  const pickHtml = (n) => '<div class="co-box" data-n="' + n + '"><div class="co-h" id="co-h">Coalition<small>Difficulty</small></div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' +
     Array.from({ length: C.COALITIONS.length + 1 }, (x, k) => '<button type="button" class="co-b' + (k === n ? ' on' : k && k < n ? ' in' : '') + '" data-a="coal" data-n="' + k + '" data-sfx="none" role="radio" aria-checked="' + (k === n) + '" aria-label="Coalition level ' + k + '">' + k + '</button>').join('') +
     '</div><div class="co-ls" aria-live="polite">' + linesHtml(n) + '</div></div>';
   const chipHtml = (id) => {
