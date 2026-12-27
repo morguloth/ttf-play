@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="15">
-<script>(function(){var B="9a7bf598ac";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="9d19a7088f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -31150,6 +31150,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** PLAN 60: the copy choices of a board ([{key, options}] or null): a `copy: 'general'` rule
    *  (Strategist) picks among the other dealt boosters, a `copy: 'hero'` rule (Mirror Knight)
    *  among the other heroes on the board. */
+  /** 2026-12-27: whether general g has a score rule a copy could take (none: the gold, turn and run generals). */
+  const genScores = (g) => { const d = C.LIB && C.LIB.libGeneral(g); return !d || scoresRule(C.LIB.ruleOf(d)) || !!(generalDef(g) || {}).as; };   // (no library entry: a standard general; as: the Gun Captain, read as the standard one)
   function copyOptions(P, X) {
     if (!C.LIB) return null;
     const out = [], copyRule = (d) => { const r = d && C.LIB.ruleOf(d); return r && r.copy; };
@@ -31158,7 +31160,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // 2026-12-27 (the owner: "Allow strategist to copy any other general. That's the fun of it."): a general with a cost too -
       // the copy is his score rule alone; the pact, the hands, the gold are read from the held generals (pactsOf, heldDef,
       // genSources), so the cost is paid once
-      const os = Object.keys(X.gens).filter((g) => g !== id && generalDef(g).role === 'boost' && !copyRule(C.LIB.libGeneral(g)));
+      // (2026-12-27, the owner: "hide the ten generals from his list": a general with no score rule - gold, turns, the run - gives a copy nothing)
+      const os = Object.keys(X.gens).filter((g) => g !== id && generalDef(g).role === 'boost' && !copyRule(C.LIB.libGeneral(g)) && genScores(g));
       // one002 rules 4: The Strategist (def.chooseCopy) copies the general picked before the battle (st.copyPick) - only it;
       // a battle without a pick (an old save) still takes the one that scores the most
       const pk = X.st && typeof X.st.copyPick === 'string' && (generalDef(id) || {}).chooseCopy ? X.st.copyPick : null;
@@ -32197,7 +32200,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const rowLabel = (G, r) => (r === 0 ? 'Front row' : r === G.rows - 1 ? 'Back row' : 'Row ' + (r + 1));
   /** one002 rules 4: The Strategist's options on generals map `gens` ({id: {level}}) for copier `id`: the other held boost
    *  generals, never a copier (2026-12-27: those with a cost too, copyOptions). */
-  const copyable = (gens, id) => Object.keys(gens).filter((g) => { const d = generalDef(g); if (g === id || !d || d.role !== 'boost') return false; const r = C.LIB.libGeneral(g) && C.LIB.ruleOf(C.LIB.libGeneral(g)); return !(r && r.copy); });
+  const copyable = (gens, id) => Object.keys(gens).filter((g) => { const d = generalDef(g); if (g === id || !d || d.role !== 'boost') return false; const r = C.LIB.libGeneral(g) && C.LIB.ruleOf(C.LIB.libGeneral(g)); return !(r && r.copy) && genScores(g); });
   /** one002 rules 4: the questions before a battle's turn 1 on st, each {key, src, title, options [{v, label}]}: 'row' (The
    *  Marshal of the Chosen Ground, def.chooseRow: a grid row holding a real tile) and 'copy' (The Strategist, def.chooseCopy:
    *  one of his options - none when he is the only general: nothing to ask). [] when none. */
