@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="15">
-<script>(function(){var B="06a6cf090a";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="9a7bf598ac";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=15;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -31155,9 +31155,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const out = [], copyRule = (d) => { const r = d && C.LIB.ruleOf(d); return r && r.copy; };
     for (const id of Object.keys(X.gens)) {
       if (copyRule(C.LIB.libGeneral(id)) !== 'general') continue;
-      // (one002 rules 3: never a general whose rule has a cost a copy would skip - def.noCopy: The Free Company, The Sovereign
-      // of Coin)
-      const os = Object.keys(X.gens).filter((g) => g !== id && generalDef(g).role === 'boost' && !generalDef(g).noCopy && !copyRule(C.LIB.libGeneral(g)));
+      // 2026-12-27 (the owner: "Allow strategist to copy any other general. That's the fun of it."): a general with a cost too -
+      // the copy is his score rule alone; the pact, the hands, the gold are read from the held generals (pactsOf, heldDef,
+      // genSources), so the cost is paid once
+      const os = Object.keys(X.gens).filter((g) => g !== id && generalDef(g).role === 'boost' && !copyRule(C.LIB.libGeneral(g)));
       // one002 rules 4: The Strategist (def.chooseCopy) copies the general picked before the battle (st.copyPick) - only it;
       // a battle without a pick (an old save) still takes the one that scores the most
       const pk = X.st && typeof X.st.copyPick === 'string' && (generalDef(id) || {}).chooseCopy ? X.st.copyPick : null;
@@ -32195,8 +32196,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** one002 rules 4: a row's words (the front row the top one, the back row the bottom one: the plan's ruling). */
   const rowLabel = (G, r) => (r === 0 ? 'Front row' : r === G.rows - 1 ? 'Back row' : 'Row ' + (r + 1));
   /** one002 rules 4: The Strategist's options on generals map `gens` ({id: {level}}) for copier `id`: the other held boost
-   *  generals, never a copier or one whose rule has a cost a copy would skip (def.noCopy). */
-  const copyable = (gens, id) => Object.keys(gens).filter((g) => { const d = generalDef(g); if (g === id || !d || d.role !== 'boost' || d.noCopy) return false; const r = C.LIB.libGeneral(g) && C.LIB.ruleOf(C.LIB.libGeneral(g)); return !(r && r.copy); });
+   *  generals, never a copier (2026-12-27: those with a cost too, copyOptions). */
+  const copyable = (gens, id) => Object.keys(gens).filter((g) => { const d = generalDef(g); if (g === id || !d || d.role !== 'boost') return false; const r = C.LIB.libGeneral(g) && C.LIB.ruleOf(C.LIB.libGeneral(g)); return !(r && r.copy); });
   /** one002 rules 4: the questions before a battle's turn 1 on st, each {key, src, title, options [{v, label}]}: 'row' (The
    *  Marshal of the Chosen Ground, def.chooseRow: a grid row holding a real tile) and 'copy' (The Strategist, def.chooseCopy:
    *  one of his options - none when he is the only general: nothing to ask). [] when none. */
@@ -35573,7 +35574,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   vespers: true                   endPlay stayCheck: the last turn's second card (Vespers Captain)
  *   wholeHand: 2                    turnsOf: the battle's turns; endPlay stayCheck: the whole hand each turn (The Hundred-Handed)
  *   freeWork: true                  place: a Sappers card uses no play, once a turn (The Great Engineer)
- *   noCopy: true                    copyOptions / preAsks: The Strategist never copies him (a rule with a cost)
  *   (one002 rules 13)
  *   weakHand: true                  newPiece: the hand's weakest unit card placed keeps his mark, p.tb (The Turnabout)
  */
@@ -35905,8 +35905,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (p.tb) for the battle and gains ×N - ×4 / ×6 / ×10, as it can come every turn
     b2_turnabout: { short: 'Weakest card in hand ×{N}', art: 'sgt_line', weakHand: true, r: { mult: (L, me, i) => { const p = L.piece(i); return p && p.tb && L.isScored(i) ? me.N : 1; } } },
     // no formation: the pact noForm (rules.js liveOf: none is live in his battles; Run.topGroupsOf: the line still grows);
-    // never copied (noCopy: the Strategist would take the × without the cost)
-    b2_free_company: { short: 'No formation; total ×{N}', art: 'old_campaigner', step: 'battle', pact: { noForm: true }, noCopy: true, r: { battle: (L, me) => me.N } },
+    // (2026-12-27: The Strategist may copy him, as every general with a cost - the × again, the cost once: rules.js copyOptions)
+    b2_free_company: { short: 'No formation; total ×{N}', art: 'old_campaigner', step: 'battle', pact: { noForm: true }, r: { battle: (L, me) => me.N } },
     // ---- Terrain
     b2_lord_of_the_hills: { simple: true, short: 'Units on hills ×{N}', art: 'lord_hills', r: { mult: (L, me, i) => (L.terrain(i) === 'hills' ? me.N : 1) } },
     // the shining tile: st.star, drawn when the battle is made (rules.js createBattle starTile: def.star)
@@ -35920,7 +35920,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // blocked tiles: rules.js bridgeTiles (Rubble, a closed row, broken ground, a scenario's closed tiles; never a work's tile,
     // the Siege's wall or gate), open to units, heroes and officers while he is held (legalSlots: def.bridges)
     b2_master_of_bridges: { short: 'On blocked tiles ×{N}', art: 'pathfinder', bridges: true, r: { mult: (L, me, i) => (L.isScored(i) && L.blocked(i) ? me.N : 1) } },
-    b2_scorched_earth: { short: 'No home bonus; total ×{N}', art: 'forester', step: 'battle', pact: { noHome: true }, noCopy: true, r: { battle: (L, me) => me.N } },
+    b2_scorched_earth: { short: 'No home bonus; total ×{N}', art: 'forester', step: 'battle', pact: { noHome: true }, r: { battle: (L, me) => me.N } },
     // home everywhere: his `home` rule on every scored tile; home ground his N in place of ×2 (rules.js prepare: def.marches);
     // Scorched Earth's pact (no home at all) wins over him
     b2_lord_of_the_marches: { short: 'Home everywhere ×{N}', art: 'steward', marches: true, r: { home: () => true } },
@@ -35961,7 +35961,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       r: { gold: (S, me) => { const st = S.st, t = C.target(st); return t > 0 && C.total(st) >= 2 * t - 1e-9 ? me.N : 0; } } },
     b2_moneylender: { short: 'No gold held; total ×{N}', art: 'sutler', step: 'battle', r: { battle: (L, me) => (goldNow(L.st) <= 0 ? me.N : 1) } },
     // his 2 gold (one002 rules 5; 3 before): a won battle's gold rule paying -3 (Run.payOf: a won battle only; a pact's upkeep would take it after a loss too)
-    b2_mercenary_general: { short: '2 gold a win; total ×{N}', art: 'warlord', step: 'battle', noCopy: true,
+    b2_mercenary_general: { short: '2 gold a win; total ×{N}', art: 'warlord', step: 'battle',
       r: { battle: (L, me) => me.N, gold: () => -2 } },
     // one001 rules 18 (the owner: "just be additive to its mult per gold"): ×(1 + (N - 1) x every 10 gold held), C.goldMarshalX
     // one003 rules 6 (plan F, the owner: gold generals make gold from play, none rewards hoarding but the Banker): a won
@@ -35984,8 +35984,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // less, at least 0 - Run.slotPrice (store.slotBought, set by Run.spend once an offer is bought); no battle effect
     b3_chandler: { short: 'First buy: {N} gold off', art: 'sutler', step: 'run' },
     // the offer after the battle's last play (rules.js endPlay sovAsk: def.sovereign; nums.cost the price, nums.keep the gold a bot
-    // keeps), his × once paid (st.sovPaid); never copied
-    b2_sovereign_of_coin: { short: 'Pay 3 gold: total ×{N}', art: 'grand_marshal', step: 'battle', sovereign: true, noCopy: true, nums: { cost: 3, keep: 6 },
+    // keeps), his × once paid (st.sovPaid; a Strategist's copy reads the same payment: unpaid, no × either)
+    b2_sovereign_of_coin: { short: 'Pay 3 gold: total ×{N}', art: 'grand_marshal', step: 'battle', sovereign: true, nums: { cost: 3, keep: 6 },
       r: { battle: (L, me) => (L.st && L.st.sovPaid ? me.N : 1) } },
     // ---- Heroes and officers
     b2_paymaster: { short: 'Heroes ×{N}', art: 'paymaster', r: { mult: (L, me, i) => (kindAt(L, i, 'hero') ? me.N : 1) } },
@@ -36027,12 +36027,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (2026-12-25: at level I his × is 1, so his card says the two cards alone; the × from level II)
     b2_vespers_captain: { short: 'Last turn: two cards', shortUp: 'Last turn: two cards ×{N}', descUp: 'On the last turn you place two cards, and both gain ×{N}.', art: 'rearguard_cpt', vespers: true, r: { mult: (L, me, i) => (vespOn(L, i) ? me.N : 1) } },
     // (the pacts as the old ones: a hand of 2 is one card fewer than the 3-card hand; a battle of 6 turns one fewer than 7)
-    // (one002 rules 4: the pacts are never copied - noCopy: a chosen copy would take the × without the cost)
-    b2_short_rations: { short: 'One card fewer; total ×{N}', art: 'scout_master', step: 'battle', pact: { hand: 2 }, noCopy: true, r: { battle: (L, me) => me.N } },
-    b2_forced_marcher: { short: 'One turn shorter; total ×{N}', art: 'drillmaster', step: 'battle', pact: { turns: 6 }, noCopy: true, r: { battle: (L, me) => me.N } },
+    b2_short_rations: { short: 'One card fewer; total ×{N}', art: 'scout_master', step: 'battle', pact: { hand: 2 }, r: { battle: (L, me) => me.N } },
+    b2_forced_marcher: { short: 'One turn shorter; total ×{N}', art: 'drillmaster', step: 'battle', pact: { turns: 6 }, r: { battle: (L, me) => me.N } },
     // one002 rules 4: wholeHand the battle's turns (rules.js turnsOf: 2, before the other turn rules), every card of a hand placed
-    // (endPlay stayCheck); never copied (the × without the cost)
-    b2_hundred_handed: { short: 'Two big turns; total ×{N}', art: 'twin_command', step: 'battle', wholeHand: 2, noCopy: true, r: { battle: (L, me) => me.N } },
+    // (endPlay stayCheck)
+    b2_hundred_handed: { short: 'Two big turns; total ×{N}', art: 'twin_command', step: 'battle', wholeHand: 2, r: { battle: (L, me) => me.N } },
     b2_undying_banner: { short: 'Missed: one more unit ×{N}', art: 'banner_general', step: 'turns', undying: true,
       r: { mult: (L, me, i) => (L.st && L.st.undying && L.placed[i] === L.st.undying.turn ? me.N : 1) } },
     // ---- Artillery, Sappers and orders
@@ -59397,10 +59396,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (o.piece) return o.tapped ? 'view' : 'chain';
     return o.held ? 'refuse' : 'clear';
   }
-  /** one002 rules 3: The Sovereign of Coin's offer in words (pure; tests): his price, his × and the total either way. */
+  /** one002 rules 3: The Sovereign of Coin's offer in words (pure; tests): his price, his × and the total either way.
+   *  2026-12-27: The Strategist copying him (st.copyPick) adds his own × to it, by the one payment. */
   function sovLine(st) {
     const T = st.tun || C.TUN_DEFAULT, g = (st.generals || []).find((x) => (C.generalDef(x.id) || {}).sovereign);
-    const n = g ? C.generalValue(T, g.id, g.level || 1) : 1, cost = C.sovCost ? C.sovCost(st) : 5;
+    const sg = g && st.copyPick === g.id ? st.generals.find((x) => (C.generalDef(x.id) || {}).chooseCopy) : null;
+    const n = (g ? C.generalValue(T, g.id, g.level || 1) : 1) * (sg ? C.generalValue(T, g.id, sg.level || 1) : 1), cost = C.sovCost ? C.sovCost(st) : 5;
     let now = null, paid = null;
     try { const o = (st.choice.options || [])[0]; now = C.total(st); paid = o ? C.total(C.choose(st, { v: o.v })) : null; } catch (e) { now = null; }
     return 'Pay ' + cost + ' gold for battle total ×' + (Math.round(n * 100) / 100) + (now !== null && paid !== null ? ': ' + bigPair(now, paid).join(' becomes ') : '') + '. Or keep your gold';
