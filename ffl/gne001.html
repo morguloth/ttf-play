@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="f33d5e032c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="231422cd29";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13298,6 +13298,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
 /* the hostage's seat, among the generals */
 .seat.co-host { opacity: .72; filter: grayscale(.6); }
+.ow-r.ow-host { opacity: .72; filter: grayscale(.6); }
 .so-gb.co-hostb { opacity: .7; filter: grayscale(.6); }
 .rb-p .c .rb-co { display: block; font-size: var(--fs-xs, 13px); line-height: 1.1; color: #c9a764; white-space: nowrap; }
 .rb-p .c:has(.rb-co) { flex-direction: column; align-items: flex-end; justify-content: center; }
@@ -58242,7 +58243,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         var top = typeof d.maxLevel === 'number' ? d.maxLevel : null;
         return '<div class="ow-r' + (d.legendary ? ' lg' : '') + '"><span class="ow-g">' + (ln.glyph || I('general')) + '</span><div class="ow-t"><div class="ow-h"><b>' + esc(g.name || d.name || g.id) + '</b><span class="ow-lv">Lv ' + x.level + (top && top > 1 ? ' of ' + top : '') + '</span></div>' +
           '<p>' + esc(text) + '</p></div></div>';
-      }).join('') || '<p class="ow-none">No generals yet. Hire them in the store.</p>';
+      }).join('');
+      // gne001 (the Coalition, 2026-12-27): the hostage is listed last, greyed, with when he returns
+      var hg = run.hostage && run.hostage.g, hd = hg && ((C.generalDef && C.generalDef(hg.id)) || {});
+      if (hg) body += '<div class="ow-r ow-host"><span class="ow-g">' + I('general') + '</span><div class="ow-t"><div class="ow-h"><b>' + esc(hg.name || hd.name || hg.id) + '</b><span class="ow-lv">Hostage</span></div>' +
+        '<p>He is held until battle 30 is won.</p></div></div>';
+      body = body || '<p class="ow-none">No generals yet. Hire them in the store.</p>';
     } else if ((run.formations || []).some(isLineId) && bannerView(run, { T: T })) {
       // one001 rules 4, UI: Your Banner - its shape now, its units of the cap and ×N, its growth, its line (each step's unit)
       var bv = bannerView(run, { T: T });
