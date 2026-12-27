@@ -167,6 +167,16 @@ main.wide { max-width: 1140px; }
 .r.first { color: #f3c95a; } .r.first .s { color: #e2bf72; }
 .r .you, .r .md { margin-left: 5px; font-size: 13px; color: rgba(185,171,143,.7); }
 .r.mine { border-top: 1px dashed rgba(214,177,104,.3); }
+/* 2026-12-27 (owner: the home board as the game's own): The Banner III lists each player's three best runs, the scores only */
+.p { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 80px); align-items: baseline; gap: 8px; padding: 3px 0; font-size: 18px; line-height: 1.15; color: #e9dcc0; }
+.p + .p { border-top: 1px solid rgba(214,177,104,.12); }
+.p .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p.me .who { color: #f3c95a; }
+.p .you { margin-left: 5px; font-size: 13px; color: rgba(185,171,143,.7); }
+.p .s { text-align: right; color: var(--sub); font-size: 15px; white-space: nowrap; }
+.p button.s.rp { justify-self: end; appearance: none; -webkit-appearance: none; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; line-height: inherit; text-align: right; color: #f3d58e; text-decoration: underline; text-decoration-color: rgba(243,213,142,.45); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+.p button.s.rp:hover, .p button.s.rp:focus-visible { color: #ffe08a; text-decoration-color: #ffe08a; outline: none; }
+.foot { margin-top: 5px; font-size: 13px; letter-spacing: .3px; color: rgba(185,171,143,.55); }
 .star { margin-left: 3px; font-size: 13px; color: #f3c95a; }
 .empty { font-size: 16px; color: rgba(185,171,143,.5); }
 .more { align-self: flex-start; margin-top: 4px; padding: 2px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; letter-spacing: .4px; color: var(--lab); text-decoration: underline; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
@@ -278,16 +288,35 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     d.appendChild(b);
     // 2026-12-14 (owner: the replay here too): a score with a kept best battle is a button. It leaves the row in that game's
     // storage (same site) and opens the game with ?replay=1, which draws the battle; Close there comes back here.
-    if (r.rp && ver) {
-      var sb = el('button', 's rp', num(r.best)); sb.type = 'button';
-      sb.setAttribute('aria-label', 'Watch ' + r.name + '\u2019s best battle, ' + num(r.best));
-      sb.onclick = function () {
-        try { localStorage.setItem('ttf-' + ver + ':replayOpen', JSON.stringify({ at: Date.now(), row: { name: r.name, battle: r.battle, won: r.won, best: r.best, rp: r.rp } })); } catch (e) { return; }
-        location.href = ver + '.html?replay=1';
-      };
-      d.appendChild(sb);
-    } else d.appendChild(el('span', 's', num(r.best)));
+    d.appendChild(score(r, ver));
     return d;
+  }
+  function score(r, ver) {
+    if (!(r.rp && ver)) return el('span', 's', num(r.best));
+    var sb = el('button', 's rp', num(r.best)); sb.type = 'button';
+    sb.setAttribute('aria-label', 'Watch ' + r.name + '\u2019s best battle, ' + num(r.best));
+    sb.onclick = function () {
+      try { localStorage.setItem('ttf-' + ver + ':replayOpen', JSON.stringify({ at: Date.now(), row: { name: r.name, battle: r.battle, won: r.won, best: r.best, rp: r.rp } })); } catch (e) { return; }
+      location.href = ver + '.html?replay=1';
+    };
+    return sb;
+  }
+  // 2026-12-27 (owner: "home page board still off"): the versions whose own title lists each player's three best runs (the
+  // best battle of each run, the score only; whoever is looking first, then A to Z: one003/ui/runboard.js) show the same here
+  var BYPLAYER = { one003: 1, gne001: 1 };
+  function players(box, g, ver, myName) {
+    var mine = (myName || '').toLowerCase(), all = (g.players || []).filter(function (p) { return p && p.runs && p.runs.length; });
+    var named = all.some(function (p) { return p.me; });
+    all = all.map(function (p) { return { name: p.name, me: named ? !!p.me : !!mine && String(p.name).toLowerCase() === mine, runs: p.runs.slice().sort(function (a, b) { return b.best - a.best; }).slice(0, TOP) }; })
+      .sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0) || String(a.name).localeCompare(String(b.name)); });
+    all.forEach(function (p) {
+      var d = el('div', 'p' + (p.me ? ' me' : '')), who = el('span', 'who', p.name);
+      if (p.me) who.appendChild(el('span', 'you', '(you)'));
+      d.appendChild(who);
+      for (var k = 0; k < TOP; k++) d.appendChild(p.runs[k] ? score({ name: p.name, battle: p.runs[k].battle, won: p.runs[k].won, best: p.runs[k].best, rp: p.runs[k].rp }, ver) : el('span', 's', ''));
+      box.appendChild(d);
+    });
+    box.appendChild(el('div', 'foot', 'Best battle of each player\u2019s three best runs'));
   }
   var open = {};
   // a version's list for the chosen mode; The Banner has one formation, so one list whatever the mode
@@ -309,6 +338,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
     if (ver === 'one001') box.appendChild(growTog(g0, myName));
     var rows = g.rows || [];
     if (!rows.length) { box.appendChild(el('div', 'empty', 'No runs yet. Be the first.')); return; }
+    if (BYPLAYER[ver] && g.players && g.players.length) { players(box, g, ver, myName); return; }
     var top = ver === 'one002' || ver === 'one003' ? 10 : TOP; // 2026-12-21 (user): The Banner II's list opens on its top ten
     var show = open[ver] ? rows.length : Math.min(top, rows.length), mine = (myName || '').toLowerCase(), seen = false;
     for (var i = 0; i < show; i++) { var you = !!mine && rows[i].name.toLowerCase() === mine; if (you) seen = true; box.appendChild(row(i + 1, rows[i], ver, { you: you })); }
@@ -348,7 +378,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
       var spec = VERS.map(function (v, i) { return js[i] && js[i].rules ? v + ':' + js[i].rules : null; }).filter(Boolean);
       VERS.forEach(function (v, i) { if (NOTE_VERS[v] && js[i] && js[i].rules) RESET[v] = js[i].rules; }); resetNote();
       if (!spec.length) throw new Error('no versions');
-      return fetch(URL + '?board=' + encodeURIComponent(spec.join(',')) + '&players=' + encodeURIComponent(ids().join(',')));
+      return fetch(URL + '?board=' + encodeURIComponent(spec.join(',')) + '&players=' + encodeURIComponent(ids().join(',')) + '&top=' + TOP);
     }).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (j) {
       last = j && j.board ? j.board : null; drawAll();
     }).catch(function () { last = null; drawAll(); });
