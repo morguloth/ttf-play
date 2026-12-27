@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="0d300f41f6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="33c424e392";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13300,9 +13300,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .seat.co-host { opacity: .72; filter: grayscale(.6); }
 .ow-r.ow-host { opacity: .72; filter: grayscale(.6); }
 .so-gb.co-hostb { opacity: .7; filter: grayscale(.6); }
-.rb-p .c .rb-co { display: block; font-size: var(--fs-xs, 13px); line-height: 1.1; color: #c9a764; white-space: nowrap; }
-.rb-p .c:has(.rb-co) { flex-direction: column; align-items: flex-end; justify-content: center; }
-.rb-p .c:has(.rb-co) .s.rb-rp { height: auto; }
+/* (2026-12-27, owner: "needs a little lovin" - the label ran past its 58px column and under the 36px row. A row with a
+   coalition run is taller, the label a size that fits the column, flush right with the score above it) */
+.rb-p.rb-hasco { height: 48px; }
+.hm-btns > .rb-side.rb-tight .rb-p.rb-hasco, .hm-btns > .rb-side.rb-snug .rb-p.rb-hasco { height: 44px; }
+.rb-p .c .rb-co { display: block; padding-right: 4px; font-size: 12px; /* off-step: "Coalition 7" inside a 58px column */ line-height: 1; letter-spacing: 0; color: #c9a764; white-space: nowrap; }
+.rb-p .c:has(.rb-co) { flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; }
+.rb-p .c:has(.rb-co) .s.rb-rp { height: auto; border-width: 2px 0; }
+#stage[data-shape="tall"] .rb-ov .rb-p.rb-hasco { height: 84px; }
+#stage[data-shape="tall"] .rb-ov .rb-p .c .rb-co { font-size: var(--fs-sm, 15px); }
+#stage[data-portrait] .rb-ov .rb-p.rb-hasco { height: 60px; }
 /* (upright: the lines' room is always the same, so the numbers never move under a finger; it scrolls) */
 #stage[data-shape="tall"] .co-ls { min-height: 316px; }
 #stage[data-portrait] .co-ls { height: 122px; overflow-y: auto; }
@@ -83529,7 +83536,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const s = esc(short(r.best));
       return '<span class="c">' + (r.rp ? '<button type="button" class="s rb-rp" data-rp="' + i + '-' + k + '" data-sfx="open" aria-label="Watch the best battle of this run by ' + esc(p.name) + ', ' + s + '" title="Watch this battle">' + s + '</button>' : '<span class="s">' + s + '</span>') + (r.coal ? '<small class="rb-co">Coalition ' + r.coal + '</small>' : '') + '</span>';   // (the owner, 2026-12-25: "just the score": the battle is in its replay)
     };
-    return '<div class="rb-p' + (p.me ? ' me' : '') + '"><span class="n"><span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' + (p.me ? '<small>you</small>' : '') + '</span>' + p.runs.map(cell).join('') + '</div>';
+    return '<div class="rb-p' + (p.me ? ' me' : '') + (p.runs.some((r) => r.coal) ? ' rb-hasco' : '') + '"><span class="n"><span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' + (p.me ? '<small>you</small>' : '') + '</span>' + p.runs.map(cell).join('') + '</div>';
   }
   /** The row a score's button names (data-rp): place `p` in view v (its five, or the player's row under them), or in the new
    *  layout "player-run"; or null. */
