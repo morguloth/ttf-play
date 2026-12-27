@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="30e2ab64d9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="f33d5e032c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13268,6 +13268,46 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .hm-a2hsx .ic { width: 16px; height: 16px; }
 #stage[data-portrait="tablet"] .mo.hm > .hm-a2hs { right: auto; width: 380px; }
 </style>
+<style>
+/* gne001/css/coalition.css - the Coalition (ui/coalition.js): the title's level picker, left of the buttons as the Run Board is
+   right of them, on its plate; under the buttons on an upright screen. */
+.hm-btns > .co-box { position: absolute; right: calc(100% + 22px); top: 0; width: 340px; box-sizing: border-box; }
+.co-box { padding: 8px 14px 7px; border-radius: 12px; text-align: left; font-family: var(--body, 'Barlow Condensed', sans-serif); color: #e9dcc0;
+  background: rgba(18,12,7,.9); box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.55), 0 4px 10px rgba(0,0,0,.5); }
+.hm-btns:has(> .co-box).rb-beside { left: 0; }
+.co-h { font-family: var(--label, 'Cinzel', serif); font-size: var(--fs-md, 17px); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; line-height: 1.2; color: #f3d58e; }
+.co-seg { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 5px 0 4px; }
+.co-b { min-width: 0; height: 36px; padding: 0; border: 0; border-radius: 7px; cursor: pointer; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-md, 17px); color: #cdbf9f;
+  background: rgba(10,8,6,.7); box-shadow: inset 0 0 0 1px rgba(201,164,90,.4); }
+.co-b.in { color: #f3d58e; background: rgba(122,34,22,.55); }
+.co-b.on { color: #241608; background: #c9a764; box-shadow: inset 0 0 0 1.5px #f1dfb2; }
+.co-b:focus-visible { outline: 3px solid rgba(243,213,142,.7); outline-offset: 1px; }
+.co-none { font-size: var(--fs-sm, 15px); line-height: 1.2; color: #cdbf9f; }
+.co-l { display: flex; align-items: center; gap: 9px; padding: 1px 0; border-top: 1px solid rgba(201,164,90,.18); }
+.co-l:first-child { border-top: 0; }
+.co-ic { flex: none; width: 22px; display: grid; place-items: center; font-size: 19px; color: #d9893f; }
+.co-t { flex: 1; min-width: 0; line-height: 1.1; font-size: var(--fs-sm, 15px); }
+.co-t b { font-weight: 700; color: #f1dfb2; }
+.co-t i { float: right; font-style: normal; color: #c9a764; }
+.co-t small { display: block; font-size: 14px; /* off-step: each rule on one line beside the buttons */ color: #cdbf9f; text-wrap: pretty; }
+#stage[data-shape="tall"] .hm-btns > .co-box, #stage[data-portrait] .hm-btns > .co-box { position: static; width: 100%; }
+#stage[data-shape="tall"] .hm-btns > .co-box { width: 440px; }
+#stage[data-shape="tall"] .co-l, #stage[data-portrait] .co-l { padding: 3px 0; }
+#stage[data-shape="tall"] .co-t small { font-size: var(--fs-sm, 15px); }
+#stage[data-portrait] .co-t, #stage[data-portrait] .co-t small, #stage[data-portrait] .co-none { font-size: var(--pf-sm); }
+
+/* the hostage's seat, among the generals */
+.seat.co-host { opacity: .72; filter: grayscale(.6); }
+.so-gb.co-hostb { opacity: .7; filter: grayscale(.6); }
+.rb-p .c .rb-co { display: block; font-size: var(--fs-xs, 13px); line-height: 1.1; color: #c9a764; white-space: nowrap; }
+.rb-p .c:has(.rb-co) { flex-direction: column; align-items: flex-end; justify-content: center; }
+.rb-p .c:has(.rb-co) .s.rb-rp { height: auto; }
+/* (upright: the lines' room is always the same, so the numbers never move under a finger; it scrolls) */
+#stage[data-shape="tall"] .co-ls { min-height: 316px; }
+#stage[data-portrait] .co-ls { height: 122px; overflow-y: auto; }
+#stage[data-portrait="tablet"] .co-ls { height: 184px; }
+#stage[data-portrait="phone"] .mo-pick.k-hostage .mo-deck { display: none; }
+</style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
 /*
@@ -20797,6 +20837,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     { n: 6, name: 'The Northern Marches', first: 51, last: 60 },
     { n: 7, name: 'The Road to the Throne', first: 61, last: 70 }
   ];
+  // gne001 (2026-12-27, tasks/gne001-coalitions-plan.md): the Coalition - a run's level N (run.coal, 0-7; none at 0) switches on
+  // rules 1..N of this list, always in this order. A rule bites only in the battles of its own `campaign`, the boss included
+  // (The King's Summons: the start deck, so the whole run). Run.coalitionAt is the one reader; a battle carries the rule in
+  // force as st.coal (its id). `rule` the rule's name, `line` its card line.
+  C.COALITIONS = [
+    { n: 1, id: 'siege_princes', name: 'The Siege Princes', campaign: 2, rule: 'Short Supply', line: 'Hands of 2 cards' },
+    { n: 2, id: 'kings_guard', name: 'The King\u2019s Guard', campaign: 7, rule: 'Champions', line: 'Three enemy champions: a unit touching one scores \u00d70.5' },
+    { n: 3, id: 'marcher_lords', name: 'The Marcher Lords', campaign: 3, rule: 'Hostage', line: 'One of your generals, of your choice, is held hostage' },
+    { n: 4, id: 'horse_lords', name: 'The Horse Lords', campaign: 6, rule: 'Scattered', line: 'Each battle uses a random half of your deck' },
+    { n: 5, id: 'free_cities', name: 'The Free Cities', campaign: 4, rule: 'Closed Gates', line: 'No store opens until the boss falls' },
+    { n: 6, id: 'old_empire', name: 'The Old Empire', campaign: 5, rule: 'Forced March', line: 'One turn fewer in every battle' },
+    { n: 7, id: 'high_king', name: 'The High King', campaign: 1, rule: 'The King\u2019s Summons', line: '48 basic units at the start, 12 of each type, all level 1' }
+  ];
+  C.coalitionDef = (id) => C.COALITIONS.find((x) => x.id === id) || null;
   /** The campaign (1-7) battle b (1-70) belongs to; out-of-range battles clamp to the first or last. */
   C.campaignOf = (b) => {
     const k = Math.floor(b || 1);
@@ -26437,14 +26491,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const K = champTun(T);
     return K.at.map((p, k) => ({ id: 'c' + (k + 1), x: p[0], y: p[1], slot: p[1] * K.cols + p[0] })).sort((a, b) => a.x - b.x);
   }
+  /** The enemy champions of battle st [{id, slot}]: battle 50's own (st.scenario.champions), or the ones The King's Guard set on
+   *  its board (gne001, the Coalition: st.champions, rules.js placeChampions); [] none. And the factor a unit touching one takes. */
+  const championsOf = (st) => { const sc = st && st.scenario; return sc && Array.isArray(sc.champions) && sc.champions.length ? sc.champions : (st && st.champions) || []; };
+  const champHalf = (st) => { const sc = st && st.scenario; return sc && sc.half > 0 ? sc.half : champTun(st && st.tun).half; };
   /** one002 rules 9: the champions' factor on a unit at slot i of battle st ({n: champions touching, x: the factor}; x 1 off the
    *  battle or touching none). */
   function champTouch(st, i) {
-    const sc = st && st.scenario, ch = sc && Array.isArray(sc.champions) ? sc.champions : null;
-    if (!ch || !ch.length) return { n: 0, x: 1 };
+    const ch = championsOf(st);
+    if (!ch.length) return { n: 0, x: 1 };
     const G = C.geoSpec(st.geo), set = {};
     for (const c of ch) set[c.slot] = 1;
-    const n = (G.ORTH[i] || []).filter((j) => set[j]).length, h = sc.half > 0 ? sc.half : 0.5;
+    const n = (G.ORTH[i] || []).filter((j) => set[j]).length, h = champHalf(st);
     return { n, x: Math.pow(h, n) };
   }
 
@@ -27435,7 +27493,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   Object.assign(C, {
-    SET_PIECES, breachTun, hillTun, champTun, hillRows, champSlots, champTouch, kingsFronts, citadelTun, kingsTun, grandTun, grandLandmarks, landmarkX, bannersOf, bannerAt, tierIndex, tiersOf, citadelBreach, citadelHeroes,
+    SET_PIECES, breachTun, hillTun, champTun, hillRows, champSlots, champTouch, championsOf, champHalf, kingsFronts, citadelTun, kingsTun, grandTun, grandLandmarks, landmarkX, bannersOf, bannerAt, tierIndex, tiersOf, citadelBreach, citadelHeroes,
     SKIRMISH_KINDS, skirmishKindDef, skirmishKindTun, skirmishStart,
     SCENARIOS, SCENARIO_TILES: TILES, SCENARIO_PARTS: PARTS, scenarioDef, scenarioTurns, scenarioBuild, scenarioSchedule,
     SCENARIO_FIT_P: FIT_P, scenarioNeeds, typeThreshold, scenarioSeen, scenarioFit, scenarioTurnsUnder, scenarioLayouts, formationRoom, formationRoomTable, typedObjectivesPossible, objectiveNeed, objectiveDeal,
@@ -28564,6 +28622,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // war050 rules 4 (scenarios.js): a scenario's closed tiles (the Ambush road), which no card or rule clears
     const cl = st && st.scenario && st.scenario.closed;
     if (cl && cl.length) for (const s of cl) if (out.indexOf(s) < 0) out.push(s);
+    // gne001 (the Coalition, The King's Guard): the champions' tiles
+    if (st && st.champions) for (const c of st.champions) if (out.indexOf(c.slot) < 0) out.push(c.slot);
     // frm001 rules 7: a work that takes its tile (a palisade, a trench, ...): no card stands there
     if (st && st.works) for (const s of workBlocks(st)) if (out.indexOf(s) < 0) out.push(s);
     // gne001 rules 2: a great gun's tiles behind its front; rules 5: a Troop Enhancement's
@@ -28578,7 +28638,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const bl = blocked || blockedOf(st), W = worksOfSt(st), B = (st && st.board) || [], G = geoOf(st);
     // one002 rules 9: never a champion's tile (The King's Champions: closed all battle)
     const ch = {};
-    for (const c of (st && st.scenario && st.scenario.champions) || []) ch[c.slot] = 1;
+    for (const c of C.championsOf(st)) ch[c.slot] = 1;
     // (gne001 rules 2: nor a tile a great gun lies on; rules 5: nor a Troop Enhancement's)
     const cv = coverOf(st);
     if (cv) for (const s of Object.keys(cv)) ch[s] = 1;
@@ -28589,6 +28649,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  twist: tun.bosses.turns). PLAN 60: + every held general's `turns` rule (Marshal of Reserves). */
   function turnsOf(st, noWhole) {
     let n = st && st.turns > 0 ? st.turns : twistAt(st, 'short') ? bossTunOf(tunOf(st)).turns : tunOf(st).turns;
+    // gne001 (the Coalition, The Old Empire): one turn fewer (never on top of a Forced March, the same rule)
+    if (st && st.coal === 'old_empire' && !twistAt(st, 'short')) n = Math.max(1, n - 1);
     // one002 rules 4: The Hundred-Handed (def.wholeHand, 2) - every battle (its own turns too: the Siege, the final boss) lasts
     // his turns; the other turn rules then apply on top (a pact's cut as a battle with its own turns takes it, never below 1)
     // (one002 rules 10: `noWhole` - the turns the battle would have without him: his hands' size, offerSizeOf)
@@ -28640,7 +28702,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const T = tunOf(st);
     // war050 rules 5: a battle with its own hand (the Field of Kings: st.scenario.hand, 4)
     const own = st && st.scenario && st.scenario.hand > 0 ? st.scenario.hand : 0;
-    let n = twistAt(st, 'offers_2') ? bossTunOf(T).offerSize : own || T.offerSize;
+    let n = twistAt(st, 'offers_2') || (st && st.coal === 'siege_princes') /* the Coalition: Short Supply */ ? bossTunOf(T).offerSize : own || T.offerSize;
     // rules 15 (2026-11-10, review): a pact's hand (Short Rations: hands of 2) caps the base size
     // (every draw reads offerSizeOf: drawHand / liveHand / createBattle); the `hand` rules add on top
     // (one002 rules 10, review: "one card fewer" - a battle with hands of its own, 4, holds 3, not the pact's 2; the cut is the
@@ -30152,8 +30214,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // champion it touches ('scenario:champion', one part a champion so the breakdown names each)
       const hz = X.st && X.st.scenario && X.st.scenario.hill;
       if (hz) for (const z of hz) if (z.mult !== 1 && z.slots.indexOf(i) >= 0) multA.push(part('mult', 'scenario:hill', 'mul', z.mult));
-      const chz = X.st && X.st.scenario && X.st.scenario.champions;
-      if (chz && chz.length) { const h = X.st.scenario.half > 0 ? X.st.scenario.half : 0.5; for (const c of chz) if (ORTH[i].indexOf(c.slot) >= 0) multA.push(part('mult', 'scenario:champion', 'mul', h)); }
+      const chz = C.championsOf(X.st);
+      if (chz.length) { const h = C.champHalf(X.st); for (const c of chz) if (ORTH[i].indexOf(c.slot) >= 0) multA.push(part('mult', 'scenario:champion', 'mul', h)); }
       const heroP = [];
       // 2026-10-30 (PLAN 61 G): Bulwark ×N when both row neighbours are Infantry (an edge column has
       // only one: no); Vanguard ×N while he is the only piece in his row and his column
@@ -33068,6 +33130,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       st.scenario.fronts.forEach((f, k) => { f.target = Math.max(0, Math.round(ft[k] || 0)); });
     }
     if (o.redeal > 0) st.redeal = Math.floor(o.redeal);
+    if (o.coal && C.coalitionDef(o.coal)) st.coal = o.coal;   // gne001: the coalition rule in force (Run.coalitionAt)
     // wmp001 rules 8: part 3 too (The Three Fields' third field); st.fields {n, of, id, name, region} (its field)
     if (o.part === 1 || o.part === 2 || o.part === 3) st.part = o.part;
     if (o.fields && typeof o.fields === 'object') st.fields = clone(o.fields);
@@ -33160,6 +33223,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         st.skirmishKind.placed = x.placed.map(([slot]) => slot).sort((a, b) => a - b);
       } else st.skirmishKind.road = x.road;
     }
+    // gne001 (the Coalition): The Horse Lords - a random half of the pile, by Scattered Columns' own rule (never twice);
+    // The King's Guard - three champions on the board (battle 50's rule; not on a board that has its own)
+    if (st.coal === 'horse_lords' && SK !== 'scattered') { const x = C.skirmishStart('scattered', seed, pile, G, T); pile = x.pile; st.scattered = x.road.length; }
+    if (st.coal === 'kings_guard' && !C.championsOf(st).length) placeChampions(st, T);
     // wmp001 rules 15 (the Master of the Train, openWith 'engineer'): the opening hand holds a Sapper from the pile (the
     // first one below the hand swaps with its top card), if the pile has one
     // frm001 rules 7: the Sappers card itself (an engineer card with no id), never another of the category
@@ -33215,6 +33282,38 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (o.blockhouses > 0) { const ba = blockAsk(st, Math.floor(o.blockhouses)); if (ba) return ba; }
     return anyPlayable(st) ? st : dryEnd(st, []);
   }
+  /**
+   * gne001 (the Coalition, The King's Guard): battle 50's champions on another board - st.champions [{id, slot}], set on st.
+   * The boss's own tiles (tun.bosses.champions.at) spread over this board's columns, each on the nearest open tile: an
+   * ordinary empty one (no void, wall, gate, scenario or board objective tile, fort, broken ground, piece). Never a tile that
+   * would split the open ground, leave fewer open tiles than turns, or make a scenario's objective impossible; a tile that
+   * keeps room for every formation held comes first. Under a fog their tiles are seen.
+   */
+  function placeChampions(st, T) {
+    const G = geoOf(st), K = C.champTun(T), xs = K.at.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const colAt = (x) => (G.cols >= K.cols ? x + Math.floor((G.cols - K.cols) / 2) : x1 > x0 ? Math.round((x - x0) * (G.cols - 1) / (x1 - x0)) : x);
+    const at = (c) => Object.assign({}, st, { champions: (st.champions || []).concat(c) });
+    const parts = (s) => {
+      const bl = blockedOf(s), B = s.board, open = {}, seen = {};
+      for (const i of G.real) if (B[i] && !B[i].void && !B[i].wall && bl.indexOf(i) < 0) open[i] = 1;
+      const ks = Object.keys(open).map(Number);
+      let n = 0;
+      for (const i of ks) if (!seen[i]) { n++; const todo = [i]; seen[i] = 1; while (todo.length) for (const j of G.ORTH[todo.pop()]) if (open[j] && !seen[j]) { seen[j] = 1; todo.push(j); } }
+      return { n, tiles: ks.length };
+    };
+    const room = (s) => (st.formations || []).every((f) => formRoom(s, f, C.formLevelOf(st, f)).ok);
+    const goals = (s) => !s.scenario || !C.objectivesPossible || C.objectivesPossible(s);
+    const room0 = room(st), goals0 = goals(st), turns = turnsOf(st);
+    for (const p of K.at) {
+      const x = colAt(p[0]), y = Math.min(G.rows - 1, p[1]), now = parts(st), far = (i) => Math.abs(G.colOf(i) - x) + Math.abs(G.rowOf(i) - y);
+      const fits = surveyTiles(Object.assign({}, st, { revealed: undefined })).sort((a, b) => far(a) - far(b) || a - b)
+        .map((slot) => ({ id: 'c' + ((st.champions || []).length + 1), slot }))
+        .filter((c) => { const s = at(c), q = parts(s); return q.n <= now.n && q.tiles >= turns && (!goals0 || goals(s)); });
+      const c = (room0 && fits.find((c) => room(at(c)))) || fits[0];
+      if (c) st.champions = (st.champions || []).concat(c);
+    }
+    if (st.revealed && st.champions) st.revealed = sortNum(Array.from(new Set(st.revealed.concat(st.champions.map((c) => c.slot)))));
+  }
   /** one002 rules 4: the held general with def field `key` on st ({id, level}), or null. */
   const heldWith = (st, key) => ((st && st.generals) || []).find((g) => g && (generalDef(g.id) || {})[key]) || null;
   /** one002 rules 4: a row's words (the front row the top one, the back row the bottom one: the plan's ruling). */
@@ -33257,7 +33356,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function surveyTiles(st) {
     const G = geoOf(st), bl = blockedOf(st), P = st.pieces || {}, B = st.board || [], F = st.forts || [], W = worksOfSt(st), sc = st.scenario || {}, mark = {};
     for (const ob of sc.objectives || []) for (const s of ob.slots || []) mark[s] = 1;
-    for (const c of sc.champions || []) mark[c.slot] = 1;
+    for (const c of C.championsOf(st)) mark[c.slot] = 1;
     for (const s of (st.objective && st.objective.tiles) || []) mark[s] = 1;
     return G.real.filter((i) => !!B[i] && !B[i].void && !B[i].wall && !B[i].gate && !B[i].tile && !B[i].ground && C.TERRAINS.indexOf(B[i].terrain) >= 0 &&
       !P[i] && F.indexOf(i) < 0 && !W[i] && !mark[i] && bl.indexOf(i) < 0 && !isHidden(st, i));
@@ -36604,7 +36703,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const out = [];
     const push = (id) => { if (id && out.indexOf(id) < 0) out.push(id); };
     for (const c of (run && run.deck) || []) push(legendIdOf(c));
-    for (const g of (run && run.generals) || []) push(BY[g.id] && BY[g.id].kind === 'general' ? g.id : null);
+    for (const g of ((run && run.generals) || []).concat((run && run.hostage && run.hostage.g) || [])) push(BY[g.id] && BY[g.id].kind === 'general' ? g.id : null);
     for (const id of (run && run.legends) || []) push(BY[id] ? id : null);
     // frm002 rules 3: an owned legendary Improvement (bought or not recorded: a preset start)
     for (const id of Object.keys((run && run.improvements) || {})) push(BY[id] && BY[id].kind === 'improvement' && run.improvements[id] > 0 ? id : null);
@@ -36710,7 +36809,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const prodOf = (x) => { if (Array.isArray(x)) return x.reduce((a, y) => a * prodOf(y), 1); const v = x && typeof x === 'object' ? x.v : x; return typeof v === 'number' && isFinite(v) ? v : 1; };
   /** The impassable broken-ground tiles a row leaves out (lib-generals.js lord_line's rule). */
   // one002 rules 9: a champion's tile (The King's Champions) is no playable tile either: a row is full with every OTHER tile filled
-  const champAt = (L, j) => { const ch = L.st && L.st.scenario && L.st.scenario.champions; return !!(ch && ch.some((c) => c.slot === j)); };
+  const champAt = (L, j) => C.championsOf(L.st).some((c) => c.slot === j);
   const gnd = (L, j) => (!!(L.board && L.board[j] && L.board[j].ground) && L.blocked(j)) || champAt(L, j);
   /** one002 rules 10 (review): does a wall run along the row through i (The Breach's wall row: nobody's row, its one open tile the
    *  breach)? */
@@ -39303,6 +39402,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (p.kind === 'grow') return lineGrowOptions(run, p.battle);
     // one001 rules 25: the army step - nothing to choose; its one option marches on to battle 1
     if (p.kind === 'army') return [{ kind: 'army', id: 'march' }];
+    // gne001 (the Coalition): the general the Marcher Lords take
+    if (p.kind === 'hostage') return hostageChoices(run).map((g) => Object.assign(generalOption(GEN(g.id)), { kind: 'hostage', level: g.level || 1 }));
     return TYPES.map((t) => ({ kind: 'unit', id: t, type: t }));
   }
   // (fix001 rules 2, the owner: var001's level-up pick of a formation's next shape is gone; wave 3 removed its last stubs)
@@ -39354,7 +39455,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!o2.picks && o2.store && o2.store.picksOnly) next(o2);
       return o2;
     }
-    if (p.kind === 'line') {
+    if (p.kind === 'hostage') {
+      const k = out.generals.findIndex((g) => g.id === id);
+      out.hostage = { g: out.generals[k], seat: k };
+      out.generals.splice(k, 1);
+    } else if (p.kind === 'line') {
       // one001 rules 3: the Banner is learned with its start shape - the run's one formation
       out.formations = [LINE];
       out.formPath = { [LINE]: [id] };
@@ -40100,6 +40205,40 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * run.starter = true; the start deck's leaders, the draft and the first store come from the first-
    * run subset (tun.run.starterIds and the defs tagged simple).
    */
+  // ---- gne001: the Coalition (2026-12-27, tasks/gne001-coalitions-plan.md; generals.js C.COALITIONS) ---------------
+  // run.coal, the level (absent: 0), fixed as the run starts. Every rule is read through coalitionAt: a battle carries its rule
+  // as st.coal (buildBattle), read by rules.js (offerSizeOf, turnsOf, createBattle); the store and the hostage are read here.
+  /** The run's coalition level, 0 to 7. */
+  const coalLevel = (run) => Math.max(0, Math.min(C.COALITIONS.length, Math.floor((run && run.coal) || 0)));
+  /** The coalition whose rule is in force in battle b (default the current one) - its C.COALITIONS row, or null. One at most:
+   *  each has a campaign of its own. */
+  const coalitionAt = (run, b) => { const n = coalLevel(run); return n ? C.COALITIONS.find((x) => x.n <= n && x.campaign === C.campaignOf(b || run.battle)) || null : null; };
+  const coalIs = (run, b, id) => (coalitionAt(run, b) || {}).id === id;
+  /** The King's Summons: 48 basic units at level 1, 12 of each type in C.TYPES' order, uids from 0. */
+  const summonsDeck = () => { const out = []; for (const type of TYPES) for (let i = 0; i < 12; i++) out.push({ uid: out.length, kind: 'unit', type, rank: 1, pips: 0, traits: [] }); return out; };
+  /** The Free Cities: is there no store after won battle b? (Its campaign's boss opens it again.) */
+  const storeShutAt = (run, b) => coalIs(run, b, 'free_cities') && C.CAMPAIGNS.every((c) => c.last !== b);
+  /** The visit after a battle with no store: the chests won stand open in it and the picks wait, nothing is sold; the player
+   *  marches on once they are taken (store.shut). Mutates `out`. */
+  function shutStore(out) {
+    pickStore(out);
+    Object.assign(out.store, { layout: 'shut', picksOnly: false, shut: true, slots: storeStock(out, 0).slots });
+    return out;
+  }
+  /** The generals the Marcher Lords may take as run marches on from its store (one is chosen: choosePick 'hostage'): every held
+   *  one but the Martyr, who never leaves; [] when their campaign does not start next, or one is held already. */
+  const hostageChoices = (run) => (run && !run.hostage && coalIs(run, run.battle + 1, 'marcher_lords') && !coalIs(run, run.battle, 'marcher_lords') ? (run.generals || []).filter((g) => g.id !== 'martyr') : []);
+  /** The hostage back in his seat as he was, once his campaign is won (mutates `out`). */
+  function freeHostage(out) {
+    const h = out.hostage;
+    if (!h) return;
+    delete out.hostage;
+    out.generals = out.generals.slice();
+    out.generals.splice(Math.min(h.seat, out.generals.length), 0, h.g);
+    out.log.push({ battle: out.battle, kind: 'freed', id: h.g.id });
+  }
+  /** The ids of the run's generals, the hostage too: no offer shows one of them. */
+  const generalIds = (run) => ((run && run.generals) || []).concat((run && run.hostage && run.hostage.g) || []).map((g) => g.id);
   function startRun(opts) {
     const o = opts || {};
     const seed = o.seed === undefined || o.seed === null || o.seed === '' ? (Math.random() * 4294967296) >>> 0 : o.seed;
@@ -40107,7 +40246,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // tri001 rules 2: a plain opening - four plain units, no draft (phase straight to the map / battle 1)
     const plain = plainOpening(T);
     // one001 rules 3: opening.deck 'start' - the plain opening's picks on wmp001's 50-card start deck (tun.run.start)
-    const deck = plain && openingTun(T).deck !== 'start' ? plainDeck(T) : startDeck(seed, T, !!o.starter);
+    // gne001 (the Coalition): o.coal, the run's level (0-7); The High King's rule (level 7) is the start deck itself
+    const coal = Math.max(0, Math.min(C.COALITIONS.length, Math.floor(+o.coal || 0))), summons = coalitionAt({ coal }, 1);
+    const deck = summons ? summonsDeck() : plain && openingTun(T).deck !== 'start' ? plainDeck(T) : startDeck(seed, T, !!o.starter);
     let preset = Array.isArray(o.generals)
       ? o.generals.map((g) => (typeof g === 'string' ? { id: g, level: 1 } : { id: g && g.id, level: Math.max(1, Math.floor((g && g.level) || 1)) })).filter((g) => GEN(g.id))
       : null;
@@ -40144,6 +40285,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (run.formations.indexOf(LINE) >= 0 && o.formPath) { const lp = C.linePathOf(o); if (lp.length) run.formPath = { [LINE]: lp }; }
     if (o.tun) run.tun = o.tun;
     if (o.starter) run.starter = true;
+    if (coal) run.coal = coal;
     // one001 rules 34: how the formation grows this run, chosen as it starts and fixed (o.grow 'type' | 'shape'; the title
     // screen's "Choose the type when your formation grows"). Kept only when given: a run without it grows by three drawn
     // shapes (growOf), as every run before rules 34 did.
@@ -40156,7 +40298,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (pk0.length) { run.picks = pk0; run.phase = 'draft'; }
     // one001 rules 25: the standard start deck (tun.run.start, opening.deck 'start') is shaped by the opening's two picks as
     // the army step comes up (shapeDeck clears the flag); the Daily's own recipes clear it (daily.js startRun)
-    if (pk0.some((p) => p.kind === 'army') && openingTun(T).deck === 'start') run.shapeDeck = true;
+    if (!summons && pk0.some((p) => p.kind === 'army') && openingTun(T).deck === 'start') run.shapeDeck = true;
     // wmp001 rules 8 (Wave 6): the run's map (gnd001 rules 9: a Daily's too); a preset start (no draft)
     // stands on battle 1's default node at once
     if (o.map !== false && C.Map) {
@@ -40424,7 +40566,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  and a skirmish kind take theirs from here as buildBattle does (a scenario its `less` off, the Forced March a turn). */
   function turnsAt(run, b) {
     const T = tunOf(run), k = b || (run && run.battle) || 1, ph = phaseAt(run, k);
-    return ph && ph.turns > 0 ? Math.floor(ph.turns) : earlyTurns(T, k) || T.turns || 7;
+    return (ph && ph.turns > 0 ? Math.floor(ph.turns) : earlyTurns(T, k) || T.turns || 7) - (coalIs(run, k, 'old_empire') ? 1 : 0);
   }
   /** tri001 rules 10: the geometry of battle b's phase board (G.phase set), or the standard board. */
   function phaseGeo(run, b) {
@@ -40513,7 +40655,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (SET_KINDS[kind]) {
       const sb = C.scenarioBuild(kind, battleSeed(run.seed, b), T), d = C.scenarioDef(kind);
       out.geo = sb.geo;
-      out.turns = sb.state.turns;
+      out.turns = sb.state.turns - (coalIs(run, b, 'old_empire') ? 1 : 0);
       out.story = d.story;
       out.goals = sb.state.objectives.map((o) => o.goal);
       if (kind === 'citadel') out.tiers = sb.state.tiers.map((z) => ({ id: z.id, name: z.name, slots: z.slots.slice(), mult: z.mult })), out.opens = sb.state.opens;
@@ -42112,7 +42254,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const bringsSeats = (id) => ((GEN(id) || {}).seatsPlus || 0) > 0;
   /** The seats the run holds: bought, plus the seats a held general brings (the Chief of Staff's two, even past the
    *  cap): the most generals it holds now. */
-  const maxGeneralsOf = (run) => boughtSeats(run) + heldSum(run, 'seatsPlus');
+  const maxGeneralsOf = (run) => boughtSeats(run) + heldSum(run, 'seatsPlus') - (run && run.hostage ? 1 : 0);   // (gne001: the hostage's seat stays closed)
   /** Does a general bought now need one of the held to leave (every seat taken)? wmp001 rules 15: general `id` given,
    *  never for one who brings his own seats (the Chief of Staff). */
   const needsLeave = (run, id) => !(id && bringsSeats(id)) && ((run && run.generals) || []).length >= maxGeneralsOf(run);
@@ -42263,6 +42405,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (twists.some((t) => t.id === 'short')) n -= Math.max(0, (T.turns || 7) - (bossTun(T).turns || T.turns || 7));
       opts.turns = Math.max(3, n);
     }
+    // gne001: the Coalition's rule in force
+    const co = coalitionAt(run);
+    if (co) opts.coal = co.id;
     if (part) opts.part = part;
     if (part >= 2) { opts.exclude = placed; if (!split) opts.carry = run.part1.total; }
     // one002 rules 16: the Surveyors once a battle - an earlier part that changed a tile leaves the later ones as dealt
@@ -43435,7 +43580,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     else {
       // tri001 rules 4 (owner: no store "until after we get our first general"): the battles before the general pick open no
       // store, only their picks (pickStore); the last pick marches on (choosePick)
-      if (picksOnlyAt(out, run.battle)) pickStore(out); else toStore(out);
+      // gne001 (the Coalition): the hostage comes home with the boss of his campaign; no store in The Free Cities' campaign
+      if (out.hostage && !coalIs(out, run.battle + 1, 'marcher_lords')) freeHostage(out);
+      const shut = storeShutAt(out, run.battle);
+      if (picksOnlyAt(out, run.battle)) pickStore(out); else if (shut) shutStore(out); else toStore(out);
       // tri001 rules 2: the free picks of this won battle wait at the head of the visit (choosePick)
       // (fix001 rules 2: a level comes by itself, gainFormXp: no pick waits for it)
       // one001 rules 3: the Banner's full bar - its growth pick waits at the head of the visit (choosePick)
@@ -43445,7 +43593,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (vn === 'stopped') { out.volunteersOff = true; res.volunteers = vn; } else if (vn === 'resumed') { delete out.volunteersOff; res.volunteers = vn; }
       const pk = vp.concat(picksAfter(out, run.battle));
       if (pk.length) out.picks = pk;
-      else if (out.store && out.store.picksOnly) next(out);
+      else if (out.store && (out.store.picksOnly || (shut && !out.store.slots.length && !(out.levelUps || []).length))) next(out);
     }
     return out;
   }
@@ -43478,7 +43626,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  `from`'s stores on, with `chance` (seedFrom(seed, 'reprieve', battle, r)), never once the run
    *  bought him, never while held. */
   function reprieveOffered(run, r) {
-    if (!run || run.reprieve || (run.generals || []).some((g) => g.id === 'reprieve' || g.id === 'martyr')) return false;
+    if (!run || run.reprieve || generalIds(run).some((id) => id === 'reprieve' || id === 'martyr')) return false;
     const P = reprieveTun(tunOf(run));
     if (!(P.chance > 0) || storeCampaign(run) < P.from) return false;
     return RNG().next(RNG().seedFrom(run.seed, 'reprieve', run.battle, r > 0 ? Math.floor(r) : 0)).value < P.chance;
@@ -43771,7 +43919,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const has = (kind) => !(st && Array.isArray(st.slots)) || st.slots.some((s) => s && s.kind === kind);
     // tri001 rules 4: a visit of picks alone sells nothing; the curated first store no Restock, Promote, seat, formation slot
     // or Remove (the Recruit, the Academy and Improve on a formation only)
-    if (st && st.picksOnly) return false;
+    if (st && (st.picksOnly || st.shut)) return false;
     // var001 rules 20 (2026-12-04, the owner: "generals should be improvable from the moment you have them"): Promote is on
     // in the curated first store too (the general picked there can be improved at once)
     if (st && st.curated && ['restock', 'genSlot', 'formSlot', 'remove'].indexOf(svc) >= 0) return false;
@@ -44037,6 +44185,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       gensLv: (() => { const e = C.gensOf ? C.gensOf(st) : {}, d = (st.generals || []).filter((g) => e[g.id] && e[g.id].level !== (g.level || 1)); return d.length ? (st.generals || []).map((g) => [g.id, e[g.id] ? e[g.id].level : g.level || 1]) : undefined; })(),
       rent: st.rented || undefined,
       ld: st.longDay ? 1 : undefined,
+      // gne001 (the Coalition): the rule in force, The King's Guard's champions [slot], the cards The Horse Lords kept away
+      coal: st.coal || undefined,
+      champs: st.champions ? st.champions.map((c) => c.slot) : undefined,
+      scat: st.scattered || undefined,
       // one002 rules 4 (new optional keys): the picks before turn 1 {row: The Marshal of the Chosen Ground's, copy: The
       // Strategist's}; the turns that placed more than one card show as several hands of one turn (hands[].t)
       // (one002 rules 16: survey, the Surveyors' change '<slot>:<terrain>')
@@ -44302,19 +44454,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const T = tunOf(run), RT = runTun(T), k0 = r > 0 ? Math.floor(r) : 0;
     // wmp001 rules 6: `own` (the open store's slot specs, restock's) draws on the store's own stalls, extras
     // included: a store saved under rules 5 keeps its stalls through a Restock until it is left
-    const L = Array.isArray(own) ? { slots: own } : layoutOf(run, run.battle);
+    const shut = storeShutAt(run, run.battle);   // gne001 (The Free Cities): the chests alone
+    const L = Array.isArray(own) ? { slots: own } : shut ? { slots: [] } : layoutOf(run, run.battle);
     const R = stream(typeof contentSeed === 'number' ? contentSeed : RNG().seedFrom(run.seed, 'store', run.battle, k0));
     const w = rarityFor(T, storeCampaign(run)), rank = offerRank(T, run.battle);
     const kinds = RT.leaderKinds || ['officer', 'hero', 'hero', 'engineer'];
     // one003 rules 5 (meeting item 2): `deck` - every named hero and officer the run holds or the visit shows outside these
     // stalls (heldLeaderCards: the deck, the Covered Wagon's card, a chest being opened; not the stalls this stock replaces)
-    const deck = (run.deck || []).concat(heldLeaderCards(run, { slots: false }).filter((c) => !(run.deck || []).some((d) => d && d.kind === c.kind && d.id === c.id))), held = (run.generals || []).map((g) => g.id);
+    const deck = (run.deck || []).concat(heldLeaderCards(run, { slots: false }).filter((c) => !(run.deck || []).some((d) => d && d.kind === c.kind && d.id === c.id))), held = generalIds(run);
     const late = run.battle >= (typeof RT.lateOfferFrom === 'number' ? RT.lateOfferFrom : 20);
     // rules 15: the first store of a starter run its subset
     const first = run.battle <= 1, gok = generalFilter(run, first), lok0 = run.starter && first ? starterOk(T) : null;
     const lok = lok0;
     const specs = L.slots.slice();
-    const plus = run.offerPlus > 0 && !own ? Math.floor(run.offerPlus) : 0;
+    const plus = run.offerPlus > 0 && !own && !shut ? Math.floor(run.offerPlus) : 0;
     for (let i = 0; i < plus; i++) specs.push({ kind: 'recruit', extra: true });
     // str001 rules 18: a won mission's spoils, a free pack slot
     // wmp001 rules 11: the reward chest or boss chest (chest: its kind, for the store to dress it)
@@ -44794,7 +44947,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // card, an opening shown)
     const deck0 = (run.deck || []).concat(open.filter((c) => c.kind !== 'general'));
     const deck = deck0.concat(heldLeaderCards(run).filter((c) => !deck0.some((d) => d && d.kind === c.kind && d.id === c.id))), n = showOf(row);
-    const held = (run.generals || []).map((g) => g.id).concat(open.filter((c) => c.kind === 'general').map((c) => c.id));
+    const held = generalIds(run).concat(open.filter((c) => c.kind === 'general').map((c) => c.id));
     const first = run.battle <= 1, lok0 = run.starter && first ? starterOk(T) : null;
     const lok = lok0;
     const unit = (t, r) => ({ kind: 'unit', type: t, rank: Math.max(1, r || rank), pips: 0, traits: [] });
@@ -45224,7 +45377,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  holds) | null. */
   function heldItem(run, it) {
     if (!run || !it) return null;
-    if (it.kind === 'general') return (run.generals || []).some((g) => g.id === it.id) || (run.rented && run.rented.id === it.id) ? 'held' : null;
+    if (it.kind === 'general') return generalIds(run).indexOf(it.id) >= 0 || (run.rented && run.rented.id === it.id) ? 'held' : null;
     // frm002 rules 3: a legendary Improvement owned, or Regimental Colours with no legal pick, cannot be bought
     if (it.kind === 'improvement') return impTier(run, it.id) ? 'held' : null;
     if (it.kind === 'ware') return C.QM && C.QM.legal(run, it.id) ? null : 'no pick';
@@ -46274,12 +46427,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     noPack(run);
     const out = clone(run);
     out.log.push({ battle: run.battle, kind: 'march', bought: (run.store.bought || []).length, gold: run.gold || 0 });
+    // gne001 (the Coalition): the Marcher Lords take a general before their campaign's first battle - the choice waits in a
+    // visit of picks alone, which marches on
+    if (hostageChoices(run).length) { pickStore(out); out.picks = [{ kind: 'hostage', battle: run.battle }]; return out; }
     next(out);
     // tri001 rules 15 (2026-11-30, owner: "I'd like to be able to go back and forth from the store/map, now that I can tweak
     // formations"): on the map the run keeps the store visit it left (out.back: the store as it stood, what next() cleared,
     // the log's length before the march), so backToStore can stand it up again; never a visit of picks alone
     delete out.back;
-    if (out.phase === 'map' && !run.store.picksOnly) {
+    if (out.phase === 'map' && !run.store.picksOnly && !run.store.shut) {
       const keep = {};
       for (const k of BACK_KEYS) if (run[k] !== undefined) keep[k] = clone(run[k]);
       out.back = { store: clone(run.store), keep, logLen: run.log.length };
@@ -46427,6 +46583,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       for (const id of Object.keys(sp.improvements)) { const t = Math.floor(sp.improvements[id]); if (isImp(id) && t >= 1) im[id] = Math.min(t, Math.max(1, impPrices(out, id).length)); }
       if (Object.keys(im).length) out.improvements = im; else delete out.improvements;
     }
+    // gne001: the Coalition's level and its hostage
+    if (coalLevel(out)) out.coal = coalLevel(out); else delete out.coal;
+    if (out.hostage && !(out.hostage.g && GEN(out.hostage.g.id))) delete out.hostage;
     // frm001 rules 2: rules 27's seat levels are gone
     delete out.seatLevels;
     // wmp001 rules 4 (2026-11-18): formations belong to the run - a held teacher (retired) is his formation
@@ -46558,6 +46717,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ordersHeld, orderSlotsOf, orderSlotsFree, orderSlotPrice, canBuyOrderSlot, buyOrderSlot, slotOrdersOn, notCard,
     // ptl001 rules 3: gold earned goes to a debt first
     earn,
+    // gne001: the Coalition
+    coalLevel, coalitionAt, storeShutAt, hostageChoices, generalIds,
     // the start
     startRun, startDeck, draftStep, draftOptions, draftPick,
     // battles and bosses
@@ -58204,6 +58365,41 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 </script>
 <script>
 /*
+ * gne001/ui/coalition.js - the Coalition on the screens (levels 0 to 7; the engine: C.COALITIONS, Run.coalitionAt).
+ * L1Coalition = {
+ *   pickHtml(n)      the title's picker beside New run: the levels 0 to 7, then a line a power in it (level 0: "No coalition")
+ *   linesHtml(n)     those lines alone
+ *   chipHtml(id)     the battle's chip: the rule in force in this campaign (as a skirmish kind's, .sk-kind); '' for none
+ *   word(run)        "Coalition 3", or '' at level 0
+ *   icon(id)         a power's glyph
+ *   seatHtml(run)    the hostage's seat, greyed, for the generals' columns; '' without one
+ * }
+ */
+(function () {
+  'use strict';
+  const G = globalThis, C = G.TTFCore4;
+  const GLYPH = { siege_princes: 'supply', kings_guard: 'cross', marcher_lords: 'lock', horse_lords: 'cav', free_cities: 'gate', old_empire: 'turn', high_king: 'crown' };
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (id) => (G.L1Icons && G.L1Icons.use ? G.L1Icons.use(GLYPH[id] || 'boss') : '');
+  const linesHtml = (n) => (n > 0 ? C.COALITIONS.slice(0, n).map((x) => '<div class="co-l"><span class="co-ic">' + icon(x.id) + '</span><span class="co-t"><b>' + esc(x.name) + '</b><i>Campaign ' + ROMAN[x.campaign] + '</i><small>' + esc(x.line) + '</small></span></div>').join('') : '<div class="co-none">No coalition</div>');
+  const pickHtml = (n) => '<div class="co-box" data-n="' + n + '"><div class="co-h" id="co-h">Coalition</div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' +
+    Array.from({ length: C.COALITIONS.length + 1 }, (x, k) => '<button type="button" class="co-b' + (k === n ? ' on' : k && k < n ? ' in' : '') + '" data-a="coal" data-n="' + k + '" data-sfx="none" role="radio" aria-checked="' + (k === n) + '" aria-label="Coalition level ' + k + '">' + k + '</button>').join('') +
+    '</div><div class="co-ls" aria-live="polite">' + linesHtml(n) + '</div></div>';
+  const chipHtml = (id) => {
+    const d = id && C.coalitionDef(id);
+    return d ? '<div class="sk-kind co-chip" data-coal="' + esc(id) + '"><span class="tw-ic">' + icon(id) + '</span><span><b>' + esc(d.rule) + '</b><small>' + esc(d.line) + '</small></span></div>' : '';
+  };
+  const word = (run) => { const n = C.Run.coalLevel(run); return n ? 'Coalition ' + n : ''; };
+  const seatHtml = (run) => {
+    const g = run && run.hostage && run.hostage.g, d = g && C.generalDef(g.id);
+    return d ? '<div class="seat lock co-host" aria-label="' + esc(d.name + ' is held hostage') + '"><span class="sr">' + icon('marcher_lords') + '</span><span class="st"><b>' + esc(d.name) + '</b><span>Hostage</span></span></div>' : '';
+  };
+  G.L1Coalition = { pickHtml, linesHtml, chipHtml, word, icon, seatHtml, ROMAN };
+})();
+</script>
+<script>
+/*
  * gne001/ui/board.js - L1Board: the battle board as a lit diorama (docs/LOOP001-UI.md "Battle
  * screen"; ported from the mock docs/mocks/loop001/diorama.js and generalised to the engine's
  * battle state). A CSS 3D perspective plane (TILT 44 deg) of textured terrain tiles; props and
@@ -59001,9 +59197,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  (an open tile touching a champion: the factor a unit there takes). */
   function bossCues(st, G0) {
     const sc = st && st.scenario, G = G0 || C.geoOf(st), out = { hill: {}, champ: {}, half: {} };
-    if (!sc) return out;
-    for (const z of sc.hill || []) { const left = (z.slots || []).filter((s) => G.isReal(s)).sort((a, b) => G.colOf(a) - G.colOf(b))[0]; if (left !== undefined) out.hill[left] = fmx(z.mult); }
-    const ch = sc.champions || [], h = sc.half > 0 ? sc.half : 0.5;
+    if (!sc && !(st && st.champions)) return out;
+    for (const z of (sc && sc.hill) || []) { const left = (z.slots || []).filter((s) => G.isReal(s)).sort((a, b) => G.colOf(a) - G.colOf(b))[0]; if (left !== undefined) out.hill[left] = fmx(z.mult); }
+    const ch = C.championsOf(st), h = C.champHalf(st);
     ch.forEach((c, k) => { out.champ[c.slot] = k + 1; });
     if (ch.length) for (const s of G.real) {
       if (out.champ[s]) continue;
@@ -60868,7 +61064,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const n = R.chestsLeft ? R.chestsLeft(run2).length : 0;
     if (n) return n > 1 ? 'chests' : 'chest';
     const ST = globalThis.L1Store;
-    if ((ST && ST.chestStage && ST.chestStage(run2, false)) || (run2.levelUps || []).length || (R.pickNow && R.pickNow(run2))) return '';
+    if ((ST && ST.chestStage && ST.chestStage(run2, false)) || (run2.levelUps || []).length || (R.pickNow && R.pickNow(run2)) || (run2.store && run2.store.shut)) return '';
     return 'store';
   }
   /** Why held card `card` may not take tile `slot` of st, in one short line: {text, icon}, from the rules legalSlots
@@ -60889,6 +61085,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     if (eng && C.twistsOf(st).some((t) => t.id === 'four_towers')) return { text: 'Nothing can be built in this battle', icon: 'fort' };
     if (st.scenario) { const w = scenRefusal(st, card, slot); if (w) return w; }
+    if ((st.champions || []).some((c) => c.slot === slot)) return { text: 'An enemy champion stands here', icon: 'xmark' };
     // gne001 rules 5: a Troop Enhancement goes on an open tile beside a complete formation - the rule it fails, in the engine's words
     if (card.kind === 'enhance') { const w = C.enhanceWhy(st, card, slot); if (w) return { text: w, icon: 'enhance' }; }
     // gne001 rules 2: a great gun - the first of its needs that fails here, in the engine's words; and the tiles a gun lies on
@@ -62671,7 +62868,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         '<span class="tw-ic">' + (Mo && Mo.twistIcon ? Mo.twistIcon(b.id) : icon('boss')) + '</span>' +
         '<span><b>' + esc(TWIST_SHORT[b.id] || b.name) + (b.id === 'home_off' && TYPES.indexOf(b.type) >= 0 ? icon(b.type) : '') + '</b>' +
         '<span class="tw-line">' + esc(Mo && Mo.twistLine ? Mo.twistLine(b, T, turns) : C.fillDesc(b.short || '', T)) + '</span></span></button>')).join('') +
-        skKindHtml(S.st, S.run);
+        skKindHtml(S.st, S.run) + (globalThis.L1Coalition ? L1Coalition.chipHtml(S.st.coal) : '');
       // rules 8: the walled Siege shows its two sides in place of the one target
       const sg = sd.siege, kf = Array.isArray(sd.fronts) ? sd.fronts : null;
       let head, rows = null, rowsSel = null;
@@ -66520,7 +66717,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // wmp001 rules 15 (task D): the Chief of Staff's second seat, while open, is the last open one and wears his name
     // tri001 rules 3: in battles 1-3 of a plain run the seats wait for the general who takes command after battle 3
     const gAt = R.generalAt ? R.generalAt(run) : 0, w = gAt && run && run.battle <= gAt && !((run.generals || []).length) ? { generalAt: gAt } : undefined;
-    return Array.from({ length: Math.max(0, n.open - his) }, (x, k) => K.seatChip('open', w)).join('') + (his ? K.seatChip('his', w) : '') + (n.locked ? K.seatChip('lock', w) : '');
+    return Array.from({ length: Math.max(0, n.open - his) }, (x, k) => K.seatChip('open', w)).join('') + (his ? K.seatChip('his', w) : '') + (globalThis.L1Coalition ? L1Coalition.seatHtml(run) : '') + (n.locked ? K.seatChip('lock', w) : '');
   }
 
   /** frm001 after rules 9 (display; no rule change): can the cards left (the pile and this hand) not deal a hand for
@@ -69068,6 +69265,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // when Run.nodePreview knows them (twistsSure); the board's terrain counted (Run.nodeTerrain), "Hidden by fog" under
     // the Fog of War
     out.twists = twistRows(run, u, pv, T, st === 'open');
+    // the Coalition: the power leading this campaign and its rule
+    const co = R.coalitionAt(run, u.battle);
+    if (co) out.coal = { id: co.id, name: co.name, line: co.line };
     // gnd001 rules 1: broken ground - its name, its board drawn, its pay and whether the army's formations fit there
     if (u.type === 'ordinary' || u.type === 'clash' || u.type === 'hard') {
       let gp = null;
@@ -69192,6 +69392,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const CH = Chart(), gl = L.glyph && L.glyph.kind === 'terr' && CH && CH.glyphIcon ? CH.glyphIcon(L.glyph.k) : icon((L.glyph && L.glyph.k) || 'any');
     return '<div class="wm-cl terr land"><span class="wm-ci">' + gl + '</span><span>' + esc(short ? L.short : L.text) + '</span></div>';
   }
+  /** The Coalition's row on a report: the leading power, its rule. */
+  const coalRow = (ci) => (ci.coal && G.L1Coalition ? '<div class="wm-tws"><div class="wm-tw" data-coal="' + esc(ci.coal.id) + '"><span class="wm-ci">' + G.L1Coalition.icon(ci.coal.id) + '</span><span><b>' + esc(ci.coal.name) + '</b> <i class="tw-l">' + esc(ci.coal.line) + '</i></span></div></div>' : '');
   function cardHtml(ci) {
     if (!ci) return '';
     // wmp001 rules 10 (review): a glyph the icon set lacks (mixed ground) is drawn from the map's own GLYPH
@@ -69211,7 +69413,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       ci.lines.filter((l) => l.cls !== 'pc').map((l) => line(l.icon, l.text, l.cls)).join('') +
       // 2026-11-26: the twists, one row each (the battle's glyph, its name, its line), under the node's own lines
       (ci.twists && ci.twists.length ? '<div class="wm-tws">' + ci.twists.map((t) => '<div class="wm-tw" data-tw="' + esc(t.id) + '"><span class="wm-ci">' +
-        (t.kind ? icon(TW_GLYPH[t.id] || 'boss') : G.L1Icons && G.L1Icons.twist ? G.L1Icons.twist(t.id) : icon('boss')) + '</span><span><b>' + esc(t.name) + '</b> <i class="tw-l">' + esc(t.line) + '</i></span></div>').join('') + '</div>' : '') +
+        (t.kind ? icon(TW_GLYPH[t.id] || 'boss') : G.L1Icons && G.L1Icons.twist ? G.L1Icons.twist(t.id) : icon('boss')) + '</span><span><b>' + esc(t.name) + '</b> <i class="tw-l">' + esc(t.line) + '</i></span></div>').join('') + '</div>' : '') + coalRow(ci) +
       ci.lines.filter((l) => l.cls === 'pc').map((l) => line(l.icon, l.text, l.cls)).join('') +
       (ci.reward ? line(ci.reward.mark, ci.reward.text, 'rw k-' + ci.reward.kind) : '') +
       (ci.warn ? line('xmark', ci.warn, 'warn') : '') +
@@ -69441,7 +69643,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (var001 display notes: with no board under the emblem, the rest of the summons runs the whole width under it)
       '<div class="bs-more">' +
           (ci.twists && ci.twists.length ? '<div class="wm-tws">' + ci.twists.map((t) => '<div class="wm-tw" data-tw="' + esc(t.id) + '"><span class="wm-ci">' +
-            (G.L1Icons && G.L1Icons.twist ? G.L1Icons.twist(t.id) : icon('boss')) + '</span><span><b>' + esc(t.name) + '</b> ' + esc(t.line) + '</span></div>').join('') + '</div>' : '') +
+            (G.L1Icons && G.L1Icons.twist ? G.L1Icons.twist(t.id) : icon('boss')) + '</span><span><b>' + esc(t.name) + '</b> ' + esc(t.line) + '</span></div>').join('') + '</div>' : '') + coalRow(ci) +
           ex.lines.map((l) => line(l.icon, l.text, 'bx' + (l.cls ? ' ' + l.cls : ''))).join('') +
           (ci.reward ? line(ci.reward.mark, ci.reward.text, 'rw k-' + ci.reward.kind) : '') +
           (last ? line('crown', 'Win it and the run is won', 'rw') : '') +
@@ -69976,7 +70178,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!S || !S.modal) return;
       const seats = R.maxGeneralsOf ? R.maxGeneralsOf(run) : (run.generals || []).length, viewW = sz.w;
       const st = Cards().seatsOf ? Cards().seatsOf(run) : { open: 0, locked: 0 }, chip = (k) => (Cards().seatChip ? Cards().seatChip(k) : '');
-      const chips = Array.from({ length: st.open }, (x, k) => chip(st.his && k === st.open - 1 ? 'his' : 'open')).concat(st.locked ? [chip('lock')] : []);
+      const chips = Array.from({ length: st.open }, (x, k) => chip(st.his && k === st.open - 1 ? 'his' : 'open')).concat((G.L1Coalition && G.L1Coalition.seatHtml(run)) || []).concat(st.locked ? [chip('lock')] : []);
       const w = Math.min(viewW - 40, 300 + 150 * Math.max(1, (run.generals || []).length + (chips.length ? 1 : 0)));
       const md = S.modal(app.stage || root, { w, top: 120, title: 'Your generals', line: (run.generals || []).length + ' of ' + seats + ' seats' + (st.open ? ': ' + st.open + ' open, hire in the store' : ''),
         body: '<div class="row wm-gens">' + (run.generals || []).map((g) => plaque(g, { T, run, size: 'col' })).join('') + (chips.length ? '<div class="wm-seats">' + chips.join('') + '</div>' : '') + '</div>', buttons: [{ a: 'cancel', label: 'Close', cls: 'ghost' }] });
@@ -72705,6 +72907,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // wmp001 rules 15 (task D): the Chief of Staff's open extra seat, last: a plain Open seat in his violet edge (owner, after rules 15)
         .concat(Array.from({ length: st.open }, (x, k) => (st.his && k === st.open - 1 ? '<div class="qm-g1 open his"><span class="gi">' + icon('general') + '</span><span class="nm">Open seat</span></div>'
           : '<div class="qm-g1 open"><span class="gi">' + icon('general') + '</span><span class="nm">Open seat</span></div>')))
+        .concat(run.hostage && run.hostage.g ? ['<div class="qm-g1 lock"><span class="gi">' + icon('lock') + '</span><span class="nm">' + esc(gName(run.hostage.g)) + ' · Hostage</span></div>'] : [])
         .concat(st.locked ? ['<div class="qm-g1 lock"><span class="gi">' + icon('lock') + '</span><span class="nm">Locked seat</span></div>'] : []);
       return '<div class="lab">Your generals <span class="qm-gn"><span class="lg">' + gs.length + (gs.length === 1 ? ' general in ' : ' generals in ') + R.maxGeneralsOf(run) + ' seats</span><span class="sh">' + gs.length + '/' + R.maxGeneralsOf(run) + ' seats</span></span></div><span class="qm-eye">' + icon('eye') + '</span>' +
         (anySell ? '<div class="qm-gsl">' + sellLine(run) + '</div>' : '') +
@@ -73592,6 +73795,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const head = (cls, title, count, buy) => '<div class="so-oh"><h4 class="so-h' + cls + '">' + title + '<i>' + count + '</i></h4>' + (buy || '') + '</div>';
       const seatCell = (his) => '<div class="so-gb so-seat"><b>Open seat' + (his ? ' (the Chief of Staff\u2019s)' : '') + '</b><span class="sub">' + (cur ? 'More generals for hire from the next store' : 'Hire a general on the Offers tab') + '</span></div>';
       const gcells = gs.map((g) => genBox(v, g)).concat(Array.from({ length: st.open || 0 }, (x, k) => seatCell(st.his && k === st.open - 1)));
+      const hg = v.hostage && v.hostage.g;
+      if (hg) gcells.push('<div class="so-gb so-seat co-hostb"><b>' + esc(gName(hg)) + '</b><span class="sub">Hostage</span></div>');
       if (!gcells.length) gcells.push('<div class="so-gb so-seat"><b>No generals yet</b><span class="sub">' + (cur ? 'Generals are for hire from the next store' : 'Hire one on the Offers tab') + '</span></div>');
       // tri001 rules 4: the curated first store sells no seat and no slot
       const seatBuy = !cur && typeof sp === 'number' ? buyRow('seat', tileBtn('seat', gi, 'Buy seat', sp, R.canBuyGenSlot(v), 'Buy general seat ' + (seats + 1) + ' for ' + sp + ' gold')) : '';
@@ -75586,6 +75791,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const its = (run.generals || []).map((x) => '<div class="qm-it" data-k="' + esc(x.id) + '">' + heldHtml(x) + '</div>')
       // wmp001 rules 15 (task D): the Chief of Staff's open extra seat, last: a plain Open seat in his violet edge (owner, after rules 15)
       .concat(Array.from({ length: gv.open }, (y, k) => '<div class="qm-it qm-seatb qm-seato">' + chip(gv.his && k === gv.open - 1 ? 'his' : 'open') + '</div>'))
+      .concat(run.hostage && globalThis.L1Coalition ? ['<div class="qm-it qm-seatb">' + L1Coalition.seatHtml(run) + '</div>'] : [])
       .concat(gv.locked ? ['<div class="qm-it qm-seatb">' + chip('lock') +
         '<button class="qm-mb ok' + (R.canBuyGenSlot(run) ? '' : ' off') + '" data-p="seat" data-sfx="none"><span class="v">Buy a seat</span><span class="qm-mp">' + icon('gold') + gv.price + '</span></button></div>'] : []);
     // (wmp001 rules 10: the seats-full pop-up gives its own line and the general waiting, x.line / x.pre)
@@ -77497,15 +77703,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  any other pick past it: none). */
   const storyOf = (p) => {
     if (!p) return '';
+    if (p.kind === 'hostage') return 'He is held until battle 30 is won.';
     if (p.kind === 'grow' && p.battle === 0) return 'Your formation drilled before the war: it starts one unit larger.';   // (the Daily's Early Drill)
     if (p.kind === 'grow') return typeof p.price === 'number' ? 'Gold spent on drill: your formation grows now.' : 'Your formation has drilled long enough to grow.';
     return STORY[PICK_KEY[p.kind] + p.battle] || (p.kind === 'unit' && p.battle >= 4 ? STORY.unitN : '');
   };
   /** The pick screen's instruction (its title) by kind. */
-  const PICK_TITLE = { formation: 'Choose a formation', unit: 'Choose a company', general: 'Choose your general', line: 'Choose your formation', grow: 'Choose its next shape' };
+  const PICK_TITLE = { formation: 'Choose a formation', unit: 'Choose a company', general: 'Choose your general', line: 'Choose your formation', grow: 'Choose its next shape', hostage: 'Choose the hostage' };
   // (2026-12-26: a done growth step of the opening - the Daily's Early Drill - reads its size, not the formation's name a second time)
   const growDone = (run) => { const path = C.linePathOf ? C.linePathOf(run) : [], n = String(path[path.length - 1] || '').replace(/[^a-z]/g, '').length; return n ? n + ' units' : 'Next shape'; };
-  const PICK_STEP = { formation: 'Formation', unit: 'Company', general: 'General', line: 'Your formation', grow: 'Next shape', army: 'Your army' };
+  const PICK_STEP = { formation: 'Formation', unit: 'Company', general: 'General', line: 'Your formation', grow: 'Next shape', army: 'Your army', hostage: 'The hostage' };
   /** The picks of this visit in order (done, now, to come): the log's picks of this battle, then run.picks. */
   function visitPicks(run) {
     // one001 rules 24: the opening's picks are logged at battle 0 (before battle 1): the visit is the waiting pick's battle,
@@ -77624,7 +77831,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     let stage = 'kind', kind = null, slot = null, add = null;
     const timers = [];
     let grown = null;   // (2026-12-24: taken - the moment showing, growOn; nothing here acts again)
-    const sub = paid ? 'Improve, in the store' : run.store && run.store.picksOnly ? 'Then on to battle ' + (p.battle + 1) : 'Before the store';
+    const sub = paid ? 'Improve, in the store' : run.store && (run.store.picksOnly || run.store.shut) ? 'Then on to battle ' + (p.battle + 1) : 'Before the store';
     const okLabel = () => (paid ? 'Improve · ' + icon('gold') + '<span class="n">' + p.price + '</span>' : 'Confirm');
     const ready = () => (stage === 'kind' ? !!kind : stage === 'slot' ? slot !== null : !!add);
     // 2026-12-26: "Choose its slot" gives way to Confirm on the same spot, its choice already lit: the upgrade is for good, so
@@ -77805,7 +78012,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const stepsHtml = steps.map((x, i) => (i ? '<span class="mo-link' + (x.done || x.now ? ' on' : '') + '"></span>' : '') +
       '<div class="mo-step ' + (x.done ? 'done' : x.now ? 'now' : 'todo') + '"><span class="d">' + (x.done ? CHECK : i + 1) + '</span><span class="t">' + esc(x.done ? (x.kind === 'unit' ? TYPE_NAMES[x.id] || x.id : x.kind === 'grow' ? growDone(run) : x.kind === 'line' ? (C.lineNameOf ? C.lineNameOf(run) : 'Your formation') : optName(x.id)) : PICK_STEP[x.kind]) + '</span></div>').join('');
     const pairStart = isLine && opts.every((o) => o.size === 2);   // 2026-12-11 (owner): no Recommended on the pair starts - "there really is no difference"
-    const rated = isShape ? (C.Advice && C.Advice.lineRate && opts.length > 1 && !pairStart ? C.Advice.lineRate(run, opts, kind) : null) : !isUnit && C.Advice ? C.Advice.rate(run, opts) : null;
+    const rated = isShape ? (C.Advice && C.Advice.lineRate && opts.length > 1 && !pairStart ? C.Advice.lineRate(run, opts, kind) : null) : !isUnit && kind !== 'hostage' && C.Advice ? C.Advice.rate(run, opts) : null;
     const rateOf = (id) => (rated || []).find((x) => x.id === id) || null;
     const best = (rated || []).find((x) => x.best) || null;
     const K = Cards(), plaque = K.plaque || (() => '');
@@ -77824,7 +78031,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (one001 rules 34: a growth by type - one card a type, up to four; its sub-line says the role sets the place)
     // one001 rules 3: Improve's growth pick says its price (paid when a shape is taken)
     const paid = isGrow && typeof p.price === 'number';
-    const title = isForm && opts.length === 1 ? 'A formation · free' : PICK_TITLE[kind] + (paid ? '' : ' · free');
+    const title = isForm && opts.length === 1 ? 'A formation · free' : PICK_TITLE[kind] + (paid || kind === 'hostage' ? '' : ' · free');
     const top = isGrow && R.lineSize ? R.lineSize(run) : 0;
     const vHead = isShape ? '<div class="vp-head mo-rise" style="--d:30ms"><div class="mo-title vp-title"><span class="vp-nm">' + esc(isLine ? 'Choose your formation' : C.lineNameOf ? C.lineNameOf(run) : 'Your formation') + '</span>' +
       (isGrow ? '<span class="vp-lv">' + (top + 1) + ' units<small> of ' + (R.lineCap ? R.lineCap(run) : 7) + '</small></span>' : '') + '</div>' +
@@ -77832,7 +78039,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // tri001 rules 4: no store before the general pick: the picks lead straight on to the next battle
     // fix001 rules 6: the opening's pick (battle 0, phase 'draft') comes before battle 1
     const opening = p.battle === 0;
-    const sub = opening ? 'Before battle 1' : paid ? 'Improve, in the store' : run.store && run.store.picksOnly ? 'Then on to battle ' + (p.battle + 1) : 'Before the store';
+    const sub = opening ? 'Before battle 1' : paid ? 'Improve, in the store' : run.store && (run.store.picksOnly || run.store.shut) ? 'Then on to battle ' + (p.battle + 1) : 'Before the store';
     root.innerHTML = app.topbar({ title: opening ? 'A new run' : 'After battle ' + p.battle, sub, battle: run.battle }) +
       '<div class="mo mo-draft mo-pick k-' + kind + (isShape ? ' k-variant' : '') + (reduced(ctx) ? ' still' : '') + (hintOn(app) ? '' : ' nohint') + '"><div class="mo-glow"></div>' +
       (lead ? '<div class="pk-story mo-rise">' + esc(lead) + '</div>' : '') +
@@ -79074,6 +79281,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
     };
   }
+  /** " · Coalition 3" after an end screen's line; '' at level 0. */
+  const coalTail = (run) => { const w = G.L1Coalition ? G.L1Coalition.word(run) : ''; return w ? ' · ' + w : ''; };
   function won(root, ctx) {
     const app = ctx.app, run = ctx.run, T = ctx.T;
     const plaque = Cards().plaque || (() => '');
@@ -79087,7 +79296,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // var001 rules 9: the war won on The Grand Field names the highest banner its last battle reached (Victory, Decisive
     // Victory, Rout) as the kicker, and the dispatch carries it as a cell (wonCells)
     const ban = finalBanner(run);
-    const kick = '<div class="mo-kick mo-rise">' + esc(ban ? ban.name : 'Victory') + '</div><div class="mo-title gold ch-tt">' + (cap ? 'The capital falls' : 'The war is won') + '</div>';
+    const kick = '<div class="mo-kick mo-rise">' + esc(ban ? ban.name : 'Victory') + coalTail(run) + '</div><div class="mo-title gold ch-tt">' + (cap ? 'The capital falls' : 'The war is won') + '</div>';
     const rec = recordOf(run, kick, { settle: !reduced(ctx) });
     if (rec) return wonChart(root, ctx, rec, n, wonCells(ws));
     // rules 15 (2026-11-10, review, D1): the breached wall, battles won, the best battle and the
@@ -79095,7 +79304,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     root.innerHTML = app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }) +
       // (2026-11-30, owner: "winscreen generals are clipped": six or seven generals stand in two rows, g2, the scene a little smaller)
       '<div class="mo mo-won' + (rec ? ' rec' : '') + (reduced(ctx) ? ' still' : '') + (run.generals.length > 5 ? ' g2 n' + run.generals.length : '') + '"><div class="mo-rays won"></div><div class="mo-glow gold"></div><div class="mo-flecks" data-r="flecks" aria-hidden="true"></div><div class="mo-center">' +
-      '<div class="mo-kick mo-rise">Victory</div>' +
+      '<div class="mo-kick mo-rise">Victory' + coalTail(run) + '</div>' +
       // war050 rules 2 (2026-11-14): a run that goes on past the capital ends at the coast: the war won,
       // the shore with the player's own camp (campScene) where the breached wall stood
       '<div class="mo-title huge gold mo-rise" style="--d:60ms">' + (cap ? 'The capital falls' : 'The war is won') + '</div>' +
@@ -79373,7 +79582,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         side: '<div class="pnl mo-score">' + paperOf('score' + b, 'slip') + '<span class="sr-pin" aria-hidden="true"></span><div class="mo-sv"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + shortN(total) + '</b></div>' +
           '<div class="c"><span class="k">Target</span><b>' + icon('target') + shortN(target) + '</b></div></div>' +
           '<div class="mo-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-          '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div>' + was + '</div>' +
+          '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won' + coalTail(run) + '</div>' + was + '</div>' +
           goBtn('New run', 'again') + endBtns(app, run, true),
         acts: Object.assign({ again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }, endActs(app, run, ctx.T, root, 'lost'))
       });
@@ -79389,7 +79598,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="mo-title big mo-rise" style="--d:60ms">The campaign ends at Battle ' + b + '</div>' +
       '<div class="mo-sub mo-rise" style="--d:90ms">' + esc(camp.name || '') + '</div>' +
       // map001 rules 2: the record of the march in place of the run track (its battles' boards, numbers, the loss in red)
-      '<div class="mo-far mo-rise' + (rec ? ' rec' : '') + '" style="--d:140ms">' + (rec || track30(run)) + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won</div>' + was + '</div>' +
+      '<div class="mo-far mo-rise' + (rec ? ' rec' : '') + '" style="--d:140ms">' + (rec || track30(run)) + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won' + coalTail(run) + '</div>' + was + '</div>' +
       // after rules 15 (owner): the two numbers a step smaller from 6 digits (moments.css .mo-sv.dN), so they fit the plate
       '<div class="pnl mo-score mo-rise" style="--d:200ms"><div class="mo-sv' + (Math.max(shortN(total).length, shortN(target).length) >= 6 ? ' d' + Math.min(11, Math.max(shortN(total).length, shortN(target).length)) : '') + '"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + shortN(total) + '</b></div>' +
         '<div class="c"><span class="k">Target</span><b>' + icon('target') + shortN(target) + '</b></div></div>' +
@@ -81963,7 +82172,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="hm-name' + e(200) + '>' + logoSvg() + '<span class="hm-sheen" aria-hidden="true"><span class="hm-band"></span></span></div>' +
       '<div class="hm-pitch' + e(880) + '>' + P.map(esc).join('<i aria-hidden="true"></i>') + '</div>' + recs +
       '<div class="hm-btns' + e(btnsAt) + '>' + top + '<div class="hm-row">' + (live ? fresh : '') +
-      '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + rbHtml + '</div></div>' +
+      '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + (app.coalPref && G.L1Coalition ? G.L1Coalition.pickHtml(app.coalPref()) : '') + rbHtml + '</div></div>' +
       '<button class="btn-round hm-menu" data-a="menu" data-sfx="open" aria-label="Menu">' + icon('menu') + '</button>' +
       '<button class="hm-snd' + (soundOn(app) ? ' on' : '') + '" data-a="sound" data-sfx="none" role="switch" aria-checked="' + soundOn(app) + '">' + SND_ICON + 'Sound<i></i></button>' +
       (share ? '<div class="hm-foot">Shares anonymous play data to tune the game · turn it off in the menu</div>' : '') + a2hsHtml() + '</div>';
@@ -81999,9 +82208,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     btns.addEventListener('animationend', (ev) => { if (ev.target === btns) takeTaps(); });
     let rb = null;
     try { rb = rbHtml && RB.mount ? RB.mount(root, app) : null; } catch (err) { rb = null; /* the board never holds the title up */ }
+    /** The Coalition's picker beside the buttons: high enough that all seven lines end above the Sound switch, whatever the level,
+     *  so its numbers never move under a finger. */
+    const setCoal = () => {
+      const bx = btns.querySelector('.co-box'), sn = root.querySelector('.hm-snd');
+      if (!G.L1Coalition || !bx || !bx.getBoundingClientRect || !sn) return;
+      bx.style.top = '';
+      const ls = bx.querySelector('.co-ls'), now = ls.innerHTML, b = btns.getBoundingClientRect(), k = b.width / (btns.offsetWidth || 1) || 1;
+      ls.innerHTML = G.L1Coalition.linesHtml(7);
+      const h = bx.offsetHeight;
+      ls.innerHTML = now;
+      bx.style.top = Math.min(0, Math.round((sn.getBoundingClientRect().top - b.top) / k) - 5 - h) + 'px';
+    };
+    setCoal();
     const go = () => {
       if (went) return;
       went = true;
+      setCoal();
       if (!box.isConnected) return;
       box.classList.add('go');
       if (still) takeTaps(); else timers.push(setTimeout(takeTaps, btnsAt + 600 + 80));
@@ -82018,7 +82241,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => timers.push(setTimeout(() => draw(W), 0)));
     // the window changed the stage's width (app.js fit, a wide window): the field is laid out again for it
     const stg = app.stage || (root.closest ? root.closest('#stage') : null);
-    const onShape = (ev) => { const w = Math.max(1180, Math.round((ev && ev.detail && ev.detail.w) || 1180)); if (w !== drawnW) draw(w); };
+    const onShape = (ev) => { const w = Math.max(1180, Math.round((ev && ev.detail && ev.detail.w) || 1180)); if (w !== drawnW) draw(w); setCoal(); };
     if (stg && stg.addEventListener) stg.addEventListener('l1:shape', onShape);
     root.addEventListener('click', (ev) => {
       const n = ev.target.closest ? ev.target.closest('[data-a]') : null;
@@ -82035,6 +82258,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const inp = n.querySelector('input');
         if (inp) inp.checked = nv;
         if (rb) rb.sync();
+        try { if (G.L1Sfx && G.L1Sfx.play) G.L1Sfx.play('pick'); } catch (err) { /* sound only */ }
+        return;
+      }
+      if (a === 'coal') {
+        const v = +n.dataset.n || 0, bx = n.closest('.co-box');
+        app.setCoalPref(v);
+        bx.dataset.n = v;
+        bx.querySelectorAll('.co-b').forEach((x, k) => { x.classList.toggle('on', k === v); x.classList.toggle('in', k > 0 && k < v); x.setAttribute('aria-checked', String(k === v)); });
+        bx.querySelector('.co-ls').innerHTML = G.L1Coalition.linesHtml(v);
         try { if (G.L1Sfx && G.L1Sfx.play) G.L1Sfx.play('pick'); } catch (err) { /* sound only */ }
         return;
       }
@@ -82514,6 +82746,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // one001 rules 34: how this run grows its formation ('type' | 'shape': Run.growOf)
       grow: C.Run && C.Run.growOf ? C.Run.growOf(run) : 'shape'
     };
+    // the Coalition's level of the run (0 to 7)
+    row.coal = C.Run && C.Run.coalLevel ? C.Run.coalLevel(run) : 0;
     // (gnd001 rules 9: and the day's modifier ids, in the row's JSON cell)
     if (dl) { row.daily = dl.date; row.dailyPractice = !!dl.practice; if (Array.isArray(dl.mods)) row.dailyMods = dl.mods.slice(); }
     // tri001 rules 2: the free picks taken before this battle
@@ -83209,7 +83443,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const yes = (v) => v === true || v === 1 || v === 'TRUE' || v === 'true';
   // (2026-12-13: and the replay of the best battle, `rp`, when the collector sends one this build can draw)
   const rpOf = (x) => { const X = G.L1Replay; return x && x.rp && typeof x.rp === 'object' && (!X || X.valid(x.rp)) ? x.rp : null; };
-  const rowOf = (x) => { const r = { name: clean(x.name) || 'Anonymous', battle: int(x.battle, 999), won: yes(x.won), best: Math.max(0, Math.round(+x.best || 0)) }, rp = rpOf(x); if (rp) r.rp = rp; return r; };
+  const rowOf = (x) => { const r = { name: clean(x.name) || 'Anonymous', battle: int(x.battle, 999), won: yes(x.won), best: Math.max(0, Math.round(+x.best || 0)) }, rp = rpOf(x), coal = int(x.coal || (rp && rp.run && rp.run.coal), 7); if (rp) r.rp = rp; if (coal) r.coal = coal; return r; };
   /** A player of the new answer -> {name, me?, runs (the best first)}, or null without a run. */
   const playerOf = (x) => {
     const runs = (Array.isArray(x.runs) ? x.runs : []).filter((r) => r && typeof r === 'object').map((r) => { const o = rowOf(r); delete o.name; return o; }).sort((a, b) => b.best - a.best).slice(0, RUNS);
@@ -83257,14 +83491,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const s = r.rp ? '<button type="button" class="s rb-rp" data-rp="' + r.place + '" data-sfx="open" aria-label="Watch ' + esc(r.name) + '\u2019s best battle, ' + esc(short(r.best)) + '" title="Watch this battle">' + esc(short(r.best)) + '</button>'
       : '<span class="s">' + esc(short(r.best)) + '</span>';
     return '<div class="rb-r' + (r.place === 1 ? ' first' : '') + (r.me ? ' me' : '') + '"><i>' + r.place + '</i><span class="n"><span class="nm">' + esc(r.name) + '</span>' +
-      (r.me ? '<small> · you</small>' : '') + '</span><span class="b' + (r.won ? ' w' : '') + '">' + (r.won ? 'Won the war' : 'Battle ' + r.battle) + '</span>' +
+      (r.me ? '<small> · you</small>' : '') + '</span><span class="b' + (r.won ? ' w' : '') + '">' + (r.won ? 'Won the war' : 'Battle ' + r.battle) + (r.coal ? '<small> · Coalition ' + r.coal + '</small>' : '') + '</span>' +
       s + '</div>';
   }
   /** A player's block: the name, then the scores of the best runs (the score alone). */
   function playerHtml(p, i) {
     const cell = (r, k) => {
       const s = esc(short(r.best));
-      return '<span class="c">' + (r.rp ? '<button type="button" class="s rb-rp" data-rp="' + i + '-' + k + '" data-sfx="open" aria-label="Watch the best battle of this run by ' + esc(p.name) + ', ' + s + '" title="Watch this battle">' + s + '</button>' : '<span class="s">' + s + '</span>') + '</span>';   // (the owner, 2026-12-25: "just the score": the battle is in its replay)
+      return '<span class="c">' + (r.rp ? '<button type="button" class="s rb-rp" data-rp="' + i + '-' + k + '" data-sfx="open" aria-label="Watch the best battle of this run by ' + esc(p.name) + ', ' + s + '" title="Watch this battle">' + s + '</button>' : '<span class="s">' + s + '</span>') + (r.coal ? '<small class="rb-co">Coalition ' + r.coal + '</small>' : '') + '</span>';   // (the owner, 2026-12-25: "just the score": the battle is in its replay)
     };
     return '<div class="rb-p' + (p.me ? ' me' : '') + '"><span class="n"><span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' + (p.me ? '<small>you</small>' : '') + '</span>' + p.runs.map(cell).join('') + '</div>';
   }
@@ -84682,6 +84916,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     daily: P + 'daily', dailyBattle: P + 'dailyBattle', board: P + 'lastBoard', dailyBoard: P + 'dailyLastBoard', dailyUi: P + 'dailyUi', dailyRec: P + 'dailyRecords', dailyName: P + 'dailyName',
     // one001 rules 34: the title screen's "Choose the type when your formation grows" ('type' | 'shape'; missing: 'type')
     grow: P + 'runGrow',
+    // the Coalition: the level picked on the title (0 to 7), for the next new run
+    coal: P + 'coalition',
     // 2026-12-13 (the Run Board's battle replay, ui/replay.js): the run's best battle so far {seed, b, t, snap} (a daily's apart)
     best: P + 'bestBattle', dailyBest: P + 'dailyBestBattle' };
   const icon = (n, cls) => (globalThis.L1Icons && L1Icons.use ? L1Icons.use(n, cls) : '');
@@ -84814,8 +85050,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (A.starter()) o.starter = true;
     // one001 rules 34: how the run grows its formation, from the title screen's box (A.growPref)
     o.grow = A.growPref();
+    const n = A.coalPref();
+    if (n) o.coal = n;
     return o;
   };
+  /** The Coalition's level for the next new run (0 to 7), as last picked on the title; a run in progress keeps its own. */
+  A.coalPref = () => R.coalLevel({ coal: +store.get(KEY.coal) || 0 });
+  A.setCoalPref = (n) => { store.set(KEY.coal, R.coalLevel({ coal: +n || 0 })); };
   /** one001 rules 34: how the next new run grows its formation - 'type' (the title screen's box ticked, the default: nothing
    *  stored yet) or 'shape' (unticked), stored under KEY.grow; a run in progress keeps its own (run.grow). */
   // 2026-12-16 (the owner: "we no longer need the switch. The selection is by unit, not pre-drawn"): the box is gone from the
@@ -85606,7 +85847,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  scenario id: battle k is that scenario, run.devScenario; never a boss or a skirmish), dev {skirm:
    *  'caught' | 'scattered' | 'twist' (run.devSkirmish), reprieve, martyr (Run.grantReprieve)}. */
   function debugRun(seed, k, scen, dev) {
-    let run = R.startRun({ seed });
+    let run = R.startRun({ seed, coal: (dev || {}).coal || 0 });
     while (run.phase === 'draft') run = R.draftPick(run, R.draftOptions(run)[0].id);
     run.battle = Math.max(1, Math.min(run.battles, k));
     // wmp001 rules 8: the battle's node on the middle road (no map to pick from)
@@ -85791,6 +86032,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (run.phase === 'store' && (run.levelUps || []).length && u.lv !== levelKey(run)) return show('levelUp');
     // tri001 rules 2: the opening's free picks (a formation, a company, a general), after the chests, before the store
     if (run.phase === 'store' && R.pickNow && R.pickNow(run) && L1Screens.pick) return show('pick');
+    // the Coalition (The Free Cities): no store here - the chests and the picks taken, the army marches on
+    if (run.phase === 'store' && run.store && run.store.shut) { A.setRun(R.advance(run)); return A.route(); }
     if (run.phase === 'store') return show('store');
     if (dailyMode) { finishDaily(run); return; }
     // (2026-12-25: the title's Run Board shows this run's place, once: ui/runboard.js)
@@ -85999,7 +86242,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (run && dbg && (run.battle !== dbg || (run.results || []).length)) run = null;
     // str001 rules 11: the dev hooks with ?debugBattle (a saved run without them is made again)
     if (run && dbg && q.get('scen') && !(run.devScenario && run.devScenario[dbg] === q.get('scen'))) run = null;
-    const devQ = { skirm: q.get('skirm'), reprieve: q.get('reprieve') === '1', martyr: q.get('martyr') === '1' };
+    const devQ = { skirm: q.get('skirm'), reprieve: q.get('reprieve') === '1', martyr: q.get('martyr') === '1', coal: +q.get('coal') || 0 };
     if (run && dbg && devQ.skirm && !(run.devSkirmish && run.devSkirmish[dbg] === devQ.skirm)) run = null;
     if (run && dbg && (devQ.reprieve || devQ.martyr) && !(run.generals || []).some((g) => g.id === (devQ.martyr ? 'martyr' : 'reprieve'))) run = null;
     if (saved && !run) keepRecords(saved, true);
