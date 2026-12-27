@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="33c424e392";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="c2e25a245c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13271,7 +13271,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 <style>
 /* gne001/css/coalition.css - the Coalition (ui/coalition.js): the title's level picker, left of the buttons as the Run Board is
    right of them, on its plate; under the buttons on an upright screen. */
-.hm-btns > .co-box { position: absolute; right: calc(100% + 22px); top: 0; width: 340px; box-sizing: border-box; }
+/* (2026-12-27, owner: the three tops on one line - New run's brass ring stands 3px outside its box, so the panels start there) */
+.hm-btns > .co-box { position: absolute; right: calc(100% + 22px); top: -3px; width: 340px; box-sizing: border-box; }
+.hm-btns > .rb-side { top: -3px; min-height: calc(100% + 3px); }
+/* the one-row lines (s-home.js setCoal: seven lines of two rows would reach the Sound switch) */
+.hm-btns > .co-box.co-tight { width: 364px; }
+.co-tight .co-l { gap: 7px; padding: 0; min-height: 19px; }
+.co-tight .co-ic { width: 18px; font-size: 15px; }
+.co-tight .co-t { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.co-tight .co-t b, .co-tight .co-cw { display: none; }
+.co-tight .co-t i { float: none; flex: none; width: 22px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: 13px; }
+.co-tight .co-t small { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .co-box { padding: 8px 14px 7px; border-radius: 12px; text-align: left; font-family: var(--body, 'Barlow Condensed', sans-serif); color: #e9dcc0;
   background: rgba(18,12,7,.9); box-shadow: inset 0 0 0 1.5px rgba(201,164,90,.55), 0 4px 10px rgba(0,0,0,.5); }
 .hm-btns:has(> .co-box).rb-beside { left: 0; }
@@ -58418,7 +58428,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = (id) => (G.L1Icons && G.L1Icons.use ? G.L1Icons.use(GLYPH[id] || 'boss') : '');
-  const linesHtml = (n) => (n > 0 ? C.COALITIONS.slice(0, n).map((x) => '<div class="co-l"><span class="co-ic">' + icon(x.id) + '</span><span class="co-t"><b>' + esc(x.name) + '</b><i>Campaign ' + ROMAN[x.campaign] + '</i><small>' + esc(x.line) + '</small></span></div>').join('') : '<div class="co-none">No coalition</div>');
+  const linesHtml = (n) => (n > 0 ? C.COALITIONS.slice(0, n).map((x) => '<div class="co-l" title="' + esc(x.name + ', campaign ' + ROMAN[x.campaign]) + '"><span class="co-ic">' + icon(x.id) + '</span><span class="co-t"><b>' + esc(x.name) + '</b><i><span class="co-cw">Campaign </span>' + ROMAN[x.campaign] + '</i><small>' + esc(x.line) + '</small></span></div>').join('') : '<div class="co-none">No coalition</div>');
   const pickHtml = (n) => '<div class="co-box" data-n="' + n + '"><div class="co-h" id="co-h">Coalition</div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' +
     Array.from({ length: C.COALITIONS.length + 1 }, (x, k) => '<button type="button" class="co-b' + (k === n ? ' on' : k && k < n ? ' in' : '') + '" data-a="coal" data-n="' + k + '" data-sfx="none" role="radio" aria-checked="' + (k === n) + '" aria-label="Coalition level ' + k + '">' + k + '</button>').join('') +
     '</div><div class="co-ls" aria-live="polite">' + linesHtml(n) + '</div></div>';
@@ -82244,17 +82254,24 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     btns.addEventListener('animationend', (ev) => { if (ev.target === btns) takeTaps(); });
     let rb = null;
     try { rb = rbHtml && RB.mount ? RB.mount(root, app) : null; } catch (err) { rb = null; /* the board never holds the title up */ }
-    /** The Coalition's picker beside the buttons: high enough that all seven lines end above the Sound switch, whatever the level,
-     *  so its numbers never move under a finger. */
+    /** The Coalition's picker beside the buttons, its top on New run's and the Run Board's (2026-12-27, owner: "the coalition
+     *  panel, the new run button and the board should all have their tops aligned"; was lifted until seven lines ended above the
+     *  Sound switch). Where its seven lines of two rows would reach the Sound switch it takes the one-row lines (.co-tight: the
+     *  campaign's numeral and the rule, the power's name in the line's title); only if those still do not fit is it lifted. Decided
+     *  on level 7's lines whatever the level, so its numbers never move under a finger. */
     const setCoal = () => {
       const bx = btns.querySelector('.co-box'), sn = root.querySelector('.hm-snd');
       if (!G.L1Coalition || !bx || !bx.getBoundingClientRect || !sn) return;
       bx.style.top = '';
+      bx.classList.remove('co-tight');
+      if (getComputedStyle(bx).position !== 'absolute') return;   // under the buttons on an upright screen: its own place
       const ls = bx.querySelector('.co-ls'), now = ls.innerHTML, b = btns.getBoundingClientRect(), k = b.width / (btns.offsetWidth || 1) || 1;
+      const room = Math.round((sn.getBoundingClientRect().top - bx.getBoundingClientRect().top) / k) - 5;
       ls.innerHTML = G.L1Coalition.linesHtml(7);
-      const h = bx.offsetHeight;
+      if (bx.offsetHeight > room) bx.classList.add('co-tight');
+      const over = bx.offsetHeight - room;
       ls.innerHTML = now;
-      bx.style.top = Math.min(0, Math.round((sn.getBoundingClientRect().top - b.top) / k) - 5 - h) + 'px';
+      if (over > 0) bx.style.top = (bx.offsetTop - over) + 'px';
     };
     setCoal();
     const go = () => {
