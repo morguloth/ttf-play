@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="120f5833b5";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="0d300f41f6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23149,9 +23149,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // hired in 42-49% of the bots' runs, which reached battle 55-57 against 33-39 without him)
   { base: 1.15, up: 0.02 }, {
     memb: (L, me, i) => {
-      let b = null;
-      for (const x of L.instances || []) if (!b || x.slots.length > b.slots.length) b = x;
-      return b ? perForm([b], Math.pow(me.N, b.slots.length), i) : 1;
+      // (2026-12-27, owner: every group tied for the largest)
+      const xs = L.instances || [], n = xs.reduce((m, x) => Math.max(m, x.slots.length), 0);
+      return n ? perForm(xs.filter((x) => x.slots.length === n), Math.pow(me.N, n), i) : 1;
     }
   });
 
@@ -30824,7 +30824,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return best;
   }
   /** one001 rules 32: the indices in `chosen` of the groups the pieces that read "your formation" read - the largest (the
-   *  most units; a tie the one worth more, its raw; then the first); on a split field each side's (front's) own. Signal
+   *  most units; 2026-12-27: every one of them on a tie, was the one worth more); on a split field each side's (front's) own. Signal
    *  Drums, the Field Marshal, the home-ground and turn-left generals, the Captain of Honour, Esprit de Corps, the training
    *  yard and every other reader of "your scoring group" read these (L.instances; a record's `main`). */
   function mainIdx(X, chosen) {
@@ -30832,9 +30832,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const sd = X.st ? sidesOf(X.st) : null, best = {};
     for (let k = 0; k < chosen.length; k++) {
       const c = chosen[k], s = sd ? sideOfSlots(sd, c.slots) : 0, b = best[s];
-      if (b === undefined || c.slots.length > chosen[b].slots.length || (c.slots.length === chosen[b].slots.length && (c.raw || 0) > (chosen[b].raw || 0) + EPS)) best[s] = k;
+      // (2026-12-27, owner: "all 'your largest formation' effects should apply to all in a tie" - every group as large as
+      // its side's largest is a main one; was the one of the higher raw)
+      if (b === undefined || c.slots.length > chosen[b[0]].slots.length) best[s] = [k];
+      else if (c.slots.length === chosen[b[0]].slots.length) b.push(k);
     }
-    return Object.keys(best).map((s) => best[s]).sort((a, b) => a - b);
+    return [].concat(...Object.keys(best).map((s) => best[s])).sort((a, b) => a - b);
   }
   /** The battle generals' factors on the formations made, in their fixed order (finish step 5, before the library's). */
   function battleList(X, forms) {
@@ -37099,14 +37102,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // the last group completed: the group whose last tile was filled latest (every group tied for it)
     b2_rolling_thunder: { short: 'Last formation made ×{N}', art: 'subaltern',
       r: { memb: (L, me, i) => { const gs = L.groups || [], x = groupOf(L, i); if (!x) return 1; const top = Math.max(...gs.map((g) => doneAt(L, g))); return doneAt(L, x) === top ? me.N : 1; } } },
-    // the smallest: the fewest units; on a tie the first of them in the scoring order
+    // the smallest: the fewest units; every one of them on a tie (2026-12-27, owner; was the first in the scoring order)
     b2_living_line: { short: 'Your smallest formation ×{N}', art: 'hinge_captain',
       r: { memb: (L, me, i) => {
         const gs = L.groups || [], x = groupOf(L, i);
         if (!x || gs.length < 2) return 1;
-        let s = gs[0];
-        for (const g of gs) if (g.slots.length < s.slots.length) s = g;
-        return s === x ? me.N : 1;
+        let n = gs[0].slots.length;
+        for (const g of gs) if (g.slots.length < n) n = g.slots.length;
+        return x.slots.length === n ? me.N : 1;
       } } },
     b2_hydra_marshal: { short: 'Total, per formation ×{N}', art: 'academician', step: 'battle', r: { battle: (L, me) => pow(me.N, (L.groups || []).length) } },
     // ---- The lone champion
