@@ -406,7 +406,7 @@ document.querySelectorAll('.ver[data-v]').forEach(function (el) {
       var KEPT = { one003: '15' };
       // (2026-12-27: the notice says what changed; WHAT = version:rules -> the sentences, as the game's own notice words them)
       var QM = 'In the Quartermaster, Double effect and Duplicate (leader) are offered far less often: about two or three times a run, and more rarely still on a restock. The Quartermaster\'s Ledger costs 28 gold (was 14).';
-      var WHAT = { 'one003:16': QM, 'gne001:4': QM + ' Great guns level more slowly: level II after 4 won battles, level III after 6 more.' };
+      var WHAT = { 'one003:16': QM, 'gne001:4': QM + ' Great guns level more slowly: level II after 4 won battles, level III after 6 more.', 'gne001:5': 'Troop Enhancements are now placed on an open tile touching a complete formation by a side, not on a unit.' };
       n.appendChild(el('span', '', KEPT[v] === String(RESET[v]) ? 'The rules changed, so every score on the Run Board of ' + title + ' was worked out again under the new rules. Some scores moved.' : 'The rules changed, so the Run Board of ' + title + ' has been cleared. Earlier runs no longer appear on it.' + (WHAT[v + ':' + RESET[v]] ? ' What changed: ' + WHAT[v + ':' + RESET[v]] : '')));
       var ok = el('button', 'save', 'Understood'); ok.type = 'button'; ok.onclick = function () { set(key, String(RESET[v])); n.remove(); };
       n.appendChild(ok); card.parentNode.insertBefore(n, card);
