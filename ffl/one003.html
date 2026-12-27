@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="5782e8c62c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="f5a6bf89f2";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20947,13 +20947,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  a formation (the pack search picks the best set). (fix001 rules 2-7: the held stage's shape alone.) */
   C.formScoringIds = (x, id) => {
     // one001 rules 2: the line - every shape on its path, the start first (each at its own x)
-    // one001 rules 4: The Rival Marshal's battle (x.bossBattle 'rival', a battle state) - only the full Banner scores: its top
-    // shape alone (a smaller size of it counts for nothing there)
+    // (one001 rules 4: his battle gave the top shape alone; one003 rules 16, no bump: every size there too, a smaller one at half its × -
+    // rules.js formPct / rivalHalf)
     // one003 rules 4: a shape holding a slot upgrade (an open file, a post of honour, a staff post: C.lineMarksOf) carries
     // its marks after a '#' ('banner@1:key#o3.h5x1'); C.formVerParse reads the key without them
     if (C.FV.isLine(id)) {
-      const p = C.linePathOf(x), mk = C.lineMarksOf(x), all = p.map((k, n) => id + '@1:' + k + (mk[n] ? '#' + mk[n] : ''));
-      return x && x.bossBattle === 'rival' ? all.slice(-1) : all;
+      const p = C.linePathOf(x), mk = C.lineMarksOf(x);
+      return p.map((k, n) => id + '@1:' + k + (mk[n] ? '#' + mk[n] : ''));
     }
     if (!C.FV.isPool(id)) return [id + '@1'];
     const L = C.formLevelOf(x, id), S = C.formStageOf(x, id), out = [];
@@ -21139,9 +21139,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     champions: { name: "The King's Champions", short: 'Units touching a champion score half',
       desc: "A wide field, {bosses.champions.cols} tiles by {bosses.champions.rows}. Three enemy champions stand on the far side: nothing can be placed on their tiles, and every unit touching a champion scores ×{bosses.champions.half}, once for each champion it touches. One target, {bosses.champions.turns} turns." },
     // wmp001 rules 8 (2026-11-18, Wave 6): battle 60 and battle 70 (run.js; tun.bosses.threeFields)
-    // one001 rules 4 (2026-12-07): his rule is the full Banner only (C.formScoringIds; was: each formation counts once)
-    rival: { name: 'The Rival Marshal', short: 'Only your full formation scores',
-      desc: 'The Rival Marshal has studied your drill. This battle only a formation of your full shape scores its ×: smaller sizes count for nothing (their units still score their own points).' },
+    // one003 rules 16, no bump (2026-12-27): every size forms, one smaller than the full shape at half its × (rules.js rivalHalf; one001
+    // rules 4: the full Banner only)
+    rival: { name: 'The Rival Marshal', short: 'Smaller formations score half their ×',
+      desc: 'The Rival Marshal has studied your drill. This battle a formation smaller than your full shape scores half its × (never less than ×1). Your full shape scores as always.' },
     threeFields: { name: 'The Three Fields', short: 'Three boards, one deck, one target',
       desc: 'The last battle: three fields in a row, the Hills, the Forest and the Open Plain, each {bosses.threeFields.fields.0.turns} turns. One deck for all three: a card played or passed is gone for the rest of the battle, and nothing is shuffled back. One target for the total of the three. If your deck runs dry the battle ends and is judged on the total so far. Win it and the war is won.' },
     // var001 rules 9 (2026-12-03): battle 70, The Grand Field (scenarios.js set piece 'grandField'; tun.bosses.grandField)
@@ -27178,7 +27179,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  past it its last; the retired two hold theirs so). 0 when missing. one001 rules 21: `x` (a run or a battle state, or a
    *  start key) - a line shape's x is read on the path that starts at its start (C.lineStartOf); without it, as a bare
    *  shape (its own kind's start: C.FV.lineX). */
-  const formPct = (T, id, level, x) => {
+  // one003 rules 16, no bump: on The Rival Marshal's battle a smaller size's is its halved one (rivalHalf); formPct0 is the pct without it
+  const formPct = (T, id, level, x) => rivalHalf(id, x, formPct0(T, id, level, x));
+  /** one003 rules 16, no bump (2026-12-27, the owner): on The Rival Marshal's battle (x.bossBattle 'rival', a battle state) a line shape that
+   *  is not the full one (its path's last) scores half its own × (its Drill in it), to the formations' 0.05 step (formvar.js
+   *  round05), never under ×1: `pct` in, the pct it scores out. Anywhere else, and for the full shape, `pct` as it is. */
+  const rivalHalf = (id, x, pct) => {
+    if (!x || x.bossBattle !== 'rival' || !(pct > 0)) return pct;
+    const pv = C.formVerParse(id);
+    if (!pv || !pv.key || !C.FV.isLine(pv.base)) return pct;
+    const p = C.linePathOf(x);
+    return !p.length || pv.key === p[p.length - 1] ? pct : Math.max(1, Math.round((1 + pct) / 2 * 20) / 20) - 1;
+  };
+  const formPct0 = (T, id, level, x) => {
     const T1 = T || C.TUN_DEFAULT;
     const pv = C.formVerParse(typeof id === 'string' && id.indexOf('@') < 0 && C.FV.isPool(id) && (level || 1) > 1 ? id + '@' + Math.floor(level) : id);
     const base = pv ? pv.base : id, L = pv ? pv.level : Math.floor(level || 1);
@@ -28398,8 +28411,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (pc.noHome) X.noHome = pc.by.noHome;
       if (pc.anyType > 0) X.anyType = { less: pc.anyType, src: 'general:' + pc.by.anyType };
       // wmp001 rules 8 (Wave 6): The Rival Marshal - only one of each formation counted (X.oneEach). one001 rules 4: gone (only
-      // one group scores anyway); his rule now is the full Banner only - C.formScoringIds gives the line its top shape alone
-      // on his battle (st.bossBattle 'rival'), so liveOf, the candidates and formRoom all read just that size
+      // one group scores anyway); his rule then was the full Banner only.
+      // one003 rules 16, no bump: every size forms on his battle (st.bossBattle 'rival'), a smaller one at half its × (rivalHalf, in formPct)
       // frm001 rules 7: the works on the board ({slot: card id})
       if (st.works && Object.keys(st.works).length) X.works = st.works;
     }
@@ -29613,7 +29626,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const { X, TR, tc } = R, T = X.T, parts = [];
     // frm001 rules 3: the version's own level (live.level: liveAt's; a bare {id} reads level 1)
     // (one001 rules 21: a line shape's on the state's path - its start shape's x times its size's growth)
-    const base = formPct(T, live.vid || live.id, live.level, X.st);
+    const base = formPct0(T, live.vid || live.id, live.level, X.st);
     // one003 rules 4: the formation's Drill (its × ×1.25 a time, in formPct) shown as a part of its own: 'formation:drill',
     // v the pct it adds, x its factor
     const dx = C.FV.isLine(live.id) && C.lineDrillOf ? C.lineDrillOf(X.st, T) : 1;
@@ -29623,6 +29636,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       parts.push({ src: 'formation:drill', v: Math.round((base - b0) * 100) / 100, x: dx });
     } else parts.push({ src: 'formation:' + live.id, v: base });
     let pct = base;
+    // one003 rules 16, no bump: The Rival Marshal halves the × of a size smaller than the full shape - a part of its own, before every lift
+    // (v the pct it takes off, x the factor)
+    const rh = rivalHalf(live.vid || live.id, X.st, base);
+    if (rh !== base) { pct = rh; parts.push({ src: 'boss:rival', v: rh - base, x: 0.5 }); }
     let ban = 0, disc = 0, champ = 0, eag = 0;
     for (const s of slots) {
       const n = tc[s];
@@ -29910,7 +29927,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * one more group of `all`: your formation at a smaller size than its full one, with a unit touching that work, sharing no
    * tile with any group already scoring, on a split field wholly on the work's own side or front; of those the one that
    * gives the highest battle total with the groups before it (R.noPick: the largest raw), a tie to the larger, then the
-   * first. None fits: nothing more. The Rival scores only the full formation (no smaller group is a candidate there).
+   * first. None fits: nothing more. On The Rival's battle a smaller group scores at half its × (rivalHalf).
    */
   function secondLines(R, cty, all, chosen) {
     const X = R.X, W = X.works;
@@ -46764,7 +46781,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   twoPart      part 1 with its target met: the cards played now are gone in part 2; part 2: the cards running out
  *   citadel      the tiles the next tier still asks for; the Throne once the Keep is open
  *   kings        the fronts still short, the fronts won; the Royal Standard
- *   rival        one001 rules 4: only the full Banner scores - its units to build, then that it counts
+ *   rival        a formation smaller than the full shape scores half its ×; once a full one stands, that it counts
  *   threeFields  at field 1, turn 0, the one deck (2026-11-27: "a card you pass is gone for them all"); then what is still to
  *                go for the total, and the deck running dry
  *   grandField   var001 rules 9: the landmarks while empty (first two turns); past the target, the next banner (glory only)
@@ -46841,14 +46858,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return out('kings', 'Three fronts, three targets. To go: ' + list, 'target', '');
   }
 
-  // one001 rules 4: the Rival's rule is the full Banner only (C.formScoringIds) - before it stands, how many units it takes;
-  // once it scores, that it counts (sc: the score of the player's view; its formations hold the scoring group)
+  // one003 rules 16, no bump: a formation smaller than the full shape scores half its × - said until a full one stands, then that it
+  // counts (sc: the score of the player's view; its formations hold the scoring group)
   function rival(st, sd, left, sc) {
     const p = C.linePathOf ? C.linePathOf(st) : [];
     if (!p.length) return null;
     const n = C.FV.lineView(p[p.length - 1]).size;
-    if (((sc && sc.formations) || []).some((f) => C.FV.isLine(f.id))) return out('rival', 'Your full formation stands: its bonus counts', 'check', 'ok');
-    return out('rival', 'Only your full formation scores today: build all ' + n + ' units of it, smaller sizes count for nothing', 'flag', '');
+    if (((sc && sc.formations) || []).some((f) => C.FV.isLine(f.id) && (f.slots || []).length >= n)) return out('rival', 'Your full formation stands: its bonus counts', 'check', 'ok');
+    return out('rival', 'Formations smaller than your full shape score half their × today', 'flag', '');
   }
 
   function threeFields(st, sd, left) {
@@ -54751,7 +54768,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** Is `fid` the Banner (the run's line)? */
   var isLineId = function (fid) { return !!(C.FV && C.FV.isLine && C.FV.isLine(fid)); };
   /** The battle's live × of each size on the Banner's path (C.liveFormations: the generals' lift in it), by path index;
-   *  a size that does not score this battle (The Rival Marshal: only the full Banner) null. [] without the engine. */
+   *  The Rival Marshal's halved × for a smaller size; a size that does not score null. [] without the engine. */
   function bannerLiveXs(st) {
     var p = C.linePathOf ? C.linePathOf(st) : [], out = p.map(function () { return null; });
     var l = null;
@@ -54812,10 +54829,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /**
    * The Banner as `x` (a run or a battle state) holds it -> {id, line: true, name, path, size, cap, full, key, rows, words, x
    * (its top size's), sizes: [{size, key, rows, x, added ({x, y, t} in its own rows | null: the start), addType, cur (the top),
-   * on (scoring now), off (counts for nothing this battle)}], xp, need (null when fully grown), frac, next (the size it grows
+   * on (scoring now), half (at half its × this battle: The Rival Marshal)}], xp, need (null when fully grown), frac, next (the size it grows
    * to | null), onSize, onX}; null without a path. o {T, run (the run its experience is read from; default x), xs (the
-   * battle's live × by path index: bannerLiveXs), on (the size scoring now), onX (that group's × now), onlyTop (The Rival
-   * Marshal's battle: only the full Banner counts)}. Pure (tests).
+   * battle's live × by path index: bannerLiveXs), on (the size scoring now), onX (that group's × now), rival (The Rival
+   * Marshal's battle: smaller sizes at half their ×, in xs)}. Pure (tests).
    */
   function bannerView(x, o) {
     o = o || {};
@@ -54838,7 +54855,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (one003 rules 4: off the battle, a size's × with the Drill upgrades in it - C.lineDrillOf)
       var v = C.FV.lineView(k), a = i && C.FV.lineAdded ? C.FV.lineAdded(p[i - 1], k) : null, lx = o.xs && typeof o.xs[i] === 'number' ? o.xs[i] : drillX(C.FV.lineX(k, T, p[0]), dr);
       var cur = i === p.length - 1;
-      return { size: v.size, key: k, rows: k.split('/'), x: lx, added: a, addType: a ? SHAPE_T[a.t] || null : null, cur: cur, on: ons.indexOf(v.size) >= 0, off: !!o.onlyTop && !cur, up: upAt(i) };
+      return { size: v.size, key: k, rows: k.split('/'), x: lx, added: a, addType: a ? SHAPE_T[a.t] || null : null, cur: cur, on: ons.indexOf(v.size) >= 0, half: !!o.rival && !cur, up: upAt(i) };
     });
     var top = sizes[sizes.length - 1];
     // (one003 rules 4: past its cap it is never full - each 6 experience an upgrade, R.lineUpNow)
@@ -54849,7 +54866,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return { id: 'banner', isBanner: true, name: C.lineNameOf ? C.lineNameOf(x) : 'Your formation', path: p, size: top.size, cap: cap, full: full, key: top.key, rows: top.rows, words: shapeWords(top.rows), x: top.x,
       sizes: sizes, startType: st0, xp: xp, need: need, frac: need ? Math.max(0, Math.min(1, xp / need)) : full ? 1 : 0, next: full || past ? null : top.size + 1,
       past: past, up: up, drill: dr,
-      onSize: ons[0] || 0, onSizes: ons, onX: typeof o.onX === 'number' ? o.onX : null, onXs: o.onXs || null, onlyTop: !!o.onlyTop };
+      onSize: ons[0] || 0, onSizes: ons, onX: typeof o.onX === 'number' ? o.onX : null, onXs: o.onXs || null, rival: !!o.rival };
   }
   /** A line shape's rows as fexact's grid, the unit `ad` ({x, y}: the one its step added) ringed (.ad). */
   function fexactAdd(rows, ad, up) {
@@ -54896,13 +54913,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!v) return '';
     var tiles = v.sizes.map(function (s) {
       var sw = bannerStepWords(s, v);
-      var say = s.size + ' units, ×' + fmt(s.x) + ', ' + (s.added ? 'adds one ' + (LINE_ONE[s.addType] || 'unit') : 'its start') + (s.on ? ', scoring now' : s.off ? ', counts for nothing this battle' : '');
+      var say = s.size + ' units, ×' + fmt(s.x) + ', ' + (s.added ? 'adds one ' + (LINE_ONE[s.addType] || 'unit') : 'its start') + (s.on ? ', scoring now' : '') + (s.half ? ', half its × this battle' : '');
       // (o.words 'short', a narrow card: "Start" or "+1" and the type's icon)
       var ws = o.words === 'short' ? '<span class="fbs">' + (s.added ? '+1' : 'Start') + (s.added && s.addType ? '<span class="fbi t-' + s.addType + '">' + I(s.addType) + '</span>' : '') + '</span>'
         : o.words ? '<span class="fbs">' + esc(sw) + '</span>' : '';
       // (o.pick, the reference card: each tile a button that shows its size large, the one shown marked)
       var btn = o.pick ? ' data-fr="size" tabindex="0" aria-current="' + (s.size === o.pick) + '"' : '';
-      return '<span class="fbt' + (s.cur ? ' cur' : '') + (s.on ? ' on' : '') + (s.off ? ' off' : '') + (o.pick && s.size === o.pick ? ' sel' : '') + '" role="listitem" data-size="' + s.size + '"' + btn + ' aria-label="' + esc(say) + '">' +
+      return '<span class="fbt' + (s.cur ? ' cur' : '') + (s.on ? ' on' : '') + (o.pick && s.size === o.pick ? ' sel' : '') + '" role="listitem" data-size="' + s.size + '"' + btn + ' aria-label="' + esc(say) + '">' +
         '<span class="fbg">' + fexactAdd(s.rows, o.marks ? s.added : null, s.up) + '</span>' + ws + '<b class="fbx">×' + fmt(s.x) + '</b></span>';
     }).join('');
     // (one003 rules 4: past 8 units the next step is an upgrade: "+", "Upgrade")
@@ -54929,7 +54946,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     var ons = b && C.FV && !b.size ? (b.stages || [b.stage || 1]).map(function (sg) { return sg + C.FV.LINE_MIN - 1; }) : on ? [on] : [];
     var onXs = {};
     if (b && b.xs && C.FV) Object.keys(b.xs).forEach(function (sg) { onXs[+sg + C.FV.LINE_MIN - 1] = b.xs[sg]; });
-    return { v: x ? bannerView(x, { T: tunOf(o), run: o.run || x, xs: o.st ? bannerLiveXs(o.st) : null, on: ons, onX: b ? b.x : null, onXs: onXs, onlyTop: !!o.counted }) : null, on: on, b: b || null, onXs: onXs };
+    return { v: x ? bannerView(x, { T: tunOf(o), run: o.run || x, xs: o.st ? bannerLiveXs(o.st) : null, on: ons, onX: b ? b.x : null, onXs: onXs, rival: !!o.counted }) : null, on: on, b: b || null, onXs: onXs };
   }
   /**
    * one001 rules 8, UI (2026-12-07, the owner: a size unlocked shows "the way an entirely new formation would show before
@@ -54937,24 +54954,24 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * held, smallest (weakest ×) first as fix001 ordered its formations, so the newest stands last: its shape in the roundel,
    * "Banner · 5 units", its × now (the group's own × for the size scoring), the one scoring lit; the newest carries the
    * growth (its thin bar and "4 of 14 experience to grow", or "Fully grown"). The Rival Marshal's battle: the smaller sizes
-   * faded ("counts for nothing this battle"), the full one checked once it counts. Every plaque opens the same Banner card
+   * at their halved ×, which their spoken labels say. Every plaque opens the same Banner card
    * (tap) and view (hold): data-fid="banner". o: formsCol's. -> [plaque html].
    */
   function bannerPlaques(o) {
-    var pv = bannerPanelView(o), v = pv.v, rv = !!o.counted;
+    var pv = bannerPanelView(o), v = pv.v;
     if (!v) return ['<div class="l1plaque s-chip teach form fchip fban" data-fid="banner" role="button" tabindex="0" aria-label="Your formation"><div class="gt"><div class="gn">Your formation</div></div></div>'];
     var gw = bannerGrowWords(v), last = v.sizes.length - 1;
     // 2026-12-11 (owner: two groups of one size scored and "only one is highlighted on the panel"): a size's row says how many
     // of its groups score when there are two or more
-    var per = {}; (o.st && !rv ? bannerGroupsNow(o.st) : []).forEach(function (g) { per[g.n] = (per[g.n] || 0) + 1; });
+    var per = {}; (o.st ? bannerGroupsNow(o.st) : []).forEach(function (g) { per[g.n] = (per[g.n] || 0) + 1; });
     return v.sizes.map(function (s, i) {
       var ngs = per[s.size] > 1 ? per[s.size] + ' formations score' : '';
       var on = !!s.on, x = on && pv.b ? (typeof pv.onXs[s.size] === 'number' ? pv.onXs[s.size] : pv.b.x) : s.x, nm = v.name + ' · ' + s.size + ' units', rn = s.size + ' units', top = i === last;
-      var cnt = rv && top && on, wait = rv && s.off, sv = { up: s.up, drill: v.drill };
+      var sv = { up: s.up, drill: v.drill };
       var bar = top && !v.full ? '<span class="fxpb chip" role="img" aria-label="' + esc(gw) + '"><i style="width:' + Math.round(v.frac * 100) + '%"></i></span>' : '';
-      var say = v.name + ', ' + s.size + ' units, ×' + fmt(x) + (ngs ? ', ' + ngs : on ? ', scoring now' : '') + (s.off ? ', counts for nothing this battle' : '') + (top ? '; ' + gw : '') + (upMarks(sv, tunOf(o)).length ? '; upgrades: ' + upMarks(sv, tunOf(o)).map(function (q) { return q.say; }).join(', ') : '');
-      return '<div class="l1plaque s-chip teach form fchip fban fbsz' + (on ? ' lit' : '') + (cnt ? ' cnt' : wait ? ' wait' : '') + (top ? ' fbtop' : '') + (o.tapped === 'banner' ? ' ftap' : '') + '" data-fid="banner" data-size="' + s.size + '" role="button" tabindex="0" aria-label="' + esc(say) + '">' +
-        '<div class="gp gform">' + fexact(s.rows, s.up) + (cnt ? '<span class="fck on-gp" aria-hidden="true">' + I('check') + '</span>' : '') + '</div>' +
+      var say = v.name + ', ' + s.size + ' units, ×' + fmt(x) + (ngs ? ', ' + ngs : on ? ', scoring now' : '') + (s.half ? ', half its × this battle' : '') + (top ? '; ' + gw : '') + (upMarks(sv, tunOf(o)).length ? '; upgrades: ' + upMarks(sv, tunOf(o)).map(function (q) { return q.say; }).join(', ') : '');
+      return '<div class="l1plaque s-chip teach form fchip fban fbsz' + (on ? ' lit' : '') + (top ? ' fbtop' : '') + (o.tapped === 'banner' ? ' ftap' : '') + '" data-fid="banner" data-size="' + s.size + '" role="button" tabindex="0" aria-label="' + esc(say) + '">' +
+        '<div class="gp gform">' + fexact(s.rows, s.up) + '</div>' +
         // 2026-12-11 (owner: with seven sizes held the rows' two-line names ran into the line under them): the row says
         // its size alone - the panel's head carries the formation's name (the spoken label keeps it)
         '<div class="gt"><div class="gn ' + nameCls(rn) + '">' + esc(rn) + '</div>' + (upMarks(sv, tunOf(o)).length && !ngs ? upMarksHtml(sv, tunOf(o), 'chip') : top ? (false
@@ -55000,7 +55017,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function bannerDetailHtml(x, T, cx) {
     var run = cx && cx.run, st = cx && cx.st, hold = run || st, f = formDef('banner') || { name: 'Your formation', desc: '' };
     var b = st ? boardForms(scoreForms(st)).banner : null, on = st ? bannerScoringAll(scoreForms(st)) : [];
-    var v = hold ? bannerView(hold, { T: T, run: run || st, xs: st ? bannerLiveXs(st) : null, on: on, onX: b ? b.x : null, onlyTop: !!(st && st.bossBattle === 'rival') }) : null;
+    var v = hold ? bannerView(hold, { T: T, run: run || st, xs: st ? bannerLiveXs(st) : null, on: on, onX: b ? b.x : null, rival: !!(st && st.bossBattle === 'rival') }) : null;
     var fronts = !!(st && C.sidesOf && C.sidesOf(st));
     var close = '<div class="close">' + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' anywhere to close</div></div>';
     if (!v) return '<div class="det fdet"><h1>Your formation</h1><div class="blk"><p>' + esc(f.desc || '') + '</p></div>' + close;
@@ -55008,7 +55025,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     h += '<h1>' + esc(v.name) + '</h1><div class="kind">' + tag('l1form', 'Formation', 't-form') + tag(v.full ? 'check' : null, v.size + ' units of ' + v.cap) + '</div>';
     // (one001 rules 32: every separate group scores - was 'Only your best group on the board scores.')
     var desc = 'Your one formation. Its units stand exactly as drawn, turned or mirrored any way. Every size you hold still scores, each at its own ×. ' + GROUPS_LINE +
-      (v.onlyTop ? ' This battle only your full formation counts.' : '') + (fronts ? ' Each front scores its own formations.' : '');
+      (v.rival ? ' This battle a formation smaller than your full shape scores half its ×.' : '') + (fronts ? ' Each front scores its own formations.' : '');
     var gs = st ? bannerGroupsNow(st) : [];
     h += '<div class="blk"><div class="lab">Its shape</div><div class="rulebig">' + formGlyph('banner', 1, hold) + chip('×' + fmt(v.x), true) + '</div><p>' + emph(desc) + '</p>' +
       (fronts && bannerFronts(st).length ? '<p class="live">Now: ' + esc(bannerFronts(st).map(function (g) { return g.name + ' ' + g.n + ' units ×' + fmt(g.x); }).join(' · ') + '.') + '</p>'
@@ -55847,7 +55864,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one003 rules 5: the home part on heightened ground names it ("High Hills ×4"; its via 'high:<terrain>')
     if (src === 'home' && vk === 'high') return { icon: 'home', word: HIGH_WORD[via.slice(5)] || 'Heightened ground' };
     if (k < 0) return { icon: { home: 'home', fort: 'fort', officer: 'badge-officer' }[src] || 'star', word: { home: 'Home', fort: 'Fort', officer: 'Officer' }[src] || cap1(nm(src)) };
-    if (kind === 'boss') return { icon: 'boss', word: src === 'boss:rally' ? 'Rally' : cap1(nm(src)) };
+    if (kind === 'boss') return { icon: 'boss', word: src === 'boss:rally' ? 'Rally' : src === 'boss:rival' ? 'The Rival Marshal' : cap1(nm(src)) };
     // (one003 rules 4: the Post of honour's × on its slot's unit, and the Drill inside the formation's ×)
     if (src === 'formation:honour') return { icon: 'star', word: 'Post of honour' };
     if (src === 'formation:drill') return { icon: 'up', word: 'Drill' };
@@ -55974,7 +55991,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     var g = (forms || []).filter(function (f) { return f && f.id === fid && (f.slots || []).indexOf(slot) >= 0; })[0];
     if (!g || !g.parts) return '';
     // (one003 rules 4: and the Drill upgrades in it - its part {src: 'formation:drill', x}: "with Drill ×1.25")
-    return g.parts.filter(function (q) { return q && /^officer|^formation:drill$/.test(q.src || '') && typeof q.x === 'number' && q.x !== 1; }).map(function (q) {
+    return g.parts.filter(function (q) { return q && /^officer|^formation:drill$|^boss:rival$/.test(q.src || '') && typeof q.x === 'number' && q.x !== 1; }).map(function (q) {
       return (srcLook({ src: q.src }).word || 'Officer') + ' ×' + FX2(q.x);
     }).join(', ');
   }
@@ -56617,7 +56634,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // (one001 rules 18: on a split field the panel says so too - one scoring group a side / a front; rules 32: each side's
         // own groups, and with two or more groups scoring how many and their sizes)
         // (one002 rules 3: The Free Company - no formation in his battles: the panel says it stands down)
-        (o.st && C.pactsOf && C.pactsOf(o.st).noForm ? '<div class="fhint fnote">Stood down: The Free Company fights with no formation</div>' : rv ? '<div class="fhint fnote">Only your full formation counts</div>' : ng > 1 ? '<div class="fhint fnote fgrp">' + esc(ng + ' formations score') + '<span class="fgd">' + esc(': ' + gnow.map(function (g) { return g.n + ' units ×' + fmt(g.x); }).join(', ')) + '</span></div>' : split ? '<div class="fhint fnote">' + (split.siege ? 'Each side scores its own formations' : 'Each front scores its own formations') + '</div>' : o.hint ? '<div class="fhint">Tap: see it on the board · Hold: details</div>' : '') +
+        (o.st && C.pactsOf && C.pactsOf(o.st).noForm ? '<div class="fhint fnote">Stood down: The Free Company fights with no formation</div>' : rv ? '<div class="fhint fnote">Smaller formations score half their ×</div>' : ng > 1 ? '<div class="fhint fnote fgrp">' + esc(ng + ' formations score') + '<span class="fgd">' + esc(': ' + gnow.map(function (g) { return g.n + ' units ×' + fmt(g.x); }).join(', ')) + '</span></div>' : split ? '<div class="fhint fnote">' + (split.siege ? 'Each side scores its own formations' : 'Each front scores its own formations') + '</div>' : o.hint ? '<div class="fhint">Tap: see it on the board · Hold: details</div>' : '') +
         '<div class="fcl">' + bannerPlaques(o).join('') + '</div></div>';
     }
     var sv = o.run ? formSlotsView(o.run, o.learned) : null;
@@ -60464,12 +60481,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** The top size of the Banner held (0 without one). */
     function topSize() { const p = C.linePathOf ? C.linePathOf(S.run || S.st) : []; const v = p.length && C.FV ? C.FV.lineView(p[p.length - 1]) : null; return v ? v.size : 0; }
     /** one001 rules 4, UI: the Banner as the battle holds it now (L1Cards.bannerView): each size at its live ×, the size of
-     *  the group scoring on the board, The Rival Marshal's full-Banner rule; null without a path. */
+     *  the group scoring on the board, The Rival Marshal's rule (smaller sizes at half their ×); null without a path. */
     function bannerNow() {
       let fs = [];
       try { fs = C.score(S.st).formations || []; } catch (e) { fs = []; }
       const g = fs.find((f) => Cards.isLineId(f.id));
-      return Cards.bannerView(S.run || S.st, { T, run: S.run || S.st, xs: Cards.bannerLiveXs(S.st), on: Cards.bannerScoringAll(fs), onX: g ? formX(g) : null, onlyTop: S.st.bossBattle === 'rival' });
+      return Cards.bannerView(S.run || S.st, { T, run: S.run || S.st, xs: Cards.bannerLiveXs(S.st), on: Cards.bannerScoringAll(fs), onX: g ? formX(g) : null, rival: S.st.bossBattle === 'rival' });
     }
     /** fix001 wave 3: the card of formation `id` at the level held (one shape a formation: no level to step through). */
     function openRef(id, size) {
@@ -67732,9 +67749,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       out.lines.push({ icon: 'crown', text: sc && sc.noHero ? 'Hold the Throne at the end, or the battle is lost' : 'A hero on the Throne at the end, or the battle is lost' });
       if (held) out.lines.push({ icon: 'crown', text: held === 1 ? 'Your hero waits in reserve and joins your hand when the Keep opens' : 'Your heroes wait in reserve and join your hand when the Keep opens' });
     } else if (b.kind === 'rival') {
-      // one001 rules 4: only the full Banner scores (its size now)
+      // one003 rules 16, no bump: a smaller size scores half its × (the full shape's units now)
       const p = C.linePathOf ? C.linePathOf(run) : [], n = p.length ? C.FV.lineView(p[p.length - 1]).size : 0;
-      out.lines.push({ icon: 'boss', text: 'Only your full formation scores: smaller sizes of it count for nothing' + (n ? ' (yours has ' + n + ' units now)' : '') });
+      out.lines.push({ icon: 'boss', text: 'A formation smaller than your full shape scores half its ×' + (n ? ' (your full shape has ' + n + ' units now)' : '') });
     } else if (b.kind === 'kings') {
       out.lines.push({ icon: 'crown', text: 'Hold the Royal Standard, in the Centre\'s back row, at the end, or the battle is lost' });
       out.lines.push({ icon: 'l1form', text: 'Each front scores its own formations; a formation must stand wholly on one front' });   // (one001 rules 18)
@@ -78779,8 +78796,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** str001 rules 11 (from war050 rules 5, 2026-11-14, tasks/war050-plan.md §1a-§1c): the set pieces, the skirmish kinds and
    *  the Reprieve, a page each. */
   /** wmp001 rules 8 (Wave 6): The Three Fields' turns a field (the first field's; tun.bosses.threeFields). */
-  // one001 rules 4: the Rival's rule is the full Banner only
-  const RIVAL_LINE = 'Only your full formation scores: smaller sizes of it count for nothing.';
+  // one003 rules 16, no bump: the Rival's rule is half the × for a smaller size
+  const RIVAL_LINE = 'A formation smaller than your full shape scores half its ×, never less than ×1.';
   const kindAt = (T, b) => ((((T && T.bosses) || {}).kindAt) || {})[b];
   /** var001 rules 9: The Grand Field's help line (tun.bosses.grandField: its board, turns, hand, banners). */
   function grandLine(T) {
