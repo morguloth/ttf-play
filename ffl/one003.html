@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="274d44143f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="90ccdd124d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -35840,13 +35840,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_shield_sergeant', 'Shield Sergeant', 'uncommon', 0, 'Infantry touching another Infantry unit gain ×{N}.', [5, 7.5, 12]],
     ['b2_pike_square', 'Pike Square', 'uncommon', 0, 'An Infantry unit with your units on all four sides gains ×{N}.', [10, 15, 25]],
     ['b2_serried_ranks', 'Serried Ranks', 'rare', 0, 'Infantry in a row filled with Infantry gain ×{N}.', [12, 18, 30]],
-    ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry in a formation that is more than half Infantry gain ×{N}.', [15, 22, 36]],
+    ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry in a formation that is more than half Infantry gain ×{N}.', [5, 8, 12]],
     ['b2_bowyer_general', 'Bowyer General', 'common', 1, 'Archers on hills gain ×{N}.', [4, 6, 10]],
     ['b2_wind_reader', 'Wind Reader', 'common', 1, 'An Archers unit that is the only unit in its row gains ×{N}.', [8, 12, 20]],
     ['b2_captain_of_the_rear_rank', 'Captain of the Rear Rank', 'uncommon', 1, 'Archers in the back row gain ×{N}.', [5, 7.5, 12]],
     ['b2_master_of_the_rolling_volley', 'Master of the Rolling Volley', 'uncommon', 1, 'An Archers unit gains ×{N} for each other Archers unit in its row.', [1.3, 1.5, 1.8]],
     ['b2_arrow_storm', 'Arrow Storm', 'rare', 1, 'Three or more Archers in one row: each gains ×{N}.', [12, 18, 30]],
-    ['b2_lady_of_arrows', 'The Lady of Arrows', 'legendary', 1, 'Archers gain ×{N}. Every other unit scores half.', [10, 15, 25]],
+    ['b2_lady_of_arrows', 'The Lady of Arrows', 'legendary', 1, 'Archers gain ×{N}. Every other unit scores half.', [6, 9, 15]],
     ['b2_warden_of_the_flanks', 'Warden of the Flanks', 'common', 2, 'Cavalry in the left or right column gain ×{N}.', [4, 6, 10]],
     ['b2_lancer_captain', 'Lancer Captain', 'common', 2, 'A Cavalry unit gains ×{N} for each empty tile in its column.', [1.3, 1.5, 1.8]],
     ['b2_master_of_the_stables', 'Master of the Stables', 'uncommon', 2, 'Cavalry on plains gain ×{N}.', [5, 7.5, 12]],
@@ -35858,7 +35858,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_black_powder_captain', 'Black Powder Captain', 'uncommon', 3, 'If you have only one War Machines unit on the board, it gains ×{N}.', [10, 15, 25]],
     ['b2_master_of_the_siege_park', 'Master of the Siege Park', 'uncommon', 3, 'War Machines placed on the last two turns gain ×{N}.', [8, 12, 20]],
     ['b2_laager_of_wagons', 'Laager of Wagons', 'rare', 3, 'Units touching a War Machines unit gain ×{N}.', [4, 6, 10]],
-    ['b2_siege_royal', 'The Siege Royal', 'legendary', 3, 'Every unit in a row with a War Machines unit gains ×{N}.', [10, 15, 25]],
+    ['b2_siege_royal', 'The Siege Royal', 'legendary', 3, 'Every unit in a row with a War Machines unit gains ×{N}.', [4, 6, 10]],
     ['b2_captain_of_honour', 'Captain of Honour', 'common', 4, 'Your largest formation gains ×{N}.', [1.5, 2, 3]],
     ['b2_drum_major', 'Drum-Major', 'common', 4, 'When you complete a formation, your next hand has {N} more cards.', [2, 3, 4]],
     ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation of only two unit types gains ×{N}.', [6, 9, 15]],
@@ -35873,7 +35873,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_disciplinarian', 'Disciplinarian', 'uncommon', 5, 'Each formation gains ×{N} for each other formation on the board.', [1.5, 2, 2.5]],
     ['b2_rolling_thunder', 'Rolling Thunder', 'rare', 5, 'The last formation you complete in a battle gains ×{N}.', [5, 7.5, 12]],
     ['b2_living_line', 'Living Line', 'rare', 5, 'If you have two or more formations, your smallest gains ×{N}.', [6, 9, 15]],
-    ['b2_hydra_marshal', 'The Hydra Marshal', 'legendary', 5, 'Battle total ×{N} for each formation on the board.', [2, 3, 4]],
+    ['b2_hydra_marshal', 'The Hydra Marshal', 'legendary', 5, 'Battle total ×{N} for each formation on the board.', [1.5, 1.75, 2]],
     ['b2_herald', 'Herald', 'common', 6, 'The unit you place on the first turn gains ×{N}.', [6, 9, 15]],
     ['b2_quartermaster_general', 'Quartermaster-General', 'common', 6, 'Units in no formation gain ×{N}.', [3, 5, 8]],
     ['b2_master_of_the_gaps', 'Master of the Gaps', 'uncommon', 6, 'A unit gains ×{N} for each empty tile touching it.', [1.3, 1.5, 1.8]],
@@ -35891,7 +35891,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_captain_of_the_van', 'Captain of the Van', 'uncommon', 8, 'Units in the front row gain ×{N}.', [2.5, 4, 6]],
     ['b2_keeper_of_the_corners', 'Keeper of the Corners', 'rare', 8, 'Units in the corners gain ×{N}.', [12, 18, 30]],
     ['b2_lord_of_the_wall', 'Lord of the Wall', 'rare', 8, 'Units in a row with every tile filled gain ×{N}.', [6, 9, 15]],
-    ['b2_marshal_of_the_chosen_ground', 'The Marshal of the Chosen Ground', 'legendary', 8, 'Before each battle you choose one row. Units in it gain ×{N}.', [10, 15, 25]],
+    ['b2_marshal_of_the_chosen_ground', 'The Marshal of the Chosen Ground', 'legendary', 8, 'Before each battle you choose one row. Units in it gain ×{N}.', [6, 9, 15]],
     ['b2_lombard_banker', 'Lombard Banker', 'common', 9, 'At each store, gain 1 gold for every {N} you hold, up to {M} gold.', [5, 4, 3]],
     ['b2_harvest_captain', 'Harvest Captain', 'common', 9, 'Each fields tile left empty in a battle you win pays {N} gold.', [1, 2, 3]],
     ['b2_herald_of_the_wager', 'Herald of the Wager', 'common', 9, 'A battle won with double its target pays {N} gold.', [4, 6, 10]],
@@ -35908,10 +35908,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_squire_master', 'Squire-Master', 'common', 10, 'Basic units touching a hero gain ×{N}.', [3, 4.5, 7.5]],
     ['b2_colonel', 'Colonel', 'uncommon', 10, 'Units gain +{N} to their × for each officer in their formation.', [0.75, 1, 1.5]],
     ['b2_lean_column', 'Lean Column', 'uncommon', 10, 'If your deck holds three leaders or fewer, basic units gain ×{N}.', [4, 6, 10]],
-    ['b2_hero_patron', 'Hero Patron', 'rare', 10, 'Heroes gain ×{N} for each different hero on the board.', [1.3, 1.4, 1.6]],
-    ['b2_hero_king', 'The Hero-King', 'legendary', 10, 'Every hand holds a hero. Heroes gain ×{N}.', [12, 18, 30]],
+    ['b2_hero_patron', 'Hero Patron', 'rare', 10, 'Heroes gain ×{N} for each different hero on the board.', [1.2, 1.25, 1.3]],
+    ['b2_hero_king', 'The Hero-King', 'legendary', 10, 'Every hand holds a hero. Heroes gain ×{N}.', [5, 8, 12]],
     ['b2_captain_of_dawn', 'Captain of Dawn', 'common', 11, 'A unit gains ×{N} for each turn left when it is placed.', [1.2, 1.25, 1.35]],
-    ['b2_captain_of_dusk', 'Captain of Dusk', 'common', 11, 'A unit gains ×{N} for each unit already on the board when it is placed.', [1.2, 1.3, 1.4]],
+    ['b2_captain_of_dusk', 'Captain of Dusk', 'common', 11, 'A unit gains ×{N} for each unit already on the board when it is placed.', [1.15, 1.2, 1.25]],
     ['b2_vespers_captain', 'Vespers Captain', 'common', 11, 'On the last turn you place two cards.', [1, 1.5, 2]],
     ['b2_short_rations', 'Short Rations', 'uncommon', 11, 'Every hand has one card fewer. Battle total ×{N}.', [2, 3, 5]],
     ['b2_forced_marcher', 'Forced Marcher', 'rare', 11, 'Every battle is one turn shorter. Battle total ×{N}.', [2.5, 4, 6]],
@@ -35927,8 +35927,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['b2_company_of_peers', 'Company of Peers', 'common', 13, 'If all your generals share one rarity, battle total ×{N}.', [2, 3, 5]],
     ['b2_war_council', 'War Council', 'common', 13, 'Battle total ×{N} for each general you hold.', [1.2, 1.3, 1.5]],
     ['b2_vacant_chair', 'The Vacant Chair', 'uncommon', 13, 'Battle total ×{N} for each empty general seat.', [2, 2.5, 3]],
-    ['b2_marshal_of_veterans', 'Marshal of Veterans', 'rare', 13, 'Battle total ×{N} for each rare general you hold.', [1.5, 1.8, 2.4]],
-    ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.5, 2, 3]],
+    ['b2_marshal_of_veterans', 'Marshal of Veterans', 'rare', 13, 'Battle total ×{N} for each rare general you hold.', [1.3, 1.5, 1.8]],
+    ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.2, 1.3, 1.5]],
     ['b2_strategist', 'The Strategist', 'legendary', 13, 'Before each battle you choose one of your other generals. The Strategist copies it {W}, whatever level it holds.', [1, 2, 3], ['at his own level (I)', 'at his own level (II)', 'at his own level (III)']]
   ];
 
@@ -35941,6 +35941,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // legendary; his mirror the Captain of Dusk ×1.9-×2.2 at the same numbers); The Turnabout ×5 / ×8 / ×12 -> ×25 / ×40 / ×60
   // (a rare that measured ×1.1 / ×1.0 / ×1.0: the weakest unit is about 1-3% of a board); The Hundred-Handed ×3 / ×5 / ×8
   // -> ×6 / ×10 / ×16 (a legendary that measured ×1.27 / ×0.69 / ×0.43: a net loss from mid-run)
+  // 2026-12-28 (owner, no bump: a battle 70 of 2.30 quintillion - the Hero-King's ×30 copied by The Strategist (×540 on every
+  // hero) and Hero Patron ×51 from 15 heroes; "Look for other similarly over tuned effects", "Apply all of the fixes"): ten
+  // generals of those two shapes, a flat legendary across a whole deck and a number raised to a count, lowered. The Hero-King
+  // ×12 / ×18 / ×30 -> ×5 / ×8 / ×12; The Iron King ×15 / ×22 / ×36 -> ×5 / ×8 / ×12; The Siege Royal ×10 / ×15 / ×25 -> ×4 /
+  // ×6 / ×10; The Marshal of the Chosen Ground and The Lady of Arrows ×10 / ×15 / ×25 -> ×6 / ×9 / ×15; The Hydra Marshal ×2 /
+  // ×3 / ×4 -> ×1.5 / ×1.75 / ×2; Hero Patron ×1.3 / ×1.4 / ×1.6 -> ×1.2 / ×1.25 / ×1.3; Grand Council ×1.5 / ×2 / ×3 -> ×1.2 /
+  // ×1.3 / ×1.5; Marshal of Veterans ×1.5 / ×1.8 / ×2.4 -> ×1.3 / ×1.5 / ×1.8; Captain of Dusk ×1.2 / ×1.3 / ×1.4 -> ×1.15 /
+  // ×1.2 / ×1.25. The Strategist is unchanged.
   // one002 rules 13: The Turnabout ×25 / ×40 / ×60 (one unit a battle) -> the weakest card in each hand, ×4 / ×6 / ×10
   // ==== the plaque lines, the def fields and the rules, by id ================================================================
   // short: the card line (its words, then the number the badge shows); x: the def's own fields; r: the rule's handlers.
@@ -48897,22 +48905,33 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *  one003 rules 9 (2026-12-22): The Great Engineer ×1.15 / ×1.2 / ×1.3 a work (was ×1.4 / ×1.6 / ×2), re-measured the same
    *  way (tools/one003-genpower.js, cells l5 / l25 / l45, 60 seeds, seed0 7000, level I; geometric means): ×1.50 / ×1.37 /
    *  ×1.28; Captain of Dusk in the same run ×1.42 / ×1.29 / ×1.35 (as one002 measured him, so his row stands as the yardstick):
-   *  scaled from his row by the mean gains (38% / 35%) [72, 2] -> [35, 1.2]. */
+   *  scaled from his row by the mean gains (38% / 35%) [72, 2] -> [35, 1.2].
+   *  2026-12-28 (no bump): the ten generals lowered (lib-generals2.js), re-measured the same way (tools/one003-genpower.js, the
+   *  same cells and seeds, level I): The Hero-King ×4.28 / ×4.12 / ×4.64 [242, 2] -> [147, 2]; Hero Patron ×1.14 / ×1.14 / ×1.29
+   *  [21, 0.31] -> [17, 0.43]; The Siege Royal ×2.94 / ×3.04 / ×3.25 [200, 2] -> [112, 2]; The Iron King ×1.30 / ×1.18 / ×1.32
+   *  [5, 0] -> [23, 0.85] (his old row was from his one-type rule); The Marshal of the Chosen Ground ×3.86 / ×4.82 / ×5.30
+   *  [173, 2] -> [153, 2]; The Lady of Arrows ×1.61 / ×1.50 / ×1.39 [89, 2] -> [40, 1.55]; The Hydra Marshal ×1.87 / ×1.80 /
+   *  ×1.86 [115, 2] -> [61, 2]; Grand Council ×1.08 / ×1.35 / ×1.51 [50, 0.35] -> [26, 0.25]; Marshal of Veterans ×1.40 / ×1.99 /
+   *  ×2.44 [55, 1.22] -> [64, 1.1] (up on a lower number: his old row was one002's, measured on other states); Captain of Dusk
+   *  ×1.37 / ×1.17 / ×1.24 [32, 1.13] -> [23, 1.03]. The Captain of Dusk is one of the ten, so he is no yardstick here: the rows
+   *  are the header's formula unscaled (100 x the mean ln; ln of battle 5 over ln 1.36, at most 2). Two unchanged generals in
+   *  the same run check the scale: Champion's Patron ×1.53 / ×1.41 / ×1.24 = 33 (his row 32), The Great Engineer ×1.46 / ×1.32 /
+   *  ×1.40 = 33 (his row 35); their rows stand. */
   const B2_EV = {
-    b2_levy_marshal: [39, 0.88], b2_captain_of_the_last_ditch: [48, 1.44], b2_shield_sergeant: [43, 1.52], b2_pike_square: [10, 0.34], b2_serried_ranks: [10, 0.17], b2_iron_king: [5, 0],
-    b2_bowyer_general: [41, 1.08], b2_wind_reader: [62, 1.9], b2_captain_of_the_rear_rank: [35, 0.94], b2_master_of_the_rolling_volley: [7, 0.04], b2_arrow_storm: [20, 0.27], b2_lady_of_arrows: [89, 2],
+    b2_levy_marshal: [39, 0.88], b2_captain_of_the_last_ditch: [48, 1.44], b2_shield_sergeant: [43, 1.52], b2_pike_square: [10, 0.34], b2_serried_ranks: [10, 0.17], b2_iron_king: [23, 0.85],
+    b2_bowyer_general: [41, 1.08], b2_wind_reader: [62, 1.9], b2_captain_of_the_rear_rank: [35, 0.94], b2_master_of_the_rolling_volley: [7, 0.04], b2_arrow_storm: [20, 0.27], b2_lady_of_arrows: [40, 1.55],
     b2_warden_of_the_flanks: [32, 1.04], b2_lancer_captain: [14, 0.45], b2_master_of_the_stables: [50, 1.39], b2_outriders: [41, 1.35], b2_captain_of_the_charge: [4, 0.01], b2_khan: [39, 1],
-    b2_siege_marshal: [45, 1.1], b2_master_of_ordnance: [11, 0.14], b2_black_powder_captain: [42, 0.94], b2_master_of_the_siege_park: [25, 0.8], b2_laager_of_wagons: [94, 2], b2_siege_royal: [200, 2],
+    b2_siege_marshal: [45, 1.1], b2_master_of_ordnance: [11, 0.14], b2_black_powder_captain: [42, 0.94], b2_master_of_the_siege_park: [25, 0.8], b2_laager_of_wagons: [94, 2], b2_siege_royal: [112, 2],
     b2_captain_of_honour: [31, 0.88], b2_drum_major: [17, 0.33], b2_colour_sergeant: [5, 0.02], b2_brigadier: [60, 0], b2_master_of_combined_arms: [49, 1.08], b2_field_marshal: [86, 2],
-    b2_sergeant_of_skirmishers: [71, 2], b2_captain_of_supports: [19, 0.81], b2_disciplinarian: [52, 1.57], b2_rolling_thunder: [138, 2], b2_living_line: [82, 2], b2_hydra_marshal: [115, 2],
+    b2_sergeant_of_skirmishers: [71, 2], b2_captain_of_supports: [19, 0.81], b2_disciplinarian: [52, 1.57], b2_rolling_thunder: [138, 2], b2_living_line: [82, 2], b2_hydra_marshal: [61, 2],
     b2_herald: [89, 2], b2_quartermaster_general: [35, 1.25], b2_master_of_the_gaps: [46, 1.5], b2_champions_patron: [32, 1], b2_turnabout: [65, 2], b2_free_company: [89, 2],
     b2_lord_of_the_hills: [26, 0.56], b2_marshal_of_the_star: [27, 0.49], b2_siege_master: [9, 0.12], b2_master_of_bridges: [68, 0.88], b2_scorched_earth: [64, 1.71], b2_lord_of_the_marches: [63, 1.78],
-    b2_marshal_of_the_border: [36, 0.86], b2_marshal_of_the_centre: [33, 1.09], b2_captain_of_the_van: [38, 0.96], b2_keeper_of_the_corners: [146, 2], b2_lord_of_the_wall: [61, 2], b2_marshal_of_the_chosen_ground: [173, 2],
+    b2_marshal_of_the_border: [36, 0.86], b2_marshal_of_the_centre: [33, 1.09], b2_captain_of_the_van: [38, 0.96], b2_keeper_of_the_corners: [146, 2], b2_lord_of_the_wall: [61, 2], b2_marshal_of_the_chosen_ground: [153, 2],
     b2_moneylender: [13, 0.47], b2_mercenary_general: [93, 2], b2_sovereign_of_coin: [13, 0], b2_paymaster: [47, 1.1], b2_squire_master: [51, 1.75],
-    b2_colonel: [13, 0.34], b2_lean_column: [3, 0], b2_hero_patron: [21, 0.31], b2_hero_king: [242, 2], b2_captain_of_dawn: [79, 2], b2_captain_of_dusk: [32, 1.13],
+    b2_colonel: [13, 0.34], b2_lean_column: [3, 0], b2_hero_patron: [17, 0.43], b2_hero_king: [147, 2], b2_captain_of_dawn: [79, 2], b2_captain_of_dusk: [23, 1.03],
     b2_vespers_captain: [37, 1.39], b2_short_rations: [39, 1.18], b2_forced_marcher: [67, 1.97], b2_hundred_handed: [87, 2], b2_undying_banner: [108, 0], b2_dispatch_rider: [5, 0.01],
     b2_master_mason: [54, 1.76], b2_gun_captain: [4, 0], b2_herald_of_dispatches: [4, 0], b2_great_engineer: [35, 1.2], b2_company_of_peers: [30, 1.35], b2_war_council: [61, 1.68],
-    b2_vacant_chair: [30, 0.6], b2_marshal_of_veterans: [55, 1.22], b2_grand_council: [50, 0.35], b2_strategist: [157, 2]
+    b2_vacant_chair: [30, 0.6], b2_marshal_of_veterans: [64, 1.1], b2_grand_council: [26, 0.25], b2_strategist: [157, 2]
   };
   /** The run-side generals (no battle score to measure): rough worths on the same scale. The Lombard Banker 1 gold a store
    *  for every 5 held (2026-12-21: on at most 40 gold held at level I, 8 a store; a usual hoard of 10-20 pays 2-4, so his
@@ -82323,6 +82342,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       el.remove();
       free();
       if (open === el) open = null;
+      if (G.L1Rescore) G.L1Rescore.maybe(host);   // (one notice at a time: ui/rescore.js)
       if (G.L1DevNote) G.L1DevNote.maybe(host);   // (one notice at a time: ui/devnote.js)
     };
     ['click', 'pointerdown', 'pointerup', 'contextmenu'].forEach((t) => el.addEventListener(t, (e) => e.stopPropagation()));
@@ -82345,6 +82365,95 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   init();
   G.L1BoardReset = { KEY, rules, get TITLE() { return title(); }, get BODY() { return body(); }, CARRIED, carried, NOTES, notes, OK, played, due, seen, plateHtml, show, maybe, init };
+})();
+</script>
+<!-- 2026-12-28: the title's one-time notice that ten generals were lowered and the Run Board scored again (L1Rescore) -->
+<script>
+/*
+ * one003/ui/rescore.js - 2026-12-28 (owner: ten generals lowered, "do a no bump rescore (with it's explanatory message)").
+ * Not a rules bump: the Run Board is kept, its listed scores worked out again.
+ *
+ * On the title screen, once a browser: a small plate (the board-cleared notice's look, ui/boardreset.js) with one button; a tap
+ * on it, on the scrim, Escape or Enter dismisses it. Only for a browser that had played The Banner III before this load (the
+ * same evidence as boardreset.js, read when this script runs, before the app boots); a new browser's key is written at once.
+ * Never on a load for the Daily (?daily=1) or a replay (?replay=1), nor over another plate: the board-cleared notice calls
+ * maybe() again as it closes, and this one hands on to the "New proposal" pop-up (ui/devnote.js) as it closes.
+ *
+ * Kept in plain localStorage KEY (the dev site and the other share it): the TAG last acknowledged. A later re-score shows a new
+ * notice by a new TAG (the rules number and a letter) and text. Storage that fails shows nothing.
+ *
+ * L1Rescore = {KEY, TAG, TITLE, BODY ([paragraph]), OK, played(), due(), seen(), plateHtml(), maybe(stage) (the title, app.js
+ *   show('home')) -> element | null, init() (tests: read the storage and the page's address again)}
+ */
+(function () {
+  'use strict';
+  const G = globalThis;
+  const KEY = 'ttf-home:rescore:one003', TAG = '16a';
+  const TITLE = 'Ten generals brought into line';
+  const BODY = [
+    'Ten generals were giving far more than the rest, so their numbers are lower now: The Hero-King, Hero Patron, The Siege Royal, The Iron King, The Marshal of the Chosen Ground, The Lady of Arrows, The Hydra Marshal, Grand Council, Marshal of Veterans and the Captain of Dusk.',
+    'Every score on the Run Board has been worked out again with the new numbers, so some have dropped. Your own best battle score on this screen stays as it was played. A run you have under way goes on with the new numbers.'
+  ];
+  const OK = 'Understood';
+  const EVIDENCE = ['ttf-one003:player', 'ttf-one003:run', 'ttf-one003:records', 'ttf-one003:dev:run', 'ttf-one003:dev:records'];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const read = (k) => { try { return G.localStorage.getItem(k); } catch (e) { return null; } };
+  const keep = () => { try { G.localStorage.setItem(KEY, TAG); } catch (e) { try { if (G.L1App && G.L1App.keepIn) G.L1App.keepIn(KEY, TAG); } catch (e2) { /* storage blocked */ } } };
+
+  let had = false, skip = false, open = null;
+  const seen = () => read(KEY) === TAG;
+  /** The storage and the address as this load found them (app.js boot takes ?replay=1 off the address). */
+  function init() {
+    open = null;
+    had = EVIDENCE.some((k) => read(k) != null);
+    try { skip = /[?&](daily|replay)=1(&|$)/.test(G.location.search || ''); } catch (e) { skip = false; }
+    if (!had && !seen()) keep();
+  }
+  const played = () => had;
+  const due = () => had && !skip && !seen();
+
+  const plateHtml = () => '<div class="scrim" data-a="ok"></div><div class="pnl h-menu h-q" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="rs-h" aria-describedby="rs-l">' +
+    '<div class="mh" id="rs-h">' + esc(TITLE) + '</div><div id="rs-l">' + BODY.map((p, i) => '<div class="ms"' + (i ? ' style="margin-top:12px"' : '') + '>' + esc(p) + '</div>').join('') + '</div>' +
+    '<div class="mbtns"><button class="btn" data-a="ok">' + esc(OK) + '</button></div></div>';
+
+  function show(host) {
+    const el = document.createElement('div');
+    el.className = 'l1ov l1menu rs-ask';
+    el.innerHTML = plateHtml();
+    host.appendChild(el);
+    open = el;
+    const free = G.L1RunName && G.L1RunName.alone ? G.L1RunName.alone(host, el) : () => {};
+    const pnl = el.querySelector('[data-r="pnl"]');
+    if (pnl && pnl.style) pnl.style.top = Math.max(24, Math.round((820 - (pnl.offsetHeight || 380)) / 2)) + 'px';
+    const close = () => {
+      keep();
+      removeEventListener('keydown', onKey, true);
+      if (G.L1Sfx && G.L1Sfx.play) { try { G.L1Sfx.play('close'); } catch (e) { /* sound only */ } }
+      el.remove();
+      free();
+      open = null;
+      if (G.L1DevNote) G.L1DevNote.maybe(host);   // (one notice at a time: ui/devnote.js)
+    };
+    const onKey = (e) => {
+      if (!el.isConnected) { removeEventListener('keydown', onKey, true); return; }
+      if (e.key === 'Escape' || e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); close(); }
+    };
+    ['click', 'pointerdown', 'pointerup', 'contextmenu'].forEach((t) => el.addEventListener(t, (e) => e.stopPropagation()));
+    el.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('[data-a]')) close(); });
+    addEventListener('keydown', onKey, true);
+    return el;
+  }
+  /** On the title screen: the plate when due and no other is up, else nothing. Never throws. */
+  function maybe(stage) {
+    try {
+      if (!had && !seen()) keep();   // (a new browser whose storage was full as this script ran)
+      if (!stage || (open && open.isConnected) || (stage.dataset && stage.dataset.screen && stage.dataset.screen !== 'home') || stage.querySelector('.l1ov')) return null;
+      return due() ? show(stage) : null;
+    } catch (e) { return null; }
+  }
+
+  init();
+  G.L1Rescore = { KEY, TAG, TITLE, BODY, OK, played, due, seen, plateHtml, maybe, init };
 })();
 </script>
 <!-- 2026-12-27: the title's one-time notice that Guns & Enhancements is up on the dev page (L1DevNote) -->
@@ -84483,6 +84592,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one002 rules 17 (2026-12-21, owner): the title tells a returning player, once, that the Run Board was cleared
     // (ui/boardreset.js; the title only: never over a battle or another screen)
     if (name === 'home' && globalThis.L1BoardReset) { try { L1BoardReset.maybe(stage); } catch (e) { /* a notice only */ } }
+    // 2026-12-28 (owner): and, once, that ten generals were lowered and the Run Board scored again (ui/rescore.js)
+    if (name === 'home' && globalThis.L1Rescore) L1Rescore.maybe(stage);
     // 2026-12-27 (owner): and, once, a player who came straight to the game that a new proposal is up on dev (ui/devnote.js)
     if (name === 'home' && globalThis.L1DevNote) L1DevNote.maybe(stage);
     // the incoming top bar sits where the old one is: the old one's contents go at once (no double print)
