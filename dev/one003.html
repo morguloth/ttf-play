@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="90ccdd124d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="7fc2cf98fe";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12404,6 +12404,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .qm-pop > .qm-qpop .qm-qq { width: auto; flex: 1 1 0; min-width: 0; min-height: 96px; font-size: var(--pf-sm); }
 #stage[data-portrait] .qm-pop > .qm-qpop .qm-qar { transform: none; }
 #stage[data-portrait] .qm-pop > .qm-qpop .qm-qprev .qm-qz { zoom: .44; }
+/* 2026-12-28, The Accolade's second step: the three heroes large enough to read, two over one on a phone, a row on an upright
+   tablet; and with a Back beside them, Cancel and Confirm keep their words and the price inside the buttons */
+#stage[data-portrait] .qm-pop > .qm-qpop .qm-qg.qm-qhero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 6px; }
+#stage[data-portrait] .qm-pop > .qm-qpop .qm-qg.qm-qhero .qm-qz { zoom: .85; }
+#stage[data-portrait] .qm-pop > .qm-qpop .qm-qhero > .qm-it:nth-child(odd):last-child { grid-column: 1 / -1; }
+#stage[data-portrait="tablet"] .qm-pop > .qm-qpop .qm-qg.qm-qhero { display: flex; justify-content: center; gap: 26px; padding: 18px 6px; }
+#stage[data-portrait="tablet"] .qm-pop > .qm-qpop .qm-qg.qm-qhero .qm-qz { zoom: .82; }
+#stage[data-portrait] .qm-pop > .qm-qpop > .qm-mbtns > .qm-mb.qm-qbk,
+#stage[data-portrait] .qm-pop > .qm-qpop > .qm-mbtns > .qm-qbk ~ .qm-mb { padding: 0 6px; font-size: var(--pf-sm); }
+#stage[data-portrait] .qm-pop > .qm-qpop > .qm-mbtns > .qm-qbk ~ .qm-mb.ok { flex: 1.8 1 0; }
 
 /* ---------- a card's view over the portrait store (a tap on a card for sale; a hold anywhere): the card over its words ---------- */
 #stage[data-portrait] > .l1detail { place-items: start center; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
@@ -18750,6 +18760,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // one001 rules 15 (the late purchases, first guesses): the Paymaster's Chest (uncommon: 8 gold a power step), Long Day
         // (uncommon: 8 + perCampaign.long_day a campaign), the legendary Ten Thousand, The King's Gambit, Eye of the Marshal
         paymaster: 8, long_day: 8, ten_thousand: 45, kings_gambit: 40, eye_marshal: 45,
+        // 2026-12-28: The Accolade, at the other one-card legendary wares' price (Regimental Colours, Colonel's Lace)
+        accolade: 20,
         // one003 rules 4: the Drill Primer, drill_book (uncommon; its experience drillBook below)
         drill_book: 7 },
       // one003 rules 4: the Drill Primer's experience
@@ -35577,6 +35589,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // one003 rules 6 (wave 6, the all-out heroes): The Great Trebuchet (a hero, lib-heroes.js), last of the older list, as the
   // ones above (never a luck roll's target)
   add('hero', LIB.libHero('great_trebuchet'));
+  // 2026-12-28: The Accolade (a Quartermaster ware), as the wares above (never a luck roll's target)
+  add('ware', { id: 'accolade', name: 'The Accolade' });
   const BY = {};
   for (const e of LEGENDS) BY[e.id] = e;
 
@@ -41013,7 +41027,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (typeof out.kingsOwn !== 'number') return;
     const u = out.kingsOwn, uids = (p && p.uids) || [];
     const gone = !(out.deck || []).some((c) => c.uid === u) || ((rec && rec.removed) || []).indexOf(u) >= 0 ||
-      (['merge', 'trade', 'commission', 'transfer'].indexOf(id) >= 0 && uids.indexOf(u) >= 0);
+      (['merge', 'trade', 'commission', 'accolade', 'transfer'].indexOf(id) >= 0 && uids.indexOf(u) >= 0);
     if (gone) delete out.kingsOwn;
   }
   /** frm002 rules 3: legendary Improvement `id` owned outright (the Royal Armoury's or the Legendary Pack's; mutates `out`):
@@ -44573,6 +44587,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (2026-12-11, grw001's: the whole record, as buyQm keeps it - The King's Gambit bought here said "0 left your deck")
     for (const key of ['added', 'removed', 'changed', 'back', 'gained', 'mark', 'left', 'lostMarks']) if (res.rec[key] !== undefined) { b[key] = res.rec[key]; e[key] = res.rec[key]; }
     gainLegend(out, it.id);
+    kingsOwnAfter(out, it.id, picks, res.rec);   // (2026-12-28: The Accolade makes another card of the one chosen)
     // 2026-12-11 (owner: the Ledger and a Royal Armoury ware "don't work together and they should"): a ware bought here that
     // picks one card from the deck is the visit's first for the Quartermaster's Ledger too, as buyQm's (store.ledger)
     const qd = C.QM.def(it.id);
@@ -44834,9 +44849,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           // and Eye of the Marshal's flag, which a Legendary Pack's take dropped)
           Object.assign(out, { deck: res.run.deck, nextUid: Math.max(out.nextUid || 0, res.run.nextUid || 0) }, res.run.eyeMarshal ? { eyeMarshal: true } : {});
           gainLegend(out, it.id);
+          kingsOwnAfter(out, it.id, wp, res.rec);
           ware = { id: it.id, uids: wp.uids ? clone(wp.uids) : [], mark: wp.mark, type: wp.type, changed: res.rec.changed || [] };
           // (2026-12-11, grw001's: + what left and what joined, for the ware's summary - a pack's King's Gambit read "0 left")
-          for (const key of ['added', 'removed', 'left', 'lostMarks']) if (res.rec[key] !== undefined) ware[key] = clone(res.rec[key]);
+          for (const key of ['added', 'removed', 'gained', 'left', 'lostMarks']) if (res.rec[key] !== undefined) ware[key] = clone(res.rec[key]);
         }
       } else if (it.kind === 'improvement') {
         // gnd001 rules 8: a rare Improvement (the Hard Road's prize) owned at its first tier, free (nothing paid: a dismissal
@@ -45217,9 +45233,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return typeof p === 'number' && (run.gold || 0) >= p;
   }
   /**
-   * hlp001 rules 10: buy the Quartermaster's ware `k` with `picks` {uids?, type?, terrain?, as?, leave? (a Duplicate at the
+   * hlp001 rules 10: buy the Quartermaster's ware `k` with `picks` {uids?, type?, terrain?, hero?, leave? (a Duplicate at the
    * deck cap: one of choicesFor(run, 'swap'))}: its price (C.QM.price) is spent once, logged {what: 'qm', sig: 'q:<id>', id,
-   * slot, uids?, type?, terrain?, as?, added?, removed?, changed?, back?, gained?} (the visit's bought list and run.log, as
+   * slot, uids?, type?, terrain?, added?, removed?, changed?, back?, gained?} (the visit's bought list and run.log, as
    * every store action), C.QM.apply changes the deck (its random draws seeded by the visit and the purchases so far), and
    * the ware is sold for the visit. Throws on a sold ware, an illegal pick or short gold (nothing charged).
    */
@@ -45231,7 +45247,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const p = picks || {}, why = C.QM.check(run, w.id, p);
     if (why) throw new Error(w.id + ': ' + why);
     const price = C.QM.price(run, w.id, p), extra = { sig: 'q:' + w.id, id: w.id, slot: q.slot };
-    for (const key of ['uids', 'type', 'terrain', 'as', 'leave']) if (p[key] !== undefined && p[key] !== null) extra[key] = clone(p[key]);
+    for (const key of ['uids', 'type', 'terrain', 'leave']) if (p[key] !== undefined && p[key] !== null) extra[key] = clone(p[key]);
     // the gold must cover the price before anything happens (a card leaving at the cap pays its gold back after, as Remove's)
     if (!(price >= 0) || (run.gold || 0) < price) throw new Error('not enough gold for qm: ' + price + ' (held ' + (run.gold || 0) + ')');
     // applied to the run as it is (its swap choices are this visit's before the purchase), then paid and logged
@@ -45284,6 +45300,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const out = spend(res.run, 0, 'qm', extra);
     const b = out.store.bought[out.store.bought.length - 1], e = out.log[out.log.length - 1];
     for (const key of ['added', 'removed', 'changed', 'back', 'gained', 'mark', 'left', 'lostMarks']) if (res.rec[key] !== undefined) { b[key] = res.rec[key]; e[key] = res.rec[key]; }
+    if (L.id === 'accolade') kingsOwnAfter(out, L.id, p, res.rec);
     flushDebt(out);   // (one003 rules 15: what a debt took of its refund, on this row, not on the next purchase's)
     out.store.ledger = Object.assign({}, out.store.ledger, { taken: true });
     syncViews(out.store);
@@ -45682,7 +45699,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *
  *   C.QM.EFFECTS              the 18 effects (frm001 rules 13: + Hardened, Eagle) [{id, name, rarity, gold (tun key), plus? (+ the card's store price), mark?,
  *                             pick: {n (cards picked: 0, 1, 2, or 'purge': 1 up to tun purge), what (which cards, in words),
- *                             choice? ('type' | 'terrain' | 'as'), random? (what is drawn)}, short, text}]
+ *                             choice? ('type' | 'terrain' | 'hero' ...), random? (what is drawn)}, short, text}]
  *   C.QM.def(id)              an effect's entry, or null
  *   C.QM.tun(T)               tun.quartermaster with its defaults (an older save's snapshot has none: the default's)
  *   C.QM.due(run)             does the Quartermaster's stall bring wares in the store after run.battle?
@@ -45693,9 +45710,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *                             picks no card, or every pick is made): rules 19, tun offer (3) of the legal ones, by the
  *                             visit's seed (C.QM.targetsAll: every legal one)
  *   C.QM.choices(run, id, uids?)   the extra choice's options once the cards are picked: unit types, terrains, or
- *                             ['sergeant', 'hero'] (Commission); [] when the effect has none
+ *                             hero ids (The Accolade's three); [] when the effect has none
  *   C.QM.legal(run, id)       can the effect be bought on this deck (a full legal pick exists)?
- *   C.QM.check(run, id, picks)  null when `picks` {uids?, type?, terrain?, as?, leave?} is a full legal pick, else why not
+ *   C.QM.check(run, id, picks)  null when `picks` {uids?, type?, terrain?, hero?, leave?} is a full legal pick, else why not
  *   C.QM.price(run, id, picks?)  its gold (the Duplicates: + the picked card's store price; no pick: the base alone)
  *   C.QM.apply(run, id, picks, seed)  -> {run (a new run: the deck changed; no gold paid here), rec {added?, removed?,
  *                             changed?, back?}}. Pure; throws on an illegal pick. Run.buyQm charges, logs and calls it.
@@ -45771,8 +45788,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       short: 'Mark: a second home terrain', text: 'Mark a basic unit and pick a terrain: it is at home there as well as on its own.' },
     { id: 'dup_leader', name: 'Duplicate (leader)', rarity: 'rare', plus: true, pick: { n: 1, what: 'a hero or officer' },
       short: 'Copy a hero or officer', text: 'A second copy of one hero or officer joins at the same level, with every mark it carries. At the deck limit it replaces a card.' },
-    { id: 'commission', name: 'Commission', rarity: 'rare', pick: { n: 1, what: 'a basic unit of level {commissionRank} or more', choice: 'as', random: 'the hero' },
-      short: 'A veteran basic unit becomes a leader', text: 'A basic unit of level {commissionRank} or more becomes a Sergeant of its type, or a random hero of its type, at the same level (at most {TOP}).' },
+    // 2026-12-28 (the owner: "we should change the commision quartermaster ware to create only sergeants, not heros"): always a
+    // Sergeant, no choice (was: a Sergeant or a random hero of its type). An old `as` in a pick is not read
+    { id: 'commission', name: 'Commission', rarity: 'rare', pick: { n: 1, what: 'a basic unit of level {commissionRank} or more' },
+      short: 'A veteran basic unit becomes a Sergeant', text: 'A basic unit of level {commissionRank} or more becomes a Sergeant of its type, at the same level (at most {TOP}).' },
     // frm001 rules 13 (owner: "not sure the banner mark actually does much, certainly not to be a rare effect"): uncommon
     { id: 'banner', name: 'Banner', rarity: 'uncommon', mark: 'banner', pick: { n: 1, what: 'a basic unit' },
       short: 'Mark: counts as two of its type', text: 'Mark a basic unit: it counts as two cards of its type wherever cards or units of a type are counted. It still takes one tile and scores once.' },
@@ -45846,6 +45865,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       short: 'Half your basic units go, the rest grow', text: 'Half your basic units leave at random, never below the smallest deck. Every basic unit that stays gains {gambitSteps} levels.' },
     { id: 'eye_marshal', name: 'Eye of the Marshal', rarity: 'legendary', legendary: true, pick: { n: 0 },
       short: 'Each turn: move a piece free', text: 'For the rest of the run, once each turn you may move one of your pieces to any empty open tile, without using your play.' },   // (one001 rules 18: any piece, as Redeploy)
+    // 2026-12-28 (the owner: "a new legendary ware that upgrades a chosen basic unit to a hero of a level up"; "hero picked from
+    // 3, one level up, named The Accolade"): the Patent of Nobility's conversion, the hero the player's pick (choice 'hero':
+    // accoladeHeroes) and a level higher. The Royal Armoury and the Legendary Pack; once a run
+    { id: 'accolade', name: 'The Accolade', rarity: 'legendary', legendary: true, pick: { n: 1, what: 'a basic unit', choice: 'hero' },
+      short: 'A basic unit becomes a hero, a level up', text: 'Pick one of 6 basic units from your deck: it becomes a hero of its type, your pick of 3, one level up (at most {TOP}). Marks only a unit can carry are lost.' },
     // the store's repeatable Improvements' uses (lib-generals.js def.service; Run.useService), drawn with the wares' pick: never
     // rolled, never on the Quartermaster's stall (`service`; no gold of their own: the Improvement's use is priced by Run)
     // (one001 rules 18, the owner: "copyist should be pick from 6 random like other pick effects" - the three uses offer 6
@@ -45874,7 +45898,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // one003 rules 5 (meeting item 9): the top a card may grow to - with the card, its own (C.rankCap: a basic unit none, heroes
   // and officers 7); without, the ladder's drawn top (7). Merge, Drill, the Muster Roll, the King's Gambit and the Crimp's new
   // unit read the card's (a basic unit past 7 is the point); the Paymaster's Chest (its steps a list to pick from), Trade,
-  // Commission, the Patent and {TOP} in the texts keep 7.
+  // Commission, the Patent, The Accolade and {TOP} in the texts keep 7.
   const top = (T, c) => (c && C.rankCap ? C.rankCap(T, c) : C.maxRank(T));
   const rankOf = (T, c) => Math.max(1, Math.floor((c && c.rank) || (c && c.kind === 'hero' ? (T.heroes || {}).rank || 2 : 1)));
   const legend = (c) => !!(C.isLegendary && C.isLegendary(c));
@@ -45902,10 +45926,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const ids = heldIds(run, c.kind);
     return C.poolDefs(c.kind).filter((d) => d.type === c.type && (d.rarity || 'common') === C.RARITIES[up] && ids.indexOf(d.id) < 0);
   }
-  /** the hero defs Commission may give a unit of type t (in the pool, no id the deck holds) */
+  /** heroPool: the hero defs the Patent of Nobility and The Accolade may give a unit of type t (in the pool, no id held) */
   /** one003 rules 5: the ids of kind `kind` the run holds or the store shows (Run.heldLeaderCards; the deck when it is absent) */
   const heldIds = (run, kind) => (RUN() && RUN().heldLeaderCards ? RUN().heldLeaderCards(run) : run.deck.filter((x) => x && x.id)).filter((x) => x.kind === kind).map((x) => x.id);
   const heroPool = (run, t) => { const ids = heldIds(run, 'hero'); return C.poolDefs('hero').filter((d) => d.type === t && ids.indexOf(d.id) < 0); };
+  /** 2026-12-28: the hero ids The Accolade offers for basic unit c (HEROES_SHOWN of heroPool, fewer when it has fewer). Each hero
+   *  has his own seeded place for this unit and battle, so the three stay through a reload, a Back or any other purchase; only
+   *  one who can no longer come (the run took him meanwhile) gives his place to the next. */
+  const HEROES_SHOWN = 3;
+  const accoladeHeroes = (run, c) => heroPool(run, c.type)
+    .map((d) => ({ id: d.id, k: C.RNG.next(C.RNG.seedFrom(run.seed, 'accolade', Math.floor(run.battle || 0), c.uid, d.id)).value }))
+    .sort((a, b) => a.k - b.k || (a.id < b.id ? -1 : 1)).slice(0, HEROES_SHOWN).map((x) => x.id);
 
   /** May deck card c be effect id's first (or only) card? */
   function firstOk(run, id, c) {
@@ -45935,7 +45966,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       case 'paymaster': return isUnit(c) && !legend(c) && rankOf(T, c) < TOP;
       case 'svc_copy': return !legend(c) && ['unit', 'hero', 'officer', 'engineer', 'artillery'].indexOf(c.kind) >= 0;
       case 'svc_reequip': return isUnit(c) && !legend(c);
-      case 'svc_patent': return isUnit(c) && !legend(c) && heroPool(run, c.type).length > 0;
+      case 'svc_patent': case 'accolade': return isUnit(c) && !legend(c) && heroPool(run, c.type).length > 0;
       case 'gold': return (isUnit(c) || isLeader(c) || c.kind === 'engineer' || c.kind === 'artillery') && lacks(c, 'gold');
       default: return false;
     }
@@ -46114,7 +46145,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (id === 'reassign') return a ? TYPES.filter((t) => t !== a.type && !(C.hasMark(a, 'homeland') && C.markArgOf(a, 'homeland') === homeOfType(T, t))) : [];
     }
     if (d.pick.choice === 'terrain') return a ? C.TERRAINS.filter((t) => t !== homeOfType(T, a.type)) : [];
-    if (d.pick.choice === 'as') return a ? ['sergeant'].concat(heroPool(run, a.type).length ? ['hero'] : []) : [];
+    if (d.pick.choice === 'hero') return a ? accoladeHeroes(run, a) : [];   // 2026-12-28: The Accolade
     // frm002 rules 3: Regimental Colours - the unit's marks that some unit of its type lacks
     if (d.pick.choice === 'mark') return a ? colourMarks(run, a) : [];
     // one001 rules 15: the Paymaster's Chest - 1 .. the steps left to the top power
@@ -46170,7 +46201,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     if (d.pick.choice) {
       const key = d.pick.choice, ok = choices(run, id, uids);
-      if (ok.indexOf(p[key]) < 0) return 'pick a ' + (key === 'as' ? 'Sergeant or hero' : key) + ' of ' + ok.join(', ');
+      if (ok.indexOf(p[key]) < 0) return 'pick a ' + key + ' of ' + ok.join(', ');
     }
     if (needsLeave(run, id)) {
       if (RUN().choicesFor(run, 'swap').indexOf(p.leave) < 0) return 'at the deck cap a card must leave: one of the swap choices';
@@ -46260,7 +46291,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   /**
    * Apply effect id with `picks` to `run` (no gold charged: Run.buyQm does that). `seed`: the draws of the random effects
-   * (Drill's units, Trade's and Commission's leader, a Sergeant's area). -> {run, rec}. Throws on an illegal pick.
+   * (Drill's units, Trade's leader, the Patent's hero, a Sergeant's area). -> {run, rec}. Throws on an illegal pick.
    */
   function apply(run, id, picks, seed) {
     const why = check(run, id, picks);
@@ -46336,6 +46367,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const c = out.deck[at(uids[0])], d = R.pick(heroPool(run, c.type)), nc = Object.assign(C.heroCard(d, T), { rank: Math.min(TOPR, rankOf(T, c)), pips: c.pips || 0 });
       swapIn(out, c.uid, nc, rec);
       rec.gained = d.id;
+    } else if (id === 'accolade') {
+      // the Patent's conversion, a level up (at most the heroes' top), to the hero picked
+      const c = out.deck[at(uids[0])], d = C.poolDefs('hero').find((h) => h.id === p.hero);
+      swapIn(out, c.uid, Object.assign(C.heroCard(d, T), { rank: Math.min(TOPR, rankOf(T, c) + 1), pips: c.pips || 0 }), rec);
+      rec.gained = d.id;
     } else if (id === 'svc_wagon') {
       if (needsLeave(run, id)) leave(out, p.leave, rec);
       const w = clone(run.store.wagon.card);
@@ -46382,11 +46418,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       });
       rec.changed = got;
     } else if (id === 'commission') {
-      const c = out.deck[at(uids[0])], r = Math.min(top(T), rankOf(T, c));
-      let nc;
-      if (p.as === 'hero') { const d = R.pick(heroPool(run, c.type)); nc = Object.assign(C.heroCard(d, T), { rank: r, pips: 0 }); rec.gained = d.id; }
-      else { const shapes = T.officerShapes && T.officerShapes.length ? T.officerShapes : (C.TUN_DEFAULT.officerShapes || ['cross']); nc = { kind: 'officer', type: c.type, shape: R.pick(shapes), rank: r, pips: 0 }; }
-      swapIn(out, c.uid, nc, rec);
+      const c = out.deck[at(uids[0])], shapes = T.officerShapes && T.officerShapes.length ? T.officerShapes : (C.TUN_DEFAULT.officerShapes || ['cross']);
+      swapIn(out, c.uid, { kind: 'officer', type: c.type, shape: R.pick(shapes), rank: Math.min(top(T), rankOf(T, c)), pips: 0 }, rec);
     } else if (id === 'colours') {
       // frm002 rules 3: the chosen mark (Homeland: the unit's own terrain) on every unit of its type lacking it
       const a = out.deck[at(uids[0])], m = p.mark, arg = m === 'homeland' ? C.markArgOf(a, 'homeland') : undefined, got = [];
@@ -49856,6 +49889,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   S['qm-svc_copy'] = S['qm-dup_unit'];
   S['qm-svc_reequip'] = S['qm-reassign'];
   S['qm-svc_patent'] = S['qm-commission'];
+  S['qm-accolade'] = S['qm-commission'];
   S['qm-svc_wagon'] = S['qm-trade'];
   var NAMES = Object.keys(S);
   var ID = 'l1-icon-sprite';
@@ -55676,7 +55710,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (card && (card.kind === 'improvement' || card.kind === 'ware')) return legendItemFace(card, o);
     // one001 rules 5: a slot order, a chest's pile of gold
     if (card && ((card.kind === 'sorder' && C.slotOrderDef && C.slotOrderDef(card.id)) || card.kind === 'gold')) return kitFace(card, o);
-    var T = tunOf(o), nf = info(card, T), key = uidKey(card), k = nf.kind;
+    var T = tunOf(o), nf = info(card, T), key = o.key || uidKey(card), k = nf.kind;
     reg('u:' + key, card, T);
     if (k === 'order') return orderFace(card, o, nf, key);
     // rules 15 (2026-11-10, review D2): rank dresses the frame: rivets from rank 3 (rk3), a gilded
@@ -70160,10 +70194,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   dropping under x0.9, the readability floor, and a Royal Muster's note gives way: its stall says it). Each ware: its
  *   emblem (icons.js qm-<id>) in its rarity's colour, name, one-line rule (C.QM.desc short) and price (a Duplicate's
  *   "from"); greyed short of gold, "No card fits" when no deck card can take it, "Taken" once bought. A tap opens its
- *   pick (openQm, qmFlow): the legal cards in a grid with filters (or the type, terrain, Sergeant-or-hero choice), in
+ *   pick (openQm, qmFlow): the legal cards in a grid with filters (or the type, terrain, hero choice), in
  *   steps where it has two, the card(s) before -> after (C.QM.apply on the pick, nothing bought; a random outcome says
  *   what is drawn), Back, Cancel (free) and Confirm · price (Run.buyQm, charged once; a reload mid-pick charges
- *   nothing). Drill, Trade and Commission then show what came of it. A one-time coach tip (s-qm) the first time he stands.
+ *   nothing). Drill and Trade then show what came of it. A one-time coach tip (s-qm) the first time he stands.
  * 2026-11-24 (owner): layout A, three counters (tasks/hlp001-mocks/store-a-mock.*; drawA): every rules-6 (fixed) store. The
  *   top bar: the title, "Then march to Battle N", the track, Restock and its price, the gold once, help, menu (no deck chip,
  *   no gold row: what the battle paid is a toast under the gold). TROOPS: the Recruit and this visit's wares in a grid of
@@ -70967,7 +71001,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // ---- hlp001 rules 10 (2026-11-23): the Quartermaster's pick, pure (test/one003-r10-qm-ui.test.js) ----------------------
   /**
    * The pick of the Quartermaster's effect `id` on `run` with what is chosen so far `st` {uids, choice, leave}: {view ('info':
-   * nothing to choose (Drill) | 'choice' (a type, a terrain, Sergeant or hero) | 'cards' | 'leave' (a Duplicate at the deck
+   * nothing to choose (Drill) | 'choice' (a type, a terrain, one of three heroes) | 'cards' | 'leave' (a Duplicate at the deck
    * cap: who leaves)), at (the card pick the grid fills: 0, or 1 for the second of two), ids (the grid's uids: the legal
    * cards, or the swap choices), sel (the grid's chosen uids), most (the cards picked: Purge's most), choices (the extra
    * choice's options), picks (for C.QM.check and Run.buyQm), ready (a full legal pick), price (its gold now), back (a step
@@ -71031,6 +71065,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (d.mark) return ch.length === 1 ? of(ch[0], (C.MARKS[d.mark] || {}).name) : null;
     if (id === 'dup_unit' || id === 'dup_leader' || id === 'svc_copy') return of((rec.added || [])[0], 'A second copy', true);
     if (id === 'reassign' || id === 'svc_reequip') { const n = wareName(r, ch[0]); return of(ch[0], 'Now ' + (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n); }
+    if (id === 'commission') return of(ch[0], 'Now a Sergeant');
+    if (id === 'accolade') return of(ch[0], 'Now a hero');
     if (id === 'merge' || id === 'paymaster' || id === 'transfer') {
       const u = ch[id === 'transfer' ? 1 : 0], c = (r.deck || []).find((x) => x.uid === u);
       return c ? of(u, 'Level ' + (Cards().roman ? Cards().roman(c.rank || 1) : c.rank || 1)) : null;
@@ -71039,7 +71075,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   // the effects whose outcome is drawn when bought (no preview of it; their result shows after)
-  const QM_RANDOM = { drill: 1, trade: 1, commission: 1, kings_gambit: 1, svc_patent: 1, svc_wagon: 1, crimp: 1 };   // (one001 rules 18: + Crimp's Bargain: its result view names what left)   // (one001 rules 15: + the Gambit, the Patent, the Wagon)
+  const QM_RANDOM = { drill: 1, trade: 1, kings_gambit: 1, svc_patent: 1, svc_wagon: 1, crimp: 1 };   // (one001 rules 18: + Crimp's Bargain: its result view names what left)   // (one001 rules 15: + the Gambit, the Patent, the Wagon)
   /** The words over the pick's grid or choice (`f`: qmFlow's). */
   function qmStepLine(run, id, f) {
     const d = C.QM.def(id), T = tunOf(run), TN = C.TYPE_NAMES || {};
@@ -71054,7 +71090,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     if (f.view === 'choice') {
       if (d.pick.choice === 'terrain') { const c = (run.deck || []).find((x) => x.uid === (f.picks.uids || [])[0]); const h = ((T.terrain || {}).home || {})[c && c.type]; return 'Its second home: its own is ' + (h ? h.charAt(0).toUpperCase() + h.slice(1) : 'kept'); }
-      if (d.pick.choice === 'as') return 'It becomes a Sergeant of its type, or a random hero of its type';
+      if (d.pick.choice === 'hero') {
+        const c = (run.deck || []).find((x) => x.uid === (f.picks.uids || [])[0]), lv = Math.min(C.maxRank(T), ((c && c.rank) || 1) + 1);
+        return 'Choose the hero it becomes, at level ' + (Cards().roman ? Cards().roman(lv) : lv);
+      }
       if (d.pick.choice === 'mark') { const c = (run.deck || []).find((x) => x.uid === (f.picks.uids || [])[0]); return 'The mark every ' + (TN[c && c.type] || 'unit') + ' basic unit gains'; }
       if (id === 'reassign' || id === 'svc_reequip') { const c = (run.deck || []).find((x) => x.uid === (f.picks.uids || [])[0]); return 'Its new type (it is ' + (TN[c && c.type] || 'a unit') + ' now)'; }
       // one001 rules 15
@@ -73683,10 +73722,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const qmCard = (c, o) => '<div class="qm-qz">' + card(c, Object.assign({ T, run }, o || {})) + '</div>';
     /**
      * Ware k's pick over the dimmed store (qmFlow): its emblem, name and rule; the grid of the cards it may take (filters by
-     * kind and type when they are many) or its choice (a type, a terrain, Sergeant or hero), in steps where it has two (the
+     * kind and type when they are many) or its choice (a type, a terrain, one of three heroes), in steps where it has two (the
      * first card then the second, the card then its choice); beside it the card(s) before -> after (a random outcome: what is
      * drawn, shown once bought) and the price; Back, a free Cancel and Confirm · price. Confirm buys it (Run.buyQm, charged
-     * once); a reload before that charges nothing. Drill, Trade and Commission then show what came of it.
+     * once); a reload before that charges nothing. Drill and Trade then show what came of it.
      */
     function openQm(k) {
       const q = R.qmOf(run), w = q && q.wares[k];
@@ -73760,18 +73799,25 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         bOnly = a == null ? b : null;
         st = Object.assign({}, st, { uids: a == null ? [] : b == null ? [a] : [a, b], choice: null, leave: null });
       }
+      /** Deck card `uid` as it would be on r1 (C.QM.apply's copy), under a key of its own: its full view then opens on it, not on
+       *  the deck's card it comes from (the same uid). */
+      const wouldBe = (r1, uid, key, o) => qmCard(r1.deck.find((x) => x.uid === uid), Object.assign({ run: r1, key: 'was' + uid + '-' + key }, o || {}));
       function stepHtml(f) {
         if (dual && f.view === 'cards') return dualHtml();
         const line = '<div class="qm-qstep">' + esc(qmStepLine(run, id, f)) + '</div>';
         if (f.view === 'info') return line + '<div class="qm-qinfo"><span class="qe r-' + rar + '">' + icon('qm-' + id) + '</span><span>' + esc(C.QM.desc(id, tunOf(run))) + (id === 'drill' ? ' They are drawn when you confirm.' : '') + '</span></div>';
         if (f.view === 'choice') {
           const TN = C.TYPE_NAMES || {}, key = d.pick.choice;
+          // The Accolade: each hero as the card he would be (C.QM.apply on the pick, nothing bought), at his new level
+          if (key === 'hero') return line + '<div class="qm-qg few qm-qhero" data-r="qg">' + f.choices.map((h) => {
+            const on = st.choice === h, r1 = C.QM.apply(run, id, { uids: st.uids, hero: h }, 0).run;
+            return '<div class="qm-it qm-qc' + (on ? ' on' : '') + '" data-p="qc" data-c="' + esc(h) + '" role="button" tabindex="0" aria-pressed="' + on + '">' + wouldBe(r1, st.uids[0], h, { mark: on ? 'pick' : null }) + '</div>';
+          }).join('') + '</div>';
           const opt = (c) => {
             let ic = c, nm = TN[c] || c, sub = '', no = false;
             if (key === 'terrain') { nm = TERR_NAME[c] || c; }
             // frm002 rules 3: Regimental Colours' mark - its name, how many units of the type gain it
             else if (key === 'mark') { ic = 'qm-' + c; nm = (C.MARKS[c] || {}).name || c; let n0 = 0; try { n0 = (C.QM.apply(run, id, Object.assign({}, st.uids.length ? { uids: st.uids } : {}, { mark: c }), 0).rec.changed || []).length; } catch (e) { n0 = 0; } sub = n0 + (n0 === 1 ? ' unit gains it' : ' units gain it'); }
-            else if (key === 'as') { ic = c === 'hero' ? 'hero' : 'officer'; nm = c === 'hero' ? 'A random hero' : 'A Sergeant'; sub = 'of its type, at its level (at most ' + C.maxRank(tunOf(run)) + ')'; }
             // one001 rules 15: the Paymaster's Chest's steps (their gold)
             // (one001 rules 17, wave 11 review S3: a step past the gold held is greyed, as the services are)
             else if (key === 'steps') { ic = 'up'; nm = '+' + c + ' level' + (+c === 1 ? '' : 's'); const g = C.QM.price(run, id, { steps: +c }); sub = g + ' gold'; if (g > (run.gold || 0)) { no = true; sub += ' · not enough gold'; } }
@@ -73780,7 +73826,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
               const units = (run.deck || []).filter((x) => x.kind === 'unit' && !x.aid && x.type === c).length;
               sub = id === 'muster_roll' ? (C.QM.apply(run, id, { type: c }, 0).rec.changed || []).length + ' gain a pip' : units + ' in your deck';
             }
-            return '<button class="qm-qo' + (String(st.choice) === String(c) ? ' on' : '') + (no ? ' no' : '') + (key === 'terrain' || key === 'as' || key === 'mark' || key === 'steps' ? '' : ' t-' + c) + '" data-p="qc" data-c="' + esc(c) + '" data-sfx="none" aria-pressed="' + (String(st.choice) === String(c)) + '">' +
+            return '<button class="qm-qo' + (String(st.choice) === String(c) ? ' on' : '') + (no ? ' no' : '') + (key === 'terrain' || key === 'mark' || key === 'steps' ? '' : ' t-' + c) + '" data-p="qc" data-c="' + esc(c) + '" data-sfx="none" aria-pressed="' + (String(st.choice) === String(c)) + '">' +
               '<span class="b">' + icon(ic) + '</span><span class="t"><b>' + esc(nm) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></button>';
           };
           return line + '<div class="qm-qos n' + f.choices.length + '">' + f.choices.map(opt).join('') + '</div>';
@@ -73805,8 +73851,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           const TN = (C.TYPE_NAMES || {})[pick && pick.type] || '';
           const words = id === 'crimp' ? '2 random basic units leave; 2 ' + ((C.TYPE_NAMES || {})[st.choice] || '') + ' basic units join, each a level higher'
             : id === 'kings_gambit' ? 'Half your basic units leave; the rest gain ' + ((C.QM.tun(T0).gambit || {}).steps || 2) + ' levels' : id === 'svc_wagon' ? 'A covered card: seen once bought'
-            : id === 'svc_patent' ? (pick ? 'A random ' + TN + ' hero, at its level' + patentLost(pick) : 'A hero of its type') : id === 'drill' ? C.QM.tun(T0).drill + ' random basic units, a level higher' : id === 'trade' ? (pick ? 'A random ' + up + ' ' + TN + ' ' + (pick.kind === 'hero' ? 'hero' : 'officer') + ', at its level' : 'A rarer leader')
-            : st.choice === 'hero' ? 'A random ' + TN + ' hero, at its level (at most ' + C.maxRank(T0) + ')' : st.choice === 'sergeant' ? 'A ' + TN + ' Sergeant, at its level (at most ' + C.maxRank(T0) + ')' : 'A leader of its type';
+            : id === 'svc_patent' ? (pick ? 'A random ' + TN + ' hero, at its level' + patentLost(pick) : 'A hero of its type') : id === 'drill' ? C.QM.tun(T0).drill + ' random basic units, a level higher' : (pick ? 'A random ' + up + ' ' + TN + ' ' + (pick.kind === 'hero' ? 'hero' : 'officer') + ', at its level' : 'A rarer leader');
           after = '<div class="qm-qq"><b>?</b><span>' + esc(words) + '</span></div>';
         } else if (f.ready) {
           let res = null;
@@ -73814,13 +73859,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           const rec = (res && res.rec) || {}, got = (rec.changed || []).concat(rec.added || []).map((u) => res.run.deck.find((c) => c.uid === u)).filter(Boolean);
           if (id === 'purge') after = '<div class="qm-qq gone"><b>' + (rec.removed || []).length + '</b><span>' + ((rec.removed || []).length === 1 ? 'card leaves' : 'cards leave') + ' your deck</span></div>';
           else if (id === 'muster_roll') after = '<div class="qm-qq"><b>+1</b><span>pip on ' + got.length + ' ' + esc((C.TYPE_NAMES || {})[st.choice] || '') + ' basic units</span></div>';
-          else after = '<div class="qm-qcs n' + Math.min(3, got.length) + '">' + got.slice(0, 3).map((c) => qmCard(c)).join('') + (got.length > 3 ? '<span class="qm-qx">×' + got.length + '</span>' : '') + '</div>';
+          else after = '<div class="qm-qcs n' + Math.min(3, got.length) + '">' + got.slice(0, 3).map((c) => (id === 'commission' || id === 'accolade' ? wouldBe(res.run, c.uid, 'after') : qmCard(c))).join('') + (got.length > 3 ? '<span class="qm-qx">×' + got.length + '</span>' : '') + '</div>';
           if (id === 'conscription' && got.length) after = '<div class="qm-qcs n1">' + qmCard(got[0]) + '<span class="qm-qx">×' + got.length + '</span></div>';
         } else after = '<div class="qm-qq dim"><b>?</b><span>Choose to see it</span></div>';
         const bf = before.length ? '<div class="qm-qcs n' + Math.min(3, before.length) + '">' + before.slice(0, 3).map((c) => qmCard(c, { mark: f.picks.leave === c.uid || id === 'purge' ? 'leave' : null })).join('') + '</div>'
           : '<div class="qm-qq dim"><b>' + icon('qm-' + id) + '</b><span>' + (d.pick.n === 0 ? 'Your deck' : 'Nothing chosen yet') + '</span></div>';
         const base = C.QM.price(run, id), plus = d.plus && f.price > base ? '<div class="qm-qpr">' + base + ' + the card\'s price ' + (f.price - base) + '</div>' : '';
-        return '<div class="qm-qpl">Before</div>' + bf + '<span class="qm-qar">' + icon('march') + '</span><div class="qm-qpl">After</div>' + after + plus;
+        const lost = id === 'accolade' && before[0] ? patentLost(before[0]).slice(2) : '';
+        return '<div class="qm-qpl">Before</div>' + bf + '<span class="qm-qar">' + icon('march') + '</span><div class="qm-qpl">After</div>' + after + plus + (lost ? '<div class="qm-qpr">' + esc(lost) + '</div>' : '');
       }
       function doneHtml() {
         const rec = done || {}, got = (rec.changed || []).concat(rec.added || []).map(byU).filter(Boolean);
@@ -73931,6 +73977,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (id === 'muster_roll') return (rec.changed || []).length + ' basic units gained a pip';
       if ((rec.added || []).length) return (rec.added.length === 1 ? nm(rec.added[0]) + ' joined' : rec.added.length + ' cards joined') + ' your deck';
       if (id === 'reassign') return 'Reassigned: n' + x.say.slice(1);
+      if (id === 'commission' || id === 'accolade') { const c = (r.deck || []).find((k) => k.uid === (rec.changed || [])[0]); return d.name + (c ? ': ' + nm(c.uid) + ', level ' + (Cards().roman ? Cards().roman(c.rank || 1) : c.rank || 1) : ''); }
       return d.name + (x ? ': ' + nm(x.uid) + ' is now l' + x.say.slice(1) : '');
     }
     function openPromote(from, quiet) {
@@ -79005,7 +79052,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // frm002 rules 3: The King's Wager (its words carry its factor and its chest), The King's Own, Regimental Colours
       else if (d.wager) rule = C.orderDesc ? C.orderDesc({ id: e.id, level: 1 }) : d.desc || '';
       else if (e.kind === 'improvement') rule = 'An Improvement' + (e.id === 'kings_own' ? ', no seat, ' : ', ') + (C.Run && C.Run.impPrices ? C.Run.impPrices({ tun: T }, e.id)[0] : 60) + ' gold. ' + (e.id === 'kings_own' ? 'The card you choose is in your opening hand every battle; change it free at any store visit.' : C.generalDesc(T, e.id, 1));   // (one001 rules 15: the Patent of Nobility, the Crown Treasury: their own words)
-      else if (e.kind === 'ware') rule = 'A Quartermaster ware, ' + (C.QM ? C.QM.price({ tun: T, deck: [] }, e.id) : 20) + ' gold. ' + (C.QM ? C.QM.desc(e.id, T) : '');
+      else if (e.kind === 'ware') rule = 'A Quartermaster ware, ' + (C.QM ? C.QM.price({ tun: T, deck: [] }, e.id) : 20) + ' gold. ' + (C.QM ? C.QM.desc(e.id, T).replace(/ Marks only a unit can carry are lost\.$/, '') : '');   // (2026-12-28: The Accolade's row two lines; its card and its pick say the marks)
       // (one001 rules 10: The Great Bombard of Mons, a gun: its own rule)
       else if (e.kind === 'artillery') rule = (d.desc || '').replace(/^A legendary gun\.\s*/, '');
       // (one001 rules 22: The Infernal Machine, a Sappers card: its own rule)
@@ -82372,6 +82419,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /*
  * one003/ui/rescore.js - 2026-12-28 (owner: ten generals lowered, "do a no bump rescore (with it's explanatory message)").
  * Not a rules bump: the Run Board is kept, its listed scores worked out again.
+ * 2026-12-28, tag '16b' (owner, on Commission and The Accolade: "add it to the message users see with the recent general
+ * changes"): a third paragraph; a browser that had put the first notice ('16a') away sees the fuller one once.
  *
  * On the title screen, once a browser: a small plate (the board-cleared notice's look, ui/boardreset.js) with one button; a tap
  * on it, on the scrim, Escape or Enter dismisses it. Only for a browser that had played The Banner III before this load (the
@@ -82388,11 +82437,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 (function () {
   'use strict';
   const G = globalThis;
-  const KEY = 'ttf-home:rescore:one003', TAG = '16a';
+  const KEY = 'ttf-home:rescore:one003', TAG = '16b';
   const TITLE = 'Ten generals brought into line';
   const BODY = [
     'Ten generals were giving far more than the rest, so their numbers are lower now: The Hero-King, Hero Patron, The Siege Royal, The Iron King, The Marshal of the Chosen Ground, The Lady of Arrows, The Hydra Marshal, Grand Council, Marshal of Veterans and the Captain of Dusk.',
-    'Every score on the Run Board has been worked out again with the new numbers, so some have dropped. Your own best battle score on this screen stays as it was played. A run you have under way goes on with the new numbers.'
+    'Every score on the Run Board has been worked out again with the new numbers, so some have dropped. Your own best battle score on this screen stays as it was played. A run you have under way goes on with the new numbers.',
+    'At the Quartermaster, Commission now makes a Sergeant only, never a hero. A new legendary ware, The Accolade, turns a basic unit into a hero you pick from three, one level up.'
   ];
   const OK = 'Understood';
   const EVIDENCE = ['ttf-one003:player', 'ttf-one003:run', 'ttf-one003:records', 'ttf-one003:dev:run', 'ttf-one003:dev:records'];
