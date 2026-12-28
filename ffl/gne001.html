@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="e5bb698e66";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="0fdfae195b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46978,7 +46978,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // 2026-12-28 (the owner: "we should change the commision quartermaster ware to create only sergeants, not heros"): always a
     // Sergeant, no choice (was: a Sergeant or a random hero of its type). An old `as` in a pick is not read
     { id: 'commission', name: 'Commission', rarity: 'rare', pick: { n: 1, what: 'a basic unit of level {commissionRank} or more' },
-      short: 'A veteran basic unit becomes a Sergeant', text: 'A basic unit of level {commissionRank} or more becomes a Sergeant of its type, at the same level (at most {TOP}).' },
+      short: 'A veteran basic unit becomes a Sergeant', text: 'A basic unit of level {commissionRank} or more becomes a Sergeant of its type, at the same level (at most {TOP}). Marks only a basic unit can carry are lost.' },
     // frm001 rules 13 (owner: "not sure the banner mark actually does much, certainly not to be a rare effect"): uncommon
     { id: 'banner', name: 'Banner', rarity: 'uncommon', mark: 'banner', pick: { n: 1, what: 'a basic unit' },
       short: 'Mark: counts as two of its type', text: 'Mark a basic unit: it counts as two cards of its type wherever cards or units of a type are counted. It still takes one tile and scores once.' },
@@ -47468,8 +47468,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (m === 'gold') return isUnit(c) || isLeader(c) || c.kind === 'engineer' || c.kind === 'artillery' || c.kind === 'enhance' || c.kind === 'gun';
     return false;
   }
-  /** one001 rules 17 (wave 11 review S3): the names of card c's marks a hero cannot carry (the Patent of Nobility drops them). */
-  const heroLoses = (c) => C.marksOf(c).filter((m) => !markOk({ kind: 'hero' }, m.id)).map((m) => (C.MARKS[m.id] || { name: m.id }).name);
+  /** one001 rules 17 (wave 11 review S3): the names of card c's marks a card like `to` cannot carry (swapIn drops them): a hero
+   *  (the Patent of Nobility, The Accolade); 2026-12-28: a Sergeant (Commission). */
+  const losesAs = (to) => (c) => C.marksOf(c).filter((m) => !markOk(to, m.id)).map((m) => (C.MARKS[m.id] || { name: m.id }).name);
+  const heroLoses = losesAs({ kind: 'hero' }), sergeantLoses = losesAs({ kind: 'officer' });
   /** A copy of card c for a Duplicate: no uid, marks (rules 13: none of them), rank0 or pips. */
   // tri001 rules 4 (2026-11-28, owner: "if you get lucky enough to be offered Duplicate on a card with a mark, the mark should be
   // copied too"): the copy keeps every mark the card carries (mark, markArg, marks: a Regimental Colours mark too); its power
@@ -47768,7 +47770,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     return out;
   }
-  C.QM = { EFFECTS: E, COLOUR_MARKS, colourMarks, def, tun: qmTun, due, rareDue, rareIn, roll, targets, targetsAll, sides, pinsFor, choices, legal, check, price, apply, desc, drillPool, needsLeave, heroLoses,
+  C.QM = { EFFECTS: E, COLOUR_MARKS, colourMarks, def, tun: qmTun, due, rareDue, rareIn, roll, targets, targetsAll, sides, pinsFor, choices, legal, check, price, apply, desc, drillPool, needsLeave, heroLoses, sergeantLoses,
     // rules 13: the mark readers (rules.js)
     marksOf: (c) => C.marksOf(c), hasMark: (c, m) => C.hasMark(c, m), markArg: (c, m) => C.markArgOf(c, m) };
   if (typeof module !== 'undefined') module.exports = C.QM;
@@ -72705,6 +72707,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return null;
   }
 
+  /** one001 rules 17 (wave 11 review S3): the line under a pick naming chosen card c's marks lost by ware `id`, '' for none: the
+   *  Patent of Nobility and The Accolade (a hero); 2026-12-28 (the owner: "a little warning saying that marks will be dropped"),
+   *  Commission (a Sergeant). Pure (tests). */
+  function marksGone(id, c) {
+    const f = { svc_patent: C.QM.heroLoses, accolade: C.QM.heroLoses, commission: C.QM.sergeantLoses }[id], ls = f && c ? f(c) : [];
+    return ls.length ? (ls.length > 1 ? 'Its marks ' : 'Its mark ') + ls.join(', ') + (ls.length > 1 ? ' are' : ' is') + ' lost' : '';
+  }
+
   // the effects whose outcome is drawn when bought (no preview of it; their result shows after)
   const QM_RANDOM = { drill: 1, trade: 1, kings_gambit: 1, svc_patent: 1, svc_wagon: 1, crimp: 1 };   // (one001 rules 18: + Crimp's Bargain: its result view names what left)   // (one001 rules 15: + the Gambit, the Patent, the Wagon)
   /** The words over the pick's grid or choice (`f`: qmFlow's). */
@@ -75471,19 +75481,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         }).join('');
         return line + ch.html + '<div class="qm-qg' + (!leave && ch.cards.length <= 3 ? ' few' : '') + '" data-r="qg">' + (its || '<div class="qm-none">No card</div>') + '</div>';
       }
-      /** one001 rules 17 (wave 11 review S3): the Patent's marks lost (a hero carries only a seal or Gold), said in its after. */
-      const patentLost = (c) => { const ls = C.QM.heroLoses ? C.QM.heroLoses(c) : []; return ls.length ? '. ' + (ls.length > 1 ? 'Its marks ' : 'Its mark ') + ls.join(', ') + (ls.length > 1 ? ' are' : ' is') + ' lost' : ''; };
       /** The card(s) before -> after: the after from C.QM.apply on the pick (pure; nothing bought), or what is drawn. */
       function prevHtml(f) {
         const T0 = tunOf(run), before = (f.picks.uids || []).map(byU).filter(Boolean);
         if (f.picks.leave != null && byU(f.picks.leave)) before.push(byU(f.picks.leave));
+        const lost = marksGone(id, before[0]);
         let after = '';
         if (QM_RANDOM[id]) {
           const pick = before[0], up = pick ? C.RARITIES[Math.min(C.RARITIES.length - 1, C.RARITIES.indexOf(((pick.kind === 'hero' ? (C.HEROES || []).find((h) => h.id === pick.id) : pick.id ? C.officerDef(pick.id) : null) || {}).rarity || 'common') + 1)] : '';
           const TN = (C.TYPE_NAMES || {})[pick && pick.type] || '';
           const words = id === 'crimp' ? '2 random basic units leave; 2 ' + ((C.TYPE_NAMES || {})[st.choice] || '') + ' basic units join, each a level higher'
             : id === 'kings_gambit' ? 'Half your basic units leave; the rest gain ' + ((C.QM.tun(T0).gambit || {}).steps || 2) + ' levels' : id === 'svc_wagon' ? 'A covered card: seen once bought'
-            : id === 'svc_patent' ? (pick ? 'A random ' + TN + ' hero, at its level' + patentLost(pick) : 'A hero of its type') : id === 'drill' ? C.QM.tun(T0).drill + ' random basic units, a level higher' : (pick ? 'A random ' + up + ' ' + TN + ' ' + (pick.kind === 'hero' ? 'hero' : 'officer') + ', at its level' : 'A rarer leader');
+            : id === 'svc_patent' ? (pick ? 'A random ' + TN + ' hero, at its level' + (lost ? '. ' + lost : '') : 'A hero of its type') : id === 'drill' ? C.QM.tun(T0).drill + ' random basic units, a level higher' : (pick ? 'A random ' + up + ' ' + TN + ' ' + (pick.kind === 'hero' ? 'hero' : 'officer') + ', at its level' : 'A rarer leader');
           after = '<div class="qm-qq"><b>?</b><span>' + esc(words) + '</span></div>';
         } else if (f.ready) {
           let res = null;
@@ -75497,8 +75506,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const bf = before.length ? '<div class="qm-qcs n' + Math.min(3, before.length) + '">' + before.slice(0, 3).map((c) => qmCard(c, { mark: f.picks.leave === c.uid || id === 'purge' ? 'leave' : null })).join('') + '</div>'
           : '<div class="qm-qq dim"><b>' + icon('qm-' + id) + '</b><span>' + (d.pick.n === 0 ? 'Your deck' : 'Nothing chosen yet') + '</span></div>';
         const base = C.QM.price(run, id), plus = d.plus && f.price > base ? '<div class="qm-qpr">' + base + ' + the card\'s price ' + (f.price - base) + '</div>' : '';
-        const lost = id === 'accolade' && before[0] ? patentLost(before[0]).slice(2) : '';
-        return '<div class="qm-qpl">Before</div>' + bf + '<span class="qm-qar">' + icon('march') + '</span><div class="qm-qpl">After</div>' + after + plus + (lost ? '<div class="qm-qpr">' + esc(lost) + '</div>' : '');
+        return '<div class="qm-qpl">Before</div>' + bf + '<span class="qm-qar">' + icon('march') + '</span><div class="qm-qpl">After</div>' + after + plus + (lost && !QM_RANDOM[id] ? '<div class="qm-qpr">' + esc(lost) + '</div>' : '');
       }
       function doneHtml() {
         const rec = done || {}, got = (rec.changed || []).concat(rec.added || []).map(byU).filter(Boolean);
@@ -76035,7 +76043,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // 2026-11-27 (owner: "use the space"): the rooms' full words
     genFacts, restockWords,
     // hlp001 rules 10 (2026-11-23): the Quartermaster
-    qmFlow, qmTap, qmBack, qmStepLine, wareChange, wareRec, QM_RANDOM, QM_LABEL };
+    qmFlow, qmTap, qmBack, qmStepLine, wareChange, marksGone, wareRec, QM_RANDOM, QM_LABEL };
   if (globalThis.L1Screens) Object.assign(globalThis.L1Screens, { store });
 })();
 </script>
