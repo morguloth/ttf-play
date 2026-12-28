@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="854afb3b6c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="c34792af13";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-gne001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("gne001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18559,7 +18559,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // Legendary Pack (a saved one still builds)
       // gne001 rules 2, slice B: the seven, now without a × of their own, and ten new ones (lib-specials.js: `sap`); every
       // one changes the ground for the battle. The four legendary ones come only as legendaries do (legends.js)
-      kept: ['pontoon', 'lookout', 'corduroy', 'mound', 'sconce', 'entrench', 'mason', 'earthworks',
+      kept: ['pontoon', 'lookout', 'corduroy', 'mound', 'tree_planters', 'clearing_party', 'plough_team', 'sconce', 'entrench', 'mason', 'earthworks',
         'great_causeway', 'drain_marsh', 'royal_survey', 'line_redoubts', 'military_road', 'reclaimed_land', 'kings_works', 'great_enclosure', 'vauban_plan'],
       // Reclaimed Land: the tiles it adds
       reclaimed_land: { tiles: 3 }
@@ -19539,6 +19539,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // gne001 rules 2: the plain ones only, never a big one (rare 4 -> 0); the Lookout Post needs a fog to lift
         workOdds: { common: 80, uncommon: 20, rare: 0 },
         workWeight: { pontoon: 0.25, lookout: 0.25, fascine: 0.25, sconce: 0.25, gun_pit: 0.25, rabinet: 0.25, chief_hut: 0.25, pay_chest: 0.25, powder: 0.25,
+          // (2026-12-28) the four ground cards share the one weight Mound Diggers had alone, so the others are dealt as often as before
+          mound: 0.25, tree_planters: 0.25, clearing_party: 0.25, plough_team: 0.25,
           // one001 rules 22: an Artillery piece (Gun Platform), War Machines massed (Siege Park), impassable ground (Sally Port), your
           // formation's smaller sizes (Second Line, Outpost), an order to use (Field Magazine), a lasting cost (Storming Breach:
           // a card out; Casemate: thinner hands)
@@ -25422,11 +25424,19 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     { id: 'siege_park', name: 'Siege Park', work: 'Siege park', rarity: 'rare', free: true, on: 'empty', art: 'workshop',
       short: 'Machine on it scores once per machine', desc: 'Leaves its tile free for a card. A War Machines unit on it scores once for every War Machines unit on the board, itself included.' },
     // ---- gne001 rules 2 (2026-12-26; docs/GNE001.md): the new Sappers. Each changes the ground for this battle and nothing
-    // else (no × of its own: a fort and a castle keep theirs). `sap`: one of the seventeen a run may hold (the seven kept works
+    // else (no × of its own: a fort and a castle keep theirs). `sap`: one of the twenty a run may hold (the seven kept works
     // above among them), its effects on st.sap (rules.js sapPlay), its reasons for refusing sapWhy. `on` 'tile': any open tile,
     // taken or not; 'board': a big one - it takes no tile, any tile of the board plays it. `legendary`: legends.js.
-    { id: 'mound', name: 'Mound Diggers', work: 'Mound', rarity: 'common', free: true, on: 'tile', art: 'earthworks', sap: true,
+    { id: 'mound', name: 'Mound Diggers', work: 'Mound', rarity: 'common', free: true, on: 'tile', art: 'earthworks', sap: true, ground: 'hills',
       short: 'Turn a tile, blocked or not, into a hill.', desc: 'Turn a tile, blocked or not, into a hill.' },
+    // (2026-12-28, the owner: "are there equivalent for otehr terrain types to the mound diggers?") `ground`: the terrain the
+    // card's tile becomes - one shared rule for the four (rules.js tileWhy, sapPlay), one card for each unit type's home
+    { id: 'tree_planters', name: 'Tree Planters', work: 'Planted wood', rarity: 'common', free: true, on: 'tile', art: 'earthworks', sap: true, ground: 'forest',
+      short: 'Turn a tile, blocked or not, into a forest.', desc: 'Turn a tile, blocked or not, into a forest.' },
+    { id: 'clearing_party', name: 'Clearing Party', work: 'Cleared ground', rarity: 'common', free: true, on: 'tile', art: 'earthworks', sap: true, ground: 'plains',
+      short: 'Turn a tile, blocked or not, into plains.', desc: 'Turn a tile, blocked or not, into plains.' },
+    { id: 'plough_team', name: 'Plough Team', work: 'Ploughed ground', rarity: 'common', free: true, on: 'tile', art: 'earthworks', sap: true, ground: 'fields',
+      short: 'Turn a tile, blocked or not, into fields.', desc: 'Turn a tile, blocked or not, into fields.' },
     { id: 'great_causeway', name: 'The Great Causeway', work: 'Causeway', rarity: 'rare', free: true, on: 'board', art: 'pontoon', sap: true,
       short: 'Open every blocked tile.', desc: 'Open every blocked tile.' },
     { id: 'drain_marsh', name: 'Drain the Marsh', work: 'Drained ground', rarity: 'rare', free: true, on: 'board', art: 'pontoon', sap: true,
@@ -32664,8 +32674,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     all.sconce = all.pontoon;
     return all[d.id] || Object.keys(n).sort((a, b) => n[b] - n[a])[0] || 'No tile can take it';
   }
-  /** What tileWhy reads of st for card def d. open: the blocked tiles it may be played on (Mound Diggers too: gne001 rules 3). */
-  const sapCtx = (st, d) => ({ blocked: blockedOf(st), locked: lockedOf(st), noFort: noFortOf(st), open: d.on === 'ground' || d.id === 'mound' ? openable(st) : NONE });
+  /** What tileWhy reads of st for card def d. open: the blocked tiles it may be played on (the ground Sappers too: gne001 rules 3).
+   *  to: the terrain a ground Sappers card makes of its tile (def.ground: Mound Diggers and its three sisters), else null. */
+  const sapCtx = (st, d) => ({ blocked: blockedOf(st), locked: lockedOf(st), noFort: noFortOf(st), to: d.ground || null, open: d.on === 'ground' || d.ground ? openable(st) : NONE });
+  const GROUND_NOW = { hills: 'a hill', forest: 'a forest', plains: 'plains', fields: 'fields' };
   function tileWhy(st, id, i, x) {
     // (gne001 rules 2: a great gun's own tiles are closed to cards, not to the ground under them; rules 5: a Troop
     // Enhancement's too, as a unit's)
@@ -32680,7 +32692,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (x.open.indexOf(i) < 0) return 'This tile cannot be opened';
       return '';
     }
-    if (shut && id !== 'mound') return 'This tile is blocked';
+    if (shut && !x.to) return 'This tile is blocked';
     if (id === 'entrench') {
       if (!p || (p.kind !== 'unit' && p.kind !== 'hero')) return 'Play it on one of your units';
       return fort ? 'This tile already has a fort' : '';
@@ -32692,10 +32704,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return lookoutTiles(G, i).some((j) => G.isReal(j) && isHidden(st, j)) ? '' : 'No fog in this row or column';
     }
     if (id === 'corduroy') return logRoadAt(st, i) ? 'A road already waits here' : '';
-    if (id === 'mound') {
+    if (x.to) {
       if (b.tile || b.gate) return 'This ground cannot change';
       if (shut) return x.open.indexOf(i) >= 0 ? '' : 'This tile cannot be opened';
-      return !isHidden(st, i) && !b.ground && b.terrain === 'hills' ? 'This tile is already a hill' : '';
+      return !isHidden(st, i) && !b.ground && b.terrain === x.to ? 'This tile is already ' + GROUND_NOW[x.to] : '';
     }
     return 'Not now';
   }
@@ -32745,14 +32757,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const forts = (add) => { const fresh = add.filter((i) => mid.forts.indexOf(i) < 0); mid.forts = withSlots(mid.forts, fresh); mid.workForts = withSlots(st.workForts, fresh); };
     if (d.on !== 'board') {
       // the tile's drawing: its last work (never over an old one with a × of its own)
-      if (id !== 'entrench' && id !== 'mound' && (!W[slot] || (worksDef(W[slot]) || {}).sap)) mid.works = Object.assign({}, W, { [slot]: id });
+      if (id !== 'entrench' && !d.ground && (!W[slot] || (worksDef(W[slot]) || {}).sap)) mid.works = Object.assign({}, W, { [slot]: id });
       if (id === 'pontoon' || id === 'sconce') S.open = withSlots(S.open, [slot]);
       if (id === 'sconce' || id === 'entrench') forts([slot]);
       if (id === 'mason') S.castle = withSlots(S.castle, [slot]);
       if (id === 'earthworks') S.home = withSlots(S.home, [slot]);
       if (id === 'corduroy') S.road = withSlots(S.road, [slot]);
       if (id === 'lookout' && st.revealed) mid.revealed = withSlots(st.revealed, lookoutTiles(geoOf(st), slot));
-      if (id === 'mound') { const B = st.board.slice(), c = Object.assign({}, B[slot], { terrain: 'hills' }); delete c.ground; B[slot] = c; mid.board = B; if (st.board[slot].ground || openable(st).indexOf(slot) >= 0) S.open = withSlots(S.open, [slot]); }
+      if (d.ground) { const B = st.board.slice(), c = Object.assign({}, B[slot], { terrain: d.ground }); delete c.ground; B[slot] = c; mid.board = B; if (st.board[slot].ground || openable(st).indexOf(slot) >= 0) S.open = withSlots(S.open, [slot]); }
       return null;
     }
     if (id === 'great_causeway') S.open = withSlots(S.open, openable(st));
@@ -39199,6 +39211,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** The fewest basic units a type keeps when the shaping takes from it. */
   const SHAPE_FLOOR = 3;
+  /** The Sappers cards that make the home ground of `types` (def.ground against tun.terrain.home), those offered under T. */
+  const groundCardsOf = (types, T) => { const H = (T.terrain || {}).home || {}; return types.map((t) => (C.WORKS || []).find((d) => d.ground && d.ground === H[t] && C.workOn(T, d.id))).filter(Boolean).map((d) => d.id); };
+  /** Each ground card of `types` that `works` (the start deck's Sappers cards, as dealt; mutated) lacks takes the place of the
+   *  last dealt card that is none of them (every card one of them: of the last one held twice). Never one more card; no
+   *  Sappers in the deck: nothing. */
+  function groundWorks(works, types, T) {
+    const need = groundCardsOf(types, T);
+    for (const id of need) {
+      if (works.some((c) => c.id === id)) continue;
+      const back = works.slice().reverse();
+      const c = back.find((x) => need.indexOf(x.id) < 0) || back.find((x) => works.some((y) => y !== x && y.id === x.id));
+      if (c) c.id = id;
+    }
+  }
   /**
    * Shape `out`'s start deck (mutated; out.shapeDeck cleared) once the opening's start shape and general are both picked,
    * before the army step shows it (choosePick). The player is never told (no toast, no log line shown):
@@ -39210,7 +39236,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    *     become his type, one at a time from the type with the most basic units left among the types neither his nor the
    *     formation's (none of those can give: the formation's other types), never a type under SHAPE_FLOOR (3);
    *   works: the start deck's works drawn again (drawWorks, the same stream) with a work that suits the shape's types or
-   *     the general (Advice.workFit) at start.workFit (3) times its weight.
+   *     the general (Advice.workFit) at start.workFit (3) times its weight;
+   *   ground (2026-12-28, the owner: "can we adjust the starting sappers to the chosen formation/general?"): then each unit type
+   *     of the start shape finds the Sappers card that makes its home ground among them (groundWorks; the formation only).
    * A unit changes type in place (its uid, power and place in the deck kept): always 50 cards, heroes and officers untouched.
    */
   function shapeDeck(out) {
@@ -39245,6 +39273,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const ids = drawWorks(out.seed, T, S, works.length, (id) => A.workFit(id, fitTypes, g && g.id, T));
       works.forEach((c, i) => { if (ids[i]) c.id = ids[i]; });
     }
+    groundWorks(works, own, T);
     return out;
   }
 
@@ -42751,7 +42780,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // none with The Hundred-Handed: C.playSlack)
         if (w.id === 'corduroy' && !SL.whole) free += fr ? 1 : 0;
         if (w.id === 'military_road' && !SL.whole) free += Math.min(C.geoOf(s).cols, pool.filter(C.isBasicCard).length);   // (rules 3: its basic units)
-        if (w.id === 'great_causeway' || w.id === 'mound' || w.id === 'drain_marsh') B.unblock = true;   // (rules 3: the last two too)
+        if (w.id === 'great_causeway' || w.ground || w.id === 'drain_marsh') B.unblock = true;   // (rules 3: the last two too; w.ground: Mound Diggers and its sisters)
         if (w.id === 'casemate') casemate = true;
         continue;
       }
@@ -46851,7 +46880,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // visit's stalls; stallOpen whether a drawn stall has something to offer)
     toStore, layoutOf, stallOpen, legacyStore,
     // tri001 rules 2: the plain opening, its free picks, the Recruit by type, the Academy's window
-    plainOpening, plainDeck, openPicks, rules5Opening, RULES5_OPENING, rules23Opening, RULES23_PICK0, OPEN_RULES, OPEN_RULES24, rules25Opening, shapeDeck, drawWorks, skewedGens, splitBy, SHAPE_FLOOR, generalAt, noGeneralsAt, genPack, picksOnlyAt, curatedAt, pickStore, objDeckOk, pickNow, pickOptions, choosePick, picksAfter, volunteersStop, volunteersNote, volunteerCap, companyRank, formLean, recruitRank, academyDue,
+    plainOpening, plainDeck, openPicks, rules5Opening, RULES5_OPENING, rules23Opening, RULES23_PICK0, OPEN_RULES, OPEN_RULES24, rules25Opening, shapeDeck, groundCardsOf, groundWorks, drawWorks, skewedGens, splitBy, SHAPE_FLOOR, generalAt, noGeneralsAt, genPack, picksOnlyAt, curatedAt, pickStore, objDeckOk, pickNow, pickOptions, choosePick, picksAfter, volunteersStop, volunteersNote, volunteerCap, companyRank, formLean, recruitRank, academyDue,
     // wmp001 rules 14: the formation slots, selling a formation, learning in the place of one
     formSlotsOf, formSlotCapOf, formSlotPrice, formSlotsFree, formsFull, canBuyFormSlot, buyFormSlot, formListPrice, formSellPrice, formEvoPaid, sellFormation, formLeaveChoices,
     // wmp001 rules 15: the generals around the board (the Chief of Staff's seats, the Headmaster's slot, the Sutler, the Forager)
@@ -50321,9 +50350,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const fm = (T.fort && T.fort.mult) || 3, hm = (T.terrain && T.terrain.mult) || 2, free = !st.pieces[m.slot];
       const rough = {
         mason: free ? (((W.mason || {}).mult || 5) - fm) * 0.8 : 0, sconce: (fm - 1) * 0.8, pontoon: 0.4, entrench: 0, earthworks: free ? (hm - 1) * 0.8 : 0,
-        lookout: 0.3, corduroy: free ? 0.9 : 0.3, mound: (free && cards.some((c) => C.cardTypeOf(c) === 'mac') ? (hm - 1) * 0.5 : 0) + (free && blk.indexOf(m.slot) >= 0 ? 0.4 : 0),   // (rules 3: a blocked tile opened, as the Pontoon)
+        lookout: 0.3, corduroy: free ? 0.9 : 0.3, 
         great_causeway: 0.8, drain_marsh: 0.5, royal_survey: 1.2, line_redoubts: 0, military_road: cards.length ? 2 * us.length / cards.length : 0, reclaimed_land: 0.8, kings_works: 0.5, great_enclosure: 1.5, vauban_plan: 0
       }[id];
+      // (a ground card - def.ground, Mound Diggers and its sisters - by the type whose home it makes; rules 3: a blocked tile
+      // opened, as the Pontoon)
+      if (d.ground) { const H = (T.terrain && T.terrain.home) || {}; return ((free && cards.some((c) => H[C.cardTypeOf(c)] === d.ground) ? (hm - 1) * 0.5 : 0) + (free && blk.indexOf(m.slot) >= 0 ? 0.4 : 0)) * est; }
       return (rough || 0) * est;
     }
     if (id === 'mason') return st.pieces[m.slot] ? 0 : Math.max(0, (w.mult || 5) - ((T.fort && T.fort.mult) || 3)) * est * 0.8;
@@ -51106,6 +51138,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   S['w-lookout'] = '<path d="M6 2.4h12v2H6zM7 5h10v5H7z"/><path d="M8.6 10L5.4 22M15.4 10l3.2 12M7.4 16h9.2"' + SK + ' stroke-width="2"/>';
   S['w-sconce'] = '<path d="M2 21V10h3v2.4h2.6V10h3v2.4h2.8V10h3v2.4H19V10h3v11z"/><path d="M12 8V1.4M8.8 4.4L12 1.4l3.2 3"' + SK + ' stroke-width="2"/>';
   S['w-mound'] = '<path d="M1.4 21C6 18 7.6 6.6 12 6.6S18 18 22.6 21z"/><path d="M12 5V1.4"' + SK + ' stroke-width="2"/>';
+  S['w-tree_planters'] = S.forest; S['w-clearing_party'] = S.plains; S['w-plough_team'] = S.fields;   // (2026-12-28: the terrain each makes)
   S['w-great_causeway'] = '<path d="M1 6.4h22v4H1z"/><path d="M1 12h22v9h-3.6a3.4 3.4 0 0 0-6 0h-2.8a3.4 3.4 0 0 0-6 0H1z"/>';
   S['w-drain_marsh'] = '<path d="M12 1.6v11.6M8 9.6l4 4 4-4"' + SK + ' stroke-width="2.4"/><path d="M2 17.4c3.4-2.4 6.6 2.4 10 0s6.6 2.4 10 0M2 21.6c3.4-2.4 6.6 2.4 10 0s6.6 2.4 10 0"' + SK + ' stroke-width="2"/>';
   S['w-royal_survey'] = '<path d="M5 3h10v4.6H5zM15.6 2.2h3.6v6.2h-3.6z"/><path d="M12 8.6L4.6 22M12 8.6L19.4 22M12 8.6V22"' + SK + ' stroke-width="2"/>';
@@ -55825,7 +55858,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         : card.id === 'gun_pit' ? chip('×' + fmt(WK.times), true) : card.id === 'carpenter' ? chip('×' + fmt(WK.mult) + '/' + fmt(WK.arc), false) : chip('×' + fmt(WK.mult), false);
       // gne001 rules 2: the new Sappers - each changes the ground: its glyph and what it does (its sentence, short)
       var SAP = { pontoon: 'open a blocked tile', sconce: 'a blocked tile becomes a fort', entrench: 'a fort under your unit', mason: 'a fort becomes a castle', earthworks: 'a tile home for every type',
-        lookout: 'lifts the fog: a row, a column', corduroy: 'next card on the tile is free', mound: 'any tile becomes a hill', great_causeway: 'opens every blocked tile', drain_marsh: 'one ground becomes plains',
+        lookout: 'lifts the fog: a row, a column', corduroy: 'next card on the tile is free', mound: 'any tile becomes a hill', tree_planters: 'any tile becomes a forest', clearing_party: 'any tile becomes plains', plough_team: 'any tile becomes fields', great_causeway: 'opens every blocked tile', drain_marsh: 'one ground becomes plains',
         royal_survey: 'one ground, home for all', line_redoubts: 'forts under your formation', military_road: 'basic units in a row are free', reclaimed_land: 'three more tiles', kings_works: 'every fort: a castle',
         great_enclosure: 'one type, home everywhere', vauban_plan: 'last turn: castles under your formation' }[card.id];
       if (SAP && wd.sap) return { kind: 'fort', glyph: '<span class="l1cells one"><i class="fort wkc">' + I('w-' + card.id) + '<span class="u"></span></i></span>', chip: '', conn: '', cap: SAP };
@@ -58843,6 +58876,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // gne001 rules 2: the new Sappers' own drawings (the cards' pictures; on the board a mound, a log road and a causeway stand)
   WORK_ART.corduroy = '<path d="M4 72 30 26h40l26 46z" fill="' + W_EARTH + '" ' + wsw + '/><path d="M10 66h80M17 57h66M23 48h54M28 39h44M33 31h34" stroke="' + W_INK + '" stroke-width="8.5" stroke-linecap="round"/><path d="M10 66h80M17 57h66M23 48h54M28 39h44M33 31h34" stroke="' + W_WOOD + '" stroke-width="5" stroke-linecap="round"/>';
   WORK_ART.mound = '<path d="M2 74C16 60 26 18 50 18s34 42 48 56z" fill="#6f8a3e" ' + wsw + '/><path d="M20 74c10-10 18-30 30-30s20 20 30 30z" fill="' + W_EARTH + '"/><path d="M72 40 88 10" stroke="' + W_WOOD2 + '" stroke-width="4"/><path d="M66 38l12 7-6 12c-6 0-12-8-6-19z" fill="' + W_STONE + '" ' + wsw + '/>';
+  // (2026-12-28: Mound Diggers' three sisters: the forest emblem's pines planted, felled stumps and an axe, furrows under the fields emblem's wheat)
+  WORK_ART.tree_planters = '<path d="M2 74c10-12 28-18 48-18s38 6 48 18z" fill="#6f8a3e" ' + wsw + '/>' + [[-6, 14, 2.6], [47, 14, 2.6], [12, -4, 3.2]].map((p) => '<path transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')" d="M12 2.5l5.5 8h-3l4.5 6.5H13v4.5h-2V17H5l4.5-6.5h-3z" fill="#3f6b34" stroke="' + W_INK + '" stroke-width=".8" stroke-linejoin="round"/>').join('');
+  WORK_ART.clearing_party = '<path d="M2 74V56c16-6 32-8 48-8s32 2 48 8v18z" fill="#a6b85e" ' + wsw + '/>' + [[12, 62], [66, 66]].map((p) => '<path d="M' + p[0] + ' ' + p[1] + 'V' + (p[1] - 16) + 'h20v16z" fill="' + W_WOOD2 + '" ' + wsw + '/><ellipse cx="' + (p[0] + 10) + '" cy="' + (p[1] - 16) + '" rx="10" ry="4.4" fill="' + W_ROPE + '" ' + wsw + '/>').join('') + '<path d="M26 44 54 10" stroke="' + W_WOOD + '" stroke-width="5" stroke-linecap="round"/><path d="M44 8l14-4 8 14-12 6z" fill="' + W_STONE + '" ' + wsw + '/>';
+  WORK_ART.plough_team = '<path d="M2 74 22 44h56l20 30z" fill="' + W_EARTH + '" ' + wsw + '/><path d="M20 72 34 46M40 72l6-26M60 72l-6-26M80 72 66 46" stroke="' + W_EARTH2 + '" stroke-width="4" stroke-linecap="round"/>' + [22, 50, 78].map((x) => '<path d="M' + x + ' 52V22" stroke="' + W_WOOD2 + '" stroke-width="3"/><path d="M' + x + ' 4c5 5 5 9 0 14-5-5-5-9 0-14zM' + x + ' 26c1-7 5-10 11-10 0 6-4 10-11 10zM' + x + ' 26c-1-7-5-10-11-10 0 6 4 10 11 10zM' + x + ' 39c1-7 5-10 11-10 0 6-4 10-11 10zM' + x + ' 39c-1-7-5-10-11-10 0 6 4 10 11 10z" fill="' + W_GOLD + '" stroke="' + W_INK + '" stroke-width="1.4"/>').join('');
   WORK_ART.great_causeway = '<path d="M0 74V56h100v18z" fill="#4d7f9a" ' + wsw + '/><path d="M0 40h100v14H0z" fill="' + W_STONE + '" ' + wsw + '/><path d="M8 54h12v20H8zM36 54h12v20H36zM64 54h12v20H64z" fill="' + W_STONE2 + '" ' + wsw + '/><path d="M0 34h100v6H0z" fill="' + W_STONE2 + '" ' + wsw + '/><path d="M16 40v14M34 40v14M52 40v14M70 40v14M88 40v14" stroke="' + W_INK + '" stroke-width="1.6"/>';
   WORK_ART.drain_marsh = '<path d="M2 74V48h96v26z" fill="#7d9a48" ' + wsw + '/><path d="M40 48h20l12 26H28z" fill="#4d7f9a" ' + wsw + '/><path d="M46 54h8M42 62h16M38 70h24" stroke="#cfe4ee" stroke-width="2.4"/><path d="M36 48V22h28v26" fill="' + W_WOOD + '" ' + wsw + '/><path d="M50 8v30M42 8h16" stroke="' + W_WOOD2 + '" stroke-width="5"/>';
   WORK_ART.royal_survey = '<path d="M50 30 24 74M50 30l26 44M50 30v44" stroke="' + W_WOOD2 + '" stroke-width="5" stroke-linecap="round"/><path d="M28 14h40v14H28z" fill="' + W_GOLD + '" ' + wsw + '/><path d="M68 11h12v20H68z" fill="' + W_STONE + '" ' + wsw + '/><circle cx="50" cy="32" r="6" fill="' + W_GOLD + '" ' + wsw + '/>';
@@ -78345,8 +78382,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         '<div class="ar-pair">' + hs + os + '</div></section>';
     }).join('');
     const nw = v.works.length;
+    // (2026-12-28: the Sappers cards that make your formation's home ground, by name - Run.shapeDeck puts them there)
+    const gIds = C.Run && C.Run.groundCardsOf && path[0] ? C.Run.groundCardsOf(TYPES.filter((t) => path[0].indexOf(t.charAt(0)) >= 0), T).filter((id) => run.deck.some((c) => c && c.kind === 'engineer' && c.id === id)) : [];
+    const sapSay = gIds.length ? gIds.map((id) => C.worksDef(id).name).join(' and ') + ': home ground for your formation' : 'no type: they change the ground';
     const sapHtml = nw ? '<section class="ar-saps" data-r="saps" aria-label="' + esc('Sappers: ' + v.nWorks) + '"><div class="ar-sh"><span class="mo-md">' + icon('engineer') + '</span><b>Sappers</b>' +
-      '<span class="ar-sx">no type: they change the ground</span><span class="ar-n">' + v.nWorks + '</span></div>' +
+      '<span class="ar-sx">' + esc(sapSay) + '</span><span class="ar-n">' + v.nWorks + '</span></div>' +
       '<div class="ar-sl n' + Math.min(nw, 12) + (nw > 5 ? ' many' : '') + (nw > 7 ? ' lots' : '') + '">' + v.works.map(cardBtn).join('') + '</div></section>' : '';
     const lvChip = (l) => '<span class="ar-lv l' + Math.min(3, l.rank) + '"><i>L' + l.rank + '</i><b>×' + l.n + '</b></span>';
     const buRows = v.types.map((x) => '<div class="ar-br" role="row" aria-label="' + esc(x.units.n + ' ' + x.units.name + (x.units.levels.length ? ': ' + x.units.levels.map((l) => l.n + ' at level ' + l.rank).join(', ') : '')) + '">' +
@@ -80568,7 +80608,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // gne001 rules 2: the Troop Enhancements (js/lib-enhance.js), as a list (enhRows)
       { id: 'enhance', title: 'Troop Enhancements', lines: ['Play it on an empty tile that touches a complete formation by a side.', 'It uses your turn and fills that tile for the battle.',
         'It works for the formation it touches: of two, the larger. Two of one card count once.', 'It levels up in won battles, to level III. Numbers here: level I.'] },
-      // frm001 rules 7: the Sappers category, its cards as a list (worksRows; gne001 rules 2: the seventeen)
+      // frm001 rules 7: the Sappers category, its cards as a list (worksRows; gne001 rules 2: the seventeen, twenty since 2026-12-28)
       { id: 'works', title: 'Sappers', lines: ['A Sappers card changes the ground for this battle; it never scores itself.',
         'Small ones change one tile, also under a unit. Big ones take no tile: tap any tile to play them.',
         'A castle is a fort that gives ×' + fmt((((T || {}).works || {}).mason || {}).mult || 5) + ', not ×' + fort + ', to the unit on it.',
