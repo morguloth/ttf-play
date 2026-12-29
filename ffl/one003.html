@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="16">
-<script>(function(){var B="4d3bef4ba6";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="b339a65efa";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=16;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-one003:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("one003-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2051,6 +2051,12 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .sc-tot.long .dlt, .sc-tot.xlong .dlt, .sc-tot.xxlong .dlt { height: 38px; padding: 0 10px; font-size: var(--fs-lg, 20px); border-radius: 19px; }
 .sc-part { font-size: 18px; color: var(--sub, #b9ab8f); margin-top: 4px; }
 .sc-part b { font-family: var(--label, 'Cinzel', serif); color: var(--ink-hi, #f1dfb2); font-size: 18px; }
+/* 2026-12-29: the finished board's line from the units' numbers to the score (battle.js sumLine): a piece never breaks inside */
+.sc-sum { display: block; box-sizing: border-box; width: 100%; margin: 4px 0 0; padding: 0; border: 0; background: none; text-align: left; font: inherit; font-size: var(--fs-md, 17px); line-height: 1.3; color: var(--sub, #b9ab8f); }
+.sc-sum span { display: inline-block; }
+.sc-sum .sc-sumn { display: block; }
+.sc-sum b { font-weight: 700; color: var(--ink-hi, #f1dfb2); }
+button.sc-sum { cursor: pointer; }
 .tn { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
 .tn i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(201,163,92,.55); flex: none; }
 .tn i.used { background: rgba(201,163,92,.55); }
@@ -11775,6 +11781,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-tnl { grid-column: 3; grid-row: 1; justify-self: end; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .tn { grid-column: 3; grid-row: 2; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 108px; margin: 0; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .tn i { width: 10px; height: 10px; margin: 0; }
+#stage[data-portrait] > .screen.pb-on > .scorep > .sc-sum { font-size: var(--pf-sm); text-align: center; }
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-objs, #stage[data-portrait] > .screen.pb-on > .scorep > .sc-part,
 #stage[data-portrait] > .screen.pb-on > .scorep > .sc-twist { margin-top: 4px; font-size: var(--pf-sm); }
 /* the optional bonus as one thin line */
@@ -59050,6 +59057,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return { id: g.id, name: g.id === 'crown_treasury' ? 'Crown Treasury' : d ? d.name : g.id, pay: '×' + Number(g.f.toFixed(2)), met: true, gold: false, kit: true, text: '', from, to: cur };
     });
   }
+  /**
+   * 2026-12-29 (a player's replay: the board's numbers did not add up to the score; pure, tests): the finished board's
+   * standing line. The unit numbers never hold a × on the whole battle total (a met order's, orderBeats; kitBeats), so with
+   * one the score panel says what lies between them and the score: "Units 151.8T × Crown Treasury ×5.16 = 783T" (the units
+   * in four figures, so the sum can be checked). Over two of them: "× 3 effects ×10.3", their names shown on a tap (open).
+   * offset: what earlier parts of the battle put into the score (as orderBeats). '' without such a ×.
+   */
+  function sumLine(st, sc, offset, open) {
+    const off = offset || 0, rows = orderBeats(sc, off).concat(kitBeats(st, sc, off)).filter((b) => b.met && !b.gold && b.pay !== '×1');
+    if (!rows.length) return '';
+    const units = rows[0].from - off, K = globalThis.L1Cards, nm = (b) => '<span>× ' + esc(b.name) + ' <b>' + esc(b.pay) + '</b></span>';
+    const all = (sc.ordersFactor || 1) * (sc.kitFactor || 1), many = rows.length > 2;
+    const mid = many ? '<span>× ' + rows.length + ' effects <b>×' + Number(all.toFixed(2)) + '</b></span>' : rows.map(nm).join(' ');
+    const txt = (off ? '<span>Earlier <b>' + big(off) + '</b> +</span> ' : '') + '<span title="' + exactNum(units) + '">Units <b>' + (K && K.short ? K.short(units, 4) : big(units)) + '</b></span> ' + mid + ' <span>= <b>' + big(off + sc.total) + '</b></span>';
+    if (!many) return '<div class="sc-sum">' + txt + '</div>';
+    return '<button type="button" class="sc-sum" data-a="sumx" data-sfx="none" aria-expanded="' + !!open + '" title="' + esc(rows.map((b) => b.name + ' ' + b.pay).join(', ')) + '">' + txt + (open ? '<span class="sc-sumn">' + rows.map(nm).join(' ') + '</span>' : '') + '</button>';
+  }
   /** 2026-12-26 (bug sweep; pure, tests): the presses that use something up, and whether a click is the second of a double
    *  click on one of them (last: {act, t} the last such press taken, detail: the event's click count): the same button, or
    *  whatever its press left under the pointer. */
@@ -61523,6 +61547,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // 2026-11-26 (display only; a Siege lost at 9172 against 2352: the battle is judged on the two sides): in the walled Siege the total is one small line under the sides ("Total 9172"), not a number
       // (2026-11-26: the Field of Kings the same: its three fronts judge the battle, the total is the small line)
       const totCls = 'sc-tot ' + (sg || kf ? 'sgtot sgmin' + (kf ? ' kfmin' : '') : size + (met ? ' met' : '')) + ((S.pv || (S.opv && S.opv.d)) && !S.ending ? ' pv' : '');
+      // 2026-12-29: the count over, the × between the units' numbers and the score (sumLine)
+      const sumHtml = S.ending && (S.exam || S.revealed) ? sumLine(S.st, C.score(S.st), sd.part >= 2 && !sd.split ? sd.part1 : 0, S.sumOpen) : '';
       // war050 rules 5: the Citadel's tiers under the turns
       const tz = S.st.scenario && S.st.scenario.tiers && C.tiersOf ? tierRows(C.tiersOf(S.st)) : '';
       // P1 (PERF-12): the parts a preview changes, for renderTotal (rows: the walled Siege's bars)
@@ -61531,7 +61557,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         totCls, show, showT, tgtT, dl, rows, head, rowsSel,
         html: head +
           (sg || kf ? '' : '<div class="lab sc-ml">Score' + meter + '</div>') +
-          '<div class="' + totCls + '">' + (sg || kf ? '<span class="sgl">Total</span>' : '') + '<span data-r="tot"' + totAttrs(show) + '>' + showT + '</span>' + dl + '</div>' + part + bans +
+          '<div class="' + totCls + '">' + (sg || kf ? '<span class="sgl">Total</span>' : '') + '<span data-r="tot"' + totAttrs(show) + '>' + showT + '</span>' + dl + '</div>' + sumHtml + part + bans +
           '<div class="lab sc-tnl' + (kf ? ' kf' : '') + '">' + turnLabel(N, M) + '</div>' +
           '<div class="tn' + (M > 12 ? ' lots most' : M > 10 ? ' lots' : M > 8 ? ' many' : '') + '">' + pips + '</div>' + tz + tw + objHtml(S.st, countdown()) + boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null)
       };
@@ -63491,7 +63517,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const kfId = side && side.indexOf('kf:') === 0 ? side.slice(3) : null;
       const s0 = kfId ? (S.frontShown ? S.frontShown[kfId] || 0 : 0) : side && S.sideShown ? S.sideShown[side] : 0;
       const tick = (t) => {
-        if (S.revealed || S.destroyed || !tot) return;
+        if (S.revealed || S.destroyed || S.exam || !tot) return;
         const f = Math.max(0, Math.min(1, (t - t0) / ms));
         S.shown = Math.round(a + (b - a) * f);
         paintTot(tot, S.shown, f >= 1);
@@ -63815,7 +63841,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (sd.siege) S.sideShown = { inside: sd.siege.inside.total, outside: sd.siege.outside.total };
       if (sd.fronts) S.frontShown = sd.fronts.reduce((a, f) => { a[f.id] = f.total; return a; }, {});
       S.bandN = null;
-      renderScore();
+      examScore();
       cntTotal(sd.sum);
       const word = touchy() ? 'Tap' : 'Click', btn = '<button type="button" class="cnt-go" data-a="examine-go" data-sfx="none">' + (RP ? 'Watch again' : 'Continue') + '</button>';
       const c = S.cnt, hold = c && c.el.querySelector('.cnt-hold');
@@ -63827,6 +63853,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (c.q) setText(c.q, word + ' a unit to see its score');
       } else el.over.insertAdjacentHTML('beforeend', '<div class="cnt-gow"><span>' + esc(word + ' a unit to see its score') + '</span>' + btn + '</div>');
     }
+    /** 2026-12-29: the examine state's score panel; on the portrait stage the count's track goes with its slot (L1Phone.countBox) under the strip its line (sumLine) made taller. */
+    function examScore() {
+      renderScore();
+      const c = S.cnt, tw = c && c.port ? c.el.querySelector('.cnt-tw') : null, PB = tw && L1Phone.countBox();
+      if (PB) tw.style.marginTop = Math.max(0, Math.round(PB.top - c.el.offsetTop)) + 'px';
+    }
     /** one003 rules 2: the chain strip's rider row - the riding officer's card. */
     function readRider() {
       const p = S.chainSlot !== null ? S.st.pieces[S.chainSlot] : null, oc = p && officerCardOf(p);
@@ -63835,6 +63867,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** A click in the examine state: Continue, the rider's row, a unit (its score; the same unit again closes it), anything else closes it. */
     function examTap(e, act) {
       if (act === 'examine-go') { finishReveal(); return; }
+      if (act === 'sumx') { S.sumOpen = !S.sumOpen; examScore(); return; }
       if (act === 'offcard') { readRider(); return; }
       const slot = boardSlot(e);
       if (slot !== null && S.st.pieces[slot]) chainAt(S.chainSlot === slot ? null : slot);
@@ -64177,8 +64210,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         try { fs = (R.bossFor(S.run) || {}).fields || []; } catch (e) { fs = []; }
         notes = '<div class="ef3">' + (sd.fields.totals || []).map((t, k) => '<span>' + esc((fs[k] || {}).name || 'Field ' + (k + 1)) + ' <b>' + big(t) + '</b></span>').join('') + '</div>' + notes;
       }
-      // str001 rules 6: the orders taken, met (their ×N, Plunder's gold) or not
-      const ob = orderBeats(C.score(S.st), 0);
+      // str001 rules 6: the orders taken, met (their ×N, Plunder's gold) or not; 2026-12-29: then the × on the whole total
+      const sco = C.score(S.st), ob = orderBeats(sco, 0).concat(kitBeats(S.st, sco, 0));
       const ordl = ob.length ? '<div class="eo">' + ob.map((b) => '<span class="' + (b.met ? 'ok' : 'no') + '">' + icon(b.met ? 'check' : 'order') + esc(b.name) + ' <b>' + (b.met ? esc(b.pay) : 'not met') + '</b></span>').join('') + '</div>' : '';
       const dry = S.st.dry ? '<div class="es dry">' + (sd.fields ? 'Your deck ran dry: judged on the total so far' : 'Your cards ran out') + '</div>' : '';
       notes += ordl + dry + powderRowHtml() + ends;
@@ -65220,7 +65253,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
   globalThis.L1Battle = { skipLabel, openUses, lastUses, scoredAt, riderRow, turnStays, freeWorkLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
-    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, closeWin, closeOf, gradeTrack, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, undoOn, plateNext, refusalWhy, orderChips, orderBeats, kitBeats, SPEND, SPEND_MS, spentTwice, isOrder, sovLine, multiHtml, preSheet };
+    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, closeWin, closeOf, gradeTrack, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, undoOn, plateNext, refusalWhy, orderChips, orderBeats, kitBeats, sumLine, SPEND, SPEND_MS, spentTwice, isOrder, sovLine, multiHtml, preSheet };
 })();
 </script>
 <script>
@@ -82434,7 +82467,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * on it, on the scrim, Escape or Enter dismisses it. Only for a browser that had played The Banner III before this load (the
  * same evidence as boardreset.js, read when this script runs, before the app boots); a new browser's key is written at once.
  * Never on a load for the Daily (?daily=1) or a replay (?replay=1), nor over another plate: the board-cleared notice calls
- * maybe() again as it closes, and this one hands on to the "New proposal" pop-up (ui/devnote.js) as it closes.
+ * maybe() again as it closes, and this one hands on to the "New version" pop-up (ui/devnote.js) as it closes.
  *
  * Kept in plain localStorage KEY (the dev site and the other share it): the TAG last acknowledged. A later re-score shows a new
  * notice by a new TAG (the rules number and a letter) and text. Storage that fails shows nothing.
@@ -82514,14 +82547,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   G.L1Rescore = { KEY, TAG, TITLE, BODY, OK, played, due, seen, plateHtml, maybe, init };
 })();
 </script>
-<!-- 2026-12-27: the title's one-time notice that Guns & Enhancements is up on the dev page (L1DevNote) -->
+<!-- 2026-12-29: the title's one-time notice that a new version, Extreme Variety, is up (L1DevNote) -->
 <script>
 /*
- * one003/ui/devnote.js - 2026-12-27 (owner: "add a one time little popup message to anyone linking directly to banner 3, telling
- * players there's a new proposal up on dev; 'Guns & Enhancements'"). Not a rule change.
+ * one003/ui/devnote.js - 2026-12-29 (owner: "add the usual popup message for players linking directly to other versions letting
+ * them know there's a new version to try"): Extreme Variety (uni001) is up. Not a rule change. It takes the place of the note of
+ * 2026-12-27 about Guns & Enhancements, under a key of its own: a browser that put that one away still sees this one once.
  *
- * On the title screen, once a browser: a small plate (the Run Board notice's look, ui/boardreset.js) with "See it" (the dev page)
- * and "Not now". A player who came from the site's own home page (dev or ffl) has the proposals in front of him there: the plate is
+ * On the title screen, once a browser: a small plate (the Run Board notice's look, ui/boardreset.js) with "Try it" (uni001.html, the
+ * same folder: the page is served from /dev/ and /ffl/ alike) and "Not now". A player who came from the site's own home page (dev or ffl) has the versions in front of him there: the plate is
  * skipped, and may still come on a later visit straight to the game. Never on a load for the Daily (?daily=1) or a replay
  * (?replay=1), nor over another plate: the Run Board notice calls maybe() again as it closes.
  *
@@ -82534,10 +82568,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 (function () {
   'use strict';
   const G = globalThis;
-  const KEY = 'ttf-one003:note:gne001';
+  const KEY = 'ttf-one003:note:uni001';
   const HOME_FLAG = 'ttf-one003:fromHome';
-  const URL_DEV = 'https://morguloth.github.io/ttf-play/dev/';
-  const TITLE = 'New proposal', BODY = 'A new proposal is up on the dev page: Guns\u00a0&\u00a0Enhancements.';   // (the name never breaks)
+  const URL_NEW = 'uni001.html';
+  const TITLE = 'New version', BODY = 'A new version is up: Extreme\u00a0Variety.';   // (the name never breaks)
   const esc = (s) => String(s).replace(/&/g, '&amp;');
 
   /** Is `referrer` this site's home page: the same origin, its path ending in /dev/ or /ffl/ (or their index.html)? */
@@ -82568,7 +82602,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
   const plateHtml = () => '<div class="scrim" data-a="no"></div><div class="pnl h-menu h-q" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="dn-h" aria-describedby="dn-l">' +
     '<div class="mh" id="dn-h">' + esc(TITLE) + '</div><div class="ms" id="dn-l">' + esc(BODY) + '</div>' +
-    '<div class="mbtns"><button class="btn ghost" data-a="no" data-sfx="none">Not now</button><button class="btn" data-a="see" data-sfx="none">See it</button></div></div>';
+    '<div class="mbtns"><button class="btn ghost" data-a="no" data-sfx="none">Not now</button><button class="btn" data-a="see" data-sfx="none">Try it</button></div></div>';
 
   function show(host) {
     const el = document.createElement('div');
@@ -82586,7 +82620,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       el.remove();
       free();
       open = null;
-      if (see) G.location.href = URL_DEV;
+      if (see) G.location.href = URL_NEW;
     };
     const onKey = (e) => {
       if (!el.isConnected) { removeEventListener('keydown', onKey, true); return; }
@@ -82609,7 +82643,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
 
   init();
-  G.L1DevNote = { KEY, URL: URL_DEV, TITLE, BODY, fromHome, wanted, plateHtml, maybe, init };
+  G.L1DevNote = { KEY, URL: URL_NEW, TITLE, BODY, fromHome, wanted, plateHtml, maybe, init };
 })();
 </script>
 <!-- 2026-12-12: the portrait layout (L1Phone: the stage's portrait decision, the sheets, the portrait battle) -->
@@ -84652,7 +84686,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (name === 'home' && globalThis.L1BoardReset) { try { L1BoardReset.maybe(stage); } catch (e) { /* a notice only */ } }
     // 2026-12-28 (owner): and, once, that ten generals were lowered and the Run Board scored again (ui/rescore.js)
     if (name === 'home' && globalThis.L1Rescore) L1Rescore.maybe(stage);
-    // 2026-12-27 (owner): and, once, a player who came straight to the game that a new proposal is up on dev (ui/devnote.js)
+    // 2026-12-29 (owner): and, once, a player who came straight to the game that a new version is up (ui/devnote.js)
     if (name === 'home' && globalThis.L1DevNote) L1DevNote.maybe(stage);
     // the incoming top bar sits where the old one is: the old one's contents go at once (no double print)
     if (out && root.querySelector('.top2')) out.classList.add('l1-notop');
