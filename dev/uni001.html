@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="a4389150d8";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="0c855b7ef0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10744,6 +10744,11 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 #stage:not([data-shape="tall"]) .h-tiles { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #stage:not([data-shape="tall"]) .h-sks { width: 760px; }
 #stage:not([data-shape="tall"]) .h-sks .sk-kind small { font-size: 18px; }
+/* 2026-12-30: the stalls page: its lines are whole sentences, they wrap */
+#stage .h-stalls .h-orow { align-items: center; }
+#stage .h-stalls .h-qrow .ot span { white-space: normal; overflow: visible; text-overflow: clip; }
+#stage:not([data-shape="tall"]) .h-stalls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+#stage:not([data-shape="tall"]) .h-stalls .h-orow { min-height: 50px; }
 </style>
 <style>
 /*
@@ -13454,6 +13459,95 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="tablet"] .hm-short .hm-recs { flex-wrap: nowrap; }
 #stage[data-portrait="tablet"] .hm-short .hm-recs > .hm-far { flex: 0 0 auto; padding: 0 16px; border-bottom: 0; }
 #stage[data-portrait="tablet"] .hm-short .hm-recs > .hm-far + .hm-rec { border-left: 1px solid rgba(201,167,100,.32); }
+</style>
+<!-- 2026-12-30 (trial): the lean store, drawn only under .store-lean (L1App.leanStore) -->
+<style>
+/*
+ * uni001/css/store-lean.css - 2026-12-30: the lean store, a trial (L1App.leanStore: the menu's "Lean store (trial)"; on by default on
+ * FFL only). Every rule stands under .store-lean (the store's layer, set by s-store.js drawOne) or on a part only the lean store
+ * draws (.ln-*): with the switch off nothing here applies. What leaves the screen here is in the thing's own view (a click on it)
+ * and in the help's "The stalls" page.
+ */
+/* ---- the notes, the repeated labels, the verbs beside a price ---- */
+.store-lean :is(.sa-vtab, .so-ph .sa-pn, .so-sub, .qm-sl .s, .sa-olv, .sa-tags, .ps-say, .so-seat .sub, .so-oim .so-in, .sa-sure, .sa-tag, .sa-rar, .qo-rule) { display: none; }
+#stage .store-lean .sa-rs.sa-rst .t .u { display: none; }
+#stage .store-lean .so-offers :is(.qm-pill:not(.qm-free), .qm-tbtn) .v:not(.ln-keep) { display: none; }
+#stage .store-lean .so-offers :is(.qm-pill:not(.qm-free) .p, .v:not(.ln-keep) + .qm-mp) { padding-left: 0; border-left: 0; }
+/* a basic card: its type is its colour and its emblem */
+.store-lean .so-offers .l1card.k-unit .tword { display: none; }
+
+/* ---- the marks that stand for words ---- */
+.ln-gem { display: inline-block; flex: none; width: 11px; height: 11px; margin: 0 4px; transform: rotate(45deg); border-radius: 2px; background: linear-gradient(135deg, #e9e2d2, #8b8270); box-shadow: 0 0 0 1.5px #120d08; }
+.ln-gem.uncommon { background: linear-gradient(135deg, #cfe4ff, #3f74c2); }
+.ln-gem.rare { background: linear-gradient(135deg, #ffe0a0, #d8741c); }
+.ln-gem.legendary { background: linear-gradient(135deg, #fffbe0, #ffcf4a 35%, #ff6a1a 70%, #a8200c); }
+.ln-pips { display: inline-flex; flex: none; align-items: center; gap: 4px; }
+.ln-pips i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-brass, #e6c98a); }
+.ln-pips i.on { background: var(--ink-brass, #e6c98a); }
+.ln-pact { font-size: var(--fs-xs, 13px); color: #e58f7c; }
+.ln-n { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---- a stall: its name and its wares, no rule under the name, no frame round a ware ---- */
+#stage .store-lean .so-one :is(.so-ph .lab, .so-c .qm-sl .k)::after { display: none; }
+/* (landscape: the portrait store sizes its own rows) */
+#stage:not([data-portrait]) .store-lean .so-offers :is(.qm-pill, .qm-mb.qm-tbtn) { min-width: 74px; justify-content: center; }
+/* generals: the plaque without its box, the gem beside the price */
+.store-lean .so-hire .sa-off.hc .l1plaque:not(.legendary) { height: auto; background: none; border-color: transparent; box-shadow: none; }
+.store-lean .so-hire .sa-off.hc .l1plaque:not(.legendary) .lvl { right: 50%; margin-right: -62px; }
+#stage:not([data-portrait]) .store-lean .so-hire .sa-off.hc:not(.one) { gap: 14px; justify-content: center; }
+#stage:not([data-portrait]) .store-lean .so-hire .sa-hire:not(.n3) .sa-off.hc:not(.one) .l1plaque { zoom: 1.12; }
+.store-lean .so-hire .sa-off.hc .hc-t { flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
+.store-lean .so-hire .sa-off.hc .hc-f .sub { display: none; }
+/* (the gem hangs beside the price, which stays centred) */
+.store-lean .so-hire .sa-off.hc .hc-t .ln-gem { margin: 0 0 0 -19px; }
+/* the Quartermaster: emblem, name over its short line, price */
+.store-lean .so-qm .so-ware .qd .ql { display: none; }
+.store-lean .so-qm .so-ware .qd .qs { display: inline; }
+.store-lean .so-qm .so-ware.so-rm:not(.no) .qd { display: none; }
+#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-qws > .so-ware { grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "e h f" "e d f"; align-content: center; align-items: center; column-gap: 14px; row-gap: 2px; border-top: 0; padding: 6px 2px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware .qe { width: 36px; height: 36px; font-size: 19px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware .qd { padding-left: 0; font-size: var(--fs-sm, 15px); }
+#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware .qh b { font-size: var(--fs-md, 17px); }
+#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware.so-rm:not(.no) .qh { grid-row: 1 / 3; align-self: center; }
+/* your formation: its shape, its next size, its × */
+.store-lean .ln-grow .so-grs { cursor: pointer; gap: 18px; }
+#stage:not([data-portrait]) .store-lean .ln-grow .vp-grid { --vt: 40px; }
+.store-lean .ln-grow .so-grn b { font-family: var(--label); font-size: 22px; }
+.store-lean .ln-grow .so-grn .ar { margin: 0 5px; color: var(--ink-brass, #e6c98a); }
+#stage .store-lean .so-one .ln-grow .so-foot { justify-content: center; }
+#stage .store-lean .so-one .ln-grow .so-foot > * { margin-left: 0; margin-right: 0; }
+.store-lean .ln-grow .so-grx { align-self: center; width: 100%; max-width: 210px; }
+/* an improvement: glyph, name, level, one line, price; centred */
+#stage .store-lean .so-one .so-imp .so-io .sa-io1.ln-io { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 4px 6px; cursor: pointer; }
+#stage .store-lean .so-one .so-imp .ln-io .sa-ib { width: 52px; height: 52px; font-size: 26px; }
+.store-lean .ln-io .ln-s { font-size: var(--fs-sm, 15px); line-height: 1.3; color: var(--ink-body, #e6d7b6); text-wrap: balance; }
+.store-lean .ln-s em { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
+#stage .store-lean .so-one .so-imp .so-io .ln-io .sa-ip { margin-top: 6px; align-self: center; }
+/* the Sappers: as the Quartermaster's rows, their short line */
+#stage:not([data-portrait]) .store-lean .so-one .qm-srows { gap: 0; }
+#stage:not([data-portrait]) .store-lean .so-one .so-row .qm-orow.qm-srow { flex: 1 1 0; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "e n f" "e t f"; align-content: center; column-gap: 14px; row-gap: 2px; padding: 6px 2px; background: none; box-shadow: none; }
+#stage:not([data-portrait]) .store-lean .so-one .so-row .qm-orow .qo-e { display: grid; width: 36px; height: 36px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-row .qm-orow .qo-t { font-size: var(--fs-sm, 15px); }
+.store-lean .qm-srow .qo-t.full:not(.only) { display: none; }
+.store-lean .qm-srow .qo-t.short { display: block; }
+/* ---- your generals, your improvements ---- */
+.store-lean .ln-im { cursor: pointer; }
+#stage .store-lean .so-one .ln-im .im-h { align-items: center; }
+
+/* ---- the sheet: a thing's whole rule, what is final, its button ---- */
+.ln-sheet .ln-h { display: flex; align-items: center; gap: 12px; }
+.ln-sheet .ln-h .qm-mh { margin: 0; text-align: left; }
+.ln-sheet .ln-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; color: #2a1d0d; background: #e9dcbc; }
+.ln-sheet .ln-ic.r-uncommon { background: #9ec3ff; }
+.ln-sheet .ln-ic.r-rare { background: #f0b36a; }
+.ln-sheet .ln-ic.r-legendary { background: linear-gradient(180deg, #ffe7a0, #e2a83e); }
+.ln-sheet .gp-r { margin: 14px 0 0; text-align: left; }
+.ln-sheet .ln-note { margin: 10px 0 0; text-align: left; font-size: var(--fs-sm, 15px); line-height: 1.35; }
+/* ---- the portrait store: a ware in one row, a card's name without its kind (its card says it), no note under Restock ---- */
+#stage[data-portrait] .store-lean .so-one.ps-store :is(.sa-rs.sa-rst .t .u, .ps-wt > span) { display: none; }
+#stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "e h f" "e d f"; align-items: center; column-gap: 12px; row-gap: 2px; border-top: 0; }
+#stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware .qd { padding-left: 0; }
+#stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware.so-rm:not(.no) .qh { grid-row: 1 / 3; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -43196,7 +43290,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (fd > 0 && ((run && run.formations) || []).indexOf(LINE) >= 0) out['order:' + LINE] = fd;
     const dg = drillGenXp(run, st) + (R0().isBoss(run, run.battle) ? heldNum(run, 'bossXp') : 0) +
       (((sc && sc.formations) || []).length > 1 ? heldNum(run, 'twoXp') : 0) +   // (uni001 stage D3: the Second Colours)
-      (C.sapXp ? C.sapXp(st) : 0) +   // (uni001 stage D3: a Drill Field)
       (C.total(st) >= 2 * C.target(st) ? heldNum(run, 'doubleXp') : 0);   // (uni001 stage D1: + the Commandant of the Academy's, a skill's)
     if (dg > 0 && ((run && run.formations) || []).indexOf(LINE) >= 0) out['gen:' + LINE] = dg;
     return out;
@@ -46157,12 +46250,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * turn without ending the battle is not counted as a win (the battle goes on). Redraw, Survey and Call for Aid are not
    * plays (no card is played; a redraw would read the draw pile). Stops at the first win.
    * o: {nodes, depth, ms} (LASTPLAY). -> {win (bool), nodes (plays tried), cut (a bound was hit before every play was
-   * tried: no win found is then "not known", and the caller asks nothing)}.
+   * tried: no win found is then "not known", and the caller asks nothing), met (a play tried ends the battle with every
+   * scenario objective met, won or not: lastPlayMiss)}. A scenario's unmet objective tiles are tried first, with every card,
+   * so a slow phone's time cap never hides them.
    */
   function winningPlay(run, st, o) {
-    const B = Object.assign({}, LASTPLAY, o || {}), out = { win: false, nodes: 0, cut: false };
+    const B = Object.assign({}, LASTPLAY, o || {}), out = { win: false, nodes: 0, cut: false, met: false };
     if (!st || (st.phase !== 'draft' && st.phase !== 'choose')) return out;
     const turn = st.turn, t0 = Date.now();
+    const aim = {};
+    if (st.scenario && C.objectives) for (const ob of C.objectives(st)) if (!ob.met) for (const x of ob.slots || []) aim[x] = 1;
     const spent = () => {
       if (out.nodes >= B.nodes || (B.ms > 0 && Date.now() - t0 > B.ms)) { out.cut = true; return true; }
       return false;
@@ -46174,13 +46271,26 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       let s;
       try { s = f(); } catch (e) { return false; }
       if (!s) return false;
-      try { if (battleOver(s)) return standing(run, s).won === true; } catch (e) { return false; }
+      try {
+        if (battleOver(s)) {
+          if (!out.met && s.scenario && C.objectivesMet(s)) out.met = true;
+          return standing(run, s).won === true;
+        }
+      } catch (e) { return false; }
       if (s.turn !== turn || depth <= 1) return false;
       return anyFrom(s, depth - 1);
     };
     function anyFrom(s, depth) {
       if (s.phase === 'draft') {
         const offer = s.offer || [];
+        const aimed = (c, x) => !!aim[x] && !(c && c.kind === 'engineer');
+        if (Object.keys(aim).length) for (let i = 0; i < offer.length && !out.cut; i++) {
+          const c = offer[i];
+          if ((C.isSlotOrder && C.isSlotOrder(c)) || (C.isOrderCard && C.isOrderCard(c))) continue;
+          let first;
+          try { first = (C.legalSlots(s, c) || []).filter((x) => aimed(c, x)); } catch (e) { first = []; }
+          for (const sl of first) { if (tryPlay(() => C.place(s, i, sl), depth)) return true; if (out.cut) return false; }
+        }
         for (let i = 0; i < offer.length && !out.cut; i++) {
           const c = offer[i];
           if (C.isSlotOrder && C.isSlotOrder(c)) { if (!C.kitWhy(s, c)) for (const a of C.kitAnswers(s, c.id)) if (tryPlay(() => C.kitUse(s, c, a), depth)) return true; continue; }
@@ -46188,7 +46298,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           let slots;
           try { slots = C.legalSlots(s, c) || []; } catch (e) { slots = []; }
           if (c && c.kind === 'engineer' && (C.worksDef(c.id) || {}).on === 'board') slots = slots.slice(0, 1);   // (gne001 rules 2: any tile plays it the same)
-          for (const sl of slots) { if (tryPlay(() => C.place(s, i, sl), depth)) return true; if (out.cut) return false; }
+          for (const sl of slots) { if (aimed(c, sl)) continue; if (tryPlay(() => C.place(s, i, sl), depth)) return true; if (out.cut) return false; }
         }
         return false;
       }
@@ -46217,6 +46327,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   function lastPlayLoses(run, st, nx, o) {
     if (!endsLost(run, nx)) return false;
     try { return winningPlay(run, st, o).win; } catch (e) { return false; }
+  }
+  /**
+   * 2026-12-30 (a playtester, Hold the Bridge: 369 of 335 scored, the bridge empty, "he didn't get the warning about leaving the
+   * bridge unclaimed"): what the screen asks about the play from `st` to `nx` that ends the battle lost -> null (nothing) or
+   * {win, goals, short}: win - another play open from `st` wins (lastPlayLoses); else the battle is lost on its objectives alone (the
+   * points are made) and another play open from `st` still meets them all, though the points may then fall short: the door check
+   * leaves the last play to this one, and it had asked only when a play won outright. goals: the goals of `nx`'s unmet
+   * objectives ([] off a scenario). short: every play was tried, so those that meet them do fall short. Never throws (null).
+   */
+  function lastPlayMiss(run, st, nx, o) {
+    if (!endsLost(run, nx)) return null;
+    try {
+      const w = winningPlay(run, st, o), sd = standing(run, nx), goals = (sd.objectives || []).filter((x) => !x.met).map((x) => x.goal);
+      if (w.win) return { win: true, goals };
+      const points = sd.fronts ? sd.fronts.every((f) => f.met) : !sd.siege && sd.sum >= sd.target - 1e-9;
+      return goals.length && points && w.met ? { win: false, goals, short: !w.cut } : null;
+    } catch (e) { return null; }
   }
 
   // ---- 2026-11-29 (UI only, no rule change): the door check ---------------------------------------------------------
@@ -50544,7 +50671,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // the start
     startRun, startDeck, draftStep, draftOptions, draftPick,
     // battles and bosses
-    battleSeed, targetFor, partTarget, twistFactorOf, bossMultOf, skirmishOf, bossKind, isBoss, twistsFor, bossFor, finalBoss, lastBoss, partOf, battleFor, overshootOf, tableOf, battleOver, standing, winnable, endsLost, winningPlay, lastPlayLoses, doorsOf, doorClosedBy, objCountdown, marksDropped, siegeTargets,
+    battleSeed, targetFor, partTarget, twistFactorOf, bossMultOf, skirmishOf, bossKind, isBoss, twistsFor, bossFor, finalBoss, lastBoss, partOf, battleFor, overshootOf, tableOf, battleOver, standing, winnable, endsLost, winningPlay, lastPlayLoses, lastPlayMiss, doorsOf, doorClosedBy, objCountdown, marksDropped, siegeTargets,
     endBattle, finishBattle: endBattle,
     // war050 rules 4: the Military Scenarios
     scenarioPlan, scenarioFor, scenarioSwap, missionPack, missionPending, chooseMission, scenarioMult, scenarioIntro, rescueBattle, scenarioSwapNote, bossRebuiltNote,
@@ -55818,7 +55945,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * felt, a soft relative of 'signet', and one small hand bell for each tier past Victory; Moments component), and the
  * count held to speed up: L1Sfx.hold(on) (battle.js rvPress / rvRelease) - while held the count's 'tick' rings a touch
  * brighter and shorter ({held: true}, quieter by about 1 dB; the same notes, no drone, nothing that plays on its own).
- * The important moments (2026-12-24, tasks/one003-moments-plan.md): 'scoreTier' the count passing ×2, ×5, ×10 of the target
+ * The important moments (2026-12-24, tasks/one003-moments-plan.md): 'scoreTier' the count passing a Victory word's × of the target
  * ({step: 1..3}: one bell higher each; Score component) and 'bossBeaten' a boss's crest split (Moments component; the boss
  * battle's own sequence is untouched).
  * Second pass (2026-12-25, tasks/one003-moments2-plan.md; all three in the Moments component): 'chestRattle' ({mat}) a chest or
@@ -56690,7 +56817,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         return nb ? 0.06 + (nb - 1) * 0.08 + 0.7 : 0.3;
       },
       // ---- the important moments (2026-12-24) ------------------------------------------------------
-      /** The count passes ×2, ×5, ×10 of the target (step 1..3): a stamp on the wood and one hand bell, higher each time
+      /** The count passes a Victory word's × of the target (step 1..3): a stamp on the wood and one hand bell, higher each time
        *  (D5, A5, D6: targetBroken's own notes going on up); from ×5 the drum under it, for the board's knock. */
       scoreTier(k, p, t) {
         const s = Math.round(num(p.step, 1, 1, 3));
@@ -64312,8 +64439,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *                               freeze (the beat when the target falls)}. speed 'fast' halves it. About 2.5-4 s for a full
  *                               board at Normal whatever its size.
  *   L1Count.HOLD                the rate while a press or a key is held (x4).
- *   L1Count.trackPos(v, tgt)    where total v stands on the track (0..1): the target at 0.4 of it, ×10 of it at 0.9, ×30 of it at
- *                               the end (TRACK; a log scale between them).
+ *   L1Count.trackPos(v, tgt)    where total v stands on the track (0..1): the target at 0.4 of it, ×30 of it (TRACK_TOP) at the
+ *                               end, a log scale between them.
  *   L1Count.trackMarks(o)       the track's marks for o = {target (the pin), basis ({target, offset}: Run.payOf's margin
  *                               basis, battle.js marginBasis; null: no bands, no words), bands ([{x, gold}]: bandsOf),
  *                               words ([[x, word]]: the Victory words)} -> [{kind 'band' | 'word', at (the shown total
@@ -64352,15 +64479,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const step = Math.max(260, Math.min(520, 6000 / m)) * k;
     return { step, fly: Math.min(350, Math.max(160, step * 1.6)) * (speed === 'fast' ? 0.7 : 1), freeze: 420 * k, lead: 260 * k, tail: 300 * k };
   }
-  // uni001 rules 5: the track ends at the last margin band, ×30 (was ×10, the last Victory word, where two coins would now lie);
-  // ×10 stands at 0.9, so the three words keep clear of each other on a phone's track. [[× of the target, its place]]
-  const TRACK = [[1, 0.4], [10, 0.9], [30, 1]];
-  /** Total v's place on the track: 0.4 at the target, then a log scale from one step of TRACK to the next (never past 1). */
+  // uni001 rules 5: the track ends at the last margin band, ×30. One log scale from the target to it, so the three Victory words,
+  // which stand at the bands (×3, ×10, ×30), are spread evenly and keep clear of each other on a phone's track.
+  const TRACK_TOP = 30;
+  /** Total v's place on the track: 0.4 at the target, then a log scale up to TRACK_TOP times it (never past 1). */
   function trackPos(v, tgt) {
     if (!(tgt > 0)) return 0;
     if (v <= tgt) return Math.max(0, 0.4 * v / tgt);
-    const x = v / tgt, k = x < TRACK[1][0] ? 0 : 1, [x0, p0] = TRACK[k], [x1, p1] = TRACK[k + 1];
-    return Math.min(1, p0 + (p1 - p0) * Math.log(x / x0) / Math.log(x1 / x0));
+    return Math.min(1, 0.4 + 0.6 * Math.log(v / tgt) / Math.log(TRACK_TOP));
   }
   function trackMarks(o) {
     const x = o || {}, out = [], tg = x.target, b = x.basis;
@@ -64544,7 +64670,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   (.sg-band), and three gold pips (.sg-pips) light in place as bands are reached (none in the walled
  *   Siege, battle 20's part 1 or the last battle); the score never under 64 px (condensed figures at
  *   four digits); the Victory plate (.vic-plate) says where its gold comes from ("Win +4 · margin
- *   +3") and gains a second word and stronger rays at x2, x5 and x10 (Strong, Crushing, Total); a tap
+ *   +3") and gains a second word and stronger rays at each margin band (Strong, Crushing, Total: vicWords); a tap
  *   on a placed unit (a card held or not; a second tap opens its view) and the previewed unit show its
  *   number chain under the board (#b-chain, L1Cards.chipChain), a tap elsewhere clears it; the tip
  *   b-chain ("Tap a unit to see its number") the first time a number is over twice its power or a
@@ -65004,12 +65130,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       (d >= 0 ? cell('df', td, 'Over', d) : cell('df', td, 'Short', -d)) + '</div>';
   }
   /** A Victory's strength by total / target: tier 0..3 and its second word ('' | Strong | Crushing |
-   *  Total) at x2, x5 and x10; label the plate's words in full ("Total victory"). */
-  const VIC_WORDS = [[10, 'Total'], [5, 'Crushing'], [2, 'Strong']];
-  function victoryTier(sum, target) {
-    const r = target > 0 ? sum / target : 0;
-    for (let k = 0; k < VIC_WORDS.length; k++) if (r >= VIC_WORDS[k][0] - 1e-9) return { tier: 3 - k, word: VIC_WORDS[k][1], label: VIC_WORDS[k][1] + ' victory' };
-    return { tier: 0, word: '', label: 'Victory' };
+   *  Total) at the margin gold's bands (vicWords of tunables T); label the plate's words in full ("Total victory"). */
+  const VIC_WORDS = ['Strong', 'Crushing', 'Total'];
+  /** The Victory words at their × of the target, [[x, word]] by x: the margin bands of tunables T (bandsOf: ×3, ×10, ×30 since
+   *  uni001 rules 5; 2026-12-30, the owner: "Strong, crushing and total should match the new margins"; they were ×2, ×5, ×10 on
+   *  their own). Tunables that pay no margin: the game's own bands. */
+  function vicWords(T) {
+    const own = bandsOf(T), B = own.length ? own : bandsOf(C.TUN_DEFAULT);
+    return B.slice(0, VIC_WORDS.length).map((b, k) => [b.x, VIC_WORDS[k]]);
+  }
+  function victoryTier(sum, target, T) {
+    const r = target > 0 ? sum / target : 0, W = vicWords(T), n = W.filter((w) => r >= w[0] - 1e-9).length;
+    return n ? { tier: n, word: W[n - 1][1], label: W[n - 1][1] + ' victory' } : { tier: 0, word: '', label: 'Victory' };
   }
   /** The boss's red disc with his own crest (bossFor's record b): the opening plate's, and the one that splits when he is
    *  beaten (bossWonHtml). */
@@ -65054,12 +65186,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<button class="btn-go mo-go red bi-go" data-a="bi-go">To battle ' + icon('march') + '</button></div>';
   }
   // ---- 2026-12-24 (tasks/one003-moments-plan.md, look only; the owner on the mock-ups: "Build all ten"): the important moments ----
-  /** The tiers a count can still stamp (the track's own marks: L1Count.trackMarks on VIC_WORDS and marginBasis), past the
-   *  target only: [{x (2 | 5 | 10), at (the shown total that reaches it), p (its place on the track)}], in order. Pure. */
+  /** The tiers a count can still stamp (the track's own marks: L1Count.trackMarks on vicWords and marginBasis), past the
+   *  target only: [{x (the ×), tier (1..3), at (the shown total that reaches it), p (its place on the track)}], in order. Pure. */
   function tierMarks(run, sd) {
     const LC = globalThis.L1Count, mb = sd ? marginBasis(run, sd) : null;
     if (!LC || !mb || sd.siege || (sd.fronts && sd.fronts.length)) return [];
-    return LC.trackMarks({ target: sd.target, basis: mb, bands: [], words: VIC_WORDS.slice().reverse() }).map((m) => ({ x: m.x, at: m.at, p: m.p }));
+    const W = vicWords(run && run.tun);
+    return LC.trackMarks({ target: sd.target, basis: mb, bands: [], words: W }).map((m) => ({ x: m.x, tier: W.findIndex((w) => w[0] === m.x) + 1, at: m.at, p: m.p }));
   }
   /** How many of `marks` total v has passed. Pure. */
   const tiersPassed = (marks, v) => (marks || []).filter((m) => v >= m.at).length;
@@ -65079,11 +65212,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** Was this won battle close? r {won, total, target, before (the total before the last placement; null: not known), unit
    *  (that placement a unit's)} -> {text, line, over} or null: within 5 % over the target "By a hair" (its line says by how
    *  much, and that the last placement did it); the target passed only by the last placement "At the last". A battle at
-   *  twice its target or more has its own stamp (cntTier): never both. Pure. */
+   *  the first Victory word or more has its own stamp (cntTier): never both. Pure. */
   const CLOSE = 0.05;
   function closeWin(r) {
     const x = r || {}, t = +x.target || 0, s = +x.total || 0;
-    if (x.won !== true || !(t > 0) || s < t || victoryTier(s, t).tier > 0) return null;
+    if (x.won !== true || !(t > 0) || s < t || victoryTier(s, t, x.T).tier > 0) return null;
     const last = typeof x.before === 'number' && x.before < t, over = Math.round(s) - Math.round(t);
     const by = x.unit === false ? 'your last play' : 'your last unit';
     if (s < t * (1 + CLOSE)) return { text: 'By a hair', over, line: (over > 0 ? big(over) + ' over' : 'On the target exactly') + (last ? ', with ' + by : '') };
@@ -65104,7 +65237,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         unit = put.some((c) => c.kind === 'unit' || c.kind === 'hero' || c.kind === 'officer' || c.kind === 'clergy');
       }
     } catch (e) { before = null; }
-    return closeWin({ won: true, total: sd.sum, target: sd.target, before, unit });
+    return closeWin({ won: true, total: sd.sum, target: sd.target, before, unit, T: run && run.tun });
   }
   /** The performance chest's grades as a track: grades [{id, name, min}] (Run.chestTun), avg the mean the engine graded by
    *  (perfChestOf) -> {stops: [{id, name, p, got}], at (the mean's place, 0..1), won (the stop reached)}: the stops evenly
@@ -65149,10 +65282,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The bosses whose moment has played in this page (seed:battle; nothing is saved: a reload counts the battle again, and
    *  the moment with it). A boss battle opened anew is forgotten (mount). */
   const BOSS_WON = {};
-  /** polish wave 3 (display): the Victory plate's tier ladder - Victory ×1 and victoryTier's words at their × (Strong ×2,
-   *  Crushing ×5, Total ×10), the tier reached lit, the ones under it passed. Pure (tests). */
-  function tierLadder(tier) {
-    const rungs = [[1, 'Victory']].concat(VIC_WORDS.slice().reverse());
+  /** polish wave 3 (display): the Victory plate's tier ladder - Victory ×1 and victoryTier's words at their × (vicWords of
+   *  tunables T: Strong ×3, Crushing ×10, Total ×30), the tier reached lit, the ones under it passed. Pure (tests). */
+  function tierLadder(tier, T) {
+    const rungs = [[1, 'Victory']].concat(vicWords(T));
     return '<div class="eladder" role="img" aria-label="' + esc(rungs[Math.max(0, Math.min(3, tier || 0))][1]) + '">' + rungs.map((r, i) => '<span class="erung' + (i < tier ? ' past' : i === tier ? ' now' : '') + '"><span class="epip">' + (i <= tier ? icon('laurel') : '') + '</span><b>' + esc(r[1]) + '</b><i>×' + r[0] + '</i></span>').join('<span class="erline"></span>') + '</div>';
   }
   /** polish wave 3 (display): the Defeat plate's bar - the score's share of the target filled, the rest dashed to the
@@ -65739,6 +65872,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   }
   /** The defeat plate's lines for a lost scenario battle (sd: Run.standing): the objectives not met,
    *  [] when every one was (the score fell short). Pure (tests). */
+  /** What the question about a losing last play says (Run.lastPlayMiss's {win, goals, short}): the objectives it leaves unmet, by name, and
+   *  what another play would do. Pure (tests). */
+  function lastLine(x) {
+    const g = ((x && x.goals) || []).map((t) => '\u201c' + t + '\u201d');
+    return (g.length ? 'This is your last play, and ' + g.join(' and ') + (g.length > 1 ? ' are' : ' is') + ' not met. ' : '') + (x && x.win ? 'Another play would win it.' : 'Another play would meet ' + (g.length > 1 ? 'them' : 'it') + (x && x.short ? ', but fall short of the target.' : '.'));
+  }
   function lossLines(sd) {
     if (!sd || !Array.isArray(sd.objectives)) return [];
     return sd.objectives.filter((o) => !o.met).map((o) => o.goal);
@@ -67915,8 +68054,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       });
     }
     /*  2026-11-29 (the last-play check; UI only, no rule): a play that ends the battle lost while another play open now
-     *  would win it (Run.lastPlayLoses: the engine's own plays and judgement, on states it returns, nothing kept) asks
-     *  "This loses the battle. Another play would win it." - Go back (the default: Enter, Escape, a tap on the scrim)
+     *  would win it (Run.lastPlayMiss: the engine's own plays and judgement, on states it returns, nothing kept) asks
+     *  "This loses the battle. Another play would win it."; 2026-12-30 also with the points made and an objective unmet that
+     *  another play would meet (lastLine names it) - Go back (the default: Enter, Escape, a tap on the scrim)
      *  leaves everything as it was; `verb` commits the play as it would have gone. Nothing is saved before the answer
      *  (commit saves), so a reload while it is up finds the battle as it was before the play.
      *  2026-11-29 (the door check, the owner's ruling: "it should fire whenever a play that would make victory impossible is
@@ -68007,7 +68147,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       let later = false;
       try { later = !!last && openUses(nx).length > 0; } catch (e) { later = false; }
       const m = L1Screens.modal(app.stage, {
-        w: 560, top: 190, title: later ? 'This play does not win the battle' : last ? 'This loses the battle' : drop ? 'This loses ground you have won' : 'This makes the battle unwinnable', line: last ? 'Another play would win it.' : drop ? drop.map((d) => 'After this ' + d.name + ' falls below its target: ' + big(d.from) + ' to ' + big(d.to) + ' of ' + big(d.target) + '.').join(' ') : door.line,
+        w: 560, top: 190, title: later ? 'This play does not win the battle' : last ? 'This loses the battle' : drop ? 'This loses ground you have won' : 'This makes the battle unwinnable', line: last ? lastLine(last) : drop ? drop.map((d) => 'After this ' + d.name + ' falls below its target: ' + big(d.from) + ' to ' + big(d.to) + ' of ' + big(d.target) + '.').join(' ') : door.line,
         buttons: [{ a: 'cancel', label: 'Go back', cls: '' }, { a: 'ok', label: verb, cls: 'ghost' }],
         on: { ok: (b) => {
           b.closest('.l1-modal').remove(); S.guard = null;
@@ -68045,11 +68185,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const goal = ids.length === 1 ? a.rows[ids[0]].goal : 'Your objectives';
       app.toast(goal + ': short by ' + a.short + ' play' + (a.short === 1 ? '' : 's'), el.score.querySelector('[data-r="objs"]') || el.score);
     }
-    /** Run.lastPlayLoses on the play to `nx` from the battle as it stands (false on any error, or without the engine's check). */
-    function lastPlayLost(nx) {
-      if (!R.lastPlayLoses) return false;
-      try { return R.lastPlayLoses(S.run, S.st, nx); } catch (e) { return false; }
-    }
+    /** Run.lastPlayMiss on the play to `nx` from the battle as it stands ({win, goals, short}; null: nothing to ask). */
+    function lastPlayLost(nx) { return R.lastPlayMiss(S.run, S.st, nx); }
     /** The conditions placed past this battle ({id: 1}; a new battle - another seed or part - starts a new memo). */
     function doorsGone() {
       const key = (S.st && S.st.seed) + ':' + ((S.st && S.st.part) || 0);
@@ -68711,17 +68848,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const fm = FREE_MOVES[k], eye = k === 'eye' || !!fm, id = fm ? k : eye ? 'eye_marshal' : (C.handOrders(S.st).find((c) => (c.uid !== undefined ? c.uid : c.id) === k) || {}).id, d = fm || (eye ? { name: 'Eye of the Marshal' } : C.slotOrderDef(id) || { name: id });
       let nx;
       try { nx = fm ? C.moveUse(S.st, k, a) : eye ? C.eyeUse(S.st, a) : C.kitUse(S.st, k, a); } catch (e) { sfx('refuse'); app.toast(String(e && e.message || 'That order cannot be used now')); return; }
-      S.mode = null;
-      S.kitSel = null;
-      el.hand.classList.remove('pickone');
-      L1Board.mark(el.board, 'cand', []);
-      L1Board.mark(el.board, 'picked', []);
-      el.over.querySelectorAll('.prompt').forEach((n) => n.remove());
-      sfx('target');
-      commit(nx, { deal: handChanged(S.st, nx), land: land && land.length ? land : null, refill: true });
-      legendCall(d.name + ': ' + (k === 'exch' ? 'they change places' : k === 'turn' ? 'it faces another way' : eye ? 'the unit moves' : kitSaid(id, nx)));
-      // uni001 rules 4 (Shift Ground): its moves are made one after the other - the next is aimed at once while one is left (Cancel ends it)
-      if ((k === 'ground' || (d && d.moves)) && !S.destroyed && !C.moveWhy(S.st, 'ground')) kitGo('ground');
+      // 2026-12-30: an order asks as a play does (Shift Ground, a Redeploy off the bridge: the door check, the marks)
+      guardLoss(nx, 'Use anyway', () => {
+        S.mode = null;
+        S.kitSel = null;
+        el.hand.classList.remove('pickone');
+        L1Board.mark(el.board, 'cand', []);
+        L1Board.mark(el.board, 'picked', []);
+        el.over.querySelectorAll('.prompt').forEach((n) => n.remove());
+        sfx('target');
+        commit(nx, { deal: handChanged(S.st, nx), land: land && land.length ? land : null, refill: true });
+        legendCall(d.name + ': ' + (k === 'exch' ? 'they change places' : k === 'turn' ? 'it faces another way' : eye ? 'the unit moves' : kitSaid(id, nx)));
+        // uni001 rules 4 (Shift Ground): its moves are made one after the other - the next is aimed at once while one is left (Cancel ends it)
+        if ((k === 'ground' || (d && d.moves)) && !S.destroyed && !C.moveWhy(S.st, 'ground')) kitGo('ground');
+      });
     }
     /** uni001 stage B: the card set aside is tapped - it is aimed on the board (again: put back), or says when it can be played. */
     function resAim() {
@@ -68743,12 +68883,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const fx = snapOf(S.st);
       let nx;
       try { nx = C.place(S.st, { reserve: true }, slot); } catch (e) { sfx('refuse'); app.toast(String((e && e.message) || 'It cannot be placed there')); return; }
-      S.mode = null;
-      L1Board.mark(el.board, 'cand', []);
-      L1Board.mark(el.board, 'picked', []);
-      el.over.querySelectorAll('.prompt').forEach((n) => n.remove());
-      sfx('place');
-      commit(nx, { deal: handChanged(S.st, nx), land: [slot], fx, refill: true });
+      guardLoss(nx, 'Place anyway', () => {
+        S.mode = null;
+        L1Board.mark(el.board, 'cand', []);
+        L1Board.mark(el.board, 'picked', []);
+        el.over.querySelectorAll('.prompt').forEach((n) => n.remove());
+        sfx('place');
+        commit(nx, { deal: handChanged(S.st, nx), land: [slot], fx, refill: true });
+      });
     }
     /** What a used order did, in a few words (its toast). */
     function kitSaid(id, nx) {
@@ -69414,7 +69556,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /**
      * The band "The count" (L1Count; css/count.css) where the hand was: under the board (beside the generals when they
      * reach lower), left of the right column: its head, the target track (not for a Siege or the Field of Kings: two
-     * targets) from 0 to the target and on to the margin bands and the Victory words the game has (bandsOf, VIC_WORDS, on
+     * targets) from 0 to the target and on to the margin bands and the Victory words the game has (bandsOf, vicWords, on
      * Run.payOf's basis), and Hold to speed up. 2026-12-12 (owner: "Have just the points show over each unit and fly to the
      * bar. no factors. (only on formations) more points, bigger effect"): no ticket any more - each tile's points pop over
      * its unit and fly to the track (cntPop), a formation group's × over the group as it scores (cntTile). What the count
@@ -69457,7 +69599,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const two = !!(sd.siege || (sd.fronts && sd.fronts.length));
       const mb = two ? null : bandBasis(sd);
       const tw = PB ? PB.tw : Math.max(300, w - 60);
-      const track = two || !(sd.target > 0) ? '' : LC.trackHtml({ w: tw, target: sd.target, marks: LC.trackMarks({ target: sd.target, basis: mb, bands: BANDS.map((b) => ({ x: b.x, gold: b.gold })), words: VIC_WORDS.slice().reverse() }) });
+      const track = two || !(sd.target > 0) ? '' : LC.trackHtml({ w: tw, target: sd.target, marks: LC.trackMarks({ target: sd.target, basis: mb, bands: BANDS.map((b) => ({ x: b.x, gold: b.gold })), words: vicWords(T) }) });
       el.over.insertAdjacentHTML('beforeend', LC.bandHtml({ left, top, w, h, of: list.length, track, hint: 'Hold to speed up' }));
       const node = el.over.lastElementChild;
       // 2026-12-13 (owner: "hold to speed up tag doesn't need to be there when you select fast count"): hidden, not removed (the examine state's Continue takes its place)
@@ -69766,9 +69908,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       fxLater(() => sm.remove(), (P.freeze + 900) / rate + 300);
     }
     /**
-     * 2026-12-24 (tasks/one003-moments-plan.md 1): the running total passes ×2, ×5, ×10 of the target (tierMarks: the track's
+     * 2026-12-24 (tasks/one003-moments-plan.md 1): the running total passes a Victory word's × of the target (tierMarks: the track's
      * own marks): a stamp lands on the track at that mark, bigger each time, with a ring off the rail and its bell
-     * ('scoreTier'); the one before fades; at ×5 and ×10 the board takes a small knock. It waits for nothing and nothing
+     * ('scoreTier'); the one before fades; at Crushing and Total the board takes a small knock. It waits for nothing and nothing
      * waits for it; all of it is inside the band, so it goes with it (a tap that skips the count leaves no stamp).
      */
     function cntTier(v) {
@@ -69778,7 +69920,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (n <= c.tier) return;
       c.tier = n;
       try {
-        const m = c.tiers[n - 1], step = m.x >= 10 ? 3 : m.x >= 5 ? 2 : 1, rate = rvRate(), x = m.p * 0.92 * c.tw;
+        const m = c.tiers[n - 1], step = m.tier, rate = rvRate(), x = m.p * 0.92 * c.tw;
         if (c.stamp) c.stamp.fade();
         c.stamp = F.stamp(c.track, { x, y: 6, text: tierStamp(m.x), size: (c.port ? [17, 23, 30] : [26, 38, 52])[step - 1], tilt: -3 - 2 * step, hold: 1100, rate });
         F.ring(c.track, { x, y: c.port ? 23 : 32, scale: 2 + 2 * step, rate });
@@ -69985,10 +70127,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         cls = ' won';
         line = sd.siege ? sideLine(sd.siege) : kfs ? frontLine(kfs) : scoreBlock(sd.sum, sd.target);
         if (best) line += bestLine(best);
-        // rules 15 (2026-11-10, review): a second word and stronger rays at x2, x5 and x10 of the
+        // rules 15 (2026-11-10, review): a second word and stronger rays at each margin band of the
         // target (on the basis the margin is judged on: battle 20's split part 2, both parts)
         const mb = marginBasis(S.run, sd) || { target: sd.target, offset: 0 };
-        vt = victoryTier(sd.sum + mb.offset, mb.target);
+        vt = victoryTier(sd.sum + mb.offset, mb.target, T);
         // var001 rules 9: The Grand Field names the highest banner reached (Victory, Decisive Victory, Rout) as the head;
         // the rays keep their tier, no second word over it
         const gban = R.bannerOf ? R.bannerOf(S.run, sd.sum, sd.target) : null;
@@ -70026,9 +70168,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // frm001 formation levels on screen: the formations' experience from this win, a level-up as its own small moment
         S.plateXp = plateFormXp(S.run, S.st);
         grew = formXpRowHtml(S.run, S.plateXp);
-        // polish wave 3 (display): the tier ladder under the head (Victory ×1, Strong ×2, Crushing ×5, Total ×10: the
+        // polish wave 3 (display): the tier ladder under the head (Victory ×1, then vicWords: the
         // words victoryTier gives), where the margin is judged (not part 1, not The Grand Field's banner names)
-        if (!gban && marginBasis(S.run, sd)) ladder = tierLadder(vt ? vt.tier : 0);
+        if (!gban && marginBasis(S.run, sd)) ladder = tierLadder(vt ? vt.tier : 0, T);
       } else {
         head = 'Defeat';
         cls = ' lost';
@@ -70539,7 +70681,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (act === 'kcpick') { kcPick(+a.dataset.i); return; }
       // one001 rules 6: a pick's option; Signal Drums declined
       if (act === 'cpick') { const o = S.st.phase === 'choose' && S.st.choice && S.st.choice.kind === 'pick' ? (S.st.choice.options || [])[+a.dataset.i] : null; if (o && o.off) return; if (o) { const nxP = C.choose(S.st, { v: o.v }), gs = S.st.choice.act === 'gun' ? S.st.choice.slot : null; guardLoss(nxP, gs !== null ? 'Place anyway' : 'Go on anyway', () => commit(nxP, Object.assign({ deal: handChanged(S.st, nxP), refill: true }, gs !== null ? { land: [gs] } : {})), { obj: false }); } return; }
-      if (act === 'sigskip') { if (S.st.signal) { const nxS = C.signalSkip(S.st); commit(nxS, { refill: true }); } return; }
+      if (act === 'sigskip') { if (S.st.signal) { const nxS = C.signalSkip(S.st); guardLoss(nxS, 'End anyway', () => commit(nxS, { refill: true })); } return; }
       // one002 rules 4: the pre-battle sheet - an option picked, the battle begun; Vespers Captain's second card declined
       if (act === 'prepick') {
         const c = S.st.phase === 'choose' && S.st.choice && S.st.choice.kind === 'pre' ? S.st.choice : null, q = c ? (c.asks || []).find((x) => x.key === a.dataset.k) : null, o = q ? q.options[+a.dataset.i] : null;
@@ -70555,7 +70697,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         commit(C.choose(S.st, ans), { deal: true, refill: true });
         return;
       }
-      if (act === 'vespskip') { if (S.st.multi && S.st.multi.kind === 'vespers') commit(C.multiSkip(S.st), { refill: true }); return; }
+      if (act === 'vespskip') { if (S.st.multi && S.st.multi.kind === 'vespers') { const nxV = C.multiSkip(S.st); guardLoss(nxV, 'End anyway', () => commit(nxV, { refill: true })); } return; }
       // one001 rules 5: the order bar, its card, an aim's type and Cancel, the count after the last play
       if (act === 'kres') { resAim(); return; }
       if (act === 'kord') { kitSelect(+a.dataset.k); return; }
@@ -71120,8 +71262,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** wmp001 rules 15 (task D): the callout when the Rearguard Marshal's reshuffle fires (once a battle). */
   const RESHUFFLE_LINE = 'Rearguard Marshal: the cards you did not take are shuffled back into the pile';
 
-  globalThis.L1Battle = { skipLabel, ordersOf, kitSaidOf, openUses, lastUses, scoredAt, riderRow, turnRow, turnStays, freeWorkLine, roadLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
-    bandsOf, bandState, marginBasis, payLine, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, closeWin, closeOf, gradeTrack, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, undoOn, plateNext, refusalWhy, orderChips, orderBeats, kitBeats, sumLine, SPEND, SPEND_MS, spentTwice, isOrder, sovLine, multiHtml, preSheet };
+  globalThis.L1Battle = { skipLabel, ordersOf, kitSaidOf, openUses, lastUses, scoredAt, riderRow, turnRow, turnStays, freeWorkLine, roadLine, colPlan, bannerFrac, bannerRow, plateFormXp, formXpRowHtml, debtPlan, debtLine, payRows, ledgerRow, scoreBlock, goldHtml, perfRowHtml, wagerRowHtml, perfSpan, big, bestCardOf, deckShort, SHORT_LINE, RESHUFFLE_LINE, mount, seatsHtml, siegeRows, frontRows, tierRows, skKindHtml, frontLine, hintsOf, hintsGen, hintsKept, objHtml, boardObjHtml, boardObjRow, scenBanner, scenRefusal, lossLines, lastLine, objMissHtml, seizeLine, SCEN_HINT, turnLabel, placeWeight, popDelays, changedOf, coinsFor, keyAct, pileOf, beatsOf, formDone, formsDone, grownFrom, lineOld, lineBest, linePlate, formX, homePlace, highTipText, routeOf,
+    bandsOf, bandState, marginBasis, payLine, vicWords, victoryTier, tierLadder, shortBar, PURSE_SVG, bossOpenHtml, bossWonHtml, bossBeaten, tierMarks, tiersPassed, tierStamp, closeWin, closeOf, gradeTrack, bestBefore, bestLine, bestOf, orderTop, orderPick, ORDER_LEAD, bigUnit, chainHtml, tileTap, undoOn, plateNext, refusalWhy, orderChips, orderBeats, kitBeats, sumLine, SPEND, SPEND_MS, spentTwice, isOrder, sovLine, multiHtml, preSheet };
 })();
 </script>
 <script>
@@ -76177,6 +76319,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // str001 rules 11: a general's own name, else his def's
   const gName = (g) => (g && g.name) || genName(g && g.id);
   const tunOf = (run) => (run && run.tun) || C.TUN_DEFAULT;
+  // ---- 2026-12-30: the lean store (a trial behind the menu's switch, L1App.leanStore; css/store-lean.css) --------------------
+  // Off, nothing here is drawn or read. On: the layer wears .store-lean (css hides the notes), a few stalls swap words for a
+  // picture (growPanel, packHtml, impOfferHtml, the tabs), and one rule for every stall: a click on a thing reads it, a click on its
+  // price buys it; what is paid for good (a pack, a Quartermaster ware, Remove, an improvement, Grow) says so first (leanSheet).
+  const lean = () => !!(globalThis.L1App && L1App.leanStore && L1App.leanStore());
+  /** A rarity as its gem (the cards' colours), its word for a screen reader and on hover. */
+  const leanGem = (rar) => (rar ? '<span class="ln-gem ' + esc(rar) + '" role="img" aria-label="' + esc(cap1(rar)) + '" title="' + esc(cap1(rar)) + '"></span>' : '');
+  /** Level l of top as pips ('' for a single level). */
+  const leanPips = (l, top) => (top > 1 ? '<span class="ln-pips" role="img" aria-label="Level ' + l + ' of ' + top + '" title="Level ' + l + ' of ' + top + '">' + Array.from({ length: top }, (x, k) => '<i' + (k < l ? ' class="on"' : '') + '></i>').join('') + '</span>' : '');
+  /** What a pack holds in its fewest words (its rarity is on its seal): "Officers and heroes, uncommon or better" -> "Officers and heroes". */
+  const leanWhat = (what, tier) => (tier ? String(what || '').split(',')[0] : String(what || ''));
   /** str001 rules 2 (2026-11-13, review): shelf item (shelf, i)'s price as the buy charges it
    *  (Run.shelfPrice: a Sale slot's halved), else priceOf. */
   const shelfPr = (run, shelf, i, T) => (R.shelfPrice ? R.shelfPrice(run, shelf, i) : R.priceOf(T, ((run && run.store && run.store[shelf]) || [])[i]));
@@ -76313,7 +76466,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // hlp001 rules 10 (2026-11-23): the first Quartermaster
     // 2026-11-24: one line (it goes over the top bar, off the stalls' names and prices)
     's-qm': ['The Quartermaster: two deck tricks. Tap one to open it: its price is paid at once.',
-      'The Quartermaster: two deck tricks. Click one to open it: its price is paid at once.']
+      'The Quartermaster: two deck tricks. Click one to open it: its price is paid at once.'],
+    's-lean': ['Tap a price to buy, anything else to read it', 'Click a price to buy, anything else to read it']
   };
   /** 2026-11-24: what a store tip's plate keeps clear of when it can: the stalls' names and prices (L1Coach avoid). */
   // (layout A: and the counters' names and buttons: the generals' names, Promote and Sell, the Academy's formation)
@@ -77282,7 +77436,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       }
       const text = phoneOn() ? 'Tap Buy to recruit it, the card to read it' : tipText('s-arm', touchy());
       try {
-        if (!K.tip('s-arm', { anchor: cd, text, icon: 'card', place: 'right', avoid: TIP_AVOID })) return;
+        if (!K.tip('s-arm', { anchor: cd, text: lean() ? tipText('s-lean', touchy()) : text, icon: 'card', place: 'right', avoid: TIP_AVOID })) return;
         tipUp = 's-arm';
         // (frm002 rules 3: the ring follows the card when its fit moves it after the tip went up: placed again)
         const at0 = cd.getBoundingClientRect();
@@ -77512,7 +77666,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         (p.tier && !x.chest ? '<span class="qm-tier ' + p.metal + '">' + p.tier + '</span>' : '') + '</div>';
       // (a chest row's own words first: the Boss Chest's "Heroes or officers, a rarity up")
       const what = (x.chest && (C.packDef(p.id) || {}).what) || p.what;
-      const words = '<div class="qm-pinfo"><span class="w">' + esc(what) + '</span><span class="t">' + esc(p.line) + '</span></div>';
+      const words = lean() ? '<div class="qm-pinfo"><span class="w">' + esc(leanWhat(what, p.tier)) + '</span>' + (p.draw === 'dispatch' ? '' : '<span class="t ln-n" role="img" aria-label="' + esc(p.line) + '" title="' + esc(p.line) + '">' + icon('card') + (p.take === 'all' ? p.show : p.take) + ' of ' + p.show + '</span>') + '</div>'
+        : '<div class="qm-pinfo"><span class="w">' + esc(what) + '</span><span class="t">' + esc(p.line) + '</span></div>';
       if (x.spent) return '<div class="qm-ware qm-packw gone">' + obj + '<div class="qm-pside">' + words + '<div class="qm-pr"></div></div></div>';
       // wmp001 rules 11: a chest's button says Open · Free (never a price of 0)
       const pr = x.chest ? '<span class="qm-pill qm-free' + (ok ? '' : ' no') + '"><span class="v">Open</span><span class="p">Free</span></span>' : pill(wareVerb('pack'), x.price, ok);
@@ -77555,7 +77710,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         return '<div class="qm-orow qm-srow r-' + esc(rar) + (gone ? ' gone' + (it.sold ? ' sold' : '') : ok ? '' : ' no') + (gone ? '' : dl) + '"' +
           (gone ? '' : ' data-a="ware" data-shelf="recruits" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0"') +
           ' aria-label="' + esc(d.name + ', ' + rar + (gu ? ' gun' : '') + ': ' + text + (it.sold ? ', taken' : gone ? '' : ', ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold')) + '">' +
-          '<span class="qo-e ' + (gu ? 'gun' : 'sap') + '">' + icon(gu ? 'gun' : 'engineer') + '</span><b class="qo-n' + nameCls(d.name) + '" lang="en">' + esc(d.name) + ' <span class="sa-rar">' + esc(rar + (gu ? ' gun' : '')) + '</span></b><span class="qo-t full">' + emph(text) + '</span>' +
+          '<span class="qo-e ' + (gu ? 'gun' : 'sap') + '">' + icon(gu ? 'gun' : 'engineer') + '</span><b class="qo-n' + nameCls(d.name) + '" lang="en">' + esc(d.name) + ' <span class="sa-rar">' + esc(rar + (gu ? ' gun' : '')) + '</span>' + (lean() ? leanGem(rar) : '') + '</b><span class="qo-t full' + (short ? '' : ' only') + '">' + emph(text) + '</span>' +
           (short ? '<span class="qo-t short">' + esc(short) + ' <button class="qo-rule" data-a="wdetail" data-id="' + esc(c.id || '') + '" data-sfx="none" aria-label="' + esc('The full rule of ' + d.name) + '">Rule</button></span>' : '') + '<span class="qo-f">' + foot + '</span></div>';
       }).join('') + '</div>';
     }
@@ -77676,6 +77831,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // frm002 rules 5 (owner: "legendary improvements ... aren't getting the legendary wow effects"): a legendary one (The
       // King's Own) wears the legendary look (.lg: the gold-and-ember frame of a legendary card) and the Legendary tag
       const lg = !!(C.generalDef && (C.generalDef(o.id) || {}).legendary);
+      if (lean()) {
+        const sh = C.generalShort ? C.generalShort(T, o.id, o.tier) : '';
+        return '<div class="sa-io1 ln-io' + (lg && !o.sold ? ' lg' : '') + (o.sold ? ' spent' : ok ? '' : ' no') + '"' + (o.sold ? '' : ' data-a="imp" data-k="' + k + '"') + ' role="button" tabindex="0" aria-label="' + esc(x.name + ', ' + lv + ': ' + x.desc + (o.sold ? ', bought' : ', ' + o.price + ' gold')) + '">' +
+          '<span class="sa-ib">' + x.glyph + '</span><span class="n">' + esc(x.name) + '</span>' + leanPips(x.tier, x.top) + '<span class="ln-s">' + emph(sh || x.desc) + '</span>' +
+          (o.sold ? '<span class="qm-stamp">Bought</span>' : '<span class="sa-ip">' + pill('Buy', o.price, ok) + '</span>') + '</div>';
+      }
       return '<div class="sa-io1' + (lg && !o.sold ? ' lg' : '') + (o.sold ? ' spent' : ok ? '' : ' no') + '"' + (o.sold ? '' : ' data-a="imp" data-k="' + k + '"') + ' role="button" tabindex="0" aria-label="' + esc(x.name + ', ' + lv + ': ' + x.desc + (o.sold ? ', bought' : ', ' + o.price + ' gold')) + '">' +
         '<span class="sa-ib">' + x.glyph + '</span><span class="n">' + esc(x.name) + '</span><span class="tr">' + (lg ? '<span class="sa-tag r-legendary">Legendary</span> ' : '') + esc(lv) + (o.tier > 1 ? ' · yours at ' + (o.tier - 1) : '') + '</span>' +
         // (frm002 rules 5: its first sentence as the store's short wording, shown only where the whole rule cannot fit; the
@@ -77753,7 +77914,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const hire = x.spent ? '' : '<button class="sa-hb" data-a="ware" data-shelf="hire" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '" data-sfx="none" aria-label="' + esc('Hire ' + f.name + ' for ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold' + (full ? ': your seats are full' : '')) + '">' + pill(wareVerb('hire', full) || 'Hire', it.price, ok) + '</button>';
       return '<div class="sa-off qm-hrow hc' + ((x.items || []).length === 1 ? ' one' : '') + (x.spent ? ' gone' : ok ? '' : ' no') + (x.spent ? '' : dl) + '" data-a="gpop" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' +
         '<div class="hc-p">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky, long: true }) + '</div>' +
-        '<div class="hc-t"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + '</div>' +
+        '<div class="hc-t"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + (lean() ? leanGem(f.rarity) + (f.pact ? '<span class="ln-pact">Pact</span>' : '') : '') + '</div>' +
           (note || hire ? '<div class="hc-f">' + note + hire + '</div>' : '') + '</div></div>';
     }
     /** A general's pop-up (the hire card's tap, a general's box on tab 2): his plaque, level, tags, whole rule, a deck-reading
@@ -77857,7 +78018,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const headBelow = (k, s) => '<div class="sa-ph so-ph below"><span class="lab">' + esc(k) + '</span>' + (s ? '<span class="so-sub">' + esc(s) + '</span>' : '') + '</div>';
     function hirePanel(v, x, dl) {
       const n = (x.items || []).length, mu = !!(x.muster && n > 1);
-      return '<div class="pnl so-p so-hire n' + n + '">' + head(mu ? 'The Royal Muster' : n > 1 ? 'Generals for hire' : 'General for hire', (mu ? 'After the boss: one rarity up · take 1' : n > 1 ? 'Take 1' : 'Joins your generals') + (x.spent ? '' : ' · ' + tapSay('tap') + ' a general for the full rule')) +
+      return '<div class="pnl so-p so-hire n' + n + '">' + head(mu ? 'The Royal Muster' : lean() ? 'For hire' : n > 1 ? 'Generals for hire' : 'General for hire', (mu ? 'After the boss: one rarity up · take 1' : n > 1 ? 'Take 1' : 'Joins your generals') + (x.spent ? '' : ' · ' + tapSay('tap') + ' a general for the full rule')) +
         hireRoom(v, x, x.spent ? '' : dl) + '</div>';
     }
     /** The Military Academy as a stall: the formation's plaque at level 1 (a tap: its view), how far it grows, its whole
@@ -77929,17 +78090,26 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const path = C.linePathOf ? C.linePathOf(v) : [], top = path[path.length - 1], x0 = top ? C.FV.lineX(top, T, path[0]) : 1, dr = C.lineDrillOf ? C.lineDrillOf(v, T) : 1, x = dr > 1 ? Math.round(x0 * dr * 100) / 100 : x0;
       const bvu = o.up && K.bannerView ? K.bannerView(v, { T }) : null, marks = bvu && K.upMarksHtml ? K.upMarksHtml(bvu, T, 'ref') : '';
       const bar = typeof o.need === 'number' ? '<div class="so-grx"><span class="so-grb"><i style="width:' + Math.round(100 * Math.min(1, (o.xp || 0) / o.need)) + '%"></i></span><span>' + esc(fm(o.xp || 0) + ' of ' + o.need + (o.up ? ' experience to its next upgrade by itself' : ' experience to grow by itself')) + '</span></div>' : '';
+      if (lean()) {
+        const nm = C.lineNameOf ? C.lineNameOf(v) : 'Your formation', to = o.up ? '' : '<span class="ar">→</span>' + o.to;
+        return '<div class="pnl so-p so-grow ln-grow">' + head(nm, '') +
+          '<div class="so-grs" data-a="growinfo" role="button" tabindex="0" aria-label="' + esc(nm + ', ' + o.size + ' units, ×' + fm(x) + ': ' + leanGrowText(o)) + '"><span class="so-grg">' + (top && M && M.vpGrid ? M.vpGrid(top) : '') + '</span><span class="so-grn"><b title="Units in it">' + o.size + to + '</b><span class="so-fx">×' + esc(fm(x)) + '</span>' + marks + '</span></div>' +
+          (typeof o.need === 'number' ? '<div class="so-grx" role="img" aria-label="' + esc(fm(o.xp || 0) + ' of ' + o.need + ' experience') + '"><span class="so-grb"><i style="width:' + Math.round(100 * Math.min(1, (o.xp || 0) / o.need)) + '%"></i></span><span>' + esc(fm(o.xp || 0) + ' of ' + o.need) + '</span></div>' : '') +
+          '<div class="so-foot"><button class="qm-mb ok qm-tbtn' + (o.ok ? '' : ' no') + '" data-a="grow" data-sfx="none" aria-label="' + esc((o.up ? 'Upgrade ' : 'Grow ') + nm + ' for ' + o.price + ' gold') + '"><span class="v ln-keep">' + (o.up ? 'Upgrade' : 'Grow') + '</span><span class="qm-mp">' + icon('gold') + o.price + '</span></button></div></div>';
+      }
       return '<div class="pnl so-p so-grow">' + headBelow('Improve your ' + (C.lineNameOf ? C.lineNameOf(v) : 'formation'), o.up ? 'An upgrade now' : 'Its next shape now, one unit bigger') +
         '<div class="so-grs"><span class="so-grg">' + (top && M && M.vpGrid ? M.vpGrid(top) : '') + '</span><span class="so-grn"><b>' + o.size + ' units</b><span class="so-fx">×' + esc(fm(x)) + '</span>' + marks + '</span></div>' + bar +
         '<div class="so-foot"><span class="sub">' + esc(o.up ? 'You choose one of 3 upgrades' : 'Grows to ' + o.to + ' units: you pick from 3 shapes') + '</span><button class="qm-mb ok qm-tbtn' + (o.ok ? '' : ' no') + '" data-a="grow" data-sfx="none" aria-label="' + esc(o.up ? 'Upgrade your ' + (C.lineNameOf ? C.lineNameOf(v) : 'formation') + ' for ' + o.price + ' gold' : 'Grow your ' + (C.lineNameOf ? C.lineNameOf(v) : 'formation') + ' to ' + o.to + ' units for ' + o.price + ' gold') + '"><span class="v">Grow</span><span class="qm-mp">' + icon('gold') + o.price + '</span></button></div></div>';
     }
+    /** (lean) What Improve gives now and how it comes by itself, in words (its sheet, its label). */
+    const leanGrowText = (o) => (o.up ? 'You choose one of 3 upgrades now.' : 'It grows to ' + o.to + ' units now: you pick from 3 shapes.') + (typeof o.need === 'number' ? ' By itself it does so at ' + o.need + ' experience, and it has ' + (Math.round((o.xp || 0) * 100) / 100) + '.' : '');
     /** One of the Quartermaster's wares in a stall: its emblem, name and rarity, its whole rule, Choose and its price (a
      *  tap opens its pick, as ever); "Taken"; "No card fits". */
     function qmWareRow(v, w, sure) {
       const d = C.QM.def(w.id) || {}, text = C.QM.desc(w.id, tunOf(v)), rar = w.rarity || d.rarity || '';
       const st = w.sold ? ' sold' : !w.legal ? ' na' : w.ok ? '' : ' no';
-      const foot = w.sold ? '<span class="qm-sold">' + (w.left ? 'Spent' : 'Taken') + '</span>' : !w.legal ? '<span class="qm-qna">No card in your deck fits</span>'
-        : '<span class="qm-mb ok qm-tbtn' + (w.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + w.price + '</span></span>';
+      const foot = w.sold ? '<span class="qm-sold">' + (w.left ? 'Spent' : 'Taken') + '</span>' : !w.legal ? '<span class="qm-qna">' + (lean() ? 'No card fits' : 'No card in your deck fits') + '</span>'
+        : '<span class="qm-mb ok qm-tbtn' + (w.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + w.price + (lean() && d.plus ? '+' : '') + '</span></span>';
       return '<div class="so-ware' + (rar ? ' r-' + esc(rar) : '') + (sure ? ' sure' : '') + (String(w.name || '').length > 14 ? ' ln' : '') + st + '" data-a="qmw" data-k="' + w.k + '" role="button" tabindex="0" aria-label="' + esc(w.name + (rar ? ', ' + rar : '') + ': ' + text + (w.sold ? ', taken' : ', ' + w.price + ' gold')) + '">' +
         '<span class="qe" title="' + esc(capW(rar)) + '">' + icon('qm-' + w.id) + '</span><span class="qh"><b>' + esc(w.name) + '</b></span>' +
         '<span class="qd">' + (rar === 'legendary' ? '<span class="sa-tag r-legendary">Legendary</span> ' : '') + (sure ? '<span class="sa-sure">' + icon('star') + 'Sure this visit</span> ' : '') + '<span class="ql">' + emph(text) + (d.plus ? ' Its price adds the card\u2019s own store price.' : '') + '</span><span class="qs">' + emph(C.QM.desc(w.id, tunOf(v), true)) + '</span></span><span class="qf">' + foot + '</span></div>';
@@ -77958,7 +78128,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const rml = rgone ? '<div class="so-ware so-rm sold"><span class="qe">' + icon('remove') + '</span><span class="qh"><b>Remove a card</b></span><span class="qd">It leaves your deck for good.</span><span class="qf"><span class="qm-sold">Spent</span></span></div>'
         : rm ? '<div class="so-ware so-rm' + (rm.ok ? '' : ' no') + '" data-a="svc" data-s="remove" data-sfx="none" role="button" tabindex="0" aria-label="' + esc('Remove a card for ' + (rf ? rf.base : rm.price) + ' gold' + (rf && rf.rise > 0 ? ', and ' + rf.rise + ' more to remove it' : '')) + '">' +
         '<span class="qe">' + icon('remove') + '</span><span class="qh"><b>Remove a card</b></span><span class="qd">' + esc(rm.can ? 'It leaves your deck for good.' + (rf && rf.rise > 0 ? ' Removing it costs ' + rf.rise + ' gold more.' : '') : rm.why) + '</span>' +
-        '<span class="qf"><span class="qm-mb ok qm-tbtn' + (rm.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + (rf ? rf.base : rm.price) + '</span></span></span></div>' : '';
+        '<span class="qf"><span class="qm-mb ok qm-tbtn' + (rm.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + (rf ? rf.base : rm.price) + (lean() && rf && rf.rise > 0 ? '+' : '') + '</span></span></span></div>' : '';
       const ws = q && q.wares.length ? q.wares.map((w) => qmWareRow(v, w, sureK !== undefined && w.k === sureK)) : [];
       const n = ws.length + (rml ? 1 : 0);
       return '<div class="pnl so-p so-qm"' + (q ? ' data-slot="' + q.slot + '"' : '') + '>' + head('Quartermaster', '') +
@@ -78219,6 +78389,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const ko = x.id === 'kings_own', wait = ko && !koCard(v);
         const kob = ko ? '<button class="sa-rb ko" data-a="kopick" data-sfx="none"><span class="v">' + (koCard(v) ? 'Change card' : 'Choose a card') + '</span>' + (wait ? '<i class="so-dot" aria-hidden="true"></i>' : '') + '</button>' : '';
         const lg = ko || (C.generalDef(x.id) || {}).legendary;
+        if (lean()) return '<div class="im-r so-ib ln-im' + (lg ? ' lg' : '') + (ko ? ' ko' : '') + (wait ? ' wait' : '') + '" data-k="' + esc(x.id) + '" data-a="impinfo" role="button" tabindex="0" aria-label="' + esc(x.name + ': ' + x.desc) + '"><span class="gi">' + x.glyph + '</span><div class="im-t"><div class="im-h"><b>' + esc(x.name) + '</b>' + leanPips(x.tier, x.top) + '</div>' +
+          '<p>' + emph((C.generalShort && C.generalShort(T, x.id, x.tier)) || x.desc) + (ko && koCard(v) ? ' <span class="kc">' + esc(koName(v)) + '</span>' : '') + svcLine(v, x) + '</p></div><div class="im-b">' + kob + svcBtn(v, x) + impDismissHtml(v, x) + '</div></div>';
         return '<div class="im-r so-ib' + (lg ? ' lg' : '') + (ko ? ' ko' : '') + (wait ? ' wait' : '') + '" data-k="' + esc(x.id) + '"><span class="gi">' + x.glyph + '</span><div class="im-t"><div class="im-h"><b>' + esc(x.name) + '</b>' + (x.top > 1 ? '<span class="lv">Lv ' + x.tier + ' of ' + x.top + '</span>' : '') + '</div>' +
           '<p>' + emph(x.desc) + (ko ? ' <span class="kc">' + esc(koWords(v)) + '</span>' : '') + svcLine(v, x) + '</p></div><div class="im-b">' + kob + svcBtn(v, x) + impDismissHtml(v, x) + '</div></div>';
       });
@@ -78241,7 +78413,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const sell = r.sell === null || r.sell === undefined ? '' : '<button class="sa-rb sell" data-a="gsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + r.name + ' for ' + r.sell + ' gold') + '"><span class="v">Sell</span><span class="pp">+' + icon('gold') + '<span class="n">' + r.sell + '</span></span></button>';
       // (tri001 2026-11-30, owner: seven generals must fit) his one-line rule with its number; a tap on the box (not its
       // buttons) opens his pop-up with the whole rule (openOwnGen)
-      return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b><span class="lv">' + esc(lvWords(f)) + '</span></div>' +
+      return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b>' + (lean() ? leanPips(f.level, f.top) : '<span class="lv">' + esc(lvWords(f)) + '</span>') + '</div>' +
         shortRule(f) + (nw ? '<span class="so-gnow">' + esc('now ') + '<b class="x">' + esc(nw.x) + '</b>' + esc(' (' + nw.n + ')') + '</span>' : '') +
         '<div class="so-gf">' + up + (pro || sell ? '<div class="so-pb">' + pro + sell + '</div>' : '') + '</div></div>';
     }
@@ -78351,9 +78523,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         bossStrip(nb, false) + marchLabel() + '</button>';
       layer.classList.remove('fx', 'rooms');
       layer.classList.add('sa', 'one');
+      if (lean()) layer.classList.add('store-lean'); else layer.classList.remove('store-lean');
       // frm002 rules 3 (2026-11-28, owner: Restock "should be in the store itself, not above with the rest of the run info"): the
       // top bar holds the run (title, track, deck, gold, debt, help, menu, March On); Restock heads the offers it re-rolls
-      layer.innerHTML = app.topbar({ title: 'Store', sub: (phoneOn() ? 'Next: Battle ' : 'Then march to Battle ') + next /* (uni001 stage E5: the phone's bar cut the long one) */, battle: next, deck: deckOfCap(v), deckTitle: 'View deck: ' + (v.deck || []).length + (R.deckCapOf(v) ? ' of ' + R.deckCapOf(v) : '') + ' cards' }) +
+      layer.innerHTML = app.topbar({ title: 'Store', sub: (phoneOn() || lean() ? 'Next: Battle ' : 'Then march to Battle ') + next /* (uni001 stage E5: the phone's bar cut the long one) */, battle: next, deck: deckOfCap(v), deckTitle: 'View deck: ' + (v.deck || []).length + (R.deckCapOf(v) ? ' of ' + R.deckCapOf(v) : '') + ' cards' }) +
         // tri001 (2026-11-30): the tab row (the two tabs; on Offers Restock), then the tab on show
         '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
       // (March On at the top bar's end, as the owner's mock; on the portrait stage, under your army)
@@ -78804,9 +78977,110 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       root.appendChild(el);
       sfx('open');
     }
+    // ---- the lean store's reading and its sheet (2026-12-30, trial) ----
+    let leanSure = false;   // a sheet's own button was pressed: the buy it stands for is not asked about again
+    /** The sheet: a thing's name, its whole rule and, when it is bought from here, what is final and its button. o: {ic (its emblem's
+     *  html), name, rar, top (level pips' html), text, note, verb, price, plus, ok, why, go()}. */
+    function leanSheet(o) {
+      if (dead) return;
+      closePop(true);
+      hideTip();
+      const el = document.createElement('div');
+      el.className = 'qm-pop ln-pop' + (calm() ? '' : ' anim');
+      el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full ln-sheet" role="dialog" aria-modal="true" ' + mstyle(560) + '>' +
+        '<div class="ln-h">' + (o.ic ? '<span class="ln-ic' + (o.rar ? ' r-' + esc(o.rar) : '') + '">' + o.ic + '</span>' : '') + '<div class="qm-mh">' + esc(o.name) + '</div>' + leanGem(o.rar) + (o.top || '') + '</div>' +
+        '<p class="gp-r">' + emph(o.text) + '</p>' + (o.note ? '<p class="ln-note">' + esc(o.note) + '</p>' : '') +
+        '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="cancel" data-sfx="none">Close</button>' +
+        (o.go ? '<button class="qm-mb ok' + (o.ok ? '' : ' off') + '" data-p="hire" data-sfx="none"><span class="v">' + esc(o.verb) + '</span><span class="qm-mp">' + icon('gold') + o.price + (o.plus ? '+' : '') + '</span></button>' : '') + '</div></div>';
+      guard.modal(el);
+      root.appendChild(el);
+      sfx('open');
+      pop = {
+        el, busy: false,
+        tap(n) {
+          if (n.dataset.p !== 'hire' || !o.go) return false;
+          if (!o.ok) { refuse(o.why || 'Not enough gold', n.querySelector('.qm-mp') || n); return true; }
+          closePop(true);
+          leanSure = true;
+          try { o.go(); } finally { leanSure = false; }
+          return true;
+        }
+      };
+    }
+    const FINAL_LINE = 'You pay as you open it: backing out gives no gold back.';
+    /** The lean store's reading of a press on t in control n (its action a): true when it was read (a card's view, a general's
+     *  pop-up, a sheet), false when the press acts as ever (a price on a card or a general, Restock, a tab, March On). */
+    function leanTap(a, n, t) {
+      if (run.store && run.store.open) return false;
+      const onPrice = !!t.closest('.qm-pill, .sa-hb, .sa-sw, .sa-pk');
+      // (the buy goes to the control as it stands then: a turned screen draws it anew)
+      const now = (sel) => (n.isConnected ? n : layer.querySelector(sel) || n);
+      if (a === 'ware') {
+        const slot = +n.dataset.slot, pick = +n.dataset.pick || 0, s = slotOf(slot), it = itemAt(slot, pick);
+        if (!s) return false;
+        const sel = '[data-a="ware"][data-slot="' + slot + '"][data-pick="' + pick + '"]', can = R.canBuySlot(run, slot, pick), price = R.slotPrice(run, slot, pick);
+        if (s.kind === 'pack') {
+          if (chestOf(s)) return false;
+          const p = packInfo(C.packDef(s.pack));
+          leanSheet({ name: p.name, text: [p.what, p.line].filter(Boolean).join('. ') + '.', note: 'You pay as you open it: skipping its cards gives no gold back.', verb: 'Open', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
+          return true;
+        }
+        if (!it) return false;
+        if (it.kind === 'ware') {
+          const d = C.QM.def(it.id) || {}, fee = R.canPayFee(run, 'leg:' + slot + ':' + pick);
+          leanSheet({ ic: icon('qm-' + it.id), name: d.name, rar: d.rarity, text: C.QM.desc(it.id, tunOf(run)), note: fee ? FINAL_LINE : '', verb: fee ? 'Open' : 'Choose', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
+          return true;
+        }
+        if (onPrice) return false;
+        if (it.kind === 'general') { openGenPop(slot, pick); return true; }
+        if (it.kind === 'improvement') {
+          const x = impView(T, it.id, 1);
+          leanSheet({ ic: x.glyph, name: x.name, rar: (C.generalDef(it.id) || {}).rarity, text: x.desc, verb: 'Buy', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
+          return true;
+        }
+        hideTip();
+        if (!Cards().detail) return false;
+        Cards().detail(it, { T, run });
+        return true;
+      }
+      if (a === 'imp') {
+        const k = +n.dataset.k, o = ((run.store && run.store.improve) || [])[k];
+        if (!o || o.sold) return false;
+        const x = impView(T, o.id, o.tier), back = canDismiss() ? ' Dismissed later, it gives only part of its price back.' : '';
+        leanSheet({ ic: x.glyph, name: x.name, top: leanPips(x.tier, x.top), text: x.desc, note: 'It needs no seat.' + back, verb: 'Buy', price: o.price, ok: R.canBuyImprovement(run, k), why: whyNot(run, o.price), go: () => impTap(now('[data-a="imp"][data-k="' + k + '"]')) });
+        return true;
+      }
+      if (a === 'impinfo') {
+        const x = impRows(run, T).find((y) => y.id === n.dataset.k);
+        if (x) leanSheet({ ic: x.glyph, name: x.name, top: leanPips(x.tier, x.top), text: x.desc + (x.id === 'kings_own' ? ' ' + koWords(run) : '') });
+        return true;
+      }
+      if (a === 'qmw') {
+        const k = +n.dataset.k, q = R.qmOf(run), w = q && q.wares[k];
+        if (!w || w.sold) return false;
+        const d = C.QM.def(w.id) || {};
+        leanSheet({ ic: icon('qm-' + w.id), name: w.name, rar: w.rarity || d.rarity, text: C.QM.desc(w.id, tunOf(run)) + (d.plus ? ' Its price adds the card\u2019s own store price.' : ''), note: w.legal ? FINAL_LINE : 'No card in your deck can take it now.',
+          verb: 'Open', price: w.price, plus: !!d.plus, ok: !!w.ok, why: R.purse(run) < w.price ? 'Not enough gold' : 'Not enough gold: ' + w.price + ' and at least ' + w.rise + ' more for the card', go: w.legal ? () => tapQm(now('[data-a="qmw"][data-k="' + k + '"]')) : null });
+        return true;
+      }
+      if (a === 'svc' && n.dataset.s === 'remove') {
+        const rm = services(run).find((x) => x.id === 'remove');
+        if (!rm) return false;
+        const rf = R.feeOf ? R.feeOf(run, 'remove') : null, rise = rf && rf.rise > 0 ? rf.rise : 0;
+        leanSheet({ ic: icon('remove'), name: 'Remove a card', text: 'The card you choose leaves your deck for good.' + (rise ? ' Removing it costs ' + rise + ' gold more.' : ''), note: rm.can ? FINAL_LINE : rm.why, verb: 'Open', price: rf ? rf.base : rm.price, plus: rise > 0, ok: rm.ok, why: rm.why, go: rm.can ? () => tapSvc('remove', now('[data-a="svc"][data-s="remove"]')) : null });
+        return true;
+      }
+      if (a === 'grow' || a === 'growinfo') {
+        const o = R.improveOffer ? R.improveOffer(run) : null;
+        if (!o) return false;
+        leanSheet({ name: C.lineNameOf ? C.lineNameOf(run) : 'Your formation', text: leanGrowText(o), verb: o.up ? 'Upgrade' : 'Grow', price: o.price, ok: !!o.ok, go: () => growTap(now('[data-a="grow"]')) });
+        return true;
+      }
+      return false;
+    }
     /** Do go() - after the question, when buy q ({name, price, verb}) is one the setting asks about. */
     function gate(q, go) {
-      if (!q || !asksFirst(app.setting && app.setting('confirmBuys'), q.price)) { go(); return; }
+      if (leanSure || !q || !asksFirst(app.setting && app.setting('confirmBuys'), q.price)) { go(); return; }
       if (ask) ask.no();
       hideTip();
       const el = document.createElement('div'), verb = q.verb || 'Buy';
@@ -80261,6 +80535,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const offPress = (a === 'imp' || a === 'impd' || a === 'gsell' || a === 'gpro' || a === 'fsell') && e.detail !== 0 && !pressedOn(n.getBoundingClientRect(), lastDown, 3, Date.now());
       // tri001 (2026-11-30): a tab
       if (a === 'tab') setTab(+n.dataset.t);
+      // (2026-12-30, the lean store: a press on a thing reads it, on its price buys it)
+      else if (a && lean() && leanTap(a, n, t)) { /* read */ }
       // (a general for hire's card, a general's box on tab 2: his pop-up with the full rule)
       else if (a === 'gpop') openGenPop(+n.dataset.slot, +n.dataset.pick);
       else if (a === 'gview') openOwnGen(n.dataset.k);
@@ -80301,6 +80577,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (typeof addEventListener === 'function') addEventListener('keydown', onKey, true);
     const stEl = app.stage && app.stage.addEventListener ? app.stage : null;
     if (stEl) stEl.addEventListener('l1:shape', reshape);
+    // (2026-12-30: the menu's Lean store switch, turned over this store: drawn again; a pack open over it stays)
+    const relook = () => { if (!dead) { hideTip(); draw({}); } };
+    if (stEl) stEl.addEventListener('l1:lean', relook);
     const unbind = Cards().bindLongPress ? Cards().bindLongPress(root, { ctx: () => ({ T, run }) }) : null;
 
     draw({ enter: true });
@@ -80331,6 +80610,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         root.removeEventListener('click', onClick);
         if (typeof removeEventListener === 'function') removeEventListener('keydown', onKey, true);
         if (stEl) stEl.removeEventListener('l1:shape', reshape);
+        if (stEl) stEl.removeEventListener('l1:lean', relook);
         if (unbind) unbind();
       }
     };
@@ -81322,7 +81602,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** What leaves with a Chief of Staff or Headmaster `id` replaced by `joining` (Run.leavesWith). */
     function partnerPick(id, joining, lw, then) {
       const gen = lw.kind === 'general', many = lw.n > 1, me = (run.generals || []).find((x) => x.id === id) || { id };
-      const formName = (k) => ((C.formationDef && C.formationDef(k)) || {}).name || String(k);
+      const formName = (k) => ((C.FORMATIONS || []).find((f) => f.id === k) || {}).name || String(k);
       const fp = (k, sel) => (gen ? plaque((run.generals || []).find((x) => x.id === k) || { id: k }, { T, run, size: 'm', mark: sel ? 'leave' : null })
         : (Cards().formPlaque ? Cards().formPlaque(k, { T, size: 'm', run, mark: sel ? 'leave' : null }) : esc(formName(k))));
       openPick({
@@ -84976,6 +85256,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // one002 wave 5 (UI): a general's three levels and the one way up, a Promotion found by chance (none sold)
         .concat(ST.noPromote && (T.promo || {}).odds > 0 ? ['Generals rise I, II, III only by a Promotion: reward chests, general packs.'] : []).concat(plain && genAt && curated ? ['The first store, after battle ' + genAt + ', holds the Recruit and the Academy only.'] : []).concat([ 'A skipped pack refunds nothing. A card that leaves pays gold for each level it gained.']        .concat((T.store || {}).swap ? ['A recruit takes the place of a deck card you choose.'] : deckCap > 0 ? ['At ' + deckCap + ' cards, a recruit takes the place of a deck card you choose.'] : [])),
         caps: svcs.map((x) => x[1]), svc: svcs.map((x) => x[0]), notes: svcs.map((x) => x[2]) },
+      // 2026-12-30: what each stall sells, in words (the lean store draws a stall as its name and its wares)
+      { id: 'stalls', title: 'The store’s stalls', lines: ['The Recruit and the generals for hire come every visit; the other stalls change.',
+        'A small gem is the rarity: grey common, blue uncommon, orange rare, red gold legendary.',
+        'Filled dots are the level of an improvement. A + after a price: some cards cost more.',
+        'What you pay for as it opens is paid for good: a pack, a Quartermaster ware, Remove.'] },
       { id: 'run', title: 'The run', lines: [mid ? 'A boss closes each campaign; the Siege of the capital is battle ' + mid + '.' : siege ? 'A boss closes each campaign; the Siege of the capital ends the run.' : camps.length > 1 ? 'A boss closes each campaign.' : 'A boss closes the run.'].concat(pipsLines(T), ['A twist is one extra rule for one battle. The map names it, unless fog hides it.']),
         caps: camps.map((c, i) => [c.last, bossWords(who, c.last, i)]), camps, siege, mid }
       // str001 rules 11 (war050 rules 4-5): the scenarios, their tiles, the set pieces, the skirmish kinds
@@ -85050,7 +85335,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['Today’s Daily', ['daily']],
     ['The basics', ['goal', 'turn', 'score', 'words', 'boards', 'whatsnew']],
     ['Your army', ['generals', 'formations', 'formlines', 'pieces', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends']],
-    ['The store', ['store', 'quartermaster']],
+    ['The store', ['store', 'stalls', 'quartermaster']],
     ['The map and the run', ['map', 'run', 'warnings']],
     ['Special battles', ['scenarios', 'tiles', 'setpieces', 'skirmishes', 'ground']]
   ];
@@ -85064,7 +85349,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (rest.length) out.push({ name: 'More', items: rest });
     return out;
   }
-  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'boards', 'ground', 'warnings', 'whatsnew'];
+  /** The stalls page's rows: [icon, name, what it sells]. */
+  const STALL_ROWS = [
+    ['card', 'Recruit', 'A basic unit joins your deck.'],
+    ['general', 'For hire', 'Hire one general. With your seats full, you choose who makes room.'],
+    ['badge-general', 'The Royal Muster', 'After a boss: three generals, one rarity up. Hire one of them.'],
+    ['hero', 'Leader', 'An officer, a hero, a gun, clergy or an order.'],
+    ['up', 'Your formation', 'It grows by one unit now: pick one of three shapes. Experience does it free.'],
+    ['star', 'Improvement', 'Works from the next battle and needs no seat. Dismiss it later for part of its price.'],
+    ['deck', 'Pack', 'Take your pick of its cards. Skip them and the gold is still spent.'],
+    ['swap', 'Quartermaster', 'Changes cards already in your deck, and now and then removes one.'],
+    ['engineer', 'Sappers’ Camp', 'Sappers join your deck. They change the ground in battle.'],
+    ['boss', 'The Royal Armoury', 'One legendary piece. Each legendary comes once a run.'],
+    ['restock', 'Restock', 'New wares on every stall. Improvements and a legendary on show stay.']
+  ];
+  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'boards', 'ground', 'warnings', 'whatsnew'];
   /** hlp001 rules 10 (2026-11-23, js/quartermaster.js): the Quartermaster, one page: when
    *  he comes (tun.quartermaster.every), how his wares are bought, the marks; its art lists the 16 effects (qmRows). */
   function qmPage(T) {
@@ -85409,6 +85708,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // polish wave 3 (2026-12-11): the end count's pace (settings field 'countSpeed': 'fast' | 'normal'; missing: Normal)
         countSpeedHtml(app.setting('countSpeed') === 'fast') +
         confirmBuysHtml(app.setting('confirmBuys')) +
+        // 2026-12-30 (trial): the lean store (L1App.leanStore: on by default on FFL only)
+        (app.leanStore ? toggle('lean', 'Lean store (trial)', app.leanStore(), 'Fewer words: click a thing to read it') : '') +
         // (2026-12-12 the Flat board row, portrait only; board pass 2, 2026-12-13, the owner: "drop the flat panel" - the row
         // is gone, the portrait board always tilted; its stored key, L1Phone.FLAT_KEY, is left as it is)
         // 2026-12-12 (owner: "have post fight being able to stay on the board and examine scores as a setting, off by
@@ -85494,6 +85795,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (typeof document !== 'undefined') document.querySelectorAll('.mo-draft').forEach((x) => x.classList.toggle('nohint', off));
         main();
       },
+      // (the store under the menu is drawn again as it now is: s-store.js hears 'l1:lean')
+      lean: () => { app.setSetting('leanStore', !app.leanStore()); if (app.stage && typeof Event === 'function') app.stage.dispatchEvent(new Event('l1:lean')); main(); },
       grow: () => { if (!growRow()) return; app.setGrowPref(app.growPref() !== 'shape' ? 'shape' : 'type'); main(); },
       share: () => { const on = app.setting('share') === false; app.setSetting('share', on); if (on) L1Share.flush(); main(); },
       home: () => { ov.close(); app.toHome(); },
@@ -85696,6 +85999,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           '<span class="l1price">' + icon('gold') + C.packDef('shire_levy').price + '</span></div>' : '') +
         '<div class="h-ware">' + plaque(gen, { size: 'm', long: true }) + '<span class="l1price">' + icon('gold') + pr(gen) + '</span></div></div>' +
         '<div class="h-svcs">' + svc + '</div></div>';
+    }
+    // 2026-12-30: the stalls, one row each: its mark, its name, what it sells
+    if (id === 'stalls') {
+      const row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + icon(r[0]) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
+      return '<div class="h-olist h-qlist h-stalls"><div class="h-ocl">' + STALL_ROWS.slice(0, 5).map(row).join('') + '</div><div class="h-ocl">' + STALL_ROWS.slice(5).map(row).join('') + '</div></div>';
     }
     // hlp001 rules 10: the Quartermaster's 16 effects, two columns: each its emblem in its rarity's colour, name, rule, price
     if (id === 'quartermaster') {
@@ -89411,7 +89719,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  *   ttf-uni001:ui        {boss: key, lv: key, camp: key}: the plates already shown (an old save's intro: kept, unread)
  *                         (camp, str001 rules 11: a campaign's opening plate, battles 31 and 41);
  *                         shelf {key, gone}: the store's empty recruit slots (s-store.js)
- *   ttf-uni001:settings  {calm, sound, sfxVol, sfxOff, share, draftHint} (s-help.js menu): calm: reduced motion;
+ *   ttf-uni001:settings  {calm, sound, sfxVol, sfxOff, share, draftHint, leanStore} (s-help.js menu): calm: reduced motion;
  *                         sound: the sounds on (true; missing = off); sfxVol 'low' | 'mid' | 'high';
  *                         sfxOff {group: true} for each sound component turned off (sfx.js); share:
  *                         play data off when false. mute: legacy (before PLAN 63 S7), no longer read.
@@ -89941,6 +90249,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     prefs.set(k, v);
     applyPrefs();
   };
+  /** 2026-12-30 (trial, a playtester: "very dense UI"): the lean store (s-store.js, css/store-lean.css). The player's own choice
+   *  (settings field 'leanStore': true | false) wins; missing: on where the page's address holds /ffl/, off everywhere else. */
+  A.leanDefault = (pathname) => /\/ffl\//.test(String(pathname || ''));
+  A.leanStore = () => { const v = pref('leanStore'); return typeof v === 'boolean' ? v : A.leanDefault(typeof location !== 'undefined' && location ? location.pathname : ''); };
   /** The settings' effect on the stage now (reduced motion; the sound's volume and switch). */
   function applyPrefs() {
     if (stage) stage.classList.toggle('calm-motion', A.reducedMotion());
