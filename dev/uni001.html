@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="01c32d277c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="810f5fbe28";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13460,10 +13460,26 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="tablet"] .hm-short .hm-recs > .hm-far { flex: 0 0 auto; padding: 0 16px; border-bottom: 0; }
 #stage[data-portrait="tablet"] .hm-short .hm-recs > .hm-far + .hm-rec { border-left: 1px solid rgba(201,167,100,.32); }
 </style>
-<!-- 2026-12-30 (trial): the lean store, drawn only under .store-lean (L1App.leanStore) -->
+<!-- 2026-12-30 (trial): the lean screens (L1App.lean): the shared bar under .ttf-lean, the store under .store-lean -->
 <style>
 /*
- * uni001/css/store-lean.css - 2026-12-30: the lean store, a trial (L1App.leanStore: the menu's "Lean store (trial)"; on by default on
+ * uni001/css/lean.css - 2026-12-30: the lean screens, a trial (L1App.lean; the menu's "Lean screens (trial)"). #stage wears
+ * .ttf-lean while they are on (app.js applyPrefs). Every selector here holds .ttf-lean, so with the switch off nothing here
+ * applies (test/uni001-lean-store.test.js). What every screen shares lives here (the top bar); the store has its own sheet.
+ */
+
+/* ---- the top bar (app.js topbar; whereHtml drops the campaign's name): the title, the road and the counts larger ---- */
+.ttf-lean:not([data-portrait]) .top2:not(.rp-top) .where { min-width: 0; margin-right: 8px; }
+.ttf-lean:not([data-portrait]) .top2:not(.rp-top) .where b { font-size: 23px; }
+.ttf-lean:not([data-portrait]) .top2 .chip2 .n { font-size: 21px; }
+.ttf-lean:not([data-portrait]) .top2 .chip2 .ic { font-size: 23px; }
+.ttf-lean:not([data-portrait]) .top2 .camp { width: 40px; height: 40px; font-size: 20px; }
+.ttf-lean:not([data-portrait]) .top2 .pip:not(.now):not(.boss) { width: 14px; height: 14px; }
+.ttf-lean[data-portrait] .top2:not(.rp-top) .where b:only-child { font-size: var(--pf-lg); }
+</style>
+<style>
+/*
+ * uni001/css/store-lean.css - 2026-12-30: the lean store, a trial (L1App.lean: the menu's "Lean screens (trial)"; on by default on
  * FFL only). Every rule stands under .store-lean (the store's layer, set by s-store.js drawOne) or on a part only the lean store
  * draws (.ln-*): with the switch off nothing here applies. What leaves the screen here is in the thing's own view (a click on it)
  * and in the help's "The stalls" page.
@@ -13477,31 +13493,44 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .store-lean .so-offers .l1card.k-unit .tword { display: none; }
 
 /* ---- the marks that stand for words ---- */
-.ln-gem { display: inline-block; flex: none; width: 11px; height: 11px; margin: 0 4px; transform: rotate(45deg); border-radius: 2px; background: linear-gradient(135deg, #e9e2d2, #8b8270); box-shadow: 0 0 0 1.5px #120d08; }
-.ln-gem.uncommon { background: linear-gradient(135deg, #cfe4ff, #3f74c2); }
-.ln-gem.rare { background: linear-gradient(135deg, #ffe0a0, #d8741c); }
-.ln-gem.legendary { background: linear-gradient(135deg, #fffbe0, #ffcf4a 35%, #ff6a1a 70%, #a8200c); }
+/* a rarity is the colour of the ring round a face or of an emblem: silver, blue, orange, legend's gold */
+.ln-r-common { --lr: #c3bba8; } .ln-r-uncommon { --lr: #4a90f0; } .ln-r-rare { --lr: #f0701c; } .ln-r-legendary { --lr: #ffcf4a; }
+#stage .ln-r-common .l1plaque .gp, #stage .ln-r-uncommon .l1plaque .gp, #stage .ln-r-rare .l1plaque .gp { box-shadow: 0 0 0 4px var(--lr), 0 0 0 5.5px #120d08, 0 0 12px color-mix(in srgb, var(--lr) 45%, transparent); }
+.ln-c { display: inline-block; width: 13px; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--ink-brass, #e6c98a); opacity: .55; }
+.ln-c.on { background: var(--ink-brass, #f3d58e); opacity: 1; }
 .ln-pips { display: inline-flex; flex: none; align-items: center; gap: 4px; }
 .ln-pips i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-brass, #e6c98a); }
 .ln-pips i.on { background: var(--ink-brass, #e6c98a); }
-.ln-pact { font-size: var(--fs-xs, 13px); color: #e58f7c; }
+.store-lean .so-hire .sa-off.hc .hc-t { position: relative; }
+.ln-pact { position: absolute; right: calc(50% + 62px); font-size: 18px; color: #e58f7c; }
 .ln-n { display: inline-flex; align-items: center; gap: 6px; }
 
 /* ---- a stall: its name and its wares, no rule under the name, no frame round a ware ---- */
 #stage .store-lean .so-one :is(.so-ph .lab, .so-c .qm-sl .k)::after { display: none; }
-/* generals: the plaque without its box, the gem beside the price */
+/* generals: the plaque without its box; a long name takes two lines, never a smaller face */
+.store-lean .l1plaque.gn2.s-m .gp { width: 70px; height: 70px; }
+.store-lean .l1plaque.gn2.s-m > .gn { margin-top: 8px; }
+.store-lean .l1plaque.s-m .ge { display: block; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.3; overflow: visible; }
+.store-lean .l1plaque.s-m .ge > * { display: inline-flex; vertical-align: middle; }
+.store-lean .l1plaque.s-m .ge > .gw { display: inline; }
+.store-lean .l1plaque.s-m .ge > .l1gi { margin-right: 5px; }
+.store-lean .l1plaque.s-m .ge > .l1fx { margin-left: 6px; }
+.store-lean .l1plaque.s-m .gn:is(.n3, .n4) { font-size: 14px; letter-spacing: 0; }
+.store-lean .l1plaque.s-m .gn { white-space: normal; text-align: center; text-wrap: balance; line-height: 1.15; display: flex; align-items: flex-end; justify-content: center; }
 .store-lean .so-hire .sa-off.hc .l1plaque:not(.legendary) { height: auto; background: none; border-color: transparent; box-shadow: none; }
 .store-lean .so-hire .sa-off.hc .l1plaque:not(.legendary) .lvl { right: 50%; margin-right: -62px; }
 .store-lean .so-hire .sa-off.hc .hc-t { flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
 .store-lean .so-hire .sa-off.hc .hc-f .sub { display: none; }
-/* (the gem hangs beside the price, which stays centred) */
-.store-lean .so-hire .sa-off.hc .hc-t .ln-gem { margin: 0 0 0 -19px; }
 /* the Quartermaster, the Sappers: their short line */
 .store-lean .so-qm .so-ware .qd .ql { display: none; }
 .store-lean .so-qm .so-ware .qd .qs { display: inline; }
 .store-lean .so-qm .so-ware.so-rm:not(.no) .qd { display: none; }
 .store-lean .qm-srow .qo-t.full:not(.only) { display: none; }
 .store-lean .qm-srow .qo-t.short { display: block; }
+#stage .store-lean .qm-srow .qo-e { color: #2a1d0d; background: #e9dcbc; }
+#stage .store-lean .qm-srow.r-uncommon .qo-e { background: #9ec3ff; }
+#stage .store-lean .qm-srow.r-rare .qo-e { background: #f0b36a; }
+#stage .store-lean .qm-srow.r-legendary .qo-e { background: linear-gradient(180deg, #ffe7a0, #e2a83e); }
 /* your formation: its shape, its next size, its × */
 .store-lean .ln-grow .so-grs { cursor: pointer; gap: 18px; }
 .store-lean .ln-grow .so-grn b { font-family: var(--label); font-size: 22px; }
@@ -13518,13 +13547,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
 /* ---- landscape (.ln-off, s-store.js offersHtml and fitLean): the stalls share a row by what they hold, their wares grow into them ---- */
 #stage .store-lean .so-one .so-offers.ln-off { --b-h: 50px; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-#stage .store-lean .so-one .so-offers.ln-off.ln-few { grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr); }
 #stage .store-lean .so-one .ln-off :is(.qm-pill, .qm-mb.qm-tbtn) { height: var(--b-h); min-width: 96px; padding: 0 18px; justify-content: center; font-size: 18px; }
 #stage .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) { height: 26px; gap: 7px; font-size: 24px; }
 #stage .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) .ic { width: 21px; height: 21px; font-size: 21px; }
 #stage .store-lean .so-one .ln-off :is(.so-qm .so-ware .qm-mb.qm-tbtn, .so-imp .sa-io1 .sa-ip .qm-pill, .sa-cell .qm-pr) { height: var(--b-h); }
 /* a card or a pack, its price beside it */
 #stage .store-lean .so-one .ln-side .qm-ware { flex-direction: row; align-items: center; justify-content: center; gap: 24px; }
+#stage .store-lean .so-one .ln-under .qm-ware { flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 #stage .store-lean .so-one .ln-side.k-pack .qm-ware { gap: 28px; }
 #stage .store-lean .so-one .ln-side.k-pack .qm-pside { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 #stage .store-lean .so-one .ln-side.k-pack .qm-pinfo { gap: 8px; max-width: 190px; }
@@ -13533,8 +13562,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* generals */
 .store-lean .ln-off .so-hire .sa-off.hc:not(.one) { gap: 12px; justify-content: center; }
 .store-lean .ln-off .so-hire .sa-offs.n2:has(.gn.two) .sa-off.hc:not(.one) .l1plaque { width: 276px; }
-.store-lean .ln-off .so-hire .ln-gem { width: 14px; height: 14px; }
-.store-lean .ln-off .so-hire .sa-off.hc .hc-t .ln-gem { margin-left: -22px; }
+/* (one general: the same, larger) */
+#stage .store-lean .so-one .ln-off .so-hire .sa-hire .sa-off.hc.one { flex: 1 1 auto; margin: 0; padding: 4px; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+#stage .store-lean .so-one .ln-off .so-hire .sa-off.hc.one .hc-t { align-items: center; justify-content: center; }
 /* rows of wares: one group, centred */
 #stage .store-lean .so-one .ln-off :is(.so-qm .so-qws, .qm-srows) { display: flex; flex-direction: column; justify-content: center; gap: 14px; --le: 58px; --lg: 30px; --ln: 22px; --ls: 18px; }
 #stage .store-lean .so-one .ln-off :is(.so-qm .so-qws > .so-ware, .qm-orow.qm-srow) { flex: 0 1 auto; min-height: 0; height: auto; display: grid; grid-template-columns: var(--le) minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 16px; row-gap: 3px; padding: 6px 4px; border-top: 0; background: none; box-shadow: none; }
@@ -13575,10 +13605,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage:not([data-portrait]) .store-lean .so-one .so-gb.so-seat { align-items: center; justify-content: center; }
 #stage:not([data-portrait]) .store-lean .so-one .so-gb.so-seat b { font-size: 22px; opacity: .7; }
 #stage:not([data-portrait]) .store-lean .so-one .so-own.solo .so-gg.n4 { grid-auto-rows: auto; }
-#stage:not([data-portrait]) .store-lean .so-one .so-own.solo:has(> .so-ogs > .so-gg.n4) { align-items: start; }
+#stage:not([data-portrait]) .store-lean .so-one .so-own.solo:has(> .so-ogs > .so-gg:is(.n1, .n2, .n3, .n4)) { align-items: center; }
+#stage:not([data-portrait]) .store-lean .so-one .so-imt:has(.im-l) { align-items: center; }
 #stage:not([data-portrait]) .store-lean .so-one .so-own.solo .so-gg:is(.n4, .n7, .n8) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* (the improvements, up to five: a taller row; more keep the store's small one) */
-#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im { padding: 14px 16px; gap: 18px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im { padding: 14px 16px; gap: 18px; min-height: 104px; box-sizing: border-box; }
 #stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im > .gi { width: 62px; height: 62px; font-size: 26px; }
 #stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im > .gi > :only-child { zoom: 1.35; }
 #stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-h b { font-size: 23px; }
@@ -13588,15 +13619,44 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .store-lean .ln-im { cursor: pointer; }
 #stage .store-lean .so-one .ln-im .im-h { align-items: center; }
 
-/* ---- the sheet: a thing's whole rule, what is final, its button ---- */
-.ln-sheet .ln-h { display: flex; align-items: center; gap: 12px; }
-.ln-sheet .ln-h .qm-mh { margin: 0; text-align: left; }
-.ln-sheet .ln-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; color: #2a1d0d; background: #e9dcbc; }
+/* ---- the sheet: a thing's picture, its whole rule, its levels, its price ---- */
+#stage .qm-pop > .ln-sheet { top: 0 !important; bottom: 0; height: max-content; margin-top: auto; margin-bottom: auto; padding: 30px 34px; text-align: left; }
+.ln-sheet.pic { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 30px; }
+.ln-sheet .ln-b { min-width: 0; }
+.ln-sheet .ln-h { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+#stage .ln-sheet .ln-h .qm-mh { margin: 0; text-align: left; font-size: 27px; line-height: 1.12; }
+.ln-sheet .ln-ic { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font-size: 30px; color: #2a1d0d; background: #e9dcbc; }
 .ln-sheet .ln-ic.r-uncommon { background: #9ec3ff; }
 .ln-sheet .ln-ic.r-rare { background: #f0b36a; }
 .ln-sheet .ln-ic.r-legendary { background: linear-gradient(180deg, #ffe7a0, #e2a83e); }
-.ln-sheet .gp-r { margin: 14px 0 0; text-align: left; }
-.ln-sheet .ln-note { margin: 10px 0 0; text-align: left; font-size: var(--fs-sm, 15px); line-height: 1.35; }
+.ln-sheet .gp-r { margin: 14px 0 0; text-align: left; font-size: 21px; line-height: 1.35; color: var(--ink-hi, #f1dfb2); }
+.ln-sheet .gp-r em, .ln-sheet .gp-r .now { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
+.ln-sheet .gp-r.gp-sk { font-size: 17px; }
+.ln-sheet .ln-note { margin: 12px 0 0; text-align: left; font-size: 17px; line-height: 1.35; color: var(--sub, #b9ab8f); }
+.ln-sheet .ln-lv { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 18px; line-height: 1.3; color: var(--sub, #b9ab8f); }
+.ln-sheet .ln-l { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(230,201,138,.3); }
+.ln-sheet .ln-l b { font-family: var(--label); }
+.ln-sheet .ln-l.on { color: #2a1d0d; background: var(--ink-brass, #f3d58e); font-weight: 700; }
+#stage .ln-sheet .qm-mbtns { margin-top: 22px; justify-content: flex-start; }
+#stage .ln-sheet .qm-mbtns .qm-mb { height: 52px; min-width: 120px; padding: 0 24px; justify-content: center; border-radius: 26px; }
+#stage .ln-sheet .qm-mb .qm-mp { padding-left: 0; border-left: 0; font-size: 25px; }
+.ln-sheet .ln-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; font-size: 34px; line-height: 1; color: var(--sub, #b9ab8f); background: none; cursor: pointer; }
+.ln-sheet .ln-x:hover { color: var(--ink-hi, #f1dfb2); background: rgba(230,201,138,.12); }
+/* (its picture: the card, the face alone - the name and the line are beside it - or the pack) */
+.ln-sheet .ln-pic { display: grid; place-items: center; }
+.ln-sheet .ln-pic .l1plaque { width: auto; height: auto; padding: 8px; zoom: 1.9; }
+.ln-sheet .ln-pic .l1plaque:not(.legendary) { background: none; border-color: transparent; box-shadow: none; }
+.ln-sheet .ln-pic .l1plaque :is(.gn, .ge, .gfan) { display: none; }
+.ln-sheet .ln-pic .l1plaque .lvl { right: -6px; }
+.ln-sheet .ln-pic > svg, .ln-sheet .ln-pic .qm-pk { width: 200px; height: auto; }
+/* (upright: as tall as its words, in the middle - the store's other popups fill the screen) */
+#stage[data-portrait] .qm-pop > .qm-modal.ln-sheet { left: 16px !important; right: 16px; top: 0 !important; bottom: 0; height: max-content; max-height: 94%; margin: auto 0; padding: 24px 22px; border-radius: 14px; }
+#stage[data-portrait="tablet"] .qm-pop > .qm-modal.ln-sheet { left: 90px !important; right: 90px; padding: 32px 36px; }
+#stage[data-portrait] .qm-pop > .qm-modal.ln-sheet .ln-h .qm-mh { text-align: left; }
+#stage[data-portrait="phone"] .ln-sheet .gp-r { font-size: 19px; }
+#stage[data-portrait="phone"] .ln-sheet .qm-mbtns .qm-mb { width: 100%; }
+#stage[data-portrait="phone"] .ln-sheet.pic { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
 /* ---- the portrait store: a ware in one row, a card's name without its kind (its card says it), no note under Restock ---- */
 #stage[data-portrait] .store-lean .so-one.ps-store :is(.sa-rs.sa-rst .t .u, .ps-wt > span) { display: none; }
 #stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "e h f" "e d f"; align-items: center; column-gap: 12px; row-gap: 2px; border-top: 0; }
@@ -13613,7 +13673,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .store-lean .so-one.ps-store .ln-grow .so-fx { font-size: 18px; }
 #stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-hire .sa-hire.n2 .sa-off.hc { padding: 0 0 4px; gap: 4px; }
 #stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-hire .sa-hire.n2 .sa-off.hc .hc-p .l1plaque { zoom: .8; }
-/* (the upright iPad: a card beside its price, centred - its name is on it; the generals larger) */
+/* (a card beside its price, centred: its name is on it) */
+#stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 34px; }
+#stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) > .ps-wt { display: none; }
+#stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-offers .qm-ware > .qm-med:not(.qm-obj) { --z: .68; margin: 16px 0 2px; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .qm-pinfo :is(.w, .t) { font-size: 20px; }
+/* (the upright iPad: the generals larger) */
 #stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
 #stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-ware:has(> .qm-med:not(.qm-obj)) { flex-direction: row; gap: 34px; }
 #stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-ware:has(> .qm-med:not(.qm-obj)) > .qm-pr { flex: none; width: auto; }
@@ -13629,6 +13694,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-t { flex-direction: row; justify-content: center; }
 #stage[data-portrait="tablet"] .store-lean .so-one.ps-store .ln-grow .so-grs { margin-top: auto; }
 #stage[data-portrait="tablet"] .store-lean .so-one.ps-store .ln-grow .so-foot { margin-top: 10px; margin-bottom: auto; }
+
+/* ---- a phone on its side (the whole stage drawn at under half size): the words a step up ---- */
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-off :is(.so-qm .so-qws, .qm-srows) { --ln: 26px; --ls: 23px; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-off :is(.so-ph .lab, .so-c .qm-sl .k) { font-size: 18px; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) { font-size: 28px; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-off :is(.ln-io .ln-s, .k-pack .qm-pinfo .w) { font-size: 25px; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-off .so-imp .ln-io .n { font-size: 30px; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-t p { font-size: 24px; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-h b { font-size: 27px; }
+#stage[data-small="2"]:not([data-portrait]) .ln-sheet .gp-r { font-size: 28px; }
+#stage[data-small="2"]:not([data-portrait]) .ln-sheet :is(.ln-lv, .ln-note) { font-size: 24px; }
+#stage[data-small="2"]:not([data-portrait]) .ln-sheet .ln-h .qm-mh { font-size: 34px; }
+#stage[data-small="2"]:not([data-portrait]) .ln-sheet .ln-x { width: 80px; height: 80px; font-size: 54px; }
+
+/* ---- the tabs' row: Restock is its arrows and its price in landscape (its name is in the title) ---- */
+#stage:not([data-portrait]) .store-lean .so-one .sa-rs.sa-rst .t { display: none; }
+#stage:not([data-portrait]) .store-lean .so-one .so-tab { font-size: 19px; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -74612,7 +74694,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const shown = () => (whole && all ? { view: all.view, big: all.big, whole: true } : { view: view || undefined, big: !!view });
     let now = null;   // (the sheet as last drawn: towns.js svg())
     const draw = () => { if (!m || !TW) return ''; const d = TW.svg(m, Object.assign({ sel, id: 'tws', box, draw: fresh, arrive, beat: !picked, titles }, shown())); fresh = false; now = d; labels = d.labels; pts = {}; for (const p of d.towns || []) pts[p.id] = p; frame = d.view; pxOf = sz.w / d.view.w; return d.svg; };
-    root.innerHTML = (app.topbar ? app.topbar({ title: 'Battle ' + b + (app.stage && app.stage.dataset && app.stage.dataset.portrait === 'phone' ? '' : ' of ' + N), battle: b }) : '') +
+    root.innerHTML = (app.topbar ? app.topbar({ title: 'Battle ' + b + ((app.lean && app.lean()) || (app.stage && app.stage.dataset && app.stage.dataset.portrait === 'phone') ? '' : ' of ' + N), battle: b }) : '') +
       '<div class="wm wmr tw-screen' + (tall ? ' tall' : '') + (start ? ' start' : '') + (cs.some((u) => u.type === 'boss') ? ' boss' : '') + '" data-r="map">' +
       '<div class="tw-map" data-r="sheet"' + (view ? ' style="aspect-ratio:' + view.w + ' / ' + view.h + '"' : '') + '>' + draw() + '</div>' +
       (all ? '<button class="tw-whole" data-a="whole" aria-pressed="' + whole + '">' + (whole ? 'Closer' : 'Whole map') + '</button>' : '') +
@@ -76400,17 +76482,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // str001 rules 11: a general's own name, else his def's
   const gName = (g) => (g && g.name) || genName(g && g.id);
   const tunOf = (run) => (run && run.tun) || C.TUN_DEFAULT;
-  // ---- 2026-12-30: the lean store (a trial behind the menu's switch, L1App.leanStore; css/store-lean.css) --------------------
+  // ---- 2026-12-30: the lean store (the menu's Lean screens, L1App.lean; css/store-lean.css) --------------------
   // Off, nothing here is drawn or read. On: the layer wears .store-lean (css hides the notes), a few stalls swap words for a
   // picture (growPanel, packHtml, impOfferHtml, the tabs), and one rule for every stall: a click on a thing reads it, a click on its
   // price buys it; what is paid for good (a pack, a Quartermaster ware, Remove, an improvement, Grow) says so first (leanSheet).
-  const lean = () => !!(globalThis.L1App && L1App.leanStore && L1App.leanStore());
+  const lean = () => !!(globalThis.L1App && L1App.lean && L1App.lean());
   /** What each stall's wares take across, in stage px: the shares of a landscape row (offersHtml). */
-  const LEAN_W = { recruit: 330, hire: 800, leader: 330, armoury: 330, pack: 400, improvement: 380, quartermaster: 480, sappers: 480, grow: 310 };
-  /** A rarity as its gem (the cards' colours), its word for a screen reader and on hover. */
-  const leanGem = (rar) => (rar ? '<span class="ln-gem ' + esc(rar) + '" role="img" aria-label="' + esc(cap1(rar)) + '" title="' + esc(cap1(rar)) + '"></span>' : '');
+  const LEAN_W = { recruit: 270, hire: 860, leader: 330, armoury: 330, pack: 400, improvement: 380, quartermaster: 480, sappers: 480, grow: 310 };
   /** Level l of top as pips ('' for a single level). */
   const leanPips = (l, top) => (top > 1 ? '<span class="ln-pips" role="img" aria-label="Level ' + l + ' of ' + top + '" title="Level ' + l + ' of ' + top + '">' + Array.from({ length: top }, (x, k) => '<i' + (k < l ? ' class="on"' : '') + '></i>').join('') + '</span>' : '');
+  /** `take` of `show` cards as small cards, the ones you keep lit (more than six: the count). */
+  const leanTake = (take, show, words) => '<span class="t ln-n" role="img" aria-label="' + esc(words) + '" title="' + esc(words) + '">' +
+    (show <= 6 ? Array.from({ length: show }, (x, k) => '<i class="ln-c' + (k < take ? ' on' : '') + '"></i>').join('') : icon('card') + take + ' of ' + show) + '</span>';
+  /** The Quartermaster's wares whose stall line says all their rule does: the price buys them, no sheet first (leanTap). */
+  const LEAN_PLAIN = ['drill', 'drill_book', 'reassign', 'great_muster', 'muster_roll', 'homeland', 'conscription', 'long_day', 'trade'];
   /** What a pack holds in its fewest words (its rarity is on its seal): "Officers and heroes, uncommon or better" -> "Officers and heroes". */
   const leanWhat = (what, tier) => (tier ? String(what || '').split(',')[0] : String(what || ''));
   /** str001 rules 2 (2026-11-13, review): shelf item (shelf, i)'s price as the buy charges it
@@ -77749,7 +77834,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         (p.tier && !x.chest ? '<span class="qm-tier ' + p.metal + '">' + p.tier + '</span>' : '') + '</div>';
       // (a chest row's own words first: the Boss Chest's "Heroes or officers, a rarity up")
       const what = (x.chest && (C.packDef(p.id) || {}).what) || p.what;
-      const words = lean() ? '<div class="qm-pinfo"><span class="w">' + esc(leanWhat(what, p.tier)) + '</span>' + (p.draw === 'dispatch' ? '' : '<span class="t ln-n" role="img" aria-label="' + esc(p.line) + '" title="' + esc(p.line) + '">' + icon('card') + (p.take === 'all' ? p.show : p.take) + ' of ' + p.show + '</span>') + '</div>'
+      const words = lean() ? '<div class="qm-pinfo"><span class="w">' + esc(leanWhat(what, p.tier)) + '</span>' + (p.draw === 'dispatch' ? '' : leanTake(p.take === 'all' ? p.show : p.take, p.show, p.line)) + '</div>'
         : '<div class="qm-pinfo"><span class="w">' + esc(what) + '</span><span class="t">' + esc(p.line) + '</span></div>';
       if (x.spent) return '<div class="qm-ware qm-packw gone">' + obj + '<div class="qm-pside">' + words + '<div class="qm-pr"></div></div></div>';
       // wmp001 rules 11: a chest's button says Open · Free (never a price of 0)
@@ -77793,7 +77878,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         return '<div class="qm-orow qm-srow r-' + esc(rar) + (gone ? ' gone' + (it.sold ? ' sold' : '') : ok ? '' : ' no') + (gone ? '' : dl) + '"' +
           (gone ? '' : ' data-a="ware" data-shelf="recruits" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0"') +
           ' aria-label="' + esc(d.name + ', ' + rar + (gu ? ' gun' : '') + ': ' + text + (it.sold ? ', taken' : gone ? '' : ', ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold')) + '">' +
-          '<span class="qo-e ' + (gu ? 'gun' : 'sap') + '">' + icon(gu ? 'gun' : 'engineer') + '</span><b class="qo-n' + nameCls(d.name) + '" lang="en">' + esc(d.name) + ' <span class="sa-rar">' + esc(rar + (gu ? ' gun' : '')) + '</span>' + (lean() ? leanGem(rar) : '') + '</b><span class="qo-t full' + (short ? '' : ' only') + '">' + emph(text) + '</span>' +
+          '<span class="qo-e ' + (gu ? 'gun' : 'sap') + '">' + icon(gu ? 'gun' : 'engineer') + '</span><b class="qo-n' + nameCls(d.name) + '" lang="en">' + esc(d.name) + ' <span class="sa-rar">' + esc(rar + (gu ? ' gun' : '')) + '</span>' + '</b><span class="qo-t full' + (short ? '' : ' only') + '">' + emph(text) + '</span>' +
           (short ? '<span class="qo-t short">' + esc(short) + ' <button class="qo-rule" data-a="wdetail" data-id="' + esc(c.id || '') + '" data-sfx="none" aria-label="' + esc('The full rule of ' + d.name) + '">Rule</button></span>' : '') + '<span class="qo-f">' + foot + '</span></div>';
       }).join('') + '</div>';
     }
@@ -77995,9 +78080,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const ok = !x.spent && R.canBuySlot(v, x.i, it.pick);
       const note = full ? '<span class="sub">Your seats are full</span>' : '';
       const hire = x.spent ? '' : '<button class="sa-hb" data-a="ware" data-shelf="hire" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '" data-sfx="none" aria-label="' + esc('Hire ' + f.name + ' for ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold' + (full ? ': your seats are full' : '')) + '">' + pill(wareVerb('hire', full) || 'Hire', it.price, ok) + '</button>';
-      return '<div class="sa-off qm-hrow hc' + ((x.items || []).length === 1 ? ' one' : '') + (x.spent ? ' gone' : ok ? '' : ' no') + (x.spent ? '' : dl) + '" data-a="gpop" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' +
+      return '<div class="sa-off qm-hrow hc' + (lean() ? ' ln-r-' + esc(f.rarity) : '') + ((x.items || []).length === 1 ? ' one' : '') + (x.spent ? ' gone' : ok ? '' : ' no') + (x.spent ? '' : dl) + '" data-a="gpop" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' +
         '<div class="hc-p">' + plaque(g, { T, run, size: 'm', lucky: !!g.lucky, long: true }) + '</div>' +
-        '<div class="hc-t"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + (lean() ? leanGem(f.rarity) + (f.pact ? '<span class="ln-pact">Pact</span>' : '') : '') + '</div>' +
+        '<div class="hc-t"><div class="sa-oh"><span class="sa-olv">' + esc(lvWords(f)) + (f.level > 1 ? ' <i>on arrival</i>' : '') + '</span>' + genTags(f) + (lean() && f.pact ? '<span class="ln-pact">Pact</span>' : '') + '</div>' +
           (note || hire ? '<div class="hc-f">' + note + hire + '</div>' : '') + '</div></div>';
     }
     /** A general's pop-up (the hire card's tap, a general's box on tab 2): his plaque, level, tags, whole rule, a deck-reading
@@ -78174,11 +78259,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const bvu = o.up && K.bannerView ? K.bannerView(v, { T }) : null, marks = bvu && K.upMarksHtml ? K.upMarksHtml(bvu, T, 'ref') : '';
       const bar = typeof o.need === 'number' ? '<div class="so-grx"><span class="so-grb"><i style="width:' + Math.round(100 * Math.min(1, (o.xp || 0) / o.need)) + '%"></i></span><span>' + esc(fm(o.xp || 0) + ' of ' + o.need + (o.up ? ' experience to its next upgrade by itself' : ' experience to grow by itself')) + '</span></div>' : '';
       if (lean()) {
-        const nm = C.lineNameOf ? C.lineNameOf(v) : 'Your formation', to = o.up ? '' : '<span class="ar">→</span>' + o.to;
+        const nm = C.lineNameOf ? C.lineNameOf(v) : 'Your formation', to = '<span class="ar">' + (o.up ? '↑' : '→') + '</span>' + (o.up ? '' : o.to);
         return '<div class="pnl so-p so-grow ln-grow">' + head(nm, '') +
           '<div class="so-grs" data-a="growinfo" role="button" tabindex="0" aria-label="' + esc(nm + ', ' + o.size + ' units, ×' + fm(x) + ': ' + leanGrowText(o)) + '"><span class="so-grg">' + (top && M && M.vpGrid ? M.vpGrid(top) : '') + '</span><span class="so-grn"><b title="Units in it">' + o.size + to + '</b><span class="so-fx">×' + esc(fm(x)) + '</span>' + marks + '</span></div>' +
-          (typeof o.need === 'number' ? '<div class="so-grx" role="img" aria-label="' + esc(fm(o.xp || 0) + ' of ' + o.need + ' experience') + '"><span class="so-grb"><i style="width:' + Math.round(100 * Math.min(1, (o.xp || 0) / o.need)) + '%"></i></span><span>' + esc(fm(o.xp || 0) + ' of ' + o.need) + '</span></div>' : '') +
-          '<div class="so-foot"><button class="qm-mb ok qm-tbtn' + (o.ok ? '' : ' no') + '" data-a="grow" data-sfx="none" aria-label="' + esc((o.up ? 'Upgrade ' : 'Grow ') + nm + ' for ' + o.price + ' gold') + '"><span class="v ln-keep">' + (o.up ? 'Upgrade' : 'Grow') + '</span><span class="qm-mp">' + icon('gold') + o.price + '</span></button></div></div>';
+          (typeof o.need === 'number' ? '<div class="so-grx" role="img" aria-label="' + esc(fm(o.xp || 0) + ' of ' + o.need + ' experience') + '"><span class="so-grb"><i style="width:' + Math.round(100 * Math.min(1, (o.xp || 0) / o.need)) + '%"></i></span><span>' + esc(fm(o.xp || 0) + ' / ' + o.need) + '</span></div>' : '') +
+          '<div class="so-foot"><button class="qm-mb ok qm-tbtn' + (o.ok ? '' : ' no') + '" data-a="grow" data-sfx="none" aria-label="' + esc((o.up ? 'Upgrade ' : 'Grow ') + nm + ' for ' + o.price + ' gold') + '"><span class="v">' + (o.up ? 'Upgrade' : 'Grow') + '</span><span class="qm-mp">' + icon('gold') + o.price + '</span></button></div></div>';
       }
       return '<div class="pnl so-p so-grow">' + headBelow('Improve your ' + (C.lineNameOf ? C.lineNameOf(v) : 'formation'), o.up ? 'An upgrade now' : 'Its next shape now, one unit bigger') +
         '<div class="so-grs"><span class="so-grg">' + (top && M && M.vpGrid ? M.vpGrid(top) : '') + '</span><span class="so-grn"><b>' + o.size + ' units</b><span class="so-fx">×' + esc(fm(x)) + '</span>' + marks + '</span></div>' + bar +
@@ -78276,10 +78361,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const crowd = (xs) => !tall() && xs.length >= 4;
       const cols = (xs) => xs.map((e) => 'minmax(0, ' + (tall() ? (e.k === 'quartermaster' ? 1.6 : e.k === 'academy' ? 1.05 : OFFER[e.k].wide ? 1.25 : 1) : crowd(xs) ? (e.k === 'quartermaster' ? 1.5 : e.k === 'grow' ? 0.85 : e.k === 'pack' ? 0.85 : e.k === 'evolve' ? 1.2 : msale(e) ? 1.45 : OFFER[e.k].wide ? 1.4 : 1) : e.k === 'quartermaster' ? 1.5 : e.k === 'evolve' ? 1.35 : e.k === 'grow' ? 1.15 : msale(e) ? 1.32 : OFFER[e.k].wide ? 1.25 : 1) + 'fr)').join(' ');
       const mu = O.top.some((e) => e.k === 'hire' && ((e.x || {}).items || []).length > 2);
-      // (2026-12-30, the lean store in landscape: each stall as wide as what it holds, LEAN_W; one or two drawn stalls take a taller row)
+      // (2026-12-30, the lean store in landscape: each stall as wide as what it holds, LEAN_W)
       if (lean() && !tall() && !phoneOn()) {
         const cs = (xs, x) => xs.map((e) => 'minmax(0, ' + (LEAN_W[e.k] || 340) + 'fr)').join(' ') + (x ? ' minmax(0, 340fr)' : '');
-        return '<div class="so-offers ln-off' + (O.drawn.length + (ch ? 1 : 0) < 3 ? ' ln-few' : '') + (mu ? ' mu' : '') + (bar ? ' rsb' : '') + '">' + (bar || '') + '<div class="so-row r1" style="grid-template-columns:' + cs(O.top) + '">' + O.top.map((e) => one(e, 1)).join('') + '</div>' +
+        return '<div class="so-offers ln-off' + (mu ? ' mu' : '') + (bar ? ' rsb' : '') + '">' + (bar || '') + '<div class="so-row r1" style="grid-template-columns:' + cs(O.top) + '">' + O.top.map((e) => one(e, 1)).join('') + '</div>' +
           '<div class="so-row r2 n' + O.drawn.length + '" style="grid-template-columns:' + (cs(O.drawn, ch) || '1fr') + '">' + O.drawn.map((e) => one(e, 2)).join('') + ch + '</div></div>';
       }
       const d4 = O.drawn.length + (ch ? 1 : 0) > 3; // portrait: four stalls or more stand two by two (store.css)
@@ -78503,7 +78588,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (tri001 2026-11-30, owner: seven generals must fit) his one-line rule with its number; a tap on the box (not its
       // buttons) opens his pop-up with the whole rule (openOwnGen)
       // (2026-12-30, the lean store in landscape: his plaque, as large as the box holds - fitLean)
-      if (lean() && !tall() && !phoneOn()) return '<div class="so-gb sa-g so-pg ln-gb" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' + plaque(g, { T, run, size: 'm', long: true }) +
+      if (lean() && !tall() && !phoneOn()) return '<div class="so-gb sa-g so-pg ln-gb ln-r-' + esc(f.rarity) + '" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' + plaque(g, { T, run, size: 'm', long: true }) +
         (nw ? '<span class="so-gnow">now <b class="x">' + esc(nw.x) + '</b></span>' : '') + '<div class="so-pb">' + pro + sell + '</div></div>';
       return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b>' + (lean() ? leanPips(f.level, f.top) : '<span class="lv">' + esc(lvWords(f)) + '</span>') + '</div>' +
         shortRule(f) + (nw ? '<span class="so-gnow">' + esc('now ') + '<b class="x">' + esc(nw.x) + '</b>' + esc(' (' + nw.n + ')') + '</span>' : '') +
@@ -78618,7 +78703,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (lean()) layer.classList.add('store-lean'); else layer.classList.remove('store-lean');
       // frm002 rules 3 (2026-11-28, owner: Restock "should be in the store itself, not above with the rest of the run info"): the
       // top bar holds the run (title, track, deck, gold, debt, help, menu, March On); Restock heads the offers it re-rolls
-      layer.innerHTML = app.topbar({ title: 'Store', sub: (phoneOn() || lean() ? 'Next: Battle ' : 'Then march to Battle ') + next /* (uni001 stage E5: the phone's bar cut the long one) */, battle: next, deck: deckOfCap(v), deckTitle: 'View deck: ' + (v.deck || []).length + (R.deckCapOf(v) ? ' of ' + R.deckCapOf(v) : '') + ' cards' }) +
+      layer.innerHTML = app.topbar({ title: 'Store', leanSub: tall() ? 'Next: Battle ' + next : '', sub: (phoneOn() ? 'Next: Battle ' : 'Then march to Battle ') + next /* (uni001 stage E5: the phone's bar cut the long one) */, battle: next, deck: deckOfCap(v), deckTitle: 'View deck: ' + (v.deck || []).length + (R.deckCapOf(v) ? ' of ' + R.deckCapOf(v) : '') + ' cards' }) +
         // tri001 (2026-11-30): the tab row (the two tabs; on Offers Restock), then the tab on show
         '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
       // (March On at the top bar's end, as the owner's mock; on the portrait stage, under your army)
@@ -78863,6 +78948,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (p.scrollHeight > p.clientHeight + 1 || (ws && ws.scrollHeight > ws.clientHeight + 1) || (ws && Array.from(ws.children).some((x) => x.scrollHeight > x.clientHeight + 1))) p.classList.add('tight');
       });
     }
+    /** Generals side by side (plaques ps): one height for every name and every line, so faces, names, lines and prices stand level. */
+    function leanLevel(ps) {
+      ['.gn', '.ge'].forEach((q) => {
+        const e = ps.map((p) => p && p.querySelector(q)).filter(Boolean);
+        e.forEach((x) => { x.style.minHeight = ''; });
+        const h = Math.max(0, ...e.map((x) => x.offsetHeight));
+        e.forEach((x) => { x.style.minHeight = h + 'px'; });
+      });
+    }
     /** The lean store in landscape: a card, a pack or a general as large as its stall holds beside (or over) its price. */
     function fitLean() {
       // tab 2: every general at one size
@@ -78870,6 +78964,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (bs.length && ps.every(Boolean)) {
         const few = bs[0].parentNode.children.length < 5;
         ps.forEach((x) => { x.style.zoom = 1; x.style.minHeight = ''; });
+        leanLevel(ps);
         // (as tall as the tallest with its 'now' line: every Sell stands level)
         const nh = bs.map((b) => { const n = b.querySelector('.so-gnow'); return n ? n.offsetHeight + 8 : 0; });
         const top = Math.max(...ps.map((x, i) => x.offsetHeight + nh[i]));
@@ -78885,17 +78980,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         row.querySelectorAll(':scope > .sa-cell').forEach((cell) => {
           const sb = cell.querySelector('.qm-sb'), meds = sb ? Array.from(sb.querySelectorAll('.qm-med')) : [];
           if (meds.length !== 1 || cell.querySelector('.l1plaque')) return;
-          cell.classList.add('ln-side');
+          const under = cell.classList.contains('k-recruit');   // (a recruit: its price under it, centred)
+          cell.classList.add(under ? 'ln-under' : 'ln-side');
           const w = sb.clientWidth, h = sb.clientHeight;
           if (cell.classList.contains('k-pack')) setZ(meds, Math.max(0.5, Math.min(1.7, h / 196, (w - 176) / 150)).toFixed(2));
+          else if (under) setZ(meds, Math.max(0.5, Math.min(1.3, (h - 66) / 256, w / 186)).toFixed(2));
           else cards.push({ meds, z: Math.min(1.3, (h - 4) / 270, (w - 134) / 178) });
         });
         const z = Math.max(0.5, Math.min.apply(null, cards.map((c) => c.z).concat(1.3))).toFixed(2);
         cards.forEach((c) => setZ(c.meds, z));
       });
-      const hc = Array.from(off.querySelectorAll('.so-hire .sa-off.hc:not(.one)')), pl = hc.map((o) => o.querySelector('.l1plaque'));
+      const hc = Array.from(off.querySelectorAll('.so-hire .sa-off.hc')), pl = hc.map((o) => o.querySelector('.l1plaque'));
       if (!hc.length || pl.some((x) => !x)) return;
       pl.forEach((x) => { x.style.zoom = 1; x.style.minHeight = ''; });
+      leanLevel(pl);
       // (one height for all of them: their faces, their lines and their prices stand level)
       const top = Math.max(...pl.map((x) => x.offsetHeight));
       pl.forEach((x) => { x.style.minHeight = top + 'px'; });
@@ -78907,7 +79005,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (frm002 rules 3: the first-visit tip's ring stands round the recruit card as fitted: placed again if the card moved)
       const cd0 = tipUp === 's-arm' ? layer.querySelector('.sa-cell .l1card') : null, b0 = cd0 ? cd0.getBoundingClientRect() : null;
       try { if (!phoneOn()) { fitOne(); fitRooms(); fitOwn(); } } catch (e) { /* layout only */ }
-      try { if (lean() && !phoneOn()) fitLean(); } catch (e) { /* layout only */ }
+      try { if (lean()) { leanTips(); if (phoneOn()) layer.querySelectorAll('.sa-hire').forEach((h) => leanLevel(Array.from(h.querySelectorAll('.l1plaque')))); else fitLean(); } } catch (e) { /* layout only */ }
       const b1 = cd0 && cd0.isConnected ? cd0.getBoundingClientRect() : null;
       if (b0 && b1 && (Math.abs(b0.top - b1.top) > 1 || Math.abs(b0.height - b1.height) > 1) && Coach() && Coach().hide) { try { Coach().hide(); } catch (e) { /* tips only */ } tipUp = null; armTip(); }
     }
@@ -79111,19 +79209,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     }
     // ---- the lean store's reading and its sheet (2026-12-30, trial) ----
     let leanSure = false;   // a sheet's own button was pressed: the buy it stands for is not asked about again
-    /** The sheet: a thing's name, its whole rule and, when it is bought from here, what is final and its button. o: {ic (its emblem's
-     *  html), name, rar, top (level pips' html), text, note, verb, price, plus, ok, why, go()}. */
+    /** The sheet, one for everything the store shows: its picture, its name, its whole rule, its levels and, when it is bought from
+     *  here, its price. o: {pic (a card's, a plaque's or a pack's html) or ic (its emblem's), name, rar, top (level pips' html), text,
+     *  live, more (html), lv (its levels' html), note, verb, price, plus, ok, why, go()}. */
     function leanSheet(o) {
       if (dead) return;
       closePop(true);
       hideTip();
       const el = document.createElement('div');
       el.className = 'qm-pop ln-pop' + (calm() ? '' : ' anim');
-      el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full ln-sheet" role="dialog" aria-modal="true" ' + mstyle(560) + '>' +
-        '<div class="ln-h">' + (o.ic ? '<span class="ln-ic' + (o.rar ? ' r-' + esc(o.rar) : '') + '">' + o.ic + '</span>' : '') + '<div class="qm-mh">' + esc(o.name) + '</div>' + leanGem(o.rar) + (o.top || '') + '</div>' +
-        '<p class="gp-r">' + emph(o.text) + '</p>' + (o.note ? '<p class="ln-note">' + esc(o.note) + '</p>' : '') +
-        '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="cancel" data-sfx="none">Close</button>' +
-        (o.go ? '<button class="qm-mb ok' + (o.ok ? '' : ' off') + '" data-p="hire" data-sfx="none"><span class="v">' + esc(o.verb) + '</span><span class="qm-mp">' + icon('gold') + o.price + (o.plus ? '+' : '') + '</span></button>' : '') + '</div></div>';
+      el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full ln-sheet' + (o.pic ? ' pic' : '') + (o.rar ? ' ln-r-' + esc(o.rar) : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(o.name) + '" ' + mstyle(o.pic ? 700 : 560) + '>' +
+        '<button class="ln-x" data-p="cancel" data-sfx="none" aria-label="Close">×</button>' + (o.pic ? '<div class="ln-pic">' + o.pic + '</div>' : '') + '<div class="ln-b">' +
+        '<div class="ln-h">' + (o.ic && !o.pic ? '<span class="ln-ic' + (o.rar ? ' r-' + esc(o.rar) : '') + '">' + o.ic + '</span>' : '') + '<div class="qm-mh">' + esc(o.name) + '</div>' + (o.top || '') + '</div>' +
+        '<p class="gp-r">' + emph(o.text) + (o.live ? ' <i class="now">' + esc(o.live) + '</i>' : '') + '</p>' + (o.more || '') + (o.lv ? '<div class="ln-lv">' + o.lv + '</div>' : '') + (o.note ? '<p class="ln-note">' + esc(o.note) + '</p>' : '') +
+        (o.go ? '<div class="qm-mbtns"><button class="qm-mb ok' + (o.ok ? '' : ' off') + '" data-p="hire" data-sfx="none" aria-label="' + esc(o.verb + ' ' + o.name + ' for ' + o.price + ' gold') + '"><span class="qm-mp">' + icon('gold') + o.price + (o.plus ? '+' : '') + '</span></button></div>' : '') + '</div></div>';
       guard.modal(el);
       root.appendChild(el);
       sfx('open');
@@ -79139,12 +79238,50 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         }
       };
     }
-    const FINAL_LINE = 'You pay as you open it: backing out gives no gold back.';
+    const FINAL_LINE = 'Paid as it opens: no gold back.';
+    /** General g's levels, each its number, his own lit; without numbers, what the next one gives. */
+    function leanLevels(g, f) {
+      const l = Cards().levelChips ? Cards().levelChips(g, T) : [], at = Math.max(1, Math.floor(g.level || 1));
+      if (l.length > 1) return l.map((c) => '<span class="ln-l' + (c.L === at ? ' on' : '') + '"><b>' + rn(c.L) + '</b>' + esc(c.text) + '</span>').join('');
+      return f.next || f.nextWords ? upLine(f) : '';
+    }
+    /** What general g's sheet shows (for hire and yours). */
+    function leanGen(g) {
+      const f = genFacts(run, g, T);
+      return { pic: plaque(g, { T, run, size: 'm', lucky: !!g.lucky, long: true }), name: f.name, rar: f.rarity, text: f.text, live: f.live, more: skillsHtml(g), lv: leanLevels(g, f) };
+    }
+    /** What card it's sheet shows: its card, its rule, what its next level asks and gives. */
+    function leanCard(it) {
+      const K = Cards(), lv = K.levelText ? K.levelText(it, T) : '';
+      return { pic: card(it, { T, run }), name: (K.info && (K.info(it, T) || {}).name) || '', text: K.sentence ? K.sentence(it, T) : '', lv: /^(Win|Earn)/.test(lv) ? '<span>' + esc(lv) + '</span>' : '' };
+    }
+    /** On hover (the browser's own title, as everywhere in the game): the rarity and the whole rule of each ware. */
+    function leanTips() {
+      const put = (n, rar, text) => { n.setAttribute('title', (rar ? cap1(rar) + '. ' : '') + String(text || '').replace(/<[^>]+>/g, '')); };
+      layer.querySelectorAll('[data-a="gpop"], [data-a="ware"][data-slot]:not(.sa-hb)').forEach((n) => {
+        const s = slotOf(+n.dataset.slot), it = s && s.kind !== 'pack' ? itemAt(+n.dataset.slot, +n.dataset.pick || 0) : null;
+        if (!s) return;
+        if (s.kind === 'pack') { const p = packInfo(C.packDef(s.pack)); put(n, '', [p.what, p.line].filter(Boolean).join('. ')); return; }
+        if (!it) return;
+        const d = it.kind === 'general' || it.kind === 'improvement' ? C.generalDef(it.id) || {} : {}, el = n.querySelector('.qm-srow') || n;
+        put(el, d.rarity || (el.className.match(/\br-(common|uncommon|rare|legendary)\b/) || [])[1] || '', it.kind === 'ware' ? C.QM.desc(it.id, tunOf(run)) : it.kind === 'general' ? genFacts(run, it, T).text : it.kind === 'improvement' ? impView(T, it.id, 1).desc : Cards().sentence ? Cards().sentence(it, T) : '');
+      });
+      layer.querySelectorAll('[data-a="qmw"]').forEach((n) => {
+        const w = ((R.qmOf(run) || {}).wares || [])[+n.dataset.k], e = n.querySelector('.qe');
+        if (!w) return;
+        put(n, w.rarity || (C.QM.def(w.id) || {}).rarity, C.QM.desc(w.id, tunOf(run)));
+        if (e) e.removeAttribute('title');
+      });
+      layer.querySelectorAll('[data-a="imp"]').forEach((n) => { const o = ((run.store && run.store.improve) || [])[+n.dataset.k]; if (o) put(n, '', impView(T, o.id, o.tier).desc); });
+      layer.querySelectorAll('[data-a="impinfo"]').forEach((n) => { const x = impRows(run, T).find((y) => y.id === n.dataset.k); if (x) put(n, '', x.desc); });
+      layer.querySelectorAll('[data-a="gview"]').forEach((n) => { const g = (run.generals || []).find((x) => x.id === n.dataset.k); if (g) { const f = genFacts(run, g, T); put(n, f.rarity, f.text); } });
+      layer.querySelectorAll('[data-a="svc"][data-s="remove"]').forEach((n) => put(n, '', 'The card you choose leaves your deck for good.'));
+    }
     /** The lean store's reading of a press on t in control n (its action a): true when it was read (a card's view, a general's
      *  pop-up, a sheet), false when the press acts as ever (a price on a card or a general, Restock, a tab, March On). */
     function leanTap(a, n, t) {
       if (run.store && run.store.open) return false;
-      const onPrice = !!t.closest('.qm-pill, .sa-hb, .sa-sw, .sa-pk');
+      const onPrice = !!t.closest('.qm-pill, .qm-tbtn, .sa-hb, .sa-sw, .sa-pk');
       // (the buy goes to the control as it stands then: a turned screen draws it anew)
       const now = (sel) => (n.isConnected ? n : layer.querySelector(sel) || n);
       if (a === 'ware') {
@@ -79154,7 +79291,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (s.kind === 'pack') {
           if (chestOf(s)) return false;
           const p = packInfo(C.packDef(s.pack));
-          leanSheet({ name: p.name, text: [p.what, p.line].filter(Boolean).join('. ') + '.', note: 'You pay as you open it: skipping its cards gives no gold back.', verb: 'Open', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
+          leanSheet({ pic: packArt(p), name: p.name, text: [p.what, p.line].filter(Boolean).join('. ') + '.', note: FINAL_LINE, verb: 'Open', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
           return true;
         }
         if (!it) return false;
@@ -79164,22 +79301,27 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           return true;
         }
         if (onPrice) return false;
-        if (it.kind === 'general') { openGenPop(slot, pick); return true; }
+        const buy = { price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) };
+        if (it.kind === 'general') { leanSheet(Object.assign(leanGen(it), { note: R.needsLeave(run, it.id) && (!R.seats || R.seats(it)) ? 'Your seats are full: you choose who makes room.' : '', verb: 'Hire' }, buy)); return true; }
         if (it.kind === 'improvement') {
           const x = impView(T, it.id, 1);
           leanSheet({ ic: x.glyph, name: x.name, rar: (C.generalDef(it.id) || {}).rarity, text: x.desc, verb: 'Buy', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
           return true;
         }
-        hideTip();
-        if (!Cards().detail) return false;
-        Cards().detail(it, { T, run });
+        leanSheet(Object.assign(leanCard(it), { verb: 'Buy' }, buy));
+        return true;
+      }
+      if (a === 'gpop') { const h = n.querySelector('.sa-hb'); return h ? leanTap('ware', h, n) : false; }
+      if (a === 'gview') {
+        const g = (run.generals || []).find((x) => x.id === n.dataset.k);
+        if (g) leanSheet(leanGen(g));
         return true;
       }
       if (a === 'imp') {
         const k = +n.dataset.k, o = ((run.store && run.store.improve) || [])[k];
         if (!o || o.sold) return false;
-        const x = impView(T, o.id, o.tier), back = canDismiss() ? ' Dismissed later, it gives only part of its price back.' : '';
-        leanSheet({ ic: x.glyph, name: x.name, top: leanPips(x.tier, x.top), text: x.desc, note: 'It needs no seat.' + back, verb: 'Buy', price: o.price, ok: R.canBuyImprovement(run, k), why: whyNot(run, o.price), go: () => impTap(now('[data-a="imp"][data-k="' + k + '"]')) });
+        const x = impView(T, o.id, o.tier);
+        leanSheet({ ic: x.glyph, name: x.name, top: leanPips(x.tier, x.top), text: x.desc, verb: 'Buy', price: o.price, ok: R.canBuyImprovement(run, k), why: whyNot(run, o.price), go: () => impTap(now('[data-a="imp"][data-k="' + k + '"]')) });
         return true;
       }
       if (a === 'impinfo') {
@@ -79191,6 +79333,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const k = +n.dataset.k, q = R.qmOf(run), w = q && q.wares[k];
         if (!w || w.sold) return false;
         const d = C.QM.def(w.id) || {};
+        if (onPrice && LEAN_PLAIN.indexOf(w.id) >= 0) return false;
         leanSheet({ ic: icon('qm-' + w.id), name: w.name, rar: w.rarity || d.rarity, text: C.QM.desc(w.id, tunOf(run)) + (d.plus ? ' Its price adds the card\u2019s own store price.' : ''), note: w.legal ? FINAL_LINE : 'No card in your deck can take it now.',
           verb: 'Open', price: w.price, plus: !!d.plus, ok: !!w.ok, why: R.purse(run) < w.price ? 'Not enough gold' : 'Not enough gold: ' + w.price + ' and at least ' + w.rise + ' more for the card', go: w.legal ? () => tapQm(now('[data-a="qmw"][data-k="' + k + '"]')) : null });
         return true;
@@ -79199,6 +79342,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const rm = services(run).find((x) => x.id === 'remove');
         if (!rm) return false;
         const rf = R.feeOf ? R.feeOf(run, 'remove') : null, rise = rf && rf.rise > 0 ? rf.rise : 0;
+        if (onPrice && !rise) return false;
         leanSheet({ ic: icon('remove'), name: 'Remove a card', text: 'The card you choose leaves your deck for good.' + (rise ? ' Removing it costs ' + rise + ' gold more.' : ''), note: rm.can ? FINAL_LINE : rm.why, verb: 'Open', price: rf ? rf.base : rm.price, plus: rise > 0, ok: rm.ok, why: rm.why, go: rm.can ? () => tapSvc('remove', now('[data-a="svc"][data-s="remove"]')) : null });
         return true;
       }
@@ -80601,9 +80745,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** March On's label: wmp001 rules 11's closed-chest warning (was a first tap's) shown on it before the press (var001
      *  rules 8: one press marches, a chest still closed is left). */
     function marchLabel() {
-      const ci = chestLeft();
-      return ci >= 0 ? '<span class="qm-gol cl"><span class="w"><small>' + esc(chestName(run.store.slots[ci])) + ' still closed</small>March on</span>' + icon('march') + '</span>'
-        : '<span class="qm-gol">March on ' + icon('march') + '</span>';
+      const ci = chestLeft(), mo = lean() ? 'March' : 'March on';
+      return ci >= 0 ? '<span class="qm-gol cl"><span class="w"><small>' + esc(chestName(run.store.slots[ci])) + ' still closed</small>' + mo + '</span>' + icon('march') + '</span>'
+        : '<span class="qm-gol">' + mo + ' ' + icon('march') + '</span>';
     }
     function march() {
       if (run.store && run.store.open) return;
@@ -85390,7 +85534,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         caps: svcs.map((x) => x[1]), svc: svcs.map((x) => x[0]), notes: svcs.map((x) => x[2]) },
       // 2026-12-30: what each stall sells, in words (the lean store draws a stall as its name and its wares)
       { id: 'stalls', title: 'The store’s stalls', lines: ['The Recruit and the generals for hire come every visit; the other stalls change.',
-        'A small gem is the rarity: grey common, blue uncommon, orange rare, red gold legendary.',
+        'A gem or a ring shows the rarity: grey common, blue uncommon, orange rare, gold legendary.',
         'Filled dots are the level of an improvement. A + after a price: some cards cost more.',
         'What you pay for as it opens is paid for good: a pack, a Quartermaster ware, Remove.'] },
       { id: 'run', title: 'The run', lines: [mid ? 'A boss closes each campaign; the Siege of the capital is battle ' + mid + '.' : siege ? 'A boss closes each campaign; the Siege of the capital ends the run.' : camps.length > 1 ? 'A boss closes each campaign.' : 'A boss closes the run.'].concat(pipsLines(T), ['A twist is one extra rule for one battle. The map names it, unless fog hides it.']),
@@ -85840,8 +85984,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // polish wave 3 (2026-12-11): the end count's pace (settings field 'countSpeed': 'fast' | 'normal'; missing: Normal)
         countSpeedHtml(app.setting('countSpeed') === 'fast') +
         confirmBuysHtml(app.setting('confirmBuys')) +
-        // 2026-12-30 (trial): the lean store (L1App.leanStore: on by default on FFL only)
-        (app.leanStore ? toggle('lean', 'Lean store (trial)', app.leanStore(), 'Fewer words: click a thing to read it') : '') +
+        // 2026-12-30 (trial): the lean screens (L1App.lean: on by default on FFL only)
+        (app.lean ? toggle('lean', 'Lean screens (trial)', app.lean(), 'Fewer words: click a thing to read it') : '') +
         // (2026-12-12 the Flat board row, portrait only; board pass 2, 2026-12-13, the owner: "drop the flat panel" - the row
         // is gone, the portrait board always tilted; its stored key, L1Phone.FLAT_KEY, is left as it is)
         // 2026-12-12 (owner: "have post fight being able to stay on the board and examine scores as a setting, off by
@@ -85927,8 +86071,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (typeof document !== 'undefined') document.querySelectorAll('.mo-draft').forEach((x) => x.classList.toggle('nohint', off));
         main();
       },
-      // (the store under the menu is drawn again as it now is: s-store.js hears 'l1:lean')
-      lean: () => { app.setSetting('leanStore', !app.leanStore()); if (app.stage && typeof Event === 'function') app.stage.dispatchEvent(new Event('l1:lean')); main(); },
+      // (app.js applyPrefs: the stage's class turns and 'l1:lean' redraws what is under the menu)
+      lean: () => { app.setSetting('leanStore', !app.lean()); main(); },
       grow: () => { if (!growRow()) return; app.setGrowPref(app.growPref() !== 'shape' ? 'shape' : 'type'); main(); },
       share: () => { const on = app.setting('share') === false; app.setSetting('share', on); if (on) L1Share.flush(); main(); },
       home: () => { ov.close(); app.toHome(); },
@@ -90381,13 +90525,23 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     prefs.set(k, v);
     applyPrefs();
   };
-  /** 2026-12-30 (trial, a playtester: "very dense UI"): the lean store (s-store.js, css/store-lean.css). The player's own choice
-   *  (settings field 'leanStore': true | false) wins; missing: on where the page's address holds /ffl/, off everywhere else. */
+  /** 2026-12-30 (trial, a playtester: "very dense UI"): the lean screens. THE one question every screen asks: L1App.lean().
+   *  The player's own choice (settings field 'leanStore', its name from when only the store was lean: kept) wins; missing: on
+   *  where the page's address holds /ffl/, off everywhere else. The stage wears .ttf-lean while it is on (show, applyPrefs) and hears
+   *  'l1:lean' when it turns: a screen that builds other markup in lean mode redraws itself then. css: css/lean.css. */
   A.leanDefault = (pathname) => /\/ffl\//.test(String(pathname || ''));
-  A.leanStore = () => { const v = pref('leanStore'); return typeof v === 'boolean' ? v : A.leanDefault(typeof location !== 'undefined' && location ? location.pathname : ''); };
+  A.lean = () => { const v = pref('leanStore'); return typeof v === 'boolean' ? v : A.leanDefault(typeof location !== 'undefined' && location ? location.pathname : ''); };
   /** The settings' effect on the stage now (reduced motion; the sound's volume and switch). */
   function applyPrefs() {
-    if (stage) stage.classList.toggle('calm-motion', A.reducedMotion());
+    if (stage) {
+      stage.classList.toggle('calm-motion', A.reducedMotion());
+      const was = stage.classList.contains('ttf-lean'), on = A.lean();
+      if (was !== on) {
+        stage.classList.toggle('ttf-lean', on);
+        stage.querySelectorAll('.top2:not(.rp-top) > .where').forEach((w) => { if (barOpts && !w.querySelector('.notsaved')) w.innerHTML = whereHtml(barOpts); });
+        if (typeof Event === 'function' && stage.dispatchEvent) stage.dispatchEvent(new Event('l1:lean'));
+      }
+    }
     if (A.reducedMotion()) stopLoops();
   }
   /** Another tab changed the settings: read them again (the sound applied at once). */
@@ -90490,15 +90644,25 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * or the next one in the store), allDone (the run is won), deck (count; default the run deck),
    * gold (default the run's)}. The deck chip, help and menu carry data-act (bindTop wires them).
    */
+  let barOpts = null; // the bar on show, for the lean switch turned over it (applyPrefs)
+  /** The bar's title and the line under it. Lean: the campaign's name goes (its seal is beside it), and the store's line in
+   *  landscape (o.leanSub: ''); a line that says something - a boss, the Gauntlet, a Daily, what a pick is for - stays. */
+  function whereHtml(o) {
+    const run = A.run || {}, dl = run.daily || null;
+    const cname = dl ? (dl.practice ? 'Practice' : 'Daily #' + dl.n) : (C.CAMPAIGNS[C.campaignOf(barBattle(o)) - 1] || {}).name || '';
+    if (!A.lean()) return '<b>' + (o.title || '') + '</b><span>' + (o.sub || cname) + '</span>';
+    const s = o.leanSub !== undefined ? o.leanSub : o.sub || (dl ? cname : '');
+    return '<b>' + (o.title || '') + '</b>' + (s ? '<span>' + s + '</span>' : '');
+  }
+  const barBattle = (o) => Math.max(1, Math.min((A.run || {}).battles || ((C.TUN_DEFAULT || {}).run || {}).battles || 70, Math.floor(o.battle || (A.run || {}).battle || 1)));
   A.topbar = (o) => {
     const run = A.run || {};
-    const b = Math.max(1, Math.min(run.battles || ((C.TUN_DEFAULT || {}).run || {}).battles || 70, Math.floor(o.battle || run.battle || 1)));
+    barOpts = o;
+    const b = barBattle(o);
     const camp = C.campaignOf(b), now = C.battleInCampaign(b);
-    // a daily run: its name where the campaign's goes (gnd001 rules 9: its campaigns' seals and pips as any run's)
-    const dl = run.daily || null;
-    const cname = dl ? (dl.practice ? 'Practice' : 'Daily #' + dl.n) : (C.CAMPAIGNS[camp - 1] || {}).name || '';
+    // (a daily run: its name where the campaign's goes - whereHtml; gnd001 rules 9: its seals and pips as any run's)
     const fill = o.allDone ? 100 : Math.max(0, Math.min(100, ((now - 0.6) / 10) * 100));
-    let h = '<div class="top2"><div class="where' + (unsaved || unsavedB ? ' uns' : '') + '"><b>' + (o.title || '') + '</b><span>' + (o.sub || cname) + '</span>' + (unsaved || unsavedB ? unsavedHtml() : '') + '</div>' +
+    let h = '<div class="top2"><div class="where' + (unsaved || unsavedB ? ' uns' : '') + '">' + whereHtml(o) + (unsaved || unsavedB ? unsavedHtml() : '') + '</div>' +
       '<div class="track" style="--fill:' + fill.toFixed(1) + '%"><span class="camp">' + (ROMAN[camp - 1] || camp) + '</span>';
     // war050 rules 4 (2026-11-14): a scenario battle's pip wears a gold flag (L1Moments.trackScen: as
     // played, or as the gate gives it now)
@@ -90954,7 +91118,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // a screen change that turns the stage (the store on a portrait window, to or from a landscape
     // screen) drops the old layer at once: it was drawn for the other shape
     const out = leave(old, still || shapeChanges(name));
-    stage.className = 'stage' + (name === 'battle' || name === 'chests' ? '' : ' calm') + (still ? ' calm-motion' : '');
+    stage.className = 'stage' + (name === 'battle' || name === 'chests' ? '' : ' calm') + (still ? ' calm-motion' : '') + (A.lean() ? ' ttf-lean' : '');
     stage.dataset.screen = name;
     fit();
     watchShape(name);
