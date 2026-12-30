@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="810f5fbe28";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="c6d22e46d8";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13711,6 +13711,107 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* ---- the tabs' row: Restock is its arrows and its price in landscape (its name is in the title) ---- */
 #stage:not([data-portrait]) .store-lean .so-one .sa-rs.sa-rst .t { display: none; }
 #stage:not([data-portrait]) .store-lean .so-one .so-tab { font-size: 19px; }
+</style>
+<style>
+/*
+ * uni001/css/battle-lean.css - 2026-12-30: the battle, its count and its plates with the lean screens on (L1App.lean).
+ * Every selector holds .ttf-lean (test/uni001-lean-battle.test.js). .ln-land: the lean landscape layout (ui/battle.js
+ * leanFit: --zl / --zr the columns' sizes, --lx how far out they stand, --kb / --by the board's size and place); the upright
+ * phone keeps ui/phone.js's own layout and takes only the lighter panels. Nothing here draws on the board.
+ */
+
+/* ---- the layout: the columns out into the window's side room, the board larger ---- */
+#stage.ttf-lean[data-screen="battle"]:not([data-portrait]) { overflow: visible; }
+.ttf-lean .ln-land > .top2 { left: calc(-1 * var(--lx)); right: calc(-1 * var(--lx)); width: auto; }
+.ttf-lean .ln-land > .gens { transform-origin: 0 0; translate: calc(-1 * var(--lx)) 0; scale: var(--zl); }
+.ttf-lean .ln-land > .kbar { transform-origin: 0 100%; translate: calc(-1 * var(--lx)) 0; scale: var(--zl); }
+.ttf-lean .ln-land > .scorep { transform-origin: 100% 0; translate: var(--lx) 0; scale: var(--zr); }
+.ttf-lean .ln-land > .acts, .ttf-lean .ln-land > .peek { transform-origin: 100% var(--oy, 0px); translate: var(--lx) 0; scale: var(--zr); }
+.ttf-lean .ln-land > [data-r="ftab"], .ttf-lean .ln-land > .frefw { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 1158px 84px; translate: var(--lx) 0; scale: var(--zr); }
+.ttf-lean .ln-land > [data-r="ftab"] { z-index: 2; }
+.ttf-lean .ln-land > .dio { transform-origin: 50% 0; translate: 0 var(--by); scale: var(--kb); }
+.ttf-lean .ln-land > .bchain { transform-origin: 0 0; translate: calc(-1 * var(--lx)) 0; scale: var(--zc, 1); }
+.ttf-lean .ln-land > .bchain.side { transform-origin: 100% 0; translate: var(--lx) 0; }
+.ttf-lean .ln-land .kcount.ksig { transform-origin: 0 100%; translate: calc(-1 * var(--lx)) 0; scale: var(--zl); }
+
+/* (the questions and the prompt under the board: larger on a phone, where the stage is drawn small) */
+.ttf-lean .ln-land .prompt { transform-origin: 50% 100%; scale: var(--zp, 1); }
+
+/* ---- the score panel: the target, the bar, the score, the turns; no word over a number ---- */
+.ttf-lean:not([data-portrait]) .scorep { padding: 14px 16px 16px; }
+.ttf-lean:not([data-portrait]) .scorep .sc-tgt { font-size: 30px; }
+.ttf-lean .scorep .lab.ln-wg:empty { display: none; }
+.ttf-lean:not([data-portrait]) .scorep .lab.sc-ml { margin-top: 8px; }
+.ttf-lean .sc-ob.ln-ob { cursor: pointer; }
+.ttf-lean .sc-ob.ln-ob .ln-ct { flex: none; margin-left: auto; font-size: 17px; font-weight: 700; }
+.ttf-lean .sc-ob.ln-ob .ln-more { display: none; }
+.ttf-lean .sc-ob.ln-ob.open .ln-more, .ttf-lean .ln-obon .sc-ob.ln-ob .ln-more { display: block; }
+
+/* ---- the generals: a larger name and line, no empty seats ---- */
+.ttf-lean:not([data-portrait]) .gens { gap: 12px; }
+
+/* ---- the formation: its sizes as tiles, each its shape and its × ---- */
+.ttf-lean .fcol.fbcol .fcnt { font-size: 18px; font-weight: 700; color: var(--ink); }
+.ttf-lean .fcol .fcl:has(> .lnsz) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
+.ttf-lean .fcol .fcl:has(> .lnsz:only-child) { grid-template-columns: minmax(0, 1fr); }
+.ttf-lean .fcol .fcl:has(> .lnsz:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ttf-lean .fcol .fcl:has(> .lnsz:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ttf-lean .fcol .fcl:has(> .lnsz:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ttf-lean .fcol .l1plaque.s-chip.lnsz { position: relative; width: auto; height: auto; min-width: 0; min-height: 0; margin: 0; display: flex !important; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 4px 8px; border-radius: 10px; }
+.ttf-lean .fcol .l1plaque.s-chip.lnsz::before { border-radius: 8px; }
+.ttf-lean .fcol .lnsz > .gp.gform { width: 100%; height: auto; min-height: 40px; margin: auto; display: grid; place-items: center; background: none !important; box-shadow: none !important; border-radius: 0; }
+.ttf-lean .fcol .l1plaque.form.lnsz .gp.gform .l1fex { --fc: 13px; gap: 2px; padding: 0; }
+.ttf-lean .fcol .fcl:has(> .lnsz:nth-child(5)) .l1plaque.form.lnsz .gp.gform .l1fex { --fc: 11px; }
+.ttf-lean .fcol .l1plaque.form.lnsz.fbtop .gp.gform .l1fex { --fc: 11px; }
+.ttf-lean .fcol .lnsz .lnxp { display: flex; align-items: center; gap: 5px; width: 100%; padding: 0 4px; box-sizing: border-box; }
+.ttf-lean .fcol .lnsz .lnxp .fxpb.chip { position: static; flex: 1; width: auto; height: 7px; margin: 0; }
+.ttf-lean .fcol .lnsz .lnxp b { font-size: 14px; line-height: 1; }
+
+/* ---- the keys under the panel: one family ---- */
+.ttf-lean:not([data-portrait]) .acts { gap: 8px; }
+.ttf-lean .acts .abtn.ln-ic { flex: 1 1 0; min-width: 60px; justify-content: center; }
+.ttf-lean .acts .abtn.ln-ic .ic { font-size: 24px; }
+
+/* ---- the hand: the type is the emblem, as in the store ---- */
+.ttf-lean .hand .l1card.k-unit .tword { display: none; }
+
+/* ---- what is drawn over the whole battle reaches the window's edges with the columns (the window's own dims of shell.css,
+   which stand behind the stage, would dim that room twice) ---- */
+body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
+.ttf-lean .ln-land .endveil { left: calc(-1 * var(--sr)); right: calc(-1 * var(--sr)); }
+.ttf-lean .ln-land :is(.bi-veil, .bw-veil) { left: calc(-1 * var(--sr)); right: calc(-1 * var(--sr)); }
+#stage.ttf-lean:has(> .screen.ln-land) :is(.scrim, .fscrim, .chx-scrim) { left: -1000px; right: -1000px; }
+
+/* ---- the plates: numbers and pictures; the button says what is next ---- */
+.ttf-lean .endplate .ech.rw .erl > small, .ttf-lean .endplate .ech.rw:not(.forf) .erl > em { display: none; }
+.ttf-lean:not([data-portrait]) .endplate .er { font-size: 20px; }
+.ttf-lean:not([data-portrait]) .endplate .er .erv { font-size: 22px; }
+.ttf-lean:not([data-portrait]) .endplate .ladder small, .ttf-lean:not([data-portrait]) .endplate .elad small { font-size: 15px; }
+.ttf-lean .endplate .om-ln { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 24px; line-height: 1.3; color: var(--ink); }
+.ttf-lean .endplate .om-ln.ok .ic { color: var(--ink-forest); }
+.ttf-lean .endplate .om-ln.no, .ttf-lean .endplate .om-ln.no .ic { color: var(--wax); }
+.ttf-lean .endplate.objmiss .om-why { margin: 6px 0 4px; }
+.ttf-lean .endplate .efnx, .ttf-lean .endplate .esg em, .ttf-lean .endplate .est b { display: none; }
+.ttf-lean .endplate .egs { font-size: 0; }
+.ttf-lean .endplate .efn em { margin-left: 8px; font-style: normal; font-weight: 700; color: var(--ink-forest); }
+.ttf-lean:not([data-portrait]) .endplate .efi .fxpb.efb { width: 110px; height: 8px; }
+.ttf-lean:not([data-portrait]) .endplate .efn { font-size: 19px; color: var(--ink); }
+.ttf-lean:not([data-portrait]) .endplate .erung small { font-size: 15px; }
+.ttf-lean .fcol.fbcol .fgrp .fgd { display: none; }
+
+/* ---- the formation's card (a tap on a size): its name on one line ---- */
+.ttf-lean .fref .frh .lab { font-size: 15px; letter-spacing: .04em; }
+
+/* ---- a sideways phone draws the stage small: the plates and the last play's question larger in their room ---- */
+.ttf-lean .ln-land .endplate { transform-origin: 0 0; scale: var(--ep, 1); }
+#stage.ttf-lean[data-small="2"]:has(> .screen.ln-land) > .l1-modal.lastplay > .pnl { transform-origin: 50% 0; scale: 1.4; }
+
+/* ---- the upright phone: the formation's name whole on its chip ---- */
+#stage.ttf-lean[data-portrait] .screen .pb-chip.pb-form small { letter-spacing: .02em; }
+
+/* ---- the count: the band's heading, and the × under each gold (its word above the rail says the same one) ---- */
+.ttf-lean .cnt-l { font-size: 0; }
+.ttf-lean .cnt-tw .ct .ct-bd small, .ttf-lean .ct .ct-bd small { display: none; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -60909,6 +61010,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       var sv = { up: s.up, drill: v.drill };
       var bar = top && !v.full ? '<span class="fxpb chip" role="img" aria-label="' + esc(gw) + '"><i style="width:' + Math.round(v.frac * 100) + '%"></i></span>' : '';
       var say = v.name + ', ' + s.size + ' units, ×' + fmt(x) + (ngs ? ', ' + ngs : on ? ', scoring now' : '') + (s.half ? ', half its × this battle' : '') + (top ? '; ' + gw : '') + (upMarks(sv, tunOf(o)).length ? '; upgrades: ' + upMarks(sv, tunOf(o)).map(function (q) { return q.say; }).join(', ') : '');
+      // (lean battle: the shape and its ×, the count of the units under the shape; the bar and its count on the newest)
+      if (o.lean) {
+        var am = upMarks(sv, tunOf(o)).length ? upMarksHtml(sv, tunOf(o), 'chip') : '';
+        return '<div class="l1plaque s-chip teach form fchip fban fbsz lnsz' + (on ? ' lit' : '') + (top ? ' fbtop' : '') + (o.tapped === 'banner' ? ' ftap' : '') + '" data-fid="banner" data-size="' + s.size + '" role="button" tabindex="0" title="' + esc(rn + (top ? '. ' + cap1(gw) : '')) + '" aria-label="' + esc(say) + '">' +
+          '<div class="gp gform">' + fexact(s.rows, s.up) + '</div>' + chip('×' + fmt(x), true) + am + (bar ? '<span class="lnxp">' + bar + '<b>' + v.xp + '/' + v.need + '</b></span>' : '') + '</div>';
+      }
       return '<div class="l1plaque s-chip teach form fchip fban fbsz' + (on ? ' lit' : '') + (top ? ' fbtop' : '') + (o.tapped === 'banner' ? ' ftap' : '') + '" data-fid="banner" data-size="' + s.size + '" role="button" tabindex="0" aria-label="' + esc(say) + '">' +
         '<div class="gp gform">' + fexact(s.rows, s.up) + '</div>' +
         // 2026-12-11 (owner: with seven sizes held the rows' two-line names ran into the line under them): the row says
@@ -60932,9 +61039,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="frh"><span class="lab">' + esc(v.name) + '</span><button type="button" class="frx" data-fr="close">Close</button></div>' +
       '<div class="frmain"><div class="frm" role="img" aria-label="' + esc('Its shape: ' + v.size + ' units, ' + v.words) + '">' + fbig(v.rows, pick ? pick.up : v0.up) + '</div>' +
       '<div class="frst"><span class="frlv">' + v.size + ' units' + (v.size <= v.cap ? '<small> of ' + v.cap + '</small>' : '') + '</span><b class="frxx">×' + fmt(v.x) + '</b>' +
-      '<span class="frw">' + esc(v.words) + '</span>' + upMarksHtml(pick ? { up: pick.up, drill: v0.drill } : v0, o && o.T, 'ref') + '<span class="frb">' + esc(bannerBoardWords(v.onSizes && v.onSizes.length ? v.onSizes : v.onSize)) + '</span></div></div>' +
-      '<div class="fline"><span class="fline-c">' + (v0.up && upMarks(v0, o && o.T).length ? 'Every size still scores at its own ×, with the upgrades on the tiles it holds' : 'Every size still scores, each at its own ×') + '</span>' + bannerLineHtml(v0, { cls: 'ref', marks: true, words: 'short', pick: v.size }) + '</div>' +
-      bannerGrowHtml(v, { cls: 'ref' }) + '</div>';
+      (o && o.lean ? '' : '<span class="frw">' + esc(v.words) + '</span>') + upMarksHtml(pick ? { up: pick.up, drill: v0.drill } : v0, o && o.T, 'ref') + '<span class="frb">' + esc(bannerBoardWords(v.onSizes && v.onSizes.length ? v.onSizes : v.onSize)) + '</span></div></div>' +
+      '<div class="fline">' + (o && o.lean ? '' : '<span class="fline-c">' + (v0.up && upMarks(v0, o && o.T).length ? 'Every size still scores at its own ×, with the upgrades on the tiles it holds' : 'Every size still scores, each at its own ×') + '</span>') + bannerLineHtml(v0, { cls: 'ref', marks: true, words: 'short', pick: v.size }) + '</div>' +
+      bannerGrowHtml(v, { cls: 'ref', words: o && o.lean ? false : undefined }) + '</div>';
   }
   /** one001 rules 15 (wave 10 review S3): on a split field (the walled Siege, the Field of Kings) each front's scoring Banner
    *  group, its name, units and × [{name, n, x}], in the fronts' order (the plaques stay compact: same-size groups with
@@ -62626,11 +62733,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       var bc = bv.size + ' units of ' + bv.cap, split = o.st && C.sidesOf ? C.sidesOf(o.st) : null;
       var gnow = o.st ? bannerGroupsNow(o.st) : [], ng = gnow.length;
       return '<div class="pnl fcol fbcol' + (rv ? ' rv' : '') + '" role="group" aria-label="' + esc(bv.name + ': ' + bc) + '">' +
-        '<div class="fch"><span class="lab">' + esc(bv.name) + '</span><span class="fcnt">' + esc(bc) + '</span></div>' +
+        '<div class="fch"><span class="lab">' + esc(bv.name) + '</span><span class="fcnt">' + (o.lean ? bv.size + ' / ' + bv.cap : esc(bc)) + '</span></div>' +
         // (one001 rules 18: on a split field the panel says so too - one scoring group a side / a front; rules 32: each side's
         // own groups, and with two or more groups scoring how many and their sizes)
         // (one002 rules 3: The Free Company - no formation in his battles: the panel says it stands down)
-        (o.st && C.pactsOf && C.pactsOf(o.st).noForm ? '<div class="fhint fnote">Stood down: The Free Company fights with no formation</div>' : rv ? '<div class="fhint fnote">Smaller formations score half their ×</div>' : ng > 1 ? '<div class="fhint fnote fgrp">' + esc(ng + ' formations score') + '<span class="fgd">' + esc(': ' + gnow.map(function (g) { return g.n + ' units ×' + fmt(g.x); }).join(', ')) + '</span></div>' : split ? '<div class="fhint fnote">' + (split.siege ? 'Each side scores its own formations' : 'Each front scores its own formations') + '</div>' : o.hint ? '<div class="fhint">Tap: see it on the board · Hold: details</div>' : '') +
+        (o.st && C.pactsOf && C.pactsOf(o.st).noForm ? '<div class="fhint fnote">Stood down: The Free Company fights with no formation</div>' : rv ? '<div class="fhint fnote">Smaller formations score half their ×</div>' : ng > 1 ? '<div class="fhint fnote fgrp">' + esc(ng + ' formations score') + '<span class="fgd">' + esc(': ' + gnow.map(function (g) { return g.n + ' units ×' + fmt(g.x); }).join(', ')) + '</span></div>' : split ? '<div class="fhint fnote">' + (split.siege ? 'Each side scores its own formations' : 'Each front scores its own formations') + '</div>' : o.hint && !o.lean ? '<div class="fhint">Tap: see it on the board · Hold: details</div>' : '') +
         '<div class="fcl">' + bannerPlaques(o).join('') + '</div></div>';
     }
     var sv = o.run ? formSlotsView(o.run, o.learned) : null;
@@ -62643,7 +62750,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       '<div class="fch"><span class="lab">' + (rv ? 'Counted' : 'Formations') + '</span><span class="fcnt">' + esc(cnt) + '</span></div>' +
       // var001 rules 6: the battle's hint for the chips (a tap lights the groups, a hold opens the view)
       // (2026-12-04, formation reference: a tap opens the reference card and lights the groups)
-      (o.hint && on.length ? '<div class="fhint">Tap: see it on the board · Hold: details</div>' : '') +
+      (o.hint && !o.lean && on.length ? '<div class="fhint">Tap: see it on the board · Hold: details</div>' : '') +
       '<div class="fcl">' + rows.join('') + '</div></div>';
   }
   /** The drawer's panel: a head (Formations, n of 15 learned, a close button) and the 3 x 5 cells. */
@@ -65973,7 +66080,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     if (!r) return '';
     return '<span class="ocd cd-' + cd.state + '" data-r="cd-' + id + '">' + esc(r.text) + (cd.note && last ? '<em>' + esc(cd.note) + '</em>' : '') + '</span>';
   }
-  function objHtml(st, cd) {
+  function objHtml(st, cd, ln) {
     const sc = C.scenarioOf ? C.scenarioOf(st) : null;
     // (var001 rules 9: The Grand Field has no objective: its banners sit under the score instead)
     if (!sc || !(sc.objectives || []).length) return '';
@@ -65981,7 +66088,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const over = !!(R && R.battleOver && R.battleOver(st));
     // (the note once, under the last objective the countdown lists)
     const ids = cd && cd.rows ? sc.objectives.map((o, k) => 'ob:' + k).filter((id) => cd.rows[id]) : [];
-    return '<div class="sc-objs" data-r="objs"><div class="lab">' + icon('flag') + esc(sc.name) + '</div>' + sc.objectives.map((o0, k) => {
+    return '<div class="sc-objs" data-r="objs">' + (ln ? '' : '<div class="lab">' + icon('flag') + esc(sc.name) + '</div>') + sc.objectives.map((o0, k) => {
       const o = over && !o0.met ? Object.assign({}, o0, { failed: true }) : o0;
       const cls = o.failed ? ' fail' : o.met ? ' met' : '', left = (o.by || 1) - (st.turn || 0);
       const held = (st.scenario && st.scenario.held) || [];
@@ -65991,15 +66098,28 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const ox = o.hero && held.length ? '<span class="ox"> · ' + (held.length === 1 ? 'your hero waits' : 'your ' + held.length + ' heroes wait') + ' in reserve until the Keep opens</span>' : '';
       const cdl = !o.met && !o.failed && !over && o.kind !== 'seize' ? cdLine(cd, 'ob:' + k, ids[ids.length - 1] === 'ob:' + k) : '';
       const cdc = cdl ? ' cd-' + cd.state : '';
+      // (lean, 2026-12-30: the goal and its count; a tap opens the rest, with the scenario's own rule under the last one; a
+      // countdown gone amber or red, a Seize running out and a goal that failed say so in full unasked)
+      if (ln) {
+        const ct = /\d+\/\d+/.exec(sub || ''), more = [String(sub || '').replace(/ · (\d+ turns left|last turn to seize)$/, ''), ox ? ox.replace(/<[^>]*>/g, '').replace(/^ · /, '').replace(/^y/, 'Y') : ''].concat(k === sc.objectives.length - 1 ? [scenHint(st)] : []).filter(Boolean);
+        const tl = o.kind === 'seize' && !o.met && !o.failed ? '<span class="ocd">' + (left > 1 ? left + ' turns left' : 'Last turn to seize') + '</span>' : cdl && cd.state !== 'ok' ? cdl : '';
+        return '<div class="sc-ob ln-ob' + cls + cdc + (o.kind === 'seize' && !o.met && !o.failed && left <= 1 ? ' warn' : '') + '" data-kind="' + o.kind + '" data-a="obx" role="button" tabindex="0" aria-label="' + esc(o.goal + '. ' + more.join('. ')) + '"><span class="oi">' + icon(o.failed ? 'xmark' : o.met ? 'check' : 'flag') + '</span>' +
+          '<span class="ot">' + esc(o.goal) + tl + '<span class="ln-more">' + more.map((x) => '<small>' + esc(x) + '</small>').join('') + '</span></span>' + (ct ? '<b class="ln-ct">' + ct[0] + '</b>' : '') + '</div>';
+      }
       return '<div class="sc-ob' + cls + cdc + (o.kind === 'seize' && !o.met && !o.failed && left <= 1 ? ' warn' : '') + '" data-kind="' + o.kind + '"' + (ox ? ' data-a="obx"' : '') + '><span class="oi">' + icon(o.failed ? 'xmark' : o.met ? 'check' : 'flag') + '</span>' +
         '<span class="ot">' + esc(o.goal) + '<small>' + esc(sub) + ox + '</small>' + cdl + '</span></div>';
     }).join('') + '</div>';
+  }
+  /** A scenario's restriction in one line (SCEN_HINT), or ''. */
+  function scenHint(st) {
+    const sc = C.scenarioOf ? C.scenarioOf(st) : null, h = sc ? SCEN_HINT[sc.id] : '';
+    return (typeof h === 'function' ? h(st.tun || C.TUN_DEFAULT) : h) || '';
   }
   /** The banner over a scenario battle's board: its flag, name and restriction (SCEN_HINT). */
   function scenBanner(st) {
     const sc = C.scenarioOf ? C.scenarioOf(st) : null;
     if (!sc) return '';
-    const hint = typeof SCEN_HINT[sc.id] === 'function' ? SCEN_HINT[sc.id](st.tun || C.TUN_DEFAULT) : SCEN_HINT[sc.id];
+    const hint = scenHint(st);
     return icon('flag') + '<b>' + esc(sc.name) + '</b>' + (hint ? '<span class="sep">·</span>' + esc(hint) : '');
   }
   /** Why a scenario refuses held card `card` on slot `slot`, or null: {text, icon}. Pure (tests). */
@@ -66049,13 +66169,16 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** 2026-11-15 (user): a scenario lost on its objective while the score beat the target gets its own
    *  plate that says so: the score was great, the objective was not met (pure; tests). null when the
    *  battle was not lost that way. */
-  function objMissHtml(sd) {
+  function objMissHtml(sd, ln) {
     if (!sd || sd.won || sd.siege || sd.fronts || !Array.isArray(sd.objectives) || !(sd.sum >= sd.target)) return null;
     const miss = sd.objectives.filter((o) => !o.met);
     if (!miss.length) return null;
     const r = sd.target > 0 ? sd.sum / sd.target : 0;
     const x = r >= 1.05 ? '×' + (Math.round(r * 10) / 10) : '';
     const [ts, tt] = bigPair(sd.sum, sd.target);
+    // (lean: the score beside the target it beat, then what was missed)
+    if (ln) return '<div class="om-ln ok">' + icon('check') + '<b>' + ts + '</b> of ' + tt + '</div>' + miss.map((o) => '<div class="om-ln no">' + icon('xmark') + esc(o.goal) + (/\d+\/\d+/.test(o.text || '') ? ' <b>' + /\d+\/\d+/.exec(o.text)[0] + '</b>' : '') + '</div>').join('') +
+      '<div class="om-why">Every objective must be met to win.</div>';
     return '<div class="om-score">You scored <b>' + ts + '</b>' + (x ? ', <b>' + x + '</b> the <b>' + tt + '</b> you needed. A great score!' : ', enough for the <b>' + tt + '</b> you needed.') + '</div>' +
       '<div class="om-why">But a scenario is only won with every objective met, and ' + (miss.length > 1 ? 'these were not' : 'this one was not') + ':</div>' +
       '<div class="eobj">' + miss.map((o) => '<span>' + icon('xmark') + esc(o.goal) + (o.text ? ' <i>(' + esc(o.text) + ')</i>' : '') + '</span>').join('') + '</div>';
@@ -66069,7 +66192,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
    * reward and where it stands (met / not yet, a count for two tiles; the battle over: met or missed). view: the
    * state a held card's preview would leave (the chip shows what the placement would make). Pure (tests).
    */
-  function boardObjHtml(st, view) {
+  function boardObjHtml(st, view, ln) {
     const o = C.objectiveOf ? C.objectiveOf(st, view || null) : null;
     if (!o) return '';
     const over = !view && !!(R && R.battleOver && R.battleOver(st));
@@ -66083,6 +66206,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       now = o.tileName + (o.n > 1 ? 's' : '') + ': ' + o.tiles.map((t) => (typeof t.value === 'number' ? N(t.value) : '–')).join(' · ') + ' of ' + N(o.value) + (o.met ? ' · met' : over ? ' · missed' : '');
     }
     const rw = o.reward ? '<b class="bo-rw">' + icon(o.reward.kind === 'gold' ? 'gold' : 'card') + esc(objRewardText(o.reward)) + '</b>' : '';
+    // (lean: "Bonus", the goal, the reward; its count where it has one)
+    if (ln) {
+      const ct = vs.length ? now.replace(/^[^:]*: /, '').replace(/ of /, ' / ').replace(/ · (met|missed)$/, '') : o.n > 1 ? o.have + '/' + o.n : '';
+      return '<div class="sc-objs bo' + (view ? ' pv' : '') + '" data-r="bobj"><div class="sc-ob ln-ob' + cls + '" data-kind="board" data-a="obx" role="button" tabindex="0" aria-label="' + esc('Optional bonus: ' + o.goal + ', reward ' + objRewardText(o.reward) + ', ' + now) + '"><span class="oi">' + icon(o.met ? 'check' : over ? 'xmark' : 'flag') + '</span>' +
+        '<span class="ot"><span class="bo-hd">Bonus</span>' + esc(o.goal) + (ct ? '<b class="ln-ct">' + esc(ct) + '</b>' : '') + '<span class="ln-more"><small>Optional: the battle is won without it</small></span></span>' + rw + '</div></div>';
+    }
     return '<div class="sc-objs bo' + (view ? ' pv' : '') + '" data-r="bobj"><div class="sc-ob' + cls + '" data-kind="board"><span class="oi">' + icon(o.met ? 'check' : over ? 'xmark' : 'flag') + '</span>' +
       // (owner 2026-11-27: several players did not see it was optional) a heading says so before the goal is read: two
       // words on one line ("Bonus objective · optional" wrapped its last word onto a line of its own in the panel)
@@ -66153,7 +66282,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The Victory plate's formations row from plateFormXp's records (`recs`; run: the run before the battle): each
    *  formation's experience gained ("Shield Wall +2 xp", its bar, 3/4), and a level-up as a small moment of its own (its
    *  new shape, "Lv 3", its ×N; .up pops in, violet). '' for none. Pure (tests). */
-  function formXpRowHtml(run, recs) {
+  function formXpRowHtml(run, recs, ln0) {
     const K = globalThis.L1Cards;
     if (!recs || !recs.length || !K) return '';
     const T = (run && run.tun) || C.TUN_DEFAULT, nm = (id) => (K.formShapeName ? K.formShapeName(run, id) : ((C.FORMATIONS || []).find((f) => f.id === id) || {}).name || id);
@@ -66183,6 +66312,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         const xv = { top: 2, max: false, xp: r.xp, need, frac: need ? Math.min(1, r.xp / need) : 0 };
         // one003 rules 10: completed more than once (Run.gainFormXp r.done) - "+2 experience: completed twice"
         const done = r.done > 1 ? ': completed ' + (r.done === 2 ? 'twice' : r.done === 3 ? 'three times' : r.done + ' times') : '';
+        // (lean: the units it has, the bar, what this battle gave and where it stands; the words in its label)
+        if (ln0) return ledgerRow({ cls: 'efi', attrs: ' data-fid="' + esc(r.id) + '" title="' + esc(fm(left) + ' more experience to grow') + '" aria-label="' + esc(ln + ', ' + r.size + ' units: +' + fm(r.gained) + ' experience' + done + ', ' + fm(r.xp) + ' of ' + need) + '"', ic: glyph(r.id, 1),
+          name: esc(r.size + ' units'), sub: (K.formXpBar ? K.formXpBar(xv, { cls: 'efb' }) : '') + '<span class="efn">' + fm(r.xp) + '/' + need + '<em>+' + fm(r.gained) + '</em></span>' });
         return ledgerRow({ cls: 'efi', attrs: ' data-fid="' + esc(r.id) + '" aria-label="' + esc(ln + ', ' + r.size + ' units: +' + fm(r.gained) + ' experience' + done + ', ' + fm(r.xp) + ' of ' + need + '; it grows after ' + fm(left) + ' more') + '"', ic: glyph(r.id, 1),
           name: esc(r.size + ' units') + ' <i>' + esc('growing to ' + (r.size + 1)) + '</i>', sub: (K.formXpBar ? K.formXpBar(xv, { cls: 'efb' }) : '') + '<span class="efn">' + esc('+' + fm(r.gained) + (done ? ' experience' + done : '') + ' · ' + fm(r.xp) + ' of ' + need + ' experience · ' + fm(left) + ' more to grow') + '</span>' });
       }
@@ -66256,7 +66388,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The smallest the formation reference card is drawn to stay under the score panel (placeRef). */
   const REF_MIN = 0.8;
   function colPlan(o) {
-    const foot = STAGE_H - 10, ex = o.extra > 0 ? 18 + o.extra - 16 : 0, F = o.forms || [0, 0, 0, 0];
+    const foot = o.foot || STAGE_H - 10, ex = o.extra > 0 ? 18 + o.extra - 16 : 0, F = o.forms || [0, 0, 0, 0];
     for (let lv = 0; lv <= 2; lv++) {
       const room = foot - (84 + (o.score[lv] || o.score[0] || 0) + ex + 14), last = lv >= 1 ? 3 : 2;
       let look = 0;
@@ -66343,6 +66475,64 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** ... and the fonts: a fit is kept only when no font was still loading once it was measured (a face the measure
      *  itself asked for is loading then), so a fit made in a fallback font is made again next render, as before. */
     const fontsReady = () => typeof document === 'undefined' || !document.fonts || document.fonts.status !== 'loading';
+    // ---- 2026-12-30: the lean battle (css/battle-lean.css) ----------------------------------------------------------
+    /** Is the lean switch on (L1App.lean)? With it off nothing below draws or places anything. */
+    const lean = () => !!(app.lean && app.lean());
+    /** ... on the landscape stage (the portrait one is ui/phone.js's: it lays the parts out itself)? */
+    const leanLand = () => lean() && !!app.sideRoom && (globalThis.innerWidth || 0) > (globalThis.innerHeight || 0) && !phoneOn();
+    /**
+     * The lean landscape layout. The stage is 1180 x 820 and most windows are wider: the columns take that room at the sides
+     * (moved out by ox, drawn larger: zl the generals and the orders, zr the right column) and the board takes the height the
+     * banner leaves (kb, moved up by by). Everything is a CSS scale / translate on the parts as they stand, so each panel's
+     * own fit still counts in its own px: L.ft(m) is the stage's foot less m in the right column's px. All 1 and 0 when off.
+     */
+    const L = { on: false, zl: 1, zr: 1, cl: 1, cr: 1, ox: 0, kb: 1, by: 0, vk: null };
+    L.ft = (m, z) => 84 + (STAGE_H - m - 84) / (z || L.zr);
+    // (a stage point in the right column's own px)
+    L.rx = (x) => 1158 - (1158 + L.ox - x) / L.zr;
+    L.ry = (y) => 84 + (y - 84) / L.zr;
+    function leanVars() {
+      const v = { '--lx': L.ox + 'px', '--sr': Math.ceil(L.on ? app.sideRoom() + 2 : 0) + 'px', '--zl': L.zl.toFixed(3), '--zr': L.zr.toFixed(3), '--kb': L.kb.toFixed(3), '--by': L.by + 'px', '--zp': (L.zp || 1).toFixed(3) };
+      for (const k of Object.keys(v)) { if (L.on) root.style.setProperty(k, v[k]); else root.style.removeProperty(k); }
+      root.classList.toggle('ln-land', L.on);
+      if (!L.on && !root.getAttribute('style')) root.removeAttribute('style');
+    }
+    /** Measure the window and the board once a window (viewKey): the board's scale, then what is left for the columns. */
+    function leanFit() {
+      const on = leanLand(), vk = viewKey() + (on ? 'L' : '');
+      if (L.vk === vk || (!on && !L.on)) { L.vk = vk; return; }
+      Object.assign(L, { on, zl: 1, zr: 1, cl: 1, cr: 1, ox: 0, kb: 1, by: 0, vk });
+      leanVars();
+      S.handTopK = null; S.lane = null; S.cmpKey = null; S.gensKey = null;
+      if (!on) { el.acts.style.removeProperty('--oy'); el.peek.style.removeProperty('--oy'); return; }
+      const pl = el.board.querySelector('.plane'), b = pl ? stageBox(pl) : null, bx = Math.max(0, app.sideRoom());
+      let bl = BOARD_X - geo.W / 2, br = BOARD_X + geo.W / 2;
+      if (b) {
+        // (a battle whose rule stands over the board on its first turn keeps that line's room all battle: the board never
+        // changes size under the player)
+        const top = scenBanner(S.st) || C.siegeOf && C.siegeOf(S.st) || S.st.bossBattle || S.st.ground ? 112 : 90, room = 566 - top;
+        const kb = Math.max(1, Math.min(1.45, room / (b.b - b.t), (1180 + 2 * bx - 2 * (240 + 60)) / (b.r - b.l)));
+        const half = (b.r - b.l) / 2 * kb;
+        L.kb = Math.floor(kb * 200) / 200;
+        // (centred in its room, never moved down onto the hand)
+        const h = (b.b - b.t) * L.kb, want = Math.max(top, Math.min(566 - h, top + (room - h) * 0.6)), at = b.t - el.board.offsetTop;
+        L.by = Math.round(want - (el.board.offsetTop + at * L.kb));
+        bl = (b.l + b.r) / 2 - half; br = (b.l + b.r) / 2 + half;
+      }
+      // (a window no wider than the stage, an iPad's: the hand needs the width between the columns, which keep their size)
+      if (bx >= 60) {
+        const cap = Math.max(1.25, Math.min(1.8, 1.2 / stageK())), out = bx - 6;
+        L.cl = Math.max(1, Math.min(cap, (bl - 28 - 22 + out) / 240));
+        L.cr = Math.max(1, Math.min(cap, (1158 + out - br - 28) / 260));
+        // the columns stand at the room's edge, or nearer when that would leave a wide gap beside the board
+        L.ox = Math.round(Math.max(0, Math.min(out, Math.max(out - (bl - 28 - 22 + out - 240 * L.cl) * 0.5, out - (1158 + out - br - 28 - 260 * L.cr) * 0.5))));
+      }
+      L.zl = L.cl; L.zr = L.cr;
+      // (the prompt under the board, between the columns: larger only where the stage is drawn small, a phone's)
+      const free = 2 * Math.min(1158 + L.ox - 260 * L.cr - 585, 585 - (22 - L.ox + 240 * L.cl)) - 24;
+      L.zp = stageK() < 0.62 ? Math.max(1, Math.min(1.5, free / 590)) : 1;
+      leanVars();
+    }
     /** The actions 18 px under the score panel, the next hand 16 px under those (18 px under the panel
      *  when there are none). P1 (PERF-01): placed once the frame's layout is done (a ResizeObserver on
      *  the panel and the actions runs before the paint), never by a layout probe inside a render. */
@@ -66361,6 +66551,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const aBot = ah && el.acts.children.length ? moved(el.acts, at) + ah : 0, pBot = ph && el.peek.children.length ? moved(el.peek, pt) + ph : 0;
       el.acts.style.top = at + 'px';
       el.peek.style.top = pt + 'px';
+      if (L.on) { el.acts.style.setProperty('--oy', (84 - at) + 'px'); el.peek.style.setProperty('--oy', (84 - pt) + 'px'); }
       placeTab({ score: h, bot: Math.max(aBot, pBot), peek: pBot }, lv);
       placeChain();
       placeRef();
@@ -66390,7 +66581,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const hasA = el.acts.children.length > 0, hasP = el.peek.children.length > 0;
       const extra = (hasA ? el.acts.offsetHeight + 16 : 0) + (hasP ? el.peek.offsetHeight + 16 : 0);
       const fh = t ? [0, 1, 2, 3].map((k) => formsH(t, k)) : [0, 0, 0, 0];
-      const plan = colPlan({ score: sh, extra, forms: fh }), k = plan.lv;
+      // (lean: the column as large as its full look still fits the stage; the Undo key's row is counted before the first
+      // play, and a battle's column only ever goes down in size, so it does not breathe as cards are weighed)
+      if (L.on) {
+        const full = sh[0] + Math.max(extra, 68) + 2 + 14 + fh[0], z = Math.max(1, Math.min(L.cr, (STAGE_H - 10 - 84) / full));
+        if (z < L.zr - 0.004) { L.zr = Math.floor(z * 100) / 100; leanVars(); S.lane = null; }
+      }
+      const plan = colPlan({ score: sh, extra, forms: fh, foot: L.ft(10) }), k = plan.lv;
       set(k);
       // still short with the score panel and the Formations panel at their tightest (a boss's tall score panel, the
       // actions and the next hand): the column closes up (colGaps) and the next hand's cards give up the rest (.peek.fit:
@@ -66436,7 +66633,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const t = el.ftab.firstElementChild;
       if (!t) return;
       const bot = (x) => (x.offsetHeight && x.children.length ? x.offsetTop + x.offsetHeight : 0);
-      const above = (col ? Math.max(84 + col.score, col.bot) : Math.max(84 + el.score.offsetHeight, bot(el.acts), bot(el.peek))) + colGaps().pf, room = STAGE_H - 10 - above;
+      const above = (col ? Math.max(84 + col.score, col.bot) : Math.max(84 + el.score.offsetHeight, bot(el.acts), bot(el.peek))) + colGaps().pf, room = L.ft(10) - above;
       // frm002 Wave 0: the panel's height in each of its looks is measured once for its markup (renderTab makes a new
       // panel) and the window's size, and reused: a column that moves costs no layout (formsH)
       // 2026-11-27: a fourth look, .tightest (one row of small roundels), once the score panel is compact too (fitScore)
@@ -66450,9 +66647,24 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // never past the foot: a panel still too tall ends at it (over nothing but the table) - but never over the next
       // hand (2026-12-04: fitScore draws its cards smaller first, so this is only what is left past their smallest)
       const pBot = col ? col.peek || 0 : bot(el.peek);
-      if (formsH(t, k) > room) t.style.top = Math.max(84, pBot ? pBot + colGaps().pf : 0, STAGE_H - 10 - formsH(t, k)) + 'px';
+      if (formsH(t, k) > room) t.style.top = Math.max(84, pBot ? pBot + colGaps().pf : 0, L.ft(10) - formsH(t, k)) + 'px';
       if (!fontsReady()) t._fit = null;
     }
+    /** The switch turned, or the window's shape, mid-battle: the layout and the parts again (never in the end's count). */
+    function leanTurn() {
+      if (S.destroyed) return;
+      L.vk = L.on || lean() ? 'again' : L.vk;
+      if (L.vk !== 'again') return;
+      leanFit();
+      if (S.ending) { placeCol(); return; }
+      S.colH = {}; S.tabLit = undefined;
+      render();
+      renderTab();
+    }
+    let leanT = null;
+    const leanSoon = () => { clearTimeout(leanT); leanT = setTimeout(() => { if (!S.destroyed && L.on && viewKey() + 'L' !== L.vk) leanTurn(); }, 60); };
+    if (app.stage && app.stage.addEventListener) { app.stage.addEventListener('l1:lean', leanTurn); app.stage.addEventListener('l1:shape', leanTurn); }
+    if (globalThis.addEventListener) globalThis.addEventListener('resize', leanSoon);
     const colRO = globalThis.ResizeObserver ? new ResizeObserver(() => { if (!S.destroyed) placeCol(); }) : null;
     if (colRO) { colRO.observe(el.score); colRO.observe(el.acts); colRO.observe(el.peek); }
     el.score.classList.toggle('boss', !!(C.isBossBattle && C.isBossBattle(S.st)));
@@ -66590,7 +66802,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const chips = !!Cards;
       // wmp001 rules 5 (2026-11-18): then an Open seat for each bought, empty seat and one Locked seat while the
       // store sells another (L1Cards.seatChip; never more than one locked)
-      const h = gs.map((g) => (chips ? Cards.genChip(g, { T, gens: gs, st: S.st, rented: !!S.st.rented && S.st.rented === g.id }) : '')).join('') + seatsHtml(S.run, gs) + ordersHtml(sc);
+      const h = gs.map((g) => (chips ? Cards.genChip(g, { T, gens: gs, st: S.st, rented: !!S.st.rented && S.st.rented === g.id }) : '')).join('') + (lean() ? '' : seatsHtml(S.run, gs)) + ordersHtml(sc);
       el.gens.classList.toggle('chips', chips);
       // frm002 Wave 0: the column is rebuilt and measured (fitGens) only when its markup or the window changed; the
       // same chips as last render keep their nodes and their fit (decorateGens below restyles them as before)
@@ -66611,6 +66823,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const g = el.gens, room = STAGE_H - 14;
       g.classList.remove('tight', 'tighter');
       if (!g.offsetHeight) return false;
+      // (lean: the column as large as it fits over the order bar; where it does not fit at its own size, tightened as ever)
+      if (L.on) {
+        const kh = el.kbar && el.kbar.children.length ? el.kbar.offsetHeight : 0, z = Math.max(1, Math.min(L.cl, (STAGE_H - 14 - 84 - (kh ? 12 : 0)) / (g.offsetHeight + kh)));
+        L.zl = Math.floor(z * 100) / 100;
+        leanVars();
+        S.lane = null;
+      }
       fitLines(g);
       if (g.offsetTop + g.offsetHeight <= room) return true;
       g.classList.add('tight');
@@ -66680,7 +66899,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       S.tabLit = lit.join(',') + '|' + ob.key;
       // wmp001 rules 14: the formation slots counted ("2 of 3 slots"), the open and locked ones after the held
       // frm001 formation levels on screen: each chip's level and experience (the run's), and the version scoring now
-      el.ftab.innerHTML = Cards.formsCol({ T, run: S.run, learned: learned(), st: S.st, counted, lit, board: ob.b, tapped: S.fTap || null, hint: true });
+      el.ftab.innerHTML = Cards.formsCol({ T, run: S.run, learned: learned(), st: S.st, counted, lit, board: ob.b, tapped: S.fTap || null, hint: true, lean: L.on });
       placeTab();
       paintFormTap();
     }
@@ -66785,7 +67004,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (the card covers the Formations panel: the formations held ride on its head as tabs that switch it)
       const tabs = (Cards.formsList({ T, run: S.run, learned: learned(), st: S.st }) || []).filter((y) => y.on);
       const fg = formGroups(id);
-      el.fref.innerHTML = Cards.formRefHtml(v, { board: fg.map((g) => g.level), shapes: fg.map((g) => g.shape), tabs, size: S.fSize || 0 });
+      el.fref.innerHTML = Cards.formRefHtml(v, { board: fg.map((g) => g.level), shapes: fg.map((g) => g.shape), tabs, size: S.fSize || 0, lean: lean() });
       placeRef();
       paintFormTap();
     }
@@ -66799,8 +67018,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (!n) return;
       const t = el.ftab.firstElementChild;
       const left = t ? t.offsetLeft : 898, w = t ? t.offsetWidth : 260;
-      let bot = STAGE_H - 10;
-      if (el.hand.children.length && !el.hand.classList.contains('empty') && el.hand.offsetLeft + el.hand.offsetWidth > left - 8) bot = Math.min(bot, el.hand.offsetTop - 8);
+      let bot = L.ft(10);
+      if (el.hand.children.length && !el.hand.classList.contains('empty') && L.rx(el.hand.offsetLeft + el.hand.offsetWidth) > left - 8) bot = Math.min(bot, L.ry(el.hand.offsetTop) - 8);
       n.style.left = left + 'px';
       n.style.width = w + 'px';
       n.style.maxHeight = Math.max(160, bot - 90) + 'px';
@@ -66812,7 +67031,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // smaller (never under REF_MIN of its size); only past all that over the score panel's foot. Its height is read as
       // drawn (the stage's scale divided out), so a zoomed card measures true in every browser.
       const sg = app.stage || root, sr = sg && sg.getBoundingClientRect ? sg.getBoundingClientRect() : null, sc = sr && sg.offsetWidth ? sr.width / sg.offsetWidth : 1;
-      const tall = () => { const r = n.getBoundingClientRect ? n.getBoundingClientRect() : null; return r && r.height && sc > 0 ? r.height / sc : n.offsetHeight; };
+      const tall = () => { const r = n.getBoundingClientRect ? n.getBoundingClientRect() : null; return r && r.height && sc > 0 ? r.height / sc / L.zr : n.offsetHeight; };
       n.classList.remove('cmp', 'cmp2');
       n.style.zoom = '';
       if (tall() > room) n.classList.add('cmp');
@@ -67216,6 +67435,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     function placeChain() {
       if (!el.chain.classList.contains('on')) return;
       el.chain.classList.remove('side', 'cmp');
+      if (L.on) { placeChainLean(); return; }
+      el.chain.style.removeProperty('--zc');
       const sh = el.chain.offsetHeight || 44;
       const gy = el.gens.offsetTop + el.gens.offsetHeight + 18;
       // one001 rules 18 (the owner's PC: the order bar hid the preview): the order bar (and an order's or the Treasury's card
@@ -67237,6 +67458,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       el.chain.classList.toggle('side', right);
       const vis = cmp ? (el.chain.offsetHeight || sh) * 0.82 : sh;
       el.chain.style.top = Math.round(right ? Math.max(84, Math.min(fBot + 10, STAGE_H - vis - 12)) : floorL - vis) + 'px';
+    }
+    /** ... in the lean layout (stage px as drawn): under the generals, else under the Formations panel, whichever has the
+     *  room, at its column's size; a size smaller when neither has. */
+    function placeChainLean() {
+      const tb = el.ftab.firstElementChild, kp = el.kbar.querySelector('.kpop'), sh = el.chain.offsetHeight || 44;
+      const kt = [kp, el.kbar.children.length ? el.kbar : null].map((x) => (x && x.offsetHeight ? stageBox(x).t : STAGE_H - 2)), floor = Math.min(...kt) - 10;
+      const gb = el.gens.children.length ? stageBox(el.gens).b + 12 : 84, fb = (tb ? stageBox(tb).b : 600) + 10, rl = floor - gb, rr = STAGE_H - 12 - fb;
+      const right = rl < sh && rr > rl, room = right ? rr : rl, z = Math.max(0.82, Math.min(right ? L.zr : L.zl, room / sh));
+      el.chain.classList.toggle('side', right);
+      el.chain.style.setProperty('--zc', z.toFixed(3));
+      el.chain.style.top = Math.round(right ? Math.max(84, Math.min(fb, STAGE_H - 12 - sh * z)) : Math.min(gb, floor - sh * z)) + 'px';
     }
     /** The selection ring on the tapped unit's tile and plate (slot null: none). */
     function markTap(slot) {
@@ -67425,7 +67657,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (kx && !done && N === kFrom && S.khanSeen !== S.st.turn) { S.khanSeen = S.st.turn; setTimeout(() => legendCall('The Khan: ' + (/^(8|11|18)$/.test(String(M)) ? 'an ' : 'a ') + M + 'th turn'), 600); }
       let part = '';
       // rules 9: each part has its own target (a rules 8 save: the two parts add up)
-      if (sd.fields) part = '<div class="sc-part">Field ' + sd.fields.n + ' of ' + sd.fields.of + ' · ' + esc(sd.fields.name || '') + (sd.part1 ? ' · so far <b>' + big(sd.part1) + '</b>' : '') + '</div>';
+      if (lean() && sd.part === 1 && !sd.fields) part = '<div class="sc-part">Part 1 of 2</div>';
+      else if (sd.fields) part = '<div class="sc-part">Field ' + sd.fields.n + ' of ' + sd.fields.of + ' · ' + esc(sd.fields.name || '') + (sd.part1 ? ' · so far <b>' + big(sd.part1) + '</b>' : '') + '</div>';
       else if (sd.part === 1) part = '<div class="sc-part">Part 1 of 2 · ' + (sd.split ? 'each part has its own target' : 'both parts add up') + '</div>';
       else if (sd.part === 2) part = sd.split ? '<div class="sc-part">Part 2 of 2 · part 1 ' + icon('check') + '<b>' + bigPair(sd.part1, sd.part1Target).join('</b>/') + '</div>'
         : '<div class="sc-part">Part 2 · part 1 scored <b>' + big(sd.part1) + '</b></div>';
@@ -67440,6 +67673,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         skKindHtml(S.st, S.run) + (globalThis.L1Coalition ? L1Coalition.chipHtml(S.st.coal) : '');
       // rules 8: the walled Siege shows its two sides in place of the one target
       const sg = sd.siege, kf = Array.isArray(sd.fronts) ? sd.fronts : null;
+      // (lean, 2026-12-30: no word over a number its icon or its bar already names; the wager's tag keeps its line)
+      const LN = lean(), wg = wagerTag(sd), tl = LN ? (wg ? '<div class="lab ln-wg">' + wg + '</div>' : '') : '<div class="lab">Target' + wg + '</div>';
       let head, rows = null, rowsSel = null;
       if (kf) {
         // war050 rules 5: the Field of Kings: its three fronts in place of the one target
@@ -67476,11 +67711,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // "I want the big red target to remain identical"): the target's icon and number stay exactly as
         // before it was met; the next bonus's gold coin and the band pips sit beside them (wrapping under
         // a long number); user: "just add the attached stuff to the right" (the label stays Target)
-        head = '<div class="lab">Target' + wagerTag(sd) + '</div>' +
+        head = tl +
           '<div class="sc-tgt mb' + tdz(tgtT) + (fe >= 0 ? flip : stampB) + '"><span class="v">' + icon('target') + tgtSpan(tgtT, sd.target) + '</span>' +
           '<span class="mbx">' + (bs.next ? '<span class="bcoin" aria-label="+' + b.gold + ' gold">+' + b.gold + '</span>' : '') + pipsHtml(bs, true, be) + '</span></div>';
       } else {
-        head = '<div class="lab">Target' + wagerTag(sd) + '</div><div class="sc-tgt' + tdz(tgtT) + (met ? ' met' : '') + flip + '"><span class="v">' + icon(met ? 'check' : 'target') + tgtSpan(tgtT, sd.target) + '</span>' +
+        head = tl + '<div class="sc-tgt' + tdz(tgtT) + (met ? ' met' : '') + flip + '"><span class="v">' + icon(met ? 'check' : 'target') + tgtSpan(tgtT, sd.target) + '</span>' +
           (bs ? pipsHtml(bs, met, -1) : '') + '</div>';
       }
       // PLAN 63: a preview's total is what it WOULD make: pale brass
@@ -67497,14 +67732,31 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       return {
         totCls, show, showT, tgtT, dl, rows, head, rowsSel,
         html: head +
-          (sg || kf ? '' : '<div class="lab sc-ml">Score' + meter + '</div>') +
+          (sg || kf ? '' : '<div class="lab sc-ml">' + (LN ? '' : 'Score') + meter + '</div>') +
           '<div class="' + totCls + '">' + (sg || kf ? '<span class="sgl">Total</span>' : '') + '<span data-r="tot"' + totAttrs(show) + '>' + showT + '</span>' + dl + '</div>' + sumHtml + part + bans +
-          '<div class="lab sc-tnl' + (kf ? ' kf' : '') + '">' + turnLabel(N, M) + '</div>' +
-          '<div class="tn' + (M > 12 ? ' lots most' : M > 10 ? ' lots' : M > 8 ? ' many' : '') + '">' + pips + '</div>' + tz + twWrap(tw) + objHtml(S.st, countdown()) + boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null)
+          // (lean: the turns are the pips; the last one says so in words)
+          (LN && !last ? '' : '<div class="lab sc-tnl' + (kf ? ' kf' : '') + '">' + turnLabel(N, M) + '</div>') +
+          '<div' + (LN ? ' role="img" title="' + turnLabel(N, M) + '" aria-label="' + turnLabel(N, M) + '"' : '') + ' class="tn' + (M > 12 ? ' lots most' : M > 10 ? ' lots' : M > 8 ? ' many' : '') + '">' + pips + '</div>' + tz + twWrap(tw + (LN ? leanRule(!!tw) : '')) + objHtml(S.st, countdown(), lean()) + boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null, lean())
       };
     }
     /** uni001 stage D1 (The Gauntlet's three twists pushed a phone's hand off the stage): two rule chips or more in a row of their
      *  own (.sc-tws: upright, name chips side by side, the tapped one's line under them; landscape, one under the other as before). */
+    /** Lean: the rule of a battle that has one and no chip of its own to say it (a boss's board, a scenario without an objective):
+     *  its name as a twist's chip, the rule a tap away. The banner over the board says it on the first turn only. */
+    function leanRule(has) {
+      const sc = C.scenarioOf ? C.scenarioOf(S.st) : null;
+      if (sc && (sc.objectives || []).length) return '';
+      let nm = sc ? sc.name : '', ln = scenHint(S.st);
+      if (!sc) {
+        if (has) return '';
+        let f = null;
+        try { f = R.isBoss && R.isBoss(S.run) && globalThis.L1Map && L1Map.bossFacts ? L1Map.bossFacts(S.run, S.run.battle) : null; } catch (e) { f = null; }
+        if (!f || !f.rule) return '';
+        nm = f.name; ln = f.rule;
+      }
+      if (!nm || !ln) return '';
+      return '<button class="sc-twist ln-rule' + (S.twOpen.rule ? ' open' : '') + '" data-a="twist" data-k="rule" aria-label="' + esc(nm + ': ' + ln) + '"><span class="tw-ic">' + icon(sc ? 'flag' : 'boss') + '</span><span><b>' + esc(nm) + '</b><span class="tw-line">' + esc(ln) + '</span></span></button>';
+    }
     function twWrap(h) { return (h.match(/class="sc-twist/g) || []).length > 1 ? '<div class="sc-tws">' + h + '</div>' : h; }
     function renderScore() { renderScoreFrom(scoreHtml()); }
     /** tri001 (2026-11-30, owner): the score's exact number in its title and aria-label (the text is shortened). */
@@ -67543,10 +67795,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       if (rows) { rows.outerHTML = p.head; S.lane = null; }
       // hlp001 rules 4: the objective's chip follows the preview (what the placement would make)
       const bo = el.score.querySelector('[data-r="bobj"]');
-      if (bo) { const h = boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null); if (h !== S.boH) { S.boH = h; bo.outerHTML = h; } }
+      if (bo) { const h = boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null, lean()); if (h !== S.boH) { S.boH = h; bo.outerHTML = h; } }
       // 2026-12-01: the objectives' countdown follows the preview too (the count as the play would leave it)
       const ob = el.score.querySelector('[data-r="objs"]');
-      if (ob) { const h = objHtml(S.st, countdown()); if (h !== ob.outerHTML) { ob.outerHTML = h; if (S.obOpen) { const x = el.score.querySelector('[data-a="obx"]'); if (x) x.classList.add('open'); } } }
+      if (ob) { const h = objHtml(S.st, countdown(), lean()); if (h !== ob.outerHTML) { ob.outerHTML = h; if (S.obOpen) { const x = el.score.querySelector('[data-a="obx"]'); if (x) x.classList.add('open'); } } }
       if (!S.holdChime) flushChime();
     }
     /**
@@ -67630,9 +67882,18 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         // hlp001 rules 6 (Wave 5): Call for Aid (aidBtn: hidden once called, with the target met, in a boss battle)
         h += aidBtn();
       }
+      if (h && lean()) h = leanActs(h);
       // frm002 Wave 0: the same buttons as last render keep their nodes (nothing patches them in place)
       if (el.acts._h !== h) { el.acts.innerHTML = h; el.acts._h = h; }
       colChanged('acts', h);
+    }
+    /** Lean: Undo and Redraw are their arrows (the word in the hover title and the spoken label); the rarer ones one word. */
+    function leanActs(h) {
+      return h.replace(/<button class="abtn([^"]*)" data-a="(undo|redraw|swapcard|keepcard|survey)"([^>]*)>([\s\S]*?)<\/button>/g, (m, c, a, at, body) => {
+        const n = (/<small>(\d+)<\/small>/.exec(body) || [])[1] || '', pic = (/<svg[\s\S]*?<\/svg>/.exec(body) || [''])[0];
+        const w = body.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]*>/g, '').replace(/\d+/g, '').trim(), icn = a === 'undo' || a === 'redraw';
+        return '<button class="abtn' + (icn ? ' ln-ic' : '') + c + '" data-a="' + a + '"' + (/title=/.test(at) ? at : at + ' title="' + w + '" aria-label="' + w + (n ? ', ' + n + ' left' : '') + '"') + '>' + pic + (icn ? '' : a === 'swapcard' ? 'Swap' : a === 'keepcard' ? w.replace(' card', '') : w) + (n ? '<small>' + n + '</small>' : '') + '</button>';
+      });
     }
     function renderPeek() {
       const hands = !S.ending && C.peekOn(S.st) ? C.peekHands(S.st) : [];
@@ -67691,8 +67952,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     /** The card's drawn height (cards.css .l1card) for the hand's room above the stage's foot. */
     const CARD_H = 250;
     function laneOf(n) {
-      if (n <= 3) return { lo: 22, hi: 1158 };
+      if (n <= 3 && !L.on) return { lo: 22, hi: 1158 };
       if (S.lane) return S.lane;
+      if (L.on) return laneLean();
       // (the right column placed now: its observer would only place it after this layout)
       placeCol();
       const reaches = (x) => x.offsetHeight && x.offsetTop + x.offsetHeight > handTop();
@@ -67703,6 +67965,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // wmp001 rules 5: and the Formations panel at the column's foot (always beside the hand)
       const hi = reaches(el.peek) || reaches(el.acts) || reaches(el.score) || reaches(el.ftab.firstElementChild || el.ftab) ? Math.min(el.peek.offsetLeft, el.score.offsetLeft) - 16 : 1158;
       S.lane = { lo, hi };
+      return S.lane;
+    }
+    /** ... in the lean layout: between the columns as they are drawn (stageBox), where they reach down beside the hand. */
+    function laneLean() {
+      placeCol();
+      const ht = handTop(), boxes = (ns) => ns.map((x) => (x && x.offsetHeight ? stageBox(x) : null)).filter((b) => b && b.b > ht);
+      const l = boxes([el.gens.children.length ? el.gens : null, el.kbar.children.length ? el.kbar : null]), r = boxes([el.score, el.acts.children.length ? el.acts : null, el.peek.children.length ? el.peek : null, el.ftab.firstElementChild]);
+      S.lane = { lo: Math.round(l.length ? Math.max(...l.map((b) => b.r)) + 16 : 22 - L.ox), hi: Math.round(r.length ? Math.min(...r.map((b) => b.l)) - 16 : 1158 + L.ox) };
       return S.lane;
     }
     /** The hand (rebuilt). deal: it is dealt in (battle.css .hc.deal, 50 ms apart after dd ms; none
@@ -67822,6 +68092,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const oo = o || {}, sc = oo.sc || C.score(S.st);
       renderGens(sc);
       renderBoard({ land: oo.land, score: sc });
+      if (L.vk === null || L.on) { const was = L.vk; leanFit(); if (L.vk !== was && L.on) { renderGens(sc); renderTab(); } }
       renderActs();
       renderScore();
       S.flyD = 0;
@@ -68748,7 +69019,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const marks = cn && (cn.tone === 'urge' || cn.slots.length <= 2) ? cn.slots : [];
       el.board.querySelectorAll('.dt.ccue').forEach((t) => { if (marks.indexOf(+t.dataset.slot) < 0) t.classList.remove('ccue'); });
       marks.forEach((sl) => { const t = el.board.querySelector('.dt[data-slot="' + sl + '"]'); if (t) t.classList.add('ccue'); });
-      const txt = S.ending || !(f || sg || scn || cn || gc) ? '' : f ? icon(f.icon || 'lock') + esc(f.text) : tc ? icon(tc.id === 'keep' ? 'keep' : 'gate') + esc(tc.text) : gc ? icon('g-' + gc.kind) + esc(gc.text) : cn ? icon(cn.icon) + esc(cn.text) : scn ? scenBanner(S.st) : sealed ? icon('gate') + 'The gate opens the city: nothing can be played inside until a piece stands on it' : S.opened ? icon('check') + 'The gate is yours: the city is open' : '';
+      // (lean: at rest a rule stands over the board on the first turn; after it, a tap on the panel's chip says it. What just
+      // happened, a refusal and counsel that urges are said as ever)
+      const quiet = lean() && !f && !tc && !gc && (S.st.turn || 0) > 0 && !(sg && S.opened) && !(cn && cn.tone === 'urge');
+      const txt = S.ending || quiet || !(f || sg || scn || cn || gc) ? '' : f ? icon(f.icon || 'lock') + esc(f.text) : tc ? icon(tc.id === 'keep' ? 'keep' : 'gate') + esc(tc.text) : gc ? icon('g-' + gc.kind) + esc(gc.text) : cn ? icon(cn.icon) + esc(cn.text) : scn ? scenBanner(S.st) : sealed ? icon('gate') + 'The gate opens the city: nothing can be played inside until a piece stands on it' : S.opened ? icon('check') + 'The gate is yours: the city is open' : '';
       if (!txt) { if (n) n.remove(); return; }
       if (!n) { el.over.insertAdjacentHTML('beforeend', '<div class="sgcall"></div>'); n = el.over.querySelector('.sgcall'); }
       n.classList.toggle('open', gc ? true : cn ? cn.tone === 'ok' : (!sealed && !f && !scn) || !!tc);
@@ -68866,7 +69140,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const last = !done && kitLast(), first = last ? openUses(S.st).filter((x) => x.id === 'reserve' || (C.slotOrderDef(x.id) || {}).when === 'draft') : [];
       const small = done ? (canWait() ? 'play now, or count' : 'the battle is over') : last ? (first.length === 1 ? first[0].name : 'last play') + ': play first' : os.has ? (os.used >= os.max ? 'none left this battle' : 'free to play') : ex[0].k === 'tr' || FREE_MOVES[ex[0].k] ? 'any time in a battle' : 'once a turn';
       const n = kit.length + ex.length;
-      return '<div class="kh">' + icon(os.has ? 'order' : ex[0].glyph) + hd + '<small>' + esc(small) + '</small></div>' + (n ? '<div class="krow n' + n + (dense ? ' dense' : '') + '">' + items + exItems + '</div>' : '') + pop;
+      return '<div class="kh">' + icon(os.has ? 'order' : ex[0].glyph) + hd + (lean() && !done && !last && !(os.has && os.used >= os.max) ? '' : '<small>' + esc(small) + '</small>') + '</div>' + (n ? '<div class="krow n' + n + (dense ? ' dense' : '') + '">' + items + exItems + '</div>' : '') + pop;
     }
     function renderKit() {
       // one001 rules 6: Signal Drums - the last turn's second card waits; the player may end the battle instead
@@ -68954,7 +69228,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const sn = el.over && el.over.querySelector('.ksig');
       if (!sn) return;
       const k = el.kbar && el.kbar.children.length ? el.kbar.querySelector('.krow') : null;
-      const top = k ? el.kbar.offsetTop + (el.kbar.querySelector('.kh') || k).offsetTop : 0;
+      const top = k ? (L.on ? stageBox(el.kbar.querySelector('.kh') || k).t : el.kbar.offsetTop + (el.kbar.querySelector('.kh') || k).offsetTop) : 0;
       sn.style.bottom = (k && el.kbar.offsetHeight ? Math.max(12, STAGE_H - top + 10) : 12) + 'px';
     }
     /** A seal tapped: its card opens above the bar (again: it closes). */
@@ -70330,7 +70604,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (S.run.battle < (S.run.battles || 70)) notes += volunteersRowHtml(S.run);
         // frm001 formation levels on screen: the formations' experience from this win, a level-up as its own small moment
         S.plateXp = plateFormXp(S.run, S.st);
-        grew = formXpRowHtml(S.run, S.plateXp);
+        grew = formXpRowHtml(S.run, S.plateXp, lean());
         // polish wave 3 (display): the tier ladder under the head (Victory ×1, then vicWords: the
         // words victoryTier gives), where the margin is judged (not part 1, not The Grand Field's banner names)
         if (!gban && marginBasis(S.run, sd)) ladder = tierLadder(vt ? vt.tier : 0, T);
@@ -70341,12 +70615,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         ends = '<div class="eend">' + (bonus ? 'Your ante is lost. The march goes on.' : 'The run ends here') + '</div>';
         line = sd.siege ? sideLine(sd.siege) : kfs ? frontLine(sd.fronts) : scoreBlock(sd.sum, sd.target);
         // war050 rules 4: a scenario lost on its objective says which one (the score may have been enough)
-        const om = objMissHtml(sd);
+        const om = objMissHtml(sd, lean());
         if (om) {
           head = 'Objective missed';
           line = om;
         } else if (lossLines(sd).length) {
-          for (const o of sd.objectives.filter((x) => !x.met)) rows.push(ledgerRow({ cls: 'efail no', ic: icon('xmark'), text: 'Objective failed: ' + esc(o.goal), sub: o.text ? esc(o.text) : '' }));
+          for (const o of sd.objectives.filter((x) => !x.met)) rows.push(ledgerRow({ cls: 'efail no', ic: icon('xmark'), text: lean() ? esc(o.goal) : 'Objective failed: ' + esc(o.goal), sub: lean() ? '' : o.text ? esc(o.text) : '', val: lean() ? (/\d+\/\d+/.exec(o.text || '') || [''])[0] : '' }));
         }
         repCls = (bonus ? ' rep' : '') + (om ? ' objmiss' : '');
         rows.push(boardObjRow(sd, false));
@@ -70393,6 +70667,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         (crest && !rib ? '<div class="ecrest">' + icon(crest) + '</div>' : '') + (port ? '<div class="pp-scr">' + ev + '</div>' : ev) + et + '</div>');
       // (2026-12-24: the best battle's seal on the plate's corner; its stamp: plateFx)
       if (best) el.over.querySelector('.endplate').insertAdjacentHTML('beforeend', '<div class="ebseal" role="img" aria-label="Your best battle">Your<br>best<br>battle</div>');
+      if (lean()) { const ps = el.over.querySelectorAll('.endplate .ech.rw'); ps.forEach((x) => { const m = x.querySelector('.erl > small'); if (m) x.title = m.textContent; }); }
+      // (lean: on a sideways phone the plate as large as the room under the bar)
+      if (L.on && stageK() < 0.62) { const p = el.over.querySelector('.endplate'); p.style.setProperty('--ep', Math.max(1, Math.min(1.35, 700 / (p.offsetHeight || 700))).toFixed(3)); }
       S.plateAt = Date.now();
       // (polish wave 4, the wave 3 review: the pennants behind the plate's top corners read as stray red bars - gone; the
       // ribbon's own forked ends carry Crushing and Total)
@@ -70888,10 +71165,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         }, { obj: false });
         return;
       }
-      if (act === 'twist') { const k = +a.dataset.k; S.twOpen[k] = !S.twOpen[k]; renderScore(); return; }
+      if (act === 'twist') { const k = a.dataset.k === 'rule' ? 'rule' : +a.dataset.k; S.twOpen[k] = !S.twOpen[k]; renderScore(); return; }
       if (act === 'front') { const k = a.dataset.front; S.kfOpen[k] = !S.kfOpen[k]; renderScore(); return; }
       // 2026-11-27: the Throne's chip, folded in a compact panel: a tap shows its heroes line
-      if (act === 'obx') { S.obOpen = !S.obOpen; a.classList.toggle('open', S.obOpen); placeCol(); return; }
+      if (act === 'obx') { S.obOpen = !S.obOpen; a.classList.toggle('open', S.obOpen); if (lean()) { el.score.classList.toggle('ln-obon', S.obOpen); S.cmpKey = null; } placeCol(); return; }
       if (e.target.closest && e.target.closest('.top2, .prompt, .scrim, .modal')) return;
       const i = handIndex(e.target);
       if (i !== null) {
@@ -71361,6 +71638,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
     return {
       destroy() {
+        if (app.stage && app.stage.removeEventListener) { app.stage.removeEventListener('l1:lean', leanTurn); app.stage.removeEventListener('l1:shape', leanTurn); }
+        if (globalThis.removeEventListener) globalThis.removeEventListener('resize', leanSoon);
         // PLAN 63 (bug 8): every timer of the screen and of its board stops with it
         S.destroyed = true;
         // (polish wave 7: a count left while held lets its sound go too)
@@ -85465,6 +85744,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       { id: 'score', title: 'The score', lines: ['The number on a piece is its score.', 'The score is the sum of the board.', 'The green +N is what the held card adds.',
         homeGroundLine(T), 'Touching means side by side, never corner to corner.',
         'Centre tiles: the middle four of the board; where a side is odd, the middle one or two.'] },
+      // 2026-12-30: what stands on the battle screen, in words (the lean battle draws most of it as a picture and a number)
+      { id: 'battlescreen', title: 'The battle screen', lines: ['By the red target: what you must score. The big number: your score now.',
+        'Past the target, the gold coin is the extra gold a bigger margin brings; its dots fill as you go.',
+        'The dots are your turns; the gold one is now. The arrow takes back your last play.',
+        'A flag names an objective and how far it is. Tap it for its rule.',
+        'Your formation: each size and its ×. A violet edge scores now. Tap one to see it on the board.',
+        'The bar on its largest size is its experience: full, it grows. Empty seats are filled in the store.'] },
       // wmp001 rules 5 (2026-11-18): seats bought in the store; formations learned at the Military Academy (the store)
       // frm001 rules 9: the hire stall's two (three after a boss) in the first line
       { id: 'generals', title: bannerRun ? 'Generals and your formation' : 'Generals and formations', lines: (plain && lineAt === 0 ? [lineFirst ? 'Before battle 1, choose your formation’s first shape (of three), then your general (of five).' : 'Before battle 1, choose your general (of five), then your formation’s first shape (of three).'].concat(P0.indexOf('army') >= 0 ? ['Then you see the army you start with, and march.'] : []) : plain ? (formAt < 0 ? [] : [formAt === 0 ? 'Before battle 1, choose a formation (one of three).' : 'After battle ' + formAt + ', choose a formation (one of three).']).concat(compThru > 3
@@ -85609,7 +85895,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** 2026-12-01: the Contents page's groups, in reading order (an id the run has no page for is left out). */
   const TOC = [
     ['Today’s Daily', ['daily']],
-    ['The basics', ['goal', 'turn', 'score', 'words', 'boards', 'whatsnew']],
+    ['The basics', ['goal', 'turn', 'score', 'battlescreen', 'words', 'boards', 'whatsnew']],
     ['Your army', ['generals', 'formations', 'formlines', 'pieces', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends']],
     ['The store', ['store', 'stalls', 'quartermaster']],
     ['The map and the run', ['map', 'run', 'warnings']],
@@ -85626,6 +85912,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return out;
   }
   /** The stalls page's rows: [icon, name, what it sells]. */
+  // (the battle's own arrow: battle.js UNDO)
+  const UNDO_ART = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9H15a5 5 0 0 1 0 10H9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M2.5 9 9 3.5v11z"/></svg>';
+  /** The battle screen's pictures and keys in words (its Help page): [icon, name, what it is]. */
+  const SCREEN_ROWS = [['target', 'Target', 'The score that wins the battle'], ['gold', 'Margin gold', 'Extra gold for beating the target by more'],
+    ['flag', 'Objective', 'Must be met to win, whatever the score'], ['l1form', 'Formation', 'Each size you hold and its ×'],
+    ['', 'Undo', 'Takes back your last play'], ['restock', 'Redraw', 'A new hand; the number is how many are left'],
+    ['aid', 'Aid', 'Hire a company when a battle goes badly'], ['card', 'Swap, Keep', 'From your generals and improvements: one card of the hand']];
   const STALL_ROWS = [
     ['card', 'Recruit', 'A basic unit joins your deck.'],
     ['general', 'For hire', 'Hire one general. With your seats full, you choose who makes room.'],
@@ -85639,7 +85932,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     ['boss', 'The Royal Armoury', 'One legendary piece. Each legendary comes once a run.'],
     ['restock', 'Restock', 'New wares on every stall. Improvements and a legendary on show stay.']
   ];
-  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'boards', 'ground', 'warnings', 'whatsnew'];
+  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'battlescreen', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'boards', 'ground', 'warnings', 'whatsnew'];
   /** hlp001 rules 10 (2026-11-23, js/quartermaster.js): the Quartermaster, one page: when
    *  he comes (tun.quartermaster.every), how his wares are bought, the marks; its art lists the 16 effects (qmRows). */
   function qmPage(T) {
@@ -86275,6 +86568,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
           '<span class="l1price">' + icon('gold') + C.packDef('shire_levy').price + '</span></div>' : '') +
         '<div class="h-ware">' + plaque(gen, { size: 'm', long: true }) + '<span class="l1price">' + icon('gold') + pr(gen) + '</span></div></div>' +
         '<div class="h-svcs">' + svc + '</div></div>';
+    }
+    // 2026-12-30: the battle screen's pictures, one row each: the picture, its name, what it does
+    if (id === 'battlescreen') {
+      const row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + (r[0] ? icon(r[0]) : UNDO_ART) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
+      return '<div class="h-olist h-qlist h-stalls"><div class="h-ocl">' + SCREEN_ROWS.slice(0, 4).map(row).join('') + '</div><div class="h-ocl">' + SCREEN_ROWS.slice(4).map(row).join('') + '</div></div>';
     }
     // 2026-12-30: the stalls, one row each: its mark, its name, what it sells
     if (id === 'stalls') {
@@ -89773,7 +90071,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const after = +String(tot.getAttribute('title') || '').replace(/[^\d.-]/g, '');
       const w = previewWords(B.before || 0, isFinite(after) ? after : B.before || 0);
       h = '<span class="pb-pv' + (w.down ? ' down' : '') + '"><b>' + esc(w.big) + '</b><span><span>' + esc(w.line) + '</span><span>Tap the tile again to place</span></span></span>';
-    } else h = '<span class="pb-hint">' + esc(hintOf({ held, order: isOrd, done: !!B.el.over.querySelector('.kcend') })) + '</span>';   // (wave 3: portrait always says Tap)
+    } else if (!held && st.turn > 0 && G.L1App && L1App.lean && L1App.lean() && !B.el.over.querySelector('.kcend')) h = '';   // (lean: the hint on the first turn only)
+    else h = '<span class="pb-hint">' + esc(hintOf({ held, order: isOrd, done: !!B.el.over.querySelector('.kcend') })) + '</span>';   // (wave 3: portrait always says Tap)
     if (msg._h !== h) { msg._h = h; msg.innerHTML = h; }
     B.bar.classList.toggle('held', held);
     B.bar.classList.toggle('swp', held && !!B.bar.querySelector('[data-a="swapcard"]'));   // (uni001 stage E5: css .swp)
@@ -90398,6 +90697,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     const Ph = globalThis.L1Phone;
     if (Ph && Ph.fitted) { try { Ph.fitted(stage); } catch (e) { /* layout only */ } }
   }
+  /** The room beside the 1180 x 820 stage on a wider window, each side, in stage px (0 when there is none): the lean battle's
+   *  columns stand in it (ui/battle.js leanFit). */
+  A.sideRoom = () => {
+    const z = insets(), w = innerWidth - z.l - z.r, h = innerHeight - z.t - z.b, k = Math.min(w / LAND.w, h / LAND.h);
+    return k > 0 ? Math.max(0, (w / k - LAND.w) / 2) : 0;
+  };
   /** Fit the stage again now (ui/phone.js: the count falls back to the landscape stage). */
   A.refit = () => { if (stage) fit(); };
   /** An overlay coming or going that turns the stage re-fits it: on the store (a tall screen) a
