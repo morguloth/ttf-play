@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="35558df64e";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="d058dba223";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10254,26 +10254,6 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .h-road.n7 .h-stop { width: 64px; }
 .h-road.n7 .h-way { width: 12px; }
 
-/* str001 rules 11: sixteen pages (the five war050 pages after the run): in landscape the dots narrow to 46
-   (x 56 high) and the side columns to 120 so the row and Done fit the panel; the tall layout keeps 52 and
-   lays its dots in two rows of eight (below) */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(13)) { grid-template-columns: 120px 1fr 120px; }
-#stage:not([data-shape="tall"]) .h-dots:has(> :nth-child(13)) .h-dot { width: 46px; }
-/* frm001 after rules 9 (display): fifteen dots at 51 wide (side columns 112: the arrows are 56, Done ~100)
-   so each dot's hit area is 44 on-screen px at 1024x768 (x .868); the dot itself unchanged */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(13)) { grid-template-columns: 112px 1fr 112px; }
-#stage:not([data-shape="tall"]) .h-dots:has(> :nth-child(13)):not(:has(> :nth-child(16))) .h-dot { width: 51px; }
-/* 2026-11-24 (iPad review: seventeen dots were 40 on-screen px wide at 1024x768): sixteen pages and more keep 51 (44 on
-   screen at 1024): the footer reaches 24 px into the panel's side padding and its side columns narrow to 86 (the arrows
-   are 56, Done is made narrower to fit) */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(16)) { grid-template-columns: 86px 1fr 86px; margin: 0 -24px; }
-#stage:not([data-shape="tall"]) .h-dots:has(> :nth-child(16)) .h-dot { width: 51px; }
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(16)) .h-done { padding-left: 10px; padding-right: 10px; min-width: 0; max-width: 86px; }
-/* 2026-11-29 (the glossary page, "Units and pieces": nineteen pages): the dots keep 51 (44 on screen at 1024x768); the side
-   columns narrow to 64 (the arrows are 56) and Done with them, so the row fits the panel */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(19)) { grid-template-columns: 64px 1fr 64px; }
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(19)) .h-done { padding-left: 4px; padding-right: 4px; max-width: 64px; }
-
 /* wmp001 rules 8 (Wave 6): the set pieces page also names 60 and 70, a crest and a line each */
 .h-spw { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .h-spw .h-spm { zoom: .78; }
@@ -10630,8 +10610,9 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 .h-body > .h-lines p::before { content: ''; position: absolute; left: 4px; top: .58em; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-h, #8a6226); opacity: .75; }
 .h-body > .h-lines p.st { display: flex; align-items: center; gap: 12px; padding-left: 0; }
 .h-body > .h-lines p.st::before { display: none; }
-.h-in[data-page="whatsnew"] .h-lines p:first-child { padding-left: 0; }
-.h-in[data-page="whatsnew"] .h-lines p:first-child::before { display: none; }
+.h-body > .h-lines p.hd { padding-left: 0; font-weight: 700; }
+.h-body > .h-lines p.hd:not(:first-child) { margin-top: 10px; }
+.h-body > .h-lines p.hd::before { display: none; }
 .h-mb { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 17px;
   font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: var(--fs-sm, 15px); font-weight: 600; color: var(--ink-h, #6b4a18); background: rgba(250,240,214,.95); box-shadow: 0 0 0 1.5px rgba(154,106,28,.7), 0 4px 10px rgba(60,36,14,.3); }
 .h-mb .ic { transform: rotate(90deg); font-size: 16px; }
@@ -10655,30 +10636,16 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 .h-fl.bad { color: var(--wax, #7a1d12); font-weight: 600; }
 .h-fl.note { color: var(--ink2, #5a4024); }
 .h-fl.ok .ic { color: #3f6a2a; }
-/* the dots: one more page (Contents) and the new ones - the row narrows its dots, each tap target 40 stage px */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(21)) .h-dot { width: 40px; }
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(21)) { grid-template-columns: 64px 1fr 64px; margin: 0 -24px; }
 #stage[data-shape="tall"] .h-toc { grid-template-columns: repeat(2, 1fr); }
 #stage[data-shape="tall"] .h-dots { flex-wrap: wrap; }
-/* (the cue has its own row under the body, never over the text; hidden, it keeps the row) */
+/* (the cue has its own row under the body, never over the text; on a page that scrolls the row stays when it hides) */
 .h-in > .h-mb { position: static; transform: none; align-self: center; flex: none; margin-top: 6px; }
-.h-in > .h-mb[hidden] { display: inline-flex; visibility: hidden; }
+.h-in.scrolls > .h-mb[hidden] { display: inline-flex; visibility: hidden; }
 /* (the Contents' groups flow in three balanced columns, so the whole list fits the page without scrolling) */
 .h-toc { display: block; columns: 3; column-gap: 30px; }
 .h-tg { break-inside: avoid; margin-bottom: 16px; }
 .h-ti { min-height: 40px; padding: 4px 12px; }
 #stage[data-shape="tall"] .h-toc { columns: 2; }
-/* gnd001: the Broken Ground page - the board, and the four map badges beside it */
-.h-gnd { gap: 44px; align-items: center; }
-.h-gbs { display: grid; grid-template-columns: repeat(2, auto); gap: 18px 26px; }
-.h-gb { display: flex; align-items: center; gap: 10px; }
-.h-gb .h-cap { font-size: var(--fs-md, 17px); color: var(--ink, #3a2410); }
-/* gnd001: 24 pages - the dots a little closer, so Done stays inside the panel */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(24)) .h-dot { width: 36px; }
-/* uni001 stage C4 (the Clergy's page): 27 pages and more, closer still, so the right arrow stays inside the panel */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(27)) .h-dot { width: 33px; }
-/* (2026-12-29: + What is new, 28 pages; a Daily's 29) */
-#stage:not([data-shape="tall"]) .h-foot:has(.h-dots > :nth-child(28)) .h-dot { width: 30px; }
 /* var001 rules 10 (screens): the Spaced shapes page's drawn example (s-help.js art 'spacing'): a closed Battle Line, the same
    opened up a level higher (its free row dashed: cards.css .l1fex i.fr), the Raiding Party's Ring; on the help's paper */
 /* fix001 wave 3 (2026-12-05): the formations page's art - the Shield Wall held at level 3 (its plaque beside its experience),
@@ -10725,6 +10692,58 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 .l1help .h-lord { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; align-items: start; }
 .l1help .h-lord > :not(.h-lrow) { grid-column: 1 / -1; justify-self: center; }
 #stage[data-shape="tall"] .l1help .h-lord { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---------- 2026-12-30 (owner: "things cut off, weird layouts, unnecessary scrolling"): the landscape pages (a PC, an iPad
+   held sideways). The panel is centred on the stage whatever its width and takes its whole height, a short window's too; the
+   dots share the footer's row; a page that fits stands in the middle of its body, a long list's rules stand over it. */
+#stage:not([data-shape="tall"]) .h-pnl { left: calc(50% - 570px); width: 1140px; top: 18px; bottom: 18px; height: auto; padding: 18px 36px 10px; box-sizing: border-box; }
+#stage:not([data-shape="tall"]) .h-hd { min-height: 50px; }
+#stage:not([data-shape="tall"]) .h-foot { grid-template-columns: 100px minmax(0, 1fr) 100px; height: 60px; }
+#stage:not([data-shape="tall"]) .h-dot { flex: 0 1 51px; width: auto; min-width: 0; }
+#stage:not([data-shape="tall"]) .h-foot .h-done { min-width: 0; width: 100px; padding-left: 0; padding-right: 0; }
+#stage:not([data-shape="tall"]) .h-body { justify-content: safe center; gap: 20px; padding: 10px 8px 12px; }
+#stage:not([data-shape="tall"]) .h-in:is([data-page="contents"], [data-page="whatsnew"]) .h-body { justify-content: flex-start; }
+#stage:not([data-shape="tall"]) .h-body > .h-lines { margin: 0 auto; gap: 8px; }
+#stage:not([data-shape="tall"]) .h-body > .h-lines p { text-wrap: pretty; }
+#stage:not([data-shape="tall"]) .h-body .h-cap { text-wrap: balance; }
+/* room over a raised card, and round the discs and crowns that stand out of a card's frame */
+#stage:not([data-shape="tall"]) .h-turn { padding-top: 60px; }
+#stage:not([data-shape="tall"]) :is(.h-pieces, .h-orders, .h-store) { padding-top: 14px; }
+#stage:not([data-shape="tall"]) .h-gens { gap: 48px; }
+/* the lists: their rules first, then the rows in three columns, every row of a line as tall as its neighbours */
+#stage:not([data-shape="tall"]) .h-in:is([data-page="clergy"], [data-page="guns"], [data-page="works"], [data-page="orderlist"], [data-page="legends"], [data-page="quartermaster"]) .h-lines { order: -1; max-width: none; gap: 4px; }
+#stage:not([data-shape="tall"]) .h-olist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; }
+#stage:not([data-shape="tall"]) .h-qlist { gap: 4px 14px; }
+#stage:not([data-shape="tall"]) .h-qrow { min-height: 40px; padding: 1px 10px 1px 4px; }
+#stage:not([data-shape="tall"]) .h-qrow .osl { width: 34px; height: 34px; }
+#stage:not([data-shape="tall"]) .h-qrow .ot { gap: 1px; }
+#stage:not([data-shape="tall"]) .h-qrow .op { font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: 16px; }
+#stage:not([data-shape="tall"]) .h-ocl { display: contents; }
+#stage:not([data-shape="tall"]) .h-orow .op { display: inline-flex; align-items: center; gap: 4px; }
+#stage:not([data-shape="tall"]) .h-orow .op .ic { color: #e6b54a; }
+#stage:not([data-shape="tall"]) .h-lord { align-items: stretch; }
+#stage:not([data-shape="tall"]) .h-lrow .lt b { font-size: 16px; }
+#stage:not([data-shape="tall"]) .h-lrow .lt span { font-size: var(--fs-sm, 15px); }
+/* the store: its lines in two columns, its five services share the width */
+#stage:not([data-shape="tall"]) .h-in[data-page="store"] .h-lines { display: block; columns: 2; column-gap: 30px; max-width: none; }
+#stage:not([data-shape="tall"]) .h-in[data-page="store"] .h-lines p { break-inside: avoid; margin-bottom: 6px; font-size: 18px; }
+#stage:not([data-shape="tall"]) .h-store .h-svcs { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+#stage:not([data-shape="tall"]) .h-store .h-svc { width: auto; gap: 6px; }
+#stage:not([data-shape="tall"]) .h-store .h-svc .b { width: 58px; height: 58px; }
+#stage:not([data-shape="tall"]) .h-store .h-svc .h-cap { font-size: var(--fs-md, 17px); }
+/* the great battles: six in two rows of three, one width */
+#stage:not([data-shape="tall"]) .h-spw { width: 100%; gap: 18px; }
+#stage:not([data-shape="tall"]) :is(.h-sps, .h-fins) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; align-items: stretch; }
+#stage:not([data-shape="tall"]) .h-spc { width: auto; }
+#stage:not([data-shape="tall"]) .h-spm { zoom: 1; height: 132px; display: grid; place-items: center; }
+#stage:not([data-shape="tall"]) .h-fin { align-items: flex-start; gap: 10px; padding: 8px 10px; }
+#stage:not([data-shape="tall"]) .h-fin .h-spt b { font-size: 16px; letter-spacing: 0; }
+#stage:not([data-shape="tall"]) .h-spt { text-align: left; }
+#stage:not([data-shape="tall"]) .h-spt b { justify-content: flex-start; }
+/* the scenario tiles, the surprise clashes */
+#stage:not([data-shape="tall"]) .h-tiles { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#stage:not([data-shape="tall"]) .h-sks { width: 760px; }
+#stage:not([data-shape="tall"]) .h-sks .sk-kind small { font-size: 18px; }
 </style>
 <style>
 /*
@@ -13338,6 +13357,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-qrow .ot { flex-direction: column; align-items: flex-start; gap: 4px; }
 #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-qrow .ot b { width: auto; }
 #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-qrow .ot span { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* the great battles and the surprise clashes: their words at a reading size, the full width of the page */
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-spw, #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-spc, #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-fins, #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-sks { width: 100%; max-width: none; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-spt { text-align: left; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-spt b { justify-content: flex-start; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-spt b, #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-spt > span, #stage[data-portrait="phone"][data-shape="tall"] > .l1help .sk-kind b, #stage[data-portrait="phone"][data-shape="tall"] > .l1help .sk-kind small { font-size: var(--pf-help-s); line-height: 1.25; }
 
 /* (the iPhone pass: the Add to Home Screen line on the title - s-home.js a2hsHtml, iPhone and iPad Safari only, never once
    opened from the Home Screen; top left, clear of the notch and the Menu; its x, 44 px, hides it for good) */
@@ -84307,7 +84332,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (one003 rules 9, review: right after the growth line it continues - was after the title screen's line)
       F1.up && F1.up.xp > 0 ? 'Past ' + F1.lineCap + ' units, every ' + F1.up.xp + ' experience brings one of three upgrades.'
         : 'It grows to ' + F1.lineCap + ' units.',
-      'A new run\'s title screen box picks the way: by type, or one of three drawn shapes.',
+      'The title screen\'s menu picks how a new run\'s formation grows: by type, or by drawn shape.',
       'In battle, tap it to see it on the board; hold it for its details.'] };
     const cap = ((T && T.formations) || {}).xpCap, n = typeof cap === 'number' && cap > 0 ? cap : 1;
     const ev = ((T && T.store) || {}).evolve, from = ev && ev.from > 0 ? ev.from : 15, top = C && C.FV ? C.FV.LEVELS : 5;
@@ -84686,7 +84711,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (one003 rules 2, tun.officer.host: officers ride a unit - a Cavalry unit at home with a Sergeant riding it, in your
     // formation's first shape with an Archers unit; another Archers unit held. Its chain: home, the officer, the formation)
     score: (T) => (hostOn(T) ? { cols: 3, rows: 2, terrain: ['plains', 'plains', 'hills', 'fields', 'forest', 'hills'],
-      put: [[0, unit(21, 'cav', 2)], [0, sergeant(22, 'cav', 'cross')], [3, unit(23, 'arc', 2)]], held: unit(24, 'arc', 1), at: 4, focus: 0, units: 2,
+      put: [[0, unit(21, 'cav', 2)], [0, sergeant(22, 'cav', 'cross')], [3, unit(23, 'arc', 2)]], held: unit(24, 'arc', 1), at: 4, focus: 0, units: 2, low: 30,
       formations: ['banner'], formPath: { banner: [BANNER_ART.path[0]] } }
       : { cols: 3, rows: 2, terrain: ['forest', 'plains', 'hills', 'fields', 'forest', 'hills'],
         put: [[0, unit(21, 'inf', 2)], [1, sergeant(22, 'inf', 'cross')], [2, unit(23, 'arc', 2)]], held: unit(24, 'inf', 1), at: 4, focus: 0 }),
@@ -84699,7 +84724,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (one001 rules 4, UI: a Banner run - your Banner's first shape standing on the board; rules 33: the pair, a Cavalry unit
     // ahead of an Archers unit - was an L of three Cavalry)
     form: (T) => (bannerOn(T) ? { cols: 3, rows: 2, terrain: ['plains', 'plains', 'plains', 'fields', 'plains', 'plains'],
-      put: [[0, unit(31, 'cav', 1)], [3, unit(32, 'arc', 2)]], formations: ['banner'], formPath: { banner: [BANNER_ART.path[0]] } }
+      put: [[0, unit(31, 'cav', 1)], [3, unit(32, 'arc', 2)]], low: 30, formations: ['banner'], formPath: { banner: [BANNER_ART.path[0]] } }
       : { cols: 3, rows: 2, terrain: ['plains', 'plains', 'plains', 'fields', 'plains', 'plains'],
         put: [[1, unit(31, 'cav', 1)], [3, unit(32, 'cav', 1)], [5, unit(33, 'cav', 2)]], formations: ['wedge'], formLv: { wedge: 2 } })
   };
@@ -84807,7 +84832,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** The help pages' words: [{id, title, lines, caps?}] (1-3 short lines each). */
   function pages(T0, run) {
     const T = T0 || (C && C.TUN_DEFAULT) || {};
-    const camps = campsOf(run), siege = endsAtSiege(run);
+    const battles = (run && run.battles) || ((T.run || {}).battles) || 70;
+    // (2026-12-30: with no run yet - the title screen - the bosses are still read from the tunables: it told of a Siege at
+    // battle 30 and a capital at the end, neither in these rules)
+    const who = run || { battles, tun: T };
+    const camps = campsOf(run), siege = endsAtSiege(who);
     // tri001 rules 2: the plain opening (Run.plainOpening): the start's own lines
     const plain = !!(R && R.plainOpening && R.plainOpening(T));
     // tri001 rules 9: the companies after every won battle up to this one (tun.run.opening.companies.through; 0: none)
@@ -84826,7 +84855,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // one001 rules 24: the formation's first shape is picked before the general (opening.picks[0] ['line', 'general'])
     const P0 = PK[0] || [], lineFirst = P0.indexOf('line') >= 0 && (P0.indexOf('general') < 0 || P0.indexOf('line') < P0.indexOf('general'));
     const NUMW = { 2: 'two', 3: 'three', 4: 'four', 8: 'eight', 12: 'twelve', 16: 'sixteen' };
-    const battles = (run && run.battles) || ((T.run || {}).battles) || 70, mid = siege ? siegeMid(run, T) : 0;
+    const mid = siege ? siegeMid(run, T) : 0;
     // wmp001 rules 5: the seats - start with startGenerals (2), buy more in the store up to maxGenerals (6)
     const maxG = ((T.run || {}).maxGenerals) || 6, startG = Math.min(maxG, ((T.run || {}).startGenerals) || 2);
     // str001 rules 11 (review): the deck cap of this run, tun.store.maxDeck (gnd001 rules 9: a Daily's too)
@@ -84905,8 +84934,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       // (2026-12-04, plain-language texts: the officers' texts no longer say "He stands as a ... unit" or "He never boosts
       // himself": the one line here says it for every officer)
       // (one003 rules 2, tun.officer.host: an officer rides a unit or hero and boosts the formation it is in; alone he does nothing)
-      { id: 'pieces', title: 'Officers, heroes, engineers', lines: [powerLine(T)].concat(hostOn(T) ? ['An officer rides a unit or hero of his own type: play either one onto the other.', 'He boosts the formation it stands in. Alone, he does nothing.'] : ['An officer stands as a unit of his type; he never boosts himself.'], ['Long-press any card to read its rule.']),
-        caps: [['Officer', hostOn(T) ? 'Rides a unit or hero of his type; boosts its formation' : offPow + 'boosts his type in his area'], ['Hero', heroX + ' when his condition holds'], ['Engineer', 'Entrenchment: a fort under your unit, ×' + fort]] },
+      { id: 'pieces', title: 'Officers, heroes, Sappers', lines: [powerLine(T)].concat(hostOn(T) ? ['An officer rides a unit or hero of his own type: play either one onto the other.', 'He boosts the formation it stands in. Alone, he does nothing.'] : ['An officer stands as a unit of his type; he never boosts himself.'], ['Long-press any card to read its rule.']),
+        caps: [['Officer', hostOn(T) ? 'Rides a unit or hero of his type; boosts its formation' : offPow + 'boosts his type in his area'], ['Hero', heroX + ' when his condition holds'], ['Sappers', 'A fort under your unit, ×' + fort]] },
       // 2026-11-29 (owner: "in my mind a hero is a unit, just not a basic unit"): the three words the card texts use, once
       { id: 'words', title: 'Units and pieces', lines: ['Basic unit: a plain Infantry, Archers, Cavalry or War Machines card.',
         hostOn(T) ? C.clergyOn && C.clergyOn(T) ? 'Unit: a basic unit, a hero or a Clergy card. An officer rides a unit of his type, and is no unit.' : 'Unit: a basic unit or a hero. An officer rides a unit of his type; he is no unit himself.' : 'Unit: anything that stands as one of the four types: basic, hero, officer.', 'Piece: anything standing on a tile.',
@@ -84931,10 +84960,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       { id: 'orders', title: 'Orders', lines: ['An order is a card in your deck. Play it from your hand: it does not use your turn.',
         'You may play one order a battle. Signal Corps, an improvement, makes it two, then three.',
         'An order you cannot play leaves with your hand at the end of the turn.', 'Every order is back in your deck after the battle.'] },
-      { id: 'orderlist', title: 'The orders', lines: ['Orders come from leader stalls and from big chests.'] },
+      { id: 'orderlist', title: 'The orders', lines: [((T.orders || {}).pool || 0) > 0 ? 'Orders come from a stall of their own, from leader stalls and from big chests.' : 'Orders come from leader stalls and from big chests.'] },
       // str001 rules 7 (2026-11-13): the 17 legendaries (js/legends.js), each with its signature rule
       // frm002 rules 3: also an Improvement and a Quartermaster ware can turn legendary (The King's Own, Regimental Colours)
-      { id: 'legends', title: 'Legendaries', lines: ['One of each a run: the Royal Armoury, the Legendary Pack (campaign II on),', 'or a lucky find: any card, Improvement or ware in the store, 1 in ' + legendOdds(T) + '.'].concat(luckLine(T)) },
+      { id: 'legends', title: 'Legendaries', lines: ['One of each a run, from the Royal Armoury or, from campaign II on, the Legendary Pack.', 'Or by luck: any card, Improvement or ware in the store, 1 in ' + legendOdds(T) + '.'].concat(luckLine(T)) },
       // rules 5 (tun.store.swap): the deck keeps its size, a recruit takes a card's place
       // frm002 (docs/FRM002.md): the store on one screen: what is on offer, and your army beside it
       // 2026-12-01 (help rebuilt): the store's three tabs, one line
@@ -84948,7 +84977,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         .concat(ST.noPromote && (T.promo || {}).odds > 0 ? ['Generals rise I, II, III only by a Promotion: reward chests, general packs.'] : []).concat(plain && genAt && curated ? ['The first store, after battle ' + genAt + ', holds the Recruit and the Academy only.'] : []).concat([ 'A skipped pack refunds nothing. A card that leaves pays gold for each level it gained.']        .concat((T.store || {}).swap ? ['A recruit takes the place of a deck card you choose.'] : deckCap > 0 ? ['At ' + deckCap + ' cards, a recruit takes the place of a deck card you choose.'] : [])),
         caps: svcs.map((x) => x[1]), svc: svcs.map((x) => x[0]), notes: svcs.map((x) => x[2]) },
       { id: 'run', title: 'The run', lines: [mid ? 'A boss closes each campaign; the Siege of the capital is battle ' + mid + '.' : siege ? 'A boss closes each campaign; the Siege of the capital ends the run.' : camps.length > 1 ? 'A boss closes each campaign.' : 'A boss closes the run.'].concat(pipsLines(T), ['A twist is one extra rule for one battle. The map names it, unless fog hides it.']),
-        caps: camps.map((c, i) => [c.last, bossWords(run, c.last, i)]), camps, siege, mid }
+        caps: camps.map((c, i) => [c.last, bossWords(who, c.last, i)]), camps, siege, mid }
       // str001 rules 11 (war050 rules 4-5): the scenarios, their tiles, the set pieces, the skirmish kinds
     ].concat(dailyPage(run), [qmPage(T)], scenPages(T, run), newPages(T, run))))
       // no order pages while orders are off (tun.orders.slots; C.slotOrdersOn)
@@ -84999,7 +85028,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   /** 2026-12-29: "What is new", the introduction's list (ui/boardreset.js INTRO), to read again. */
   function introPage() {
     const I = (globalThis.L1BoardReset || {}).INTRO;
-    return I ? [{ id: 'whatsnew', title: 'What is new', lines: [I.lead].concat(I.lines, I.earlier.lead, I.earlier.lines) }] : [];
+    return I ? [{ id: 'whatsnew', title: 'What is new', lines: [I.lead].concat(I.lines, I.earlier.lead, I.earlier.lines), head: [0, I.lines.length + 1] }] : [];
   }
   /** gnd001 (2026-12-01, the help rebuilt): the Broken Ground page's lines (its pay read from tun.ground.pay). */
   function groundLines(T) {
@@ -85059,7 +85088,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     // (one001 rules 15: the Improvements' uses are no wares; the Paymaster's Chest by the step, Long Day rising by campaign)
     const Q = C.QM.tun(T), pc = Q.perCampaign || {};
     return C.QM.EFFECTS.filter((d) => !d.legendary && !d.retired && !d.service).map((d) => ({ id: d.id, name: d.name, rarity: d.rarity, short: C.QM.desc(d.id, T, true), text: C.QM.desc(d.id, T),
-      gold: String(Q.gold[d.id]) + (d.plus ? ' + its price' : d.id === 'paymaster' ? ' a level' : pc[d.id] > 0 ? ' + ' + pc[d.id] + ' a campaign' : ''), mark: d.mark || null }));
+      gold: String(d.u1 && typeof Q.gold[d.id] !== 'number' ? d.gold : Q.gold[d.id]) + (d.plus ? ' + its price' : d.id === 'paymaster' ? ' a level' : pc[d.id] > 0 ? ' + ' + pc[d.id] + ' a campaign' : ''), mark: d.mark || null }));
   }
   /** hlp001 rules 9: when a lucky find can turn up and what it costs in a store slot (tun.legend.luckAfter, luckPrice). */
   function luckLine(T) {
@@ -85757,13 +85786,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
     return '<div class="h-row h-warn">' + chip('amber') + chip('red') + '</div>';
   }
   /** gnd001: the four features on a real board (L1Board: a 5 x 4 battle with a river and its ford walling off a corner, a
-   *  ridge, a marsh, ruins; units on both banks), and their four map badges (L1Map.groundBadge). */
+   *  ridge, a marsh, ruins; units on both banks). */
   const GROUND_ART = { feats: [{ kind: 'river', slots: [2, 5, 7], cross: 6, crossTile: 'ford' }, { kind: 'ridge', slots: [18, 19] }, { kind: 'marsh', slots: [15, 16] }, { kind: 'ruins', slots: [9] }] };
-  function groundArt() {
-    const M = globalThis.L1Map, badge = (k) => (M && M.groundBadge ? '<svg width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true">' + M.groundBadge({ feats: [{ kind: k }] }, 0, 0) + '</svg>' : '');
-    const names = { river: 'River', ridge: 'Ridge', marsh: 'Marsh', ruins: 'Ruins' };
-    return '<div class="h-row h-gnd">' + boardSlot('ground') + '<div class="h-gbs">' + ['river', 'ridge', 'marsh', 'ruins'].map((k) => '<div class="h-gb">' + badge(k) + '<span class="h-cap">' + names[k] + '</span></div>').join('') + '</div></div>';
-  }
+  function groundArt() { return '<div class="h-row">' + boardSlot('ground') + '</div>'; }
   /** A scouts' report's lines, as the map writes them (var001 polish pass: the ground, the target, the pay, the rumour; no
    *  formations' fit any more). */
   function mapArt(T) {
@@ -85803,7 +85828,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       box.innerHTML = '<div class="h-in" data-page="' + p.id + '">' +
         '<div class="h-hd">' + (p.id === 'contents' ? '<span></span>' : '<button class="h-tocb" data-h="toc"' + NOSFX + '>' + icon('menu') + '<span>Contents</span></button>') + '<div class="mh">' + esc(p.title) + '</div><span></span></div>' +
         '<div class="h-body">' + toc + (a ? '<div class="h-art">' + a + '</div>' : '') +
-        (p.lines.length ? '<div class="h-lines">' + p.lines.map((l, i) => '<p' + (p.id === 'turn' && i < 2 ? ' class="st"' : '') + '>' + (p.id === 'turn' && i < 2 ? step(i + 1) : '') + '<span>' + esc(tapSay(l)) + '</span></p>').join('') + '</div>' : '') + '</div>' +
+        (p.lines.length ? '<div class="h-lines">' + p.lines.map((l, i) => '<p' + (p.id === 'turn' && i < 2 ? ' class="st"' : p.head && p.head.indexOf(i) >= 0 ? ' class="hd"' : '') + '>' + (p.id === 'turn' && i < 2 ? step(i + 1) : '') + '<span>' + esc(tapSay(l)) + '</span></p>').join('') + '</div>' : '') + '</div>' +
         '<button class="h-mb" data-h="more" hidden' + NOSFX + '>' + icon('march') + '<span>More below</span></button></div>';
       mountBoards(box, T);
       return (built[k] = box.firstChild);
@@ -85821,6 +85846,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const body = el.querySelector(".h-body"), more = el.querySelector(".h-mb");
       if (body && more) {
         body.scrollTop = 0;
+        // (the cue takes a row of its own only on a page that scrolls: css .scrolls)
+        more.hidden = true;
+        el.classList.toggle('scrolls', body.scrollHeight > body.clientHeight + 2);
         const cue = () => { more.hidden = !(body.scrollTop + body.clientHeight < body.scrollHeight - 30); };
         if (!body._cue) { body._cue = 1; body.addEventListener('scroll', cue, { passive: true }); }
         requestAnimationFrame(cue);
@@ -90150,11 +90178,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   };
   const chipSays = (act, run) => (act === 'debt' ? 'Your debt: every gold piece you earn goes to it first' : 'Your gold: spend it in the store' + (run && run.phase === 'battle' ? ' after this battle' : ''));
   A.chipSays = chipSays;
-  /** The help page (0-based, s-help.js's order) for a screen (its pageFor: one table for the bar's Help and the menu's). */
-  A.helpPage = (name) => {
-    const ids = (globalThis.L1Help && L1Help.PAGE_IDS) || [];
-    return Math.max(0, ids.indexOf(globalThis.L1Help && L1Help.pageFor ? L1Help.pageFor(name) : 'goal'));
-  };
+  /** The help page (its id) for a screen (s-help.js pageFor: one table for the bar's Help and the menu's). An id, never a
+   *  place in PAGE_IDS: a run without the 'formlines' page has every later page one place earlier (2026-12-30). */
+  A.helpPage = (name) => (globalThis.L1Help && L1Help.pageFor ? L1Help.pageFor(name) : 'goal');
 
   // ---- the run --------------------------------------------------------------------------------
   const battleKey = (run) => run.seed + ':' + run.battle + ':' + R.partOf(run);
