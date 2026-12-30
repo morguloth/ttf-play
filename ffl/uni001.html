@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="c6d22e46d8";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="349bd52c8f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13379,6 +13379,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   touch-action: manipulation; cursor: pointer; }
 #stage[data-portrait] .hm-a2hsx .ic { width: 16px; height: 16px; }
 #stage[data-portrait="tablet"] .mo.hm > .hm-a2hs { right: auto; width: 380px; }
+/* the report and title pages (2026-12-30): their pictures are what a player looks up, so they fill the disc */
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-pics .osl .ic { width: 40px; height: 40px; }
 </style>
 <style>
 /* uni001/css/coalition.css - the Coalition (ui/coalition.js): the title's level picker, left of the buttons as the Run Board is
@@ -13812,6 +13814,183 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 /* ---- the count: the band's heading, and the × under each gold (its word above the rail says the same one) ---- */
 .ttf-lean .cnt-l { font-size: 0; }
 .ttf-lean .cnt-tw .ct .ct-bd small, .ttf-lean .ct .ct-bd small { display: none; }
+</style>
+<style>
+/*
+ * uni001/css/screens-lean.css - 2026-12-30: the map's report, the title, the menu, the Run Board and the end of a run with the
+ * lean screens on (L1App.lean). Every selector holds .ttf-lean (test/uni001-lean-screens.test.js), so with the switch off
+ * nothing here applies.
+ */
+
+/* ==== the map: one report, as tall as the sheet beside it (s-map.js leanCard) ==== */
+#stage.ttf-lean .lm-land { --lm-name: 30px; --lm-big: 42px; --lm-row: 21px; --lm-sm: 17px; }
+#stage.ttf-lean .lm { --lm-name: 24px; --lm-big: 32px; --lm-row: 18px; --lm-sm: 15px; }
+#stage.ttf-lean .lm.lm-land { --lm-name: 30px; --lm-big: 42px; --lm-row: 21px; --lm-sm: 17px; }
+#stage.ttf-lean .wm.lm-on:not(.tall) .tw-side { top: 14px; }
+#stage.ttf-lean .wm.lm-on:not(.tall) .wr { display: flex; padding: 2px 2px 4px; }
+#stage.ttf-lean .wm.lm-on:not(.tall) .wr-cards { flex: 1 1 auto; min-width: 0; margin-bottom: 8px; }
+#stage.ttf-lean .wm.lm-on .wr-cards > .sr.lm { display: flex; flex-direction: column; max-height: none; overflow: visible; padding: 16px 16px 14px; }
+#stage.ttf-lean .wm.lm-on .wr-cards > .sr.lm:not(.sel) { display: none; }
+#stage.ttf-lean .wm.lm-on:not(.tall) .wr-cards > .sr.lm { flex: 1 0 auto; }
+#stage.ttf-lean .lm > .sr-in { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; }
+#stage.ttf-lean .lm-h { display: flex; align-items: center; gap: 10px; }
+#stage.ttf-lean .lm-h b { flex: 1 1 auto; min-width: 0; font-family: var(--label); font-weight: 700; font-size: var(--lm-name); line-height: 1.05; letter-spacing: .5px; color: #2a1606; text-wrap: balance; }
+#stage.ttf-lean .lm-adv { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #8e2318; color: #f8e3b4; font-size: 20px; box-shadow: inset 0 0 0 2px rgba(60, 10, 6, .5); }
+#stage.ttf-lean .lm-art { position: relative; flex: 1 1 150px; min-height: 130px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgba(60, 34, 12, .65); }
+#stage.ttf-lean .lm-pic { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-50%); overflow: visible; display: block; }
+#stage.ttf-lean .lm-art::after { content: ''; position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgba(60, 34, 12, .65); pointer-events: none; }
+#stage.ttf-lean .lm-k { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; background: #8e2318; color: #f8e9c4; font-family: var(--label); font-weight: 700; font-size: var(--lm-sm); line-height: 1.2; letter-spacing: .8px; }
+#stage.ttf-lean .lm-big { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; }
+#stage.ttf-lean .lm-tg { display: flex; align-items: center; gap: 8px; color: #7a1d12; }
+#stage.ttf-lean .lm-tg .ic { font-size: calc(var(--lm-big) * .72); }
+#stage.ttf-lean .lm-tg b { font-family: var(--num, var(--label)); font-weight: 700; font-size: var(--lm-big); line-height: 1; }
+#stage.ttf-lean .lm-tg i { font-style: normal; font-weight: 700; font-size: var(--lm-row); }
+#stage.ttf-lean .lm-tn { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: var(--lm-row); color: #3a2410; }
+#stage.ttf-lean .lm-n { display: inline-flex; align-items: center; gap: 5px; font-family: var(--num, var(--label)); font-weight: 700; font-size: calc(var(--lm-row) + 3px); line-height: 1; color: #3a2410; white-space: nowrap; }
+#stage.ttf-lean .lm-n .ic { font-size: calc(var(--lm-row) + 4px); color: #a4700f; }
+#stage.ttf-lean .lm-gv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+#stage.ttf-lean .lm-gv .lm-n .ic { font-size: calc(var(--lm-row) + 8px); }
+#stage.ttf-lean .lm-gv.open { flex: 1 1 100%; }
+#stage.ttf-lean .lm-gv.open .lm-more { flex: 1 1 100%; }
+#stage.ttf-lean .lm-rows { display: flex; flex-direction: column; }
+#stage.ttf-lean .lm-r { display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box; width: 100%; min-height: 40px; margin: 0; padding: 8px 2px; border: 0; border-top: 1px solid rgba(74, 48, 22, .32); background: none; color: #2a1606; font-family: var(--body); font-weight: 600; font-size: var(--lm-row); line-height: 1.15; text-align: left; }
+#stage.ttf-lean .lm-i { flex: none; display: grid; place-items: center; width: 26px; font-size: 22px; line-height: 1; color: #6a3a18; }
+#stage.ttf-lean .lm-i > svg { width: 24px; height: 24px; }
+#stage.ttf-lean .lm-t { flex: 1 1 auto; min-width: 0; text-wrap: pretty; }
+#stage.ttf-lean .lm-r.rule, #stage.ttf-lean .lm-r.must { color: #7a1d12; }
+#stage.ttf-lean .lm-r.must .lm-i, #stage.ttf-lean .lm-r.rule .lm-i, #stage.ttf-lean .lm-r.tw .lm-i, #stage.ttf-lean .lm-r.coal .lm-i { color: #8e2318; }
+#stage.ttf-lean .lm-r.must { font-size: calc(var(--lm-row) - 2px); }
+#stage.ttf-lean .lm .tap { cursor: pointer; }
+#stage.ttf-lean .lm-r.tap::after { content: ''; flex: none; align-self: flex-start; width: 8px; height: 8px; margin: 5px 4px 0 0; border: solid #6a3a18; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#stage.ttf-lean .lm-r.tap.open::after { margin-top: 10px; transform: rotate(-135deg); }
+#stage.ttf-lean .lm .tap:hover .lm-t, #stage.ttf-lean .lm .tap:focus-visible .lm-t { color: #7a1d12; }
+#stage.ttf-lean .lm-more { display: none; }
+#stage.ttf-lean .open > .lm-more, #stage.ttf-lean .open > .lm-t > .lm-more { display: block; }
+#stage.ttf-lean .lm-more small { display: block; margin-top: 5px; font-size: var(--lm-sm); font-weight: 500; line-height: 1.25; color: #4a2e14; }
+#stage.ttf-lean .lm-hm { flex: none; display: flex; gap: 5px; }
+#stage.ttf-lean .lm-hm i { display: grid; place-items: center; width: 24px; height: 24px; font-size: 21px; color: #2f5c2a; }
+#stage.ttf-lean .lm-steps { flex-wrap: wrap; }
+#stage.ttf-lean .lm-st { flex: 1 1 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#stage.ttf-lean .lm-st > span { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 7px 2px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(74, 48, 22, .4); }
+#stage.ttf-lean .lm-st b { font-size: calc(var(--lm-row) + 1px); line-height: 1; }
+#stage.ttf-lean .lm-st i { display: flex; gap: 4px; font-size: 21px; color: #8e2318; }
+#stage.ttf-lean .lm-steps .lm-more { flex: 1 1 100%; order: 3; }
+#stage.ttf-lean .lm > .sr-act { flex: none; padding-top: 10px; }
+#stage.ttf-lean .lm .wm-go { position: static; width: 100%; min-height: 56px; margin: 0; font-size: 24px; }
+/* The Gauntlet's ante */
+#stage.ttf-lean .lm .tw-gl { margin: 0; min-height: 52px; }
+#stage.ttf-lean .lm .tw-gl b { font-size: var(--lm-row); }
+#stage.ttf-lean .lm .tw-gl .lm-n, #stage.ttf-lean .lm .tw-gl .lm-n .ic { color: #f8e9c4; font-size: calc(var(--lm-row) + 3px); }
+#stage.ttf-lean .lm .tw-gl .lm-n .ic { color: #f3cf7a; }
+#stage.ttf-lean .lm-go { width: 9px; height: 9px; border: solid #f3cf7a; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-right: 4px; }
+/* upright: the sheet is over the report, so no picture; the whole report and March in sight */
+#stage.ttf-lean .wm.lm-on.tall .lm-art { flex: none; min-height: 0; overflow: visible; box-shadow: none; }
+#stage.ttf-lean .wm.lm-on.tall .lm-pic { display: none; }
+#stage.ttf-lean .wm.lm-on.tall .lm-art::after { display: none; }
+#stage.ttf-lean .wm.lm-on.tall .lm-art:empty { display: none; }
+#stage.ttf-lean .wm.lm-on.tall .lm-k { position: static; display: inline-flex; }
+#stage.ttf-lean .wm.lm-on.tall .tw-side { background: none; box-shadow: none; padding: 0 10px; margin-top: 10px; width: 100%; box-sizing: border-box; }
+#stage.ttf-lean .wm.lm-on.tall .wm-tools { display: none; }
+#stage.ttf-lean .wm.lm-on.tall .wr { padding: 0; }
+#stage.ttf-lean .wm.lm-on.tall .tw-whole { min-width: 48px; display: grid; place-items: center; font-size: 24px; }
+
+/* ==== the title (s-home.js draw, coalition.js leanPick, runboard.js) ==== */
+#stage.ttf-lean .hm-lrecs { padding: 12px 10px; }
+#stage.ttf-lean .hm-lrecs > .hm-rec { flex-direction: row; align-items: center; gap: 11px; padding: 2px 26px; }
+#stage.ttf-lean .hm-lrecs .ic { font-size: 27px; color: #d9b874; }
+#stage.ttf-lean .hm-lrecs b { font-size: 30px; }
+#stage.ttf-lean .hm-lean .hm-btns > .co-box { width: 368px; padding: 14px 16px; }
+#stage.ttf-lean .co-lean .co-seg { gap: 5px; margin: 10px 0 12px; }
+#stage.ttf-lean .co-lean .co-b { height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0 7px; box-sizing: border-box; font-size: 21px; line-height: 1; }
+#stage.ttf-lean .co-lean .co-b:first-child { justify-content: center; }
+#stage.ttf-lean .co-bi { font-size: 21px; line-height: 1; opacity: .75; }
+#stage.ttf-lean .co-b.in .co-bi, #stage.ttf-lean .co-b.on .co-bi { opacity: 1; }
+#stage.ttf-lean .co-lean .co-b small { font-size: 13px; line-height: 1; letter-spacing: .5px; }
+#stage.ttf-lean .co-lean .co-ls { height: auto; min-height: 66px; overflow: visible; }
+#stage.ttf-lean .co-new { position: relative; display: block; width: 100%; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; color: #e9dcc0; font-family: var(--body); text-align: left; }
+#stage.ttf-lean button.co-new { padding-right: 26px; cursor: pointer; }
+#stage.ttf-lean .co-new > b { display: block; font-family: var(--label); font-weight: 700; font-size: 20px; line-height: 1.25; color: #f3d58e; }
+#stage.ttf-lean .co-new > small { display: block; font-size: 17px; line-height: 1.25; color: #e9dcc0; text-wrap: pretty; }
+#stage.ttf-lean button.co-new::after { content: ''; position: absolute; right: 6px; top: 6px; width: 9px; height: 9px; border: solid #c9a764; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#stage.ttf-lean button.co-new.open::after { top: 11px; transform: rotate(-135deg); }
+#stage.ttf-lean .co-lean[data-n="1"] .co-new { cursor: default; }
+#stage.ttf-lean .co-lean[data-n="1"] .co-new::after { display: none; }
+#stage.ttf-lean .co-all { display: none; }
+#stage.ttf-lean .co-new.open .co-all { display: block; margin-top: 6px; }
+#stage.ttf-lean .co-all > span { display: flex; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(201,164,90,.22); font-size: 15px; line-height: 1.2; }
+#stage.ttf-lean .co-all i { flex: none; width: 24px; font-style: normal; font-family: var(--label); font-weight: 700; font-size: 13px; color: #c9a764; }
+/* the Run Board: the heading, the names, the scores */
+#stage.ttf-lean .hm-lean .hm-btns > .rb-side { width: 316px; }
+#stage.ttf-lean .rb-h { font-size: 17px; margin-bottom: 8px; }
+#stage.ttf-lean .rb-p { grid-template-columns: minmax(0, 1fr) repeat(3, 52px); }
+#stage.ttf-lean .rb-p .s.rb-rp { padding-left: 0; }
+#stage.ttf-lean .rb-p .s.rb-rp::before { display: none; }
+#stage.ttf-lean .rb-p .s.rb-rp { text-decoration: underline; text-decoration-color: rgba(226,173,56,.65); text-underline-offset: 4px; }
+#stage.ttf-lean .rb-p .c .rb-co, #stage.ttf-lean .rb-r .rb-co { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; color: #e2ad38; }
+#stage.ttf-lean .rb-r .rb-co { margin-left: 6px; }
+#stage.ttf-lean .rb-co .ic { font-size: 13px; }
+#stage.ttf-lean .hm-snd { gap: 12px; }
+
+/* ==== the menu (s-help.js main) ==== */
+#stage.ttf-lean .h-main .h-seg .ic { font-size: 1em; margin-right: 4px; color: #b07a17; }
+#stage.ttf-lean:not([data-shape="tall"]):not([data-portrait]) .h-menu.h-main .h-set { min-height: 60px; font-size: 19px; }
+
+#stage.ttf-lean .h-main .h-col { align-items: stretch; }
+#stage.ttf-lean .h-main .h-g { width: 100%; box-sizing: border-box; }
+#stage.ttf-lean:not([data-shape="tall"]):not([data-portrait]) .h-main .h-col { flex: 1 1 0; }
+
+/* ==== the end of a run (s-moments.js wonLean, lost) ==== */
+#stage.ttf-lean .top2:has(+ .mo-table) [data-act="gold"] { display: none; }
+#stage.ttf-lean .top2:has(+ .mo-table.mo-won) .pip.boss { opacity: 1; color: #f3d58e; filter: none; }
+#stage.ttf-lean .ln-m { display: inline-flex; align-items: center; gap: 7px; }
+#stage.ttf-lean .ln-m .ic { font-size: 24px; color: #8a5a14; }
+#stage.ttf-lean .ln-m b { font-family: var(--label); font-weight: 700; font-size: 23px; line-height: 1.1; color: #2e1c0c; white-space: nowrap; }
+#stage.ttf-lean .ln-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(74, 46, 20, .35); width: 100%; box-sizing: border-box; }
+#stage.ttf-lean .ln-won { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding: 6px 0; }
+#stage.ttf-lean .ln-big { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 0 10px; }
+#stage.ttf-lean .ln-big .ic { font-size: 30px; color: #8a5a14; }
+#stage.ttf-lean .ln-big b { font-family: var(--label); font-weight: 700; font-size: 38px; line-height: 1.1; color: #2e1c0c; }
+#stage.ttf-lean .ln-big small { grid-column: 1 / -1; font-size: 18px; line-height: 1.2; color: #4a2e14; }
+#stage.ttf-lean .ln-big + .ln-big { padding-top: 10px; border-top: 1px solid rgba(74, 46, 20, .35); }
+#stage.ttf-lean .mo-hon .mo-h b { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#stage.ttf-lean .mo-hon .mo-h b .ic { font-size: 1.05em; color: var(--brass1); }
+#stage.ttf-lean .mo-side .ln-ebs { display: flex; flex-direction: row; gap: 10px; }
+#stage.ttf-lean .mo-side .ln-ebs .mo-eb { flex: 1 1 0; width: auto; min-width: 0; padding: 8px 6px; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.1; min-height: 64px; }
+#stage.ttf-lean .mo-side .ln-ebs .ic { font-size: 23px; width: 1em; height: 1em; }
+#stage.ttf-lean .ln-why { position: relative; display: block; width: 100%; min-height: 30px; margin: 6px 0 0; padding: 6px 0 0; border: 0; background: none; cursor: pointer; color: #4a2e14; font-family: var(--body); font-size: 17px; line-height: 1.3; text-align: center; }
+#stage.ttf-lean .ln-why > i { display: inline-block; width: 9px; height: 9px; border: solid #6a3a18; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#stage.ttf-lean .ln-why > span { display: none; }
+#stage.ttf-lean .ln-why.open > i { display: none; }
+#stage.ttf-lean .ln-why.open > span { display: block; }
+#stage.ttf-lean .ln-why > i { margin: 0 0 3px 8px; }
+#stage.ttf-lean .ln-why > b { font-weight: 600; }
+#stage.ttf-lean .ln-why.open > b { display: none; }
+#stage.ttf-lean .mo-lost.mo-chart .ch-slot .mo-title { font-size: min(36px, 13cqw); }
+#stage.ttf-lean .mo-lost.mo-chart .ch-slot .mo-sub { font-size: 21px; }
+#stage.ttf-lean .mo-won.mo-chart .ch-slot .mo-title { font-size: min(36px, 10.4cqw); }
+#stage.ttf-lean[data-portrait="phone"] .hm-lrecs { flex-wrap: nowrap; padding: 9px 4px; }
+#stage.ttf-lean[data-portrait="phone"] .hm-lrecs > .hm-rec { flex: 1 1 auto; justify-content: center; gap: 6px; padding: 0 5px; }
+#stage.ttf-lean[data-portrait="phone"] .hm-lrecs b { font-size: 18px; }
+#stage.ttf-lean[data-portrait="phone"] .hm-lrecs .ic { font-size: 18px; }
+#stage.ttf-lean[data-portrait="phone"] .hm-lrecs > .hm-rec:nth-child(n+5) { flex: 1 1 auto; padding-top: 0; border-top: 0; border-left: 1px solid rgba(201,167,100,.32); }
+#stage.ttf-lean[data-portrait="tablet"] .hm-lrecs { flex-wrap: nowrap; }
+#stage.ttf-lean[data-portrait] .hm-lean .hm-btns > .co-box { width: 100%; }
+#stage.ttf-lean[data-portrait="phone"] .hm-lean .hm-btns { gap: 12px; }
+#stage.ttf-lean[data-portrait="phone"] .co-lean .co-b { height: 78px; }
+/* (upright, a column taller than the screen: it starts at its top, so the whole chart can be scrolled to) */
+#stage.ttf-lean[data-portrait] .mo.mo-table.tl[data-lay="port"] { justify-content: flex-start; }
+#stage.ttf-lean .mo-chart .ch-slot { container-type: inline-size; }
+#stage.ttf-lean[data-portrait="tablet"] .hm-lean .hm-name { width: 430px; }
+#stage.ttf-lean[data-portrait="tablet"] .hm-lrecs { width: auto; margin: 10px 0 16px; padding: 8px 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .hm-lrecs > .hm-rec { padding: 0 20px; }
+#stage.ttf-lean[data-portrait="tablet"] .hm-lrecs :is(b, .ic) { font-size: 23px; }
+#stage.ttf-lean[data-portrait="phone"] .hm-lrecs { margin-bottom: 14px; }
+#stage.ttf-lean .wm.lm-on.tall :is(.tw-side, .wr, .wr-cards) { max-width: none; width: 100%; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait] .wm.lm-on.tall .wr-cards > .sr.lm { width: 100%; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="tablet"] .hm-lrecs > .hm-rec { flex: 0 0 auto; }
+#stage.ttf-lean[data-portrait] .mo-hon .mo-h { flex: 1 1 auto; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-lost.mo-table.tl[data-lay="port"] .ch-slot .mo-title { font-size: 17px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-lost.mo-table.tl[data-lay="port"] .ch-slot .mo-sub { display: block; margin: 0; font-size: 13px; line-height: 1.1; letter-spacing: 0; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -63001,7 +63180,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ? '<b>Level ' + n + ':</b> ' + (n === 1 ? 'this rule applies, in its campaign only.' : 'all ' + n + ' rules apply, each in its own campaign.')
     : '<b>Level 0:</b> the standard war. Each level up adds one rule.') + '</div>';
   const linesHtml = (n) => capHtml(n) + C.COALITIONS.slice(0, Math.max(0, n)).map((x) => '<div class="co-l" title="' + esc(x.name + ', campaign ' + ROMAN[x.campaign] + ': ' + x.line) + '"><span class="co-ic">' + icon(x.id) + '</span><span class="co-t"><b>' + esc(x.name) + '</b><i>Campaign ' + ROMAN[x.campaign] + '</i><small><span class="co-lf">' + esc(x.line) + '</span><span class="co-sh">' + esc(SHORT[x.id] || x.line) + '</span></small></span></div>').join('');
-  const pickHtml = (n) => '<div class="co-box" data-n="' + n + '"><div class="co-h" id="co-h">Coalition<small>Difficulty</small></div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' +
+  // 2026-12-30, lean mode (tasks/uni001-lean-brief.md): under each number the power it adds and its campaign, lit as far as the
+  // level reaches (they stack); the newest rule in words; a tap on it reads them all
+  const leanBtn = (n) => (k) => { const d = C.COALITIONS[k - 1]; return '<button type="button" class="co-b' + (k === n ? ' on' : k && k < n ? ' in' : '') + '" data-a="coal" data-n="' + k + '" data-sfx="none" role="radio" aria-checked="' + (k === n) + '" aria-label="Coalition level ' + k + '" title="' + esc(d ? d.name + ', campaign ' + ROMAN[d.campaign] + ': ' + d.line : 'The standard war') + '">' + k + (d ? '<span class="co-bi">' + icon(d.id) + '</span><small>' + ROMAN[d.campaign] + '</small>' : '') + '</button>'; };
+  const leanLines = (n) => { const on = C.COALITIONS.slice(0, Math.max(0, n)), d = on[on.length - 1]; return d ? '<button type="button" class="co-new" data-a="coalx" data-sfx="none" aria-expanded="false" title="' + esc(on.map((x) => 'Campaign ' + ROMAN[x.campaign] + ': ' + x.line).join(' ')) + '"><b>' + esc(d.rule) + '</b><small>' + esc(d.line) + '</small>' +
+    '<span class="co-all">' + on.slice(0, -1).reverse().map((x) => '<span><i>' + ROMAN[x.campaign] + '</i>' + esc(SHORT[x.id] || x.line) + '</span>').join('') + '</span></button>' : '<div class="co-new"><b>The standard war</b><small>Each level adds a rule and keeps the ones before it.</small></div>'; };
+  const leanPick = (n) => '<div class="co-box co-lean" data-n="' + n + '"><div class="co-h" id="co-h">Coalition<small>Difficulty</small></div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' + Array.from({ length: C.COALITIONS.length + 1 }, (x, k) => leanBtn(n)(k)).join('') + '</div><div class="co-ls" aria-live="polite">' + leanLines(n) + '</div></div>';
+  const pickHtml = (n, lean) => lean ? leanPick(n) : '<div class="co-box" data-n="' + n + '"><div class="co-h" id="co-h">Coalition<small>Difficulty</small></div><div class="co-seg" role="radiogroup" aria-labelledby="co-h">' +
     Array.from({ length: C.COALITIONS.length + 1 }, (x, k) => '<button type="button" class="co-b' + (k === n ? ' on' : k && k < n ? ' in' : '') + '" data-a="coal" data-n="' + k + '" data-sfx="none" role="radio" aria-checked="' + (k === n) + '" aria-label="Coalition level ' + k + '">' + k + '</button>').join('') +
     '</div><div class="co-ls" aria-live="polite">' + linesHtml(n) + '</div></div>';
   const chipHtml = (id) => {
@@ -63013,7 +63198,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const g = run && run.hostage && run.hostage.g, d = g && C.generalDef(g.id);
     return d ? '<div class="seat lock co-host" aria-label="' + esc(d.name + ' is held hostage') + '"><span class="sr">' + icon('marcher_lords') + '</span><span class="st"><b>' + esc(d.name) + '</b><span>Hostage</span></span></div>' : '';
   };
-  G.L1Coalition = { pickHtml, linesHtml, chipHtml, word, icon, seatHtml, ROMAN };
+  G.L1Coalition = { pickHtml, linesHtml, leanLines, chipHtml, word, icon, seatHtml, ROMAN };
 })();
 </script>
 <script>
@@ -74862,10 +75047,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       cur = mapScreen(el, ctx, keep);
       try { overTurned(app, stage); } catch (e) { /* layout only */ }
     };
-    if (stage && stage.addEventListener) stage.addEventListener('l1:shape', onShape);
+    // (2026-12-30: and when the menu's Lean screens switch turns over it)
+    if (stage && stage.addEventListener) { stage.addEventListener('l1:shape', onShape); stage.addEventListener('l1:lean', onShape); }
     const out = {};
     Object.keys(cur).forEach((k) => { out[k] = (...a) => (cur ? cur[k](...a) : undefined); });
-    out.destroy = () => { if (stage && stage.removeEventListener) stage.removeEventListener('l1:shape', onShape); if (cur) cur.destroy(); };
+    out.destroy = () => { if (stage && stage.removeEventListener) { stage.removeEventListener('l1:shape', onShape); stage.removeEventListener('l1:lean', onShape); } if (cur) cur.destroy(); };
     return out;
   }
   /** What was drawn over the map for the other shape: the generals' plate centred again; the generals, formation or orders
@@ -74899,9 +75085,88 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       o.twists.map((t) => row(Mo && Mo.twistName ? Mo.twistName(t.id) : t.id, Mo && Mo.twistLine ? Mo.twistLine(t, T, t.id === 'short' ? o.turns : 0) : '')).join('') +
       row('Win', o.line + ', and ' + o.back + ' gold', 'pz') + (short === undefined ? '' : '<div class="gl-no">' + esc('You have ' + short + ' gold and the ante is ' + o.ante + ', so you cannot take the challenge. You fight the ordinary battle.') + '</div>') + '</div>';
   }
+  // ---- 2026-12-30 (tasks/uni001-lean-brief.md): the lean report. Lean mode only (L1App.lean); css/screens-lean.css ----------------
+  const isLean = (app) => !!(app && app.lean && app.lean());
+  // (what must hold or the battle is lost is never behind a tap)
+  const MUST = /battle is lost|reach both|^Part 2/;
+  /** The mark of a reward the icon set lacks (the map's own GLYPH). */
+  const lmIcon = (ic) => (!(G.L1Icons && G.L1Icons.names && G.L1Icons.names.indexOf(ic) >= 0) && GLYPH[ic] ? '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + GLYPH[ic] + '</svg>' : icon(ic));
+  /** A row: its picture, its name, what stands at its right; with `more` (sentences) a button that opens them under it. */
+  function lmRow(ic, name, o) {
+    const x = o || {}, more = (x.more || []).filter(Boolean), say = esc([name].concat(more).join('. '));
+    const body = '<span class="lm-i">' + (x.html || lmIcon(ic)) + '</span><span class="lm-t">' + esc(name) + (more.length ? '<span class="lm-more">' + more.map((t) => '<small>' + esc(t) + '</small>').join('') + '</span>' : '') + '</span>' + (x.right || '');
+    return more.length ? '<button type="button" class="lm-r tap' + (x.cls ? ' ' + x.cls : '') + '" data-a="lmx" data-sfx="none" aria-expanded="false" title="' + say + '">' + body + '</button>' : '<div class="lm-r' + (x.cls ? ' ' + x.cls : '') + '">' + body + '</div>';
+  }
+  const lmCoin = (n) => '<b class="lm-n">' + icon('gold') + esc(n) + '</b>';
+  /** What a win gives, from the report's own words: the gold and the chest (its sentence a tap away). */
+  function lmGives(ci) {
+    const t = (ci.reward && ci.reward.text) || '', gold = (/(\d+) gold/.exec(t) || [])[1], chest = / and (.+)$/.exec(t), pc = (ci.lines.find((l) => l.cls === 'pc') || {}).text;
+    const inner = (gold ? lmCoin(gold) : '') + (chest ? '<b class="lm-n lm-ch">' + lmIcon(ci.type === 'boss' ? 'bchest' : pc ? 'pchest' : 'chest') + '</b>' : '');
+    if (!inner) return '';
+    const more = [t, pc && pc + '.'].filter(Boolean);
+    return chest ? '<button type="button" class="lm-gv tap" data-a="lmx" data-sfx="none" aria-expanded="false" title="' + esc(more.join('. ')) + '" aria-label="' + esc(more.join('. ')) + '">' + inner + '<span class="lm-more">' + more.map((x) => '<small>' + esc(x) + '</small>').join('') + '</span></button>'
+      : '<div class="lm-gv" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + inner + '</div>';
+  }
+  /** The lean report of an open town: its name, its picture, the target, what a win gives; then a row for each thing that makes
+   *  this battle another one; March. A tap on a row reads its rule. `o`: {name, gl (The Gauntlet's offer), best (advised), on
+   *  (its place on the Hard Road, "1 / 3")}. */
+  function leanCard(run, ci, m, o) {
+    const u = C.Map.nodeOf(run.map, ci.id) || {}, boss = ci.type === 'boss', hard = ci.type === 'hard' && !ci.onRoad, ex = boss ? bossExtra(run, ci) : null, f = boss ? bossFacts(run, ci.battle) : null;
+    const tgt = (ex && ex.target) || ci.target, rows = [];
+    let turns = '', pv = {};
+    try { pv = R.nodePreview(run, ci.id) || {}; } catch (e) { pv = {}; }
+    const twist = (t) => rows.push(lmRow('', t.name, { html: t.kind ? icon(TW_GLYPH[t.id] || 'boss') : G.L1Icons && G.L1Icons.twist ? G.L1Icons.twist(t.id) : icon('boss'), more: [t.line], cls: 'tw' }));
+    if (boss) {
+      turns = (/^\d+/.exec(f.length || '') || [''])[0];
+      const calm = ex.lines.filter((l) => l.cls !== 'warn' && !MUST.test(l.text)), say = f.rule || (ci.twists[0] && ci.twists[0].name) || 'Its own rules';
+      rows.push(lmRow('boss', say, { more: [f.length].concat(calm.map((l) => l.text)), cls: 'rule' }));
+      ci.twists.forEach((t) => { if (t.name !== say || !f.rule) twist(t); });
+      ex.lines.filter((l) => l.cls === 'warn' || MUST.test(l.text)).forEach((l) => rows.push(lmRow(l.icon, l.text, { cls: 'must' })));
+    } else if (hard) {
+      let plan = [];
+      try { plan = R.hardPlan ? R.hardPlan(run, ci.id) : []; } catch (e) { plan = []; }
+      const say = (p) => 'Battle ' + p.battle + ': ' + ((R.hardWords && R.hardWords(p)) || 'an open board');
+      const back = (/battle (\d+)/.exec((ci.lines.find((l) => l.cls === 'nb') || {}).text || '') || [])[1];
+      rows.push('<button type="button" class="lm-r tap lm-steps" data-a="lmx" data-sfx="none" aria-expanded="false" title="' + esc(plan.map(say).join('. ')) + '"><span class="lm-st">' + plan.map((p) => '<span><b>' + p.battle + '</b><i>' +
+        (p.ground ? icon('g-' + ((ci.ground && ci.ground.kinds && ci.ground.kinds[0]) || 'ruins')) : icon('g-ruins')) + (p.fog ? icon('fog') : '') + (p.twist ? (G.L1Icons && G.L1Icons.twist ? G.L1Icons.twist(p.twist) : icon('boss')) : '') + '</i></span>').join('') + '</span><span class="lm-more">' + plan.map((p) => '<small>' + esc(say(p)) + '</small>').join('') + '</span></button>');
+      rows.push(lmRow('crown', R.hardLine ? R.hardLine(run) : 'A rare prize', { cls: 'prize' }));
+      rows.push(lmRow('lock', 'No turning back' + (back ? ' until battle ' + back : ''), { cls: 'must' }));
+    } else {
+      const g0 = ci.ground && ci.ground.kinds && ci.ground.kinds[0], L = ci.land || (ci.landInTitle ? { text: ci.title, short: ci.title, glyph: { kind: 'terr', k: u.region } } : null), CH = Chart();
+      const sst = ci.type === 'scenario' ? (() => { try { return R.nodeBattle(run, ci.id); } catch (e) { return null; } })() : null;
+      if (sst) { try { const tn = C.turnsOf(sst); if (tn && tn !== R.turnsAt(run, u.battle)) turns = String(tn); } catch (e) { turns = ''; } }
+      if (ci.type === 'scenario') {
+        const rules = ci.lines.filter((l) => l.cls === 'srule').map((l) => l.text), goals = ci.lines.filter((l) => l.icon === 'flag' && l.cls !== 'srule');
+        rows.push(lmRow('flag', ci.title, { more: goals.map((l) => l.text).concat(rules), cls: 'kind' }));
+        if (ci.lines.some((l) => /^Meet every/.test(l.text))) rows.push(lmRow('lock', 'Meet every objective, or lose the battle', { cls: 'must' }));
+      }
+      let home = [];
+      if (ci.advice && ci.advice.text) { try { home = (C.Advice.mapNode(run, ci.id) || {}).home || []; } catch (e) { home = []; } }
+      const good = home.length ? '<span class="lm-hm" title="' + esc(ci.advice.text) + '">' + home.map((t) => '<i class="' + t + '">' + icon(t) + '</i>').join('') + '</span>' : '';
+      if (g0) rows.push(lmRow('g-' + g0, ci.ground.name, { more: [LAND_GROUND[g0] + '.', L && L.text !== LAND_GROUND[g0] && !ci.landInTitle ? L.text + '.' : '', home.length ? ci.advice.text : ''], right: good }));
+      else if (L) rows.push(lmRow('', L.short, { html: L.glyph && L.glyph.kind === 'terr' && CH && CH.glyphIcon ? CH.glyphIcon(L.glyph.k === 'mixed' || !L.glyph.k ? 'plains' : L.glyph.k) : icon((L.glyph && L.glyph.k) || 'any'), more: home.length ? [ci.advice.text] : [], right: good }));
+      ci.twists.forEach(twist);
+      const ob = pv.objective, obl = ci.lines.find((l) => l.cls === 'obj');
+      if (ob && obl) { const w = /^\+(\d+) gold/.exec(ob.reward.line || ''); rows.push(lmRow('flag', ob.name, { more: [obl.text.replace(/^Objective: /, 'Optional: ')], right: w ? lmCoin('+' + w[1]) : '<b class="lm-n lm-ch">' + lmIcon('chest') + '</b>' })); }
+    }
+    if (ci.coal && G.L1Coalition) rows.push(lmRow('', (C.coalitionDef(ci.coal.id) || {}).rule || ci.coal.name, { html: G.L1Coalition.icon(ci.coal.id), more: [ci.coal.name + ': ' + ci.coal.line], cls: 'coal' }));
+    if (ci.warn) rows.push(lmRow('xmark', ci.warn, { cls: 'must' }));
+    const last = boss && ci.lines.some((l) => l.icon === 'crown');
+    if (last) rows.push(lmRow('crown', 'Win it and the run is won', { cls: 'prize' }));
+    const TW = G.L1Towns, name = boss ? ci.title : o.name, kick = boss ? 'Boss battle' : ci.type === 'clash' ? 'Clash' : o.on || '';
+    return '<div class="lm-h"><b>' + esc(name) + '</b>' + (o.best ? '<span class="lm-adv" title="Advised" aria-label="Advised">' + icon('star') + '</span>' : '') + '</div>' +
+      '<div class="lm-art">' + (TW && TW.scene ? TW.scene(m, ci.id) : '') + (kick ? '<span class="lm-k">' + (ci.type === 'clash' ? icon('general') : '') + esc(kick) + '</span>' : '') + '</div>' +
+      '<div class="lm-big"><div class="lm-tg" title="Target">' + icon('target') + '<b>' + esc(tgt ? tgtN(tgt) : '') + '</b>' + (hard ? '<i>×2</i>' : ex && ex.tl ? '<i>1 / 2</i>' : '') + '</div>' +
+        (turns ? '<div class="lm-tn" title="' + turns + ' turns">' + icon('turn') + '<b>' + turns + '</b></div>' : '') + (hard ? '' : lmGives(ci)) + '</div>' +
+      (o.gl ? '<button class="tw-gl" data-a="gauntlet" data-id="' + esc(ci.id) + '" data-sfx="open" title="Pay the ante, or fight an ordinary battle">' + icon('boss') + '<span><b>Ante</b></span>' + lmCoin(o.gl.ante) + '<i class="lm-go"></i></button>' : '') +
+      '<div class="lm-rows">' + rows.join('') + '</div>' +
+      (ci.open ? '<button class="btn wm-go" data-a="march" data-id="' + esc(ci.id) + '">March ' + icon('march') + '</button>' : '');
+  }
+  /** The whole sheet, and back: a glass with a minus or a plus. */
+  const wholeIc = (whole) => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21 21M7.3 10.5h6.4' + (whole ? 'M10.5 7.3v6.4' : '') + '"/></svg>';
   /** The map drawn in `root` (was: {sel, picked, whole}, the state of the map it takes the place of). */
   function mapScreen(root, ctx, was) {
-    const app = ctx.app, run = ctx.run, T = ctx.T;
+    const app = ctx.app, run = ctx.run, T = ctx.T, LN = isLean(app);
     if (!run || !run.map) { if (app && app.route) setTimeout(() => app.route(), 0); return null; }
     const TW = G.L1Towns;
     const sz = app && app.stageSize ? app.stageSize() : { w: 1180, h: 820 }, tall = sz.h > sz.w;
@@ -74927,6 +75192,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const on = u.type === 'boss' || u.type === 'hard' ? '' : roadsOn(u.id);
       if (on) ci = Object.assign({}, ci, { lines: (ci.lines || []).concat([{ icon: 'march', text: on, cls: 'on' }]) });
       const nm = townName(u.id), gl = (m && m.byId[u.id] || {}).gauntlet;
+      if (LN && m) return piece('sr lm tw-card k-' + esc(u.type) + (tall ? '' : ' lm-land'), u.id, leanCard(run, cis[i], m, { name: nm, gl, best: !!(ci.advice && ci.advice.best), on: ci.onRoad ? (/\d of \d/.exec(ci.kick) || [''])[0].replace(' of ', ' / ') : '' }), 'slip');
       const head = u.type === 'boss' ? '' : '<div class="tw-ch"><b>' + esc(nm) + '</b><span>' + esc(u.type === 'hard' ? 'Three battles, targets \u00d72' : KIND_WORD[u.type] || 'Battle') + (ci.target ? '<i class="tw-tg"> · target ' + esc(tgtN(ci.target)) + '</i>' : '') + '</span></div>' + (gl ? gauntletRow(gl, u.id) : '');
       if (u.type === 'boss') return piece('sr bs k-boss tw-card', u.id, bossHtml(ci, run), 'boss');
       if (u.type === 'hard' && !ci.onRoad) return piece('sr hr k-hard tw-card', u.id, head + hardOfferHtml(ci, run), 'hard');
@@ -74949,7 +75215,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const baseNote = (here ? 'Your army stands at ' + here + '. ' : '') +
       (day >= 10 ? 'The capital: its battle must be fought.' : 'Every march heads on toward ' + capN + '; battle ' + last + ' is at its walls.');
     const lone = reps.length === 1;
-    const view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
+    const view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(LN ? Math.max(240, Math.min(sz.w * 1.1, sz.h - 414)) : Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
     // (the phone's other view, 2026-12-25: the whole sheet in the same box, only home, the towns open today and the capital named)
     const all = view && TW.wholeView ? TW.wholeView(sz.w, sz.w * view.h / view.w) : null;
     let whole = !!(was && was.whole && all);
@@ -74974,9 +75240,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     let now = null;   // (the sheet as last drawn: towns.js svg())
     const draw = () => { if (!m || !TW) return ''; const d = TW.svg(m, Object.assign({ sel, id: 'tws', box, draw: fresh, arrive, beat: !picked, titles }, shown())); fresh = false; now = d; labels = d.labels; pts = {}; for (const p of d.towns || []) pts[p.id] = p; frame = d.view; pxOf = sz.w / d.view.w; return d.svg; };
     root.innerHTML = (app.topbar ? app.topbar({ title: 'Battle ' + b + ((app.lean && app.lean()) || (app.stage && app.stage.dataset && app.stage.dataset.portrait === 'phone') ? '' : ' of ' + N), battle: b }) : '') +
-      '<div class="wm wmr tw-screen' + (tall ? ' tall' : '') + (start ? ' start' : '') + (cs.some((u) => u.type === 'boss') ? ' boss' : '') + '" data-r="map">' +
+      '<div class="wm wmr tw-screen' + (LN ? ' lm-on' : '') + (tall ? ' tall' : '') + (start ? ' start' : '') + (cs.some((u) => u.type === 'boss') ? ' boss' : '') + '" data-r="map">' +
       '<div class="tw-map" data-r="sheet"' + (view ? ' style="aspect-ratio:' + view.w + ' / ' + view.h + '"' : '') + '>' + draw() + '</div>' +
-      (all ? '<button class="tw-whole" data-a="whole" aria-pressed="' + whole + '">' + (whole ? 'Closer' : 'Whole map') + '</button>' : '') +
+      (all ? '<button class="tw-whole" data-a="whole"' + (LN ? ' aria-label="' + (whole ? 'Closer' : 'Whole map') + '"' : '') + ' aria-pressed="' + whole + '">' + (LN ? wholeIc(whole) : whole ? 'Closer' : 'Whole map') + '</button>' : '') +
       '<div class="tw-side" data-r="side"><div class="tw-head">' +
         '<div class="tw-top"><span class="tw-lbl">Scouts’ report</span><span class="tw-day">Day ' + day + ' of 10</span></div>' +
         '<div class="tw-camp">' + esc((ROMAN[(camp.n || 1) - 1] || '') + ' · ' + (camp.name || '') + ' · Battle ' + b) + '</div>' +
@@ -75130,13 +75396,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         return;
       }
       const k = a.dataset.a;
+      if (k === 'lmx') { const on = a.classList.toggle('open'); a.setAttribute('aria-expanded', String(on)); return; }
       if (k === 'march') march(a.dataset.id);
       else if (k === 'gauntlet') openGauntlet(a.dataset.id);
       else if (k === 'whole') {
         if (marching || !all) return;
         whole = !whole; drawn();
         if (sheetEl) sheetEl.innerHTML = draw();
-        a.textContent = whole ? 'Closer' : 'Whole map'; a.setAttribute('aria-pressed', String(whole));
+        if (LN) { a.innerHTML = wholeIc(whole); a.setAttribute('aria-label', whole ? 'Closer' : 'Whole map'); } else a.textContent = whole ? 'Closer' : 'Whole map'; a.setAttribute('aria-pressed', String(whole));
       }
       // (phone wave 5: on the portrait stage the map's two tools open the same sheets as the top bar's chips - app.js openOwned)
       else if ((k === 'forms' || k === 'gens') && app.stage && app.stage.dataset && app.stage.dataset.portrait && app.openOwned) app.openOwned(k);
@@ -75258,7 +75525,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
 
   G.L1Map = { paper: paperSvg, homeView, CLOSE, slips: slipInfos, nameSlips, conceptsOf, CONCEPT, bossHtml, bossExtra, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
-    trailHtml, recordHtml, WAS_FLAG, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, siteMark, chartDefs, landLine, landOfState, landHtml, mount: mapView, townSay, tagHtml, placeTag, TIP_MAP, MAP_TIPS };
+    trailHtml, recordHtml, WAS_FLAG, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, siteMark, chartDefs, landLine, landOfState, landHtml, mount: mapView, leanCard, townSay, tagHtml, placeTag, TIP_MAP, MAP_TIPS };
   if (G.L1Screens) G.L1Screens.map = mapView;
   else G.L1Screens = { map: mapView };
 })();
@@ -76386,7 +76653,19 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       (t.up ? '' : '<circle cx="' + f1(t.x) + '" cy="' + f1(t.y) + '" r="' + (t.box.dot ? 11 : 31) + '" fill="' + GOLD + '" fill-opacity=".45"/>');
   }
 
-  G.L1Towns = { arriveIn, pickIn, overSvg, ARRIVE, PICK, wholeView, countryOf, tagOf, siteOf, drawIn, marchIn, DRAW, MARCH, model, svg, stateOf, phoneView, coastX, riversOf, textW, reachOf, nextOf, roadsOf, lookOf, townGlyph };
+  /** 2026-12-30 (the lean report, s-map.js leanCard): town `id`, or the capital, alone in its country: a small picture drawn with
+   *  the sheet's own marks. It fills whatever box it is given, its middle always in sight. */
+  function scene(m, id) {
+    const cap = id === m.sheet.capital.id, t = cap ? null : m.byId[id], k = t && KINDS.indexOf(t.region) >= 0 ? t.region : cap ? 'hills' : 'plains', c = LAND_INK[k];
+    const put = (x, y, size) => g(x, y, LAND_MARK[k][size][1](c));
+    let mid = '';
+    if (cap) { const st = siteOf(m, 'capital'), z = Math.min(78 / (st.up + st.down), 112 / (st.r - st.l)); mid = '<g transform="translate(' + f1(80 - (st.l + st.r) / 2 * z) + ' ' + f1(56 + (st.up - st.down) / 2 * z) + ') scale(' + Math.round(z * 1000) / 1000 + ')">' + st.svg + '</g>'; }
+    else if (t) mid = townGlyph(Object.assign({}, t, { x: 80, y: 60, river: false }), 1, 2);
+    return '<svg class="lm-pic" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-200" y="-200" width="560" height="510" fill="' + TINT[k] + '"/>' +
+      [[22, 24, 0], [128, 18, 0], [80, -18, 0], [30, -50, 0], [128, -56, 0], [80, -90, 0], [18, 88, 1], [138, 92, 0], [80, 128, 0], [26, 152, 0], [132, 160, 0], [80, 196, 0], [-30, 50, 0], [190, 52, 0]].map((q) => put(q[0], q[1], q[2])).join('') +
+      (t && t.river ? '<path d="M-60 96C10 60 50 88 80 70S150 40 220 20" fill="none" stroke="' + INK + '" stroke-opacity=".55" stroke-width="13"/><path d="M-60 96C10 60 50 88 80 70S150 40 220 20" fill="none" stroke="#8fb9bb" stroke-width="11"/>' : '') + mid + '</svg>';
+  }
+  G.L1Towns = { scene, arriveIn, pickIn, overSvg, ARRIVE, PICK, wholeView, countryOf, tagOf, siteOf, drawIn, marchIn, DRAW, MARCH, model, svg, stateOf, phoneView, coastX, riversOf, textW, reachOf, nextOf, roadsOf, lookOf, townGlyph };
 })();
 </script>
 <script>
@@ -82742,10 +83021,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // ---- shared pieces -------------------------------------------------------------------------------
   /** Delegate taps on [data-a] inside `el` to handlers[name](node, event). */
   function on(el, handlers) {
-    el.addEventListener('click', (e) => {
+    const h = (e) => {
       const n = e.target.closest ? e.target.closest('[data-a]') : null;
       if (n && el.contains(n) && handlers[n.dataset.a]) handlers[n.dataset.a](n, e);
-    });
+    };
+    el.addEventListener('click', h);
+    return () => el.removeEventListener('click', h);
   }
   /** A row of minis whose tap (or long-press) opens the card's view; `lay` (deckLayout): zoomed,
    *  and as wide as `per` cards so the rows share the deck evenly (its max-width is in its own,
@@ -84535,6 +84816,18 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const w = (k) => '<span class="w">' + B.wallSvg(k) + '</span>';
     return '<div class="mo-wall" aria-hidden="true">' + w(1) + w(2) + '<span class="g">' + B.gateSvg() + '</span>' + w(3) + w(4) + '</div>';
   }
+  // ---- 2026-12-30, lean mode (L1App.lean; css/screens-lean.css): the end of a run in pictures and numbers, its words a tap or
+  // a hover away, and in Help ----
+  const isLean = (app) => !!(app && app.lean && app.lean());
+  const lnMark = (ic, v, say, cls) => '<div class="ln-m' + (cls ? ' ' + cls : '') + '" title="' + esc(say) + '" aria-label="' + esc(say) + '">' + icon(ic) + '<b>' + v + '</b></div>';
+  const lnCoal = (run) => { const n = C.Run.coalLevel ? C.Run.coalLevel(run) : 0; return n ? lnMark('crown', n, 'Coalition ' + n, 'co') : ''; };
+  /** The won run's dispatch: the best battle's × and the biggest unit, each with where; the Coalition fought. */
+  function wonLean(ws, run) {
+    const K = Cards(), short = K.short || String, x = ws.best && (ws.best.x >= 1000 ? short(ws.best.x) : fmt(ws.best.x));
+    const big = (ic, v, s, say) => '<div class="ln-big" title="' + esc(say) + '" aria-label="' + esc(say) + '">' + icon(ic) + '<b>' + v + '</b><small>' + esc(s) + '</small></div>';
+    return '<div class="ln-won">' + (ws.best ? big('target', '×' + x, R.battleName(ws.best.battle), 'Best battle: ×' + x + ' its target, ' + short(ws.best.total) + ' of ' + short(ws.best.target)) : '') +
+      (ws.unit ? big('star', short(ws.unit.v), ws.unit.name || R.battleName(ws.unit.battle), 'Biggest unit: ' + short(ws.unit.v) + ', ' + (ws.unit.name ? ws.unit.name + ', ' : '') + R.battleName(ws.unit.battle, true)) : '') + lnCoal(run) + '</div>';
+  }
   /** The run won's stat cells (html): battles won, the best battle, the biggest unit. */
   function wonCells(ws) {
     const K = Cards(), short = K.short || String, exact = K.exact || String;
@@ -84589,8 +84882,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const L = G.L1Records, F = G.L1Flair, K = Cards(), short = K.short || String, exact = K.exact || String;
     if (!L || !L.honours || !run || run.daily) return '';
     try {
-      const plate = (k, v, s, i) => '<div class="mo-h" style="--i:' + i + '">' + (k ? '<span class="k">' + k + '</span>' : '') + '<b>' + v + '</b>' + (s ? '<span class="s">' + s + '</span>' : '') + '</div>';
-      const list = L.honours(run, recsBefore(app, run), app && app.records ? app.records() : null).map((h, i) =>
+      const LN = isLean(app), plate = (k, v, s, i) => '<div class="mo-h" style="--i:' + i + '">' + (k ? '<span class="k">' + k + '</span>' : '') + '<b>' + v + '</b>' + (s ? '<span class="s">' + s + '</span>' : '') + '</div>';
+      const list = L.honours(run, recsBefore(app, run), app && app.records ? app.records() : null).map((h, i) => LN ? '<div class="mo-h" style="--i:' + i + '">' + (h.k === 'best' ? '<b title="Best score, ' + esc(R.battleName(h.battle, true)) + '">' + icon('star') + short(h.total) + '</b>' + (h.ever ? '<span class="s">Your best ever</span>' : '') : h.k === 'far' ? '<b title="Furthest march; was battle ' + h.was + '">' + icon('flag') + h.battle + '</b>' : '<b>' + icon('crown') + (h.n === 1 ? 'First victory' : 'Victory ' + h.n) + '</b>') + '</div>' :
         h.k === 'best' ? plate('Best score', '<span title="' + exact(h.total) + '">' + short(h.total) + '</span>', (h.ever ? 'Your best ever, ' : '') + (h.battle % 1 ? (h.ever ? 'in ' : 'In ') : h.ever ? 'at ' : 'At ') + R.battleName(h.battle, true), i)
           : h.k === 'far' ? plate('Furthest march', 'Battle ' + h.battle, 'Was battle ' + h.was, i)
             : plate('', h.n === 1 ? 'Your first victory' : 'Victory ' + h.n, '', i));
@@ -84623,11 +84916,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function endBtns(app, run, lostRun) {
     const best = bestOf(app, run), P = G.L1SharePic, n = (run.deck || []).length;
     const b = (a, html, cls, tip) => '<button class="btn ghost mo-alt mo-eb' + (cls || '') + '" data-a="' + a + '"' + (a === 'deck' ? ' data-sfx="open"' : '') + (tip ? ' title="' + tip + '"' : '') + '>' + html + '</button>';
+    if (isLean(app)) {
+      const k = (a, ic, word, tip) => '<button class="btn ghost mo-alt mo-eb" data-a="' + a + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + ic + '<span>' + word + '</span></button>';
+      return '<div class="mo-ebs ln-ebs">' + (best ? k('watch', icon('eye'), 'Replay', 'Watch your best battle: ' + R.battleName(best.b)) : '') + (best && P ? k('pic', LN_PIC, 'Picture', 'Your best battle as a picture') : '') + (lostRun ? k('home', icon('home'), 'Title', 'Title screen') : '') + '</div>';
+    }
     return '<div class="mo-ebs">' + (best ? b('watch', 'Watch your best battle', '', R.battleName(best.b)) : '') +
       b('deck', icon('deck') + '<span>Your deck<small>' + n + (n === 1 ? ' card' : ' cards') + '</small></span>', ' mo-deckb') +
       (best && P ? b('pic', P.canShare() ? 'Share a picture' : 'Save a picture', '', 'Your best battle as a picture') : '') +
       (lostRun ? b('home', 'Title screen') : '') + '</div>';
   }
+  const LN_PIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>';
   /** Their acts (on). `end`: the run's end screen a replay comes back to. */
   function endActs(app, run, T, root, end) {
     return {
@@ -84656,9 +84954,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // var001 rules 9: the war won on The Grand Field names the highest banner its last battle reached (Victory, Decisive
     // Victory, Rout) as the kicker, and the dispatch carries it as a cell (wonCells)
     const ban = finalBanner(run);
-    const kick = '<div class="mo-kick mo-rise">' + esc(ban ? ban.name : 'Victory') + coalTail(run) + '</div><div class="mo-title gold ch-tt">' + (cap ? 'The capital falls' : 'The war is won') + '</div>';
+    const kick = (isLean(app) ? (ban && ban.name !== 'Victory' ? '<div class="mo-kick mo-rise">' + esc(ban.name) + '</div>' : '') : '<div class="mo-kick mo-rise">' + esc(ban ? ban.name : 'Victory') + coalTail(run) + '</div>') + '<div class="mo-title gold ch-tt">' + (cap ? 'The capital falls' : 'The war is won') + '</div>';
     const rec = recordOf(run, kick, { settle: !reduced(ctx) });
-    if (rec) return wonChart(root, ctx, rec, n, wonCells(ws));
+    if (rec) return wonChart(root, ctx, rec, n, isLean(app) ? wonLean(ws, run) : wonCells(ws));
     // rules 15 (2026-11-10, review, D1): the breached wall, battles won, the best battle and the
     // biggest unit; the deck one tap away (the deck view; its minis used to fill the screen)
     root.innerHTML = app.topbar({ title: 'Victory', battle: run.battles || 70, allDone: true }) +
@@ -84692,10 +84990,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return { destroy: () => clearAll(timers) };
   }
   /** The generals as scraps of the chart's paper, pinned (the end screens): their label and one scrap a general; '' with none. */
-  function gensTable(run, T) {
+  function gensTable(run, T, ln) {
     const plaque = Cards().plaque || (() => '');
     if (!run.generals.length) return '';
-    return '<div class="mo-gwrap mo-rise" style="--d:200ms"><div class="mo-sec"><span>Your generals</span></div>' +
+    return '<div class="mo-gwrap mo-rise" style="--d:200ms">' + (ln ? '' : '<div class="mo-sec"><span>Your generals</span></div>') +
       '<div class="mo-gens" data-r="gens">' + run.generals.map((x, i) => '<div class="mo-gcard">' + paperOf('gen' + i + x.id) + '<span class="sr-pin" aria-hidden="true"></span>' + plaque(x, { T, size: 'm', run }) + '</div>').join('') + '</div></div>';
   }
   /** An effect line that will not sit whole on one line of its scrap is dropped there (the plaque's own detail opens on a
@@ -84858,11 +85156,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function tableScreen(root, ctx, o) {
     const app = ctx.app, run = ctx.run, T = ctx.T;
     root.innerHTML = o.top + '<div class="mo ' + o.cls + ' mo-chart mo-table tl gc' + Math.min(7, run.generals.length) + (reduced(ctx) ? ' still' : '') + '">' +
-      (o.under || '') + '<div class="mo-march mo-rise">' + o.rec + '</div>' + (o.hon || '') + '<div class="mo-side mo-rise" style="--d:120ms">' + o.side + '</div>' + gensTable(run, T) + (o.extra || '') + '</div>';
+      (o.under || '') + '<div class="mo-march mo-rise">' + o.rec + '</div>' + (o.hon || '') + '<div class="mo-side mo-rise" style="--d:120ms">' + o.side + '</div>' + gensTable(run, T, isLean(app)) + (o.extra || '') + '</div>';
     app.bindTop(root);
     const gEl = root.querySelector('[data-r="gens"]');
     if (gEl && Cards().bindLongPress) Cards().bindLongPress(gEl, { ctx: () => ({ T, run }), tap: true });
-    on(root, o.acts);
+    const offActs = on(root, o.acts);
     settleSkip(root, o.settled);
     let gone = false;
     const relay = () => { if (!gone) placeTable(root, app); };
@@ -84870,7 +85168,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
     const stage = app.stage;
     if (stage && stage.addEventListener) stage.addEventListener('l1:shape', relay);
-    return () => { gone = true; if (stage && stage.removeEventListener) stage.removeEventListener('l1:shape', relay); };
+    return () => { gone = true; offActs(); if (stage && stage.removeEventListener) stage.removeEventListener('l1:shape', relay); };
   }
   /** The run won on its chart: the finished chart (the headline in its cartouche), the numbers on a pinned dispatch,
    *  Continue and the deck under it, the generals with them (placeTable). */
@@ -84892,7 +85190,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (polish wave 5: the war won's own finale; back from its replay: the light alone, no sound, no buzz)
     if (!ctx.back) sfx('runWon');
     gold = wonGold(root, app, reduced(ctx), ctx.back);
-    return { destroy: () => { off(); gold.destroy(); } };
+    return { turns: true, destroy: () => { off(); gold.destroy(); } };
   }
   /** The chart's arrival (the last leg inking in, the end stamped, and what comes after it) cut short by any tap or key;
    *  `then` once it is. */
@@ -84923,18 +85221,20 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const camp = (C.CAMPAIGNS || [])[C.campaignOf(b) - 1] || {};
     const parts = ls.line ? '<div class="mo-parts">' + esc(ls.line) + '</div>' : '';
     // rules 15 (2026-11-10, review, D1): one line from the lost battle's record (defeatLine)
-    const dl = defeatLine(last.stats);
+    const LN = isLean(app), dl0 = defeatLine(last.stats);
+    // (lean: an objective failed is said at once, the rest of the line a tap away)
+    const failed = LN && /^Objective failed/.test(dl0 || '') ? dl0.split(' · ')[0] : '', dl = failed ? dl0.split(' · ').slice(1).join(' · ') : dl0;
     // 2026-12-24 (tasks/one003-moments-plan.md, wave 4; quiet on purpose): the furthest march before this one (L1Records
     // .marchBefore) - a brass flag on the chart's key map, which is the war's whole road already, and its words on the
     // dispatch; only a run that passed it has the stamp. None on a first run, in the Daily, or when it is not known
     const mb = G.L1Records && G.L1Records.marchBefore && !run.daily ? G.L1Records.marchBefore(run, recsBefore(app, run)) : null;
-    const was = mb ? '<div class="mo-furb"><i>' + ((G.L1Map && G.L1Map.WAS_FLAG) || '') + '</i>Your furthest before: battle ' + mb.was + '</div>' +
+    const was = LN ? (mb && mb.passed ? '<div class="mo-yet"><span>Your furthest march yet</span></div>' : '') : mb ? '<div class="mo-furb"><i>' + ((G.L1Map && G.L1Map.WAS_FLAG) || '') + '</i>Your furthest before: battle ' + mb.was + '</div>' +
       (mb.passed ? '<div class="mo-yet"><span>Your furthest march yet</span></div>' : '') : '';
-    const rec = recordOf(run, '<div class="mo-kick red mo-rise">Defeat</div><div class="mo-title ch-tt">The campaign ends at Battle ' + b + '</div><div class="mo-sub">' + esc(camp.name || '') + '</div>',
+    const rec = recordOf(run, LN ? '<div class="mo-title ch-tt">Defeat</div><div class="mo-sub">Battle ' + b + (camp.name ? ' · ' + esc(camp.name) : '') + '</div>' : '<div class="mo-kick red mo-rise">Defeat</div><div class="mo-title ch-tt">The campaign ends at Battle ' + b + '</div><div class="mo-sub">' + esc(camp.name || '') + '</div>',
       // the inked note at the X: the battle and how short it fell (2026-12-02: the score and the target are on the dispatch
       // beside the chart, said once; the note small enough to find clear ground on the sheet)
-      { settle: !reduced(ctx), march: true, was: mb ? mb.was : 0, note: '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
-    const why = dl ? '<div class="mo-dline">' + esc(dl) + '</div>' : '';
+      { settle: !reduced(ctx), march: true, was: mb ? mb.was : 0, note: LN ? '' : '<b>Battle ' + b + '</b><span>' + esc(ls.short) + '</span>' });
+    const why = LN ? (failed ? '<div class="mo-dline">' + esc(failed) + '</div>' : '') : dl ? '<div class="mo-dline">' + esc(dl) + '</div>' : '';
     if (rec) {
       // (2026-12-02, owner: "Address the rough spots": the whole sheet at any battle, the generals with the dispatch, as won)
       const off = tableScreen(root, ctx, {
@@ -84942,15 +85242,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         side: '<div class="pnl mo-score">' + paperOf('score' + b, 'slip') + '<span class="sr-pin" aria-hidden="true"></span><div class="mo-sv"><div class="c"><span class="k">' + esc(ls.k) + '</span><b class="you" data-r="you">' + shortN(total) + '</b></div>' +
           '<div class="c"><span class="k">Target</span><b>' + icon('target') + shortN(target) + '</b></div></div>' +
           '<div class="mo-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-          '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won' + coalTail(run) + '</div>' + was + '</div>' +
+          '<div class="mo-short">' + esc(ls.short) + '</div>' + parts + why + (LN ? '<div class="ln-row">' + lnMark('check', wins + ' / ' + run.battles, wins + ' of ' + run.battles + ' battles won') + (mb ? lnMark('flag', mb.was, 'Your furthest before: battle ' + mb.was) : '') + lnCoal(run) + '</div>' + (dl ? '<button type="button" class="ln-why" data-a="lnx" data-sfx="none" aria-expanded="false" title="' + esc(dl) + '" aria-label="' + esc(dl) + '"><b>More</b><i></i><span>' + esc(dl) + '</span></button>' : '') : '<div class="mo-farl"><b>' + wins + '</b> of ' + run.battles + ' battles won' + coalTail(run) + '</div>') + was + '</div>' +
           goBtn('New run', 'again') + endBtns(app, run, true),
-        acts: Object.assign({ again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()) }, endActs(app, run, ctx.T, root, 'lost'))
+        acts: Object.assign({ again: () => app.newRun(), home: () => (app.toHome ? app.toHome() : app.newRun()), lnx: (n) => n.setAttribute('aria-expanded', String(n.classList.toggle('open'))) }, endActs(app, run, ctx.T, root, 'lost'))
       });
       // (one tick on a phone: a defeat had none)
       if (!ctx.back) { sfx('page'); try { if (G.L1Haptics) G.L1Haptics.tick(); } catch (e) { /* a buzz only */ } }
       const timers0 = [];
       if (canCount(ctx)) countUp(root.querySelector('[data-r="you"]'), total, LOST_COUNT_DL, 600, timers0, shortN);
-      return { destroy: () => { off(); clearAll(timers0); } };
+      return { turns: true, destroy: () => { off(); clearAll(timers0); } };
     }
     root.innerHTML = app.topbar({ title: 'Defeat', battle: b }) +
       '<div class="mo mo-lost' + (reduced(ctx) ? ' still' : '') + '"><div class="mo-glow dim"></div><div class="mo-center">' +
@@ -84975,7 +85275,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (canCount(ctx)) countUp(root.querySelector('[data-r="you"]'), total, LOST_COUNT_DL, 600, timers, shortN);
     return { destroy: () => clearAll(timers) };
   }
-  const SCREENS = { draft, pick, bossIntro, levelUp, won, lost, levelMoment };
+  /** An end screen on its chart, drawn again when the menu's Lean screens switch turns over it (2026-12-30): no sound, no buzz. */
+  const turning = (draw) => (root, ctx) => {
+    const st = ctx.app && ctx.app.stage;
+    let cur = draw(root, ctx);
+    const relook = () => { if (!cur || !cur.turns) return; cur.destroy(); cur = draw(root, Object.assign({}, ctx, { back: true })); };
+    if (st && st.addEventListener) st.addEventListener('l1:lean', relook);
+    return { destroy: () => { if (st && st.removeEventListener) st.removeEventListener('l1:lean', relook); if (cur && cur.destroy) cur.destroy(); } };
+  };
+  const SCREENS = { draft, pick, bossIntro, levelUp, won: turning(won), lost: turning(lost), levelMoment };
   G.L1Moments = { growFacts, growMoment, beginDue, beginFacts, beginHtml, beginMoment, bossBoard, OWN_CREST, paradeHtml, finalBanner, evolveMoment, vpGrid, vpOption, vpKeep, FORM_GROW, STORY, storyOf, visitPicks, finaleCard, fieldBoard, FIN_CREST, threeFieldsBody, fieldsNeed, FIELD_PAL, setPieceBoard, skKindShort, SP_CREST, CAMP_STORY, trackScen, failedGoals, scenRules, campScene, endsAtCapital, twistCrest, splitLevelUps, stripLayout, stripHtml, levelStrip, BIG_RANK, defeatLine, wonStats, breachedWall, peekPlate, levelTimes, flecks, countAt, twistName, twistLine, twistIcon, twistBoard, siegeBoard, siegeCrest, renameLine, rankChange, changeLine, mergeLevelUps, lostScore, generalCards, rankLine, part2Left, part2Cards, skirmishOf, track30, trackStates, trackFill, deckZoom, deckLayout, roleLabel, deckMeter, deckLeaders, whyHtml, armyView, SCREENS: Object.keys(SCREENS) };
   G.L1Screens = Object.assign(G.L1Screens || {}, SCREENS);
 })();
@@ -85856,7 +86164,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         'A report: the ground ahead, the target, what a win gives, and what lies beyond.',
         'Behind you, the trail of the march: tap a battle fought to see how it went.',
         'Back to the store, from the map, reopens the visit you just left.']
-        .concat(T.bonus ? ['At one town of each campaign you may pay an ante to fight The Gauntlet, a hard battle.', 'Decline it and you fight an ordinary battle there. Lose it and only the ante is gone.'] : []) }
+        .concat(T.bonus ? ['At one town of each campaign you may pay an ante to fight The Gauntlet, a hard battle.', 'Decline it and you fight an ordinary battle there. Lose it and only the ante is gone.'] : []) },
+      // 2026-12-30: the pictures of the scouts' report, and of the title, the menu and a run's end (lean mode draws most of them
+      // as a picture and a number)
+      { id: 'reports', title: 'The scouts’ report', lines: ['Tap a line with an arrow to read its rule.', 'The star by a town’s name: the scouts advise it.',
+        'A green unit sign by the ground: that type is at home there.', 'The Hard Road shows its three battles and what waits in each. No turning back.'] },
+      { id: 'titlepage', title: 'The title and a run’s end', lines: ['Coalition is the difficulty. Each level adds one rule and keeps the rules of the levels below it.',
+        'The numeral under a level is the campaign its rule applies in.',
+        'The Run Board: the best battle score of each player’s three best runs. Tap a score to watch it.',
+        'Draft hint marks the recommended general. Examine the board: stay on it after the count.',
+        'Confirm purchases asks before you buy: always, never, or from ' + ((globalThis.L1Store && L1Store.BIG_BUY) || 20) + ' gold up.'] }
     ].concat([
       { id: 'boards', title: 'Boards and numbers', lines: (big.length ? big : ['Ordinary battles grow: more tiles, more turns, the same hand.']).concat([
         'Big numbers are short: 4.76M is 4,760,000; 1.27B is 1,270,000,000.',
@@ -85898,7 +86215,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['The basics', ['goal', 'turn', 'score', 'battlescreen', 'words', 'boards', 'whatsnew']],
     ['Your army', ['generals', 'formations', 'formlines', 'pieces', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends']],
     ['The store', ['store', 'stalls', 'quartermaster']],
-    ['The map and the run', ['map', 'run', 'warnings']],
+    ['The map and the run', ['map', 'reports', 'run', 'titlepage', 'warnings']],
     ['Special battles', ['scenarios', 'tiles', 'setpieces', 'skirmishes', 'ground']]
   ];
   /** The Contents page itself (the first page): its groups as [{name, items: [{id, title, k}]}] over the pages `P`. */
@@ -85919,6 +86236,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['flag', 'Objective', 'Must be met to win, whatever the score'], ['l1form', 'Formation', 'Each size you hold and its ×'],
     ['', 'Undo', 'Takes back your last play'], ['restock', 'Redraw', 'A new hand; the number is how many are left'],
     ['aid', 'Aid', 'Hire a company when a battle goes badly'], ['card', 'Swap, Keep', 'From your generals and improvements: one card of the hand']];
+  const REPORT_ROWS = [['target', 'Target', 'The score that wins the battle'], ['gold', 'Gold', 'What a win pays'],
+    ['chest', 'Chest', 'A reward chest. With a star, its contents follow your score'], ['turn', 'Turns', 'Shown where the battle has its own number'],
+    ['star', 'Advised', 'The town the scouts would take'], ['flag', 'Objective', 'A scenario’s must be met; another’s is optional and pays'],
+    ['lock', 'Lock', 'A condition with no way round it'], ['crown', 'Prize', 'What the Hard Road or the last battle brings']];
+  const TITLE_ROWS = [['flag', 'Flag', 'Your furthest battle'], ['march', 'Arrow', 'Runs played'], ['crown', 'Crown', 'Runs won; by a score, its Coalition level'],
+    ['boss', 'Helmet', 'Bosses beaten'], ['star', 'Star', 'Your best battle score; after a win, also your biggest unit'], ['target', '× after a win', 'The battle that beat its target by most'],
+    ['check', 'Tick after a loss', 'Battles won of the whole run'], ['eye', 'Replay', 'Your best battle of the run again']];
   const STALL_ROWS = [
     ['card', 'Recruit', 'A basic unit joins your deck.'],
     ['general', 'For hire', 'Hire one general. With your seats full, you choose who makes room.'],
@@ -85932,7 +86256,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['boss', 'The Royal Armoury', 'One legendary piece. Each legendary comes once a run.'],
     ['restock', 'Restock', 'New wares on every stall. Improvements and a legendary on show stay.']
   ];
-  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'battlescreen', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'boards', 'ground', 'warnings', 'whatsnew'];
+  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'battlescreen', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'reports', 'titlepage', 'boards', 'ground', 'warnings', 'whatsnew'];
   /** hlp001 rules 10 (2026-11-23, js/quartermaster.js): the Quartermaster, one page: when
    *  he comes (tun.quartermaster.every), how his wares are bought, the marks; its art lists the 16 effects (qmRows). */
   function qmPage(T) {
@@ -86192,10 +86516,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
   /** uni001 rules 1: Confirm purchases (settings field 'confirmBuys': 'never' | 'big' | 'always'; missing: big, L1Store.BIG_BUY gold or
    *  more): when the store's one-press buys ask first (s-store.js gate). */
-  function confirmBuysHtml(v) {
+  function confirmBuysHtml(v, ln) {
     const at = v === 'never' || v === 'always' ? v : 'big';
     return '<div class="h-vol h-cbuys"><span class="t">Confirm purchases</span><div class="h-seg" role="radiogroup" aria-label="Confirm purchases">' +
-      [['never', 'Never'], ['big', globalThis.L1Store && L1Store.BIG_BUY ? L1Store.BIG_BUY + ' gold or more' : '20 gold or more'], ['always', 'Always']].map((o) => '<button class="' + (o[0] === at ? 'on' : '') + '" role="radio" aria-checked="' + (o[0] === at) + '" data-h="cbuys" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div>';
+      [['never', 'Never'], ['big', ln ? icon('gold') + ((globalThis.L1Store && L1Store.BIG_BUY) || 20) + '+' : globalThis.L1Store && L1Store.BIG_BUY ? L1Store.BIG_BUY + ' gold or more' : '20 gold or more'], ['always', 'Always']].map((o) => '<button class="' + (o[0] === at ? 'on' : '') + '" role="radio" aria-checked="' + (o[0] === at) + '"' + (ln && o[0] === 'big' ? ' aria-label="' + ((globalThis.L1Store && L1Store.BIG_BUY) || 20) + ' gold or more"' : '') + ' data-h="cbuys" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div>';
   }
   /** The Sound panel's inside: the back control and title, the master, the volume, the components
    *  (dimmed and disabled while the master is off). */
@@ -86249,9 +86573,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const turn = (dir) => { pnl.classList.remove('h-tight'); pnl.classList.remove('h-tighter'); pnl.classList.remove('h-main'); if (!dir) return; pnl.classList.remove('h-from-r', 'h-from-l'); void pnl.offsetWidth; pnl.classList.add(dir); };
     const rows = () => menuRows(screenOf(root), app.run || ctx.run, !!app.toHome);
     const inDaily = () => !!(app.daily && app.daily.active && app.daily.active() && runLive(app.run));
+    const LN = () => !!(app.lean && app.lean());
     const growRow = () => (app.growPref && app.setGrowPref && screenOf(root) === 'home' && globalThis.L1Home && L1Home.GROW_LABEL ? { label: L1Home.GROW_LABEL, line: L1Home.GROW_LINE } : null);
     function main(dir) {
-      const m = motionState(app), S = soundState(app);
+      const m = motionState(app), S = soundState(app), ln = LN();
+      // (2026-12-30, lean mode: a row's note is its title, and Help's page "The menu")
+      const tg = (id, label, on, note) => (ln ? toggle(id, label, on, '', false, ' title="' + esc(note) + '"') : toggle(id, label, on, note));
       turn(typeof dir === 'string' ? dir : '');
       // (phone wave 5: h-q marks a question - New run, End the daily - drawn on the portrait stage as a compact panel, not
       // the menu's full-screen sheet; css/phone-screens.css)
@@ -86261,37 +86588,38 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // polish wave 5: in groups (css .h-main: two columns on the landscape stage, one below the other elsewhere) - the game,
       // the player; the battle, the screen and its sounds
       const grp = (name, html) => (html ? '<div class="h-g"><div class="lab">' + name + '</div>' + html + '</div>' : '');
+      const snd = grp('Sound and motion',
+        '<button class="h-set h-row-go" data-h="sound"><span class="t">Sound</span><span class="h-val">' + (S.on ? 'On' : 'Off') + icon('chev') + '</span></button>' +
+        // 2026-12-12 (phone wave 6; ui/haptics.js): on a phone that can buzz only, Haptics (stored under L1Haptics.KEY; missing: on)
+        (globalThis.L1Haptics && L1Haptics.available() ? tg('hap', L1Haptics.LABEL, L1Haptics.on(), L1Haptics.LINE) : '') +
+        toggle('calm', 'Reduced motion', m.on, m.forced ? 'On in your system settings' : '', m.forced));
       pnl.classList.add('h-main');
       pnl.innerHTML = '<div class="mh">Menu</div><div class="h-cols"><div class="h-col">' + grp('Game',
         '<button class="btn" data-h="close"' + NOSFX + '>Resume</button>' +
         '<button class="btn ghost" data-h="help"' + NOSFX + '>' + icon('help') + 'Help</button>' +
-        (rows().home ? '<button class="btn ghost" data-h="home"' + NOSFX + '>' + icon('home') + 'Title screen</button>' + savedHtml(app, rows().ask) : '') +
+        (rows().home ? '<button class="btn ghost" data-h="home"' + NOSFX + '>' + icon('home') + 'Title screen</button>' + (ln && app.saved && app.saved() ? '' : savedHtml(app, rows().ask)) : '') +
         (inDaily() ? '<button class="btn red" data-h="quit">Abandon daily</button>' : '<button class="btn red" data-h="new"' + (rows().ask ? '' : NOSFX) + '>New run</button>')) +
         grp('You',
         // polish wave 4 (2026-12-11): the Run Board name (ui/runname.js), changed here with the same plate and a Cancel
         (globalThis.L1RunName ? '<button class="h-set h-row-go" data-h="rname"><span class="t">Your name</span><span class="h-val">' + esc(L1RunName.get() || 'Not set') + icon('chev') + '</span></button>' : '') +
         (app.daily && app.daily.name && app.daily.name() && globalThis.L1Daily ? '<button class="h-set h-row-go" data-h="dname"><span class="t">Leaderboard name</span><span class="h-val">' + esc(app.daily.name()) + icon('chev') + '</span></button>' : '') +
         (globalThis.L1Share && L1Share.available ? toggle('share', 'Share play data', app.setting('share') !== false) : '')) +
-        '</div><div class="h-col">' + grp('Play',
-        toggle('hint', 'Draft hint', app.setting('draftHint') !== false, 'Marks the recommended general') +
+        (ln ? snd : '') + '</div><div class="h-col">' + grp('Play',
+        tg('hint', 'Draft hint', app.setting('draftHint') !== false, 'Marks the recommended general') +
         // polish wave 3 (2026-12-11): the end count's pace (settings field 'countSpeed': 'fast' | 'normal'; missing: Normal)
         countSpeedHtml(app.setting('countSpeed') === 'fast') +
-        confirmBuysHtml(app.setting('confirmBuys')) +
+        confirmBuysHtml(app.setting('confirmBuys'), ln) +
         // 2026-12-30 (trial): the lean screens (L1App.lean: on by default on FFL only)
-        (app.lean ? toggle('lean', 'Lean screens (trial)', app.lean(), 'Fewer words: click a thing to read it') : '') +
+        (app.lean ? tg('lean', 'Lean screens (trial)', app.lean(), 'Fewer words: click a thing to read it') : '') +
         // (2026-12-12 the Flat board row, portrait only; board pass 2, 2026-12-13, the owner: "drop the flat panel" - the row
         // is gone, the portrait board always tilted; its stored key, L1Phone.FLAT_KEY, is left as it is)
         // 2026-12-12 (owner: "have post fight being able to stay on the board and examine scores as a setting, off by
         // default"): Examine the board (stored under L1Count.EXAMINE_KEY; missing: off), on both stages
-        (globalThis.L1Count && L1Count.setExamine ? toggle('exam', L1Count.EXAMINE_LABEL, L1Count.examineOn(), L1Count.EXAMINE_LINE) : '') +
+        (globalThis.L1Count && L1Count.setExamine ? tg('exam', L1Count.EXAMINE_LABEL, L1Count.examineOn(), L1Count.EXAMINE_LINE) : '') +
         // one001 polish 2 (2026-12-11): the title screen's "Choose the type when your formation grows" box moves here,
         // shown over the title screen as it was (the same app.growPref key; a run in progress keeps its own way)
-        (growRow() ? toggle('grow', growRow().label, app.growPref() !== 'shape', growRow().line) : '')) +
-        grp('Sound and motion',
-        '<button class="h-set h-row-go" data-h="sound"><span class="t">Sound</span><span class="h-val">' + (S.on ? 'On' : 'Off') + icon('chev') + '</span></button>' +
-        // 2026-12-12 (phone wave 6; ui/haptics.js): on a phone that can buzz only, Haptics (stored under L1Haptics.KEY; missing: on)
-        (globalThis.L1Haptics && L1Haptics.available() ? toggle('hap', L1Haptics.LABEL, L1Haptics.on(), L1Haptics.LINE) : '') +
-        toggle('calm', 'Reduced motion', m.on, m.forced ? 'On in your system settings' : '', m.forced)) + '</div></div>';
+        (growRow() ? tg('grow', growRow().label, app.growPref() !== 'shape', growRow().line) : '')) +
+        (ln ? '' : snd) + '</div></div>';
       // (2026-12-12: with the Examine the board row a full menu is taller than the 820 px stage - its rows then stand closer,
       // .h-tight, so it stays whole on screen; a menu that fits is drawn as before. The portrait menu scrolls instead)
       if (!phoneOn() && pnl.offsetHeight > 820 - 48) pnl.classList.add('h-tight');
@@ -86573,6 +86901,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (id === 'battlescreen') {
       const row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + (r[0] ? icon(r[0]) : UNDO_ART) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
       return '<div class="h-olist h-qlist h-stalls"><div class="h-ocl">' + SCREEN_ROWS.slice(0, 4).map(row).join('') + '</div><div class="h-ocl">' + SCREEN_ROWS.slice(4).map(row).join('') + '</div></div>';
+    }
+    if (id === 'reports' || id === 'titlepage') {
+      const chest = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 11.6h17.6v7.9a1.6 1.6 0 0 1-1.6 1.6H4.8a1.6 1.6 0 0 1-1.6-1.6zM3.2 10.4c0-3.7 2.6-6.1 6.3-6.1h5c3.7 0 6.3 2.4 6.3 6.1z"/></svg>';
+      const L = id === 'reports' ? REPORT_ROWS : TITLE_ROWS, row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + (r[0] === 'chest' ? chest : icon(r[0])) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
+      return '<div class="h-olist h-qlist h-stalls h-pics"><div class="h-ocl">' + L.slice(0, 4).map(row).join('') + '</div><div class="h-ocl">' + L.slice(4).map(row).join('') + '</div></div>';
     }
     // 2026-12-30: the stalls, one row each: its mark, its name, what it sells
     if (id === 'stalls') {
@@ -87505,8 +87838,23 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     try { form = C.Run.hasLine(run) && C.lineNameOf ? C.lineNameOf(run) : ''; } catch (e) { form = ''; }
     return [camp && camp.name, form, g && (C.generalDef(g.id) || {}).name].filter(Boolean).join(' · ');
   }
+  /** The title; drawn again when the menu's Lean screens switch turns over it (2026-12-30). */
   function home(root, ctx) {
-    const app = ctx.app, run = app.run, v = view(app.records ? app.records() : null);
+    const st = ctx.app.stage;
+    let cur = draw(root, ctx);
+    const relook = () => { cur.destroy(); cur = draw(root, ctx); };
+    if (st && st.addEventListener) st.addEventListener('l1:lean', relook);
+    return { destroy() { if (st && st.removeEventListener) st.removeEventListener('l1:lean', relook); cur.destroy(); } };
+  }
+  // 2026-12-30, lean mode: a record's picture (its words in its title)
+  const REC_IC = { 'Runs played': 'march', 'Runs won': 'crown', 'Bosses beaten': 'boss', 'Best battle score': 'star' };
+  const leanRecs = (v, shown, cls) => {
+    const K = G.L1Cards, sh = (x) => (K && K.short ? K.short(x) : x), cell = (ic, val, say) => '<div class="hm-rec" title="' + esc(say) + '" aria-label="' + esc(say) + '">' + icon(ic) + '<b>' + esc(val) + '</b></div>';
+    const far = v.big && v.big.kind === 'march' ? cell('flag', v.big.battle, 'Furthest marched: battle ' + v.big.battle) : '';
+    return far || shown.length ? '<div class="hm-recs hm-lrecs' + cls + '>' + far + shown.map((l) => cell(REC_IC[l.k] || 'star', sh(l.v), l.k + ': ' + sh(l.v) + (l.sub ? ', ' + l.sub : ''))).join('') + '</div>' : '';
+  };
+  function draw(root, ctx) {
+    const app = ctx.app, LN = !!(app.lean && app.lean()), run = app.run, v = view(app.records ? app.records() : null);
     const live = inProgress(run), at = standing(run);
     const still = !!(app.reducedMotion && app.reducedMotion());
     const T = (run && run.tun) || C.TUN_DEFAULT;
@@ -87518,14 +87866,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (v.big && v.big.kind === 'won') big = '<div class="hm-far won"><span>Your record</span><b>The war is won</b><small>' + esc(TIMES[v.big.times] || v.big.times + ' times') + '</small></div>';
     else if (v.big) big = '<div class="hm-far"><span>Furthest marched</span><b>Battle ' + v.big.battle + '</b><small>' + esc(v.big.camp) + '</small></div>';
     const shown = v.lines.filter((l) => l.v);
-    const recs = big || shown.length ? '<div class="hm-recs' + e(980) + '>' + big + shown.map((l) =>
+    const recs = LN ? leanRecs(v, shown, e(980)) : big || shown.length ? '<div class="hm-recs' + e(980) + '>' + big + shown.map((l) =>
       // (var001 rules 7 display, the owner: "497256206078" must read 497B, as battle scores do: L1Cards.short for every number)
       '<div class="hm-rec"><b>' + esc(G.L1Cards && G.L1Cards.short ? G.L1Cards.short(l.v) : l.v) + '</b><span>' + esc(l.k) + (l.sub ? ' · ' + esc(l.sub) : '') + '</span></div>').join('') + '</div>' : '';
     // Continue names the battle the run stands before
     // (polish wave 5: the road's buttons set off with the march - Continue at once; New run once no name is to be asked first)
     // (2026-12-25: under the battle, which run it is)
-    const ln = live ? contLine(run) : '';
-    const cont = live ? '<button class="btn-go mo-go hm-go' + (ln ? ' two' : '') + '" data-a="continue" data-sfx="march">Continue<small>' + (at ? (at % 1 ? 'The Gauntlet' : 'Battle ' + at) : 'The draft') + '</small>' + icon('march') + (ln ? '<em class="hm-ln" title="' + esc(ln) + '">' + esc(ln) + '</em>' : '') + '</button>' : '';
+    const ln0 = live ? contLine(run) : '', ln = LN ? '' : ln0;
+    const cont = live ? '<button class="btn-go mo-go hm-go' + (ln ? ' two' : '') + '" data-a="continue" data-sfx="march"' + (LN && ln0 ? ' title="' + esc(ln0) + '"' : '') + '>Continue<small>' + (at ? (at % 1 ? 'The Gauntlet' : 'Battle ' + at) : 'The draft') + '</small>' + icon('march') + (ln ? '<em class="hm-ln" title="' + esc(ln) + '">' + esc(ln) + '</em>' : '') + '</button>' : '';
     // (with a run in progress New run asks first: the question's own 'open' is its one sound)
     const fresh = live ? '<button class="btn ghost hm-btn" data-a="new" data-sfx="none">New run</button>' : '<button class="btn-go mo-go hm-go" data-a="new" data-sfx="none">New run ' + icon('march') + '</button>';
     // the Daily challenge beside the main button, once a run has been finished
@@ -87542,7 +87890,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (!dHidden && app.daily && G.L1Daily && canDaily(app.records ? app.records() : null)) {
       let line = '', mods = '';
       try { const dv = app.daily.view(); line = G.L1Daily.homeLabel(dv); mods = G.L1Daily.modNames ? G.L1Daily.modNames(dv.day) : ''; } catch (err) { line = ''; }
-      dly = '<button class="btn ghost hm-btn hm-daily' + (mods ? ' mods' : '') + '" data-a="daily">Daily challenge' + (line ? '<small>' + esc(line) + '</small>' : '') + (mods ? '<span class="hm-dmods">' + esc(mods) + '</span>' : '') + '</button>';
+      dly = '<button class="btn ghost hm-btn hm-daily' + (mods && !LN ? ' mods' : '') + '" data-a="daily"' + (LN && mods ? ' title="' + esc(mods) + '"' : '') + '>Daily challenge' + (line ? '<small>' + esc(line) + '</small>' : '') + (mods && !LN ? '<span class="hm-dmods">' + esc(mods) + '</span>' : '') + '</button>';
     }
     const main = live ? cont : fresh;
     // (var001 rules 2, owners 2026-12-03: battle 1 is "a normal battle that you can't skip": no "Skip the first battle" box)
@@ -87556,22 +87904,22 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // 2026-12-12 (the owner): the Run Board beside the buttons, the list of the option set now (ui/runboard.js); the
     // last of the block, so it never holds the buttons up
     const RB = G.L1RunBoard, rbHtml = RB && RB.html ? RB.html(app) : '';
-    root.innerHTML = '<div class="mo hm' + (still ? ' still' : '') + (recs ? ' ret' : '') + '">' +
+    root.innerHTML = '<div class="mo hm' + (still ? ' still' : '') + (recs ? ' ret' : '') + (LN ? ' hm-lean' : '') + '">' +
       '<div class="hm-bd lit" aria-hidden="true">' + sceneHtml(W) + '<div class="hm-motes">' + motes + '</div></div>' +
       '<div class="mo-center hm-col">' +
       '<div class="hm-name' + e(200) + '>' + logoSvg() + '<span class="hm-sheen" aria-hidden="true"><span class="hm-band"></span></span></div>' +
-      '<div class="hm-pitch' + e(880) + '>' + P.map(esc).join('<i aria-hidden="true"></i>') + '</div>' + recs +
+      (LN ? '' : '<div class="hm-pitch' + e(880) + '>' + P.map(esc).join('<i aria-hidden="true"></i>') + '</div>') + recs +
       '<div class="hm-btns' + e(btnsAt) + '>' + main + '<div class="hm-row">' + (live ? fresh : '') +
-      '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + dly + (app.coalPref && G.L1Coalition ? G.L1Coalition.pickHtml(app.coalPref()) : '') + rbHtml + '</div></div>' +
+      '<button class="btn ghost hm-btn" data-a="help" data-sfx="open">' + icon('help') + 'Help</button></div>' + dly + (app.coalPref && G.L1Coalition ? G.L1Coalition.pickHtml(app.coalPref(), LN) : '') + rbHtml + '</div></div>' +
       '<button class="btn-round hm-menu" data-a="menu" data-sfx="open" aria-label="Menu">' + icon('menu') + '</button>' +
-      '<button class="hm-snd' + (soundOn(app) ? ' on' : '') + '" data-a="sound" data-sfx="none" role="switch" aria-checked="' + soundOn(app) + '">' + SND_ICON + 'Sound<i></i></button>' +
+      '<button class="hm-snd' + (soundOn(app) ? ' on' : '') + '" data-a="sound" data-sfx="none" role="switch" aria-checked="' + soundOn(app) + '"' + (LN ? ' aria-label="Sound" title="Sound"' : '') + '>' + SND_ICON + (LN ? '' : 'Sound') + '<i></i></button>' +
       (share ? '<div class="hm-foot">Shares anonymous play data to tune the game · turn it off in the menu</div>' : '') + a2hsHtml() + '</div>';
     const box = root.querySelector('.hm');
     const t0 = typeof performance !== 'undefined' && performance.now ? performance.now() : 0;
     // the ranks: drawn once into their canvases (a moment after the first paint), then they rise in, back to front
     const bd = root.querySelector('.hm-bd');
     let drawnW = 0;
-    const draw = (w) => {
+    const drawBd = (w) => {
       if (!bd || !bd.isConnected || typeof document === 'undefined') return;
       let q = 1;
       try { const st = app.stage || document.getElementById('stage'), r = st.getBoundingClientRect(); q = Math.max(0.5, Math.min(2, (r.width / (st.offsetWidth || 1180)) * (G.devicePixelRatio || 1))); } catch (err) { q = 1; }
@@ -87620,7 +87968,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     };
     const setCoal = () => {
       const bx = btns.querySelector('.co-box'), sn = root.querySelector('.hm-snd');
-      if (!G.L1Coalition || !bx || !bx.getBoundingClientRect || !sn) return;
+      if (LN || !G.L1Coalition || !bx || !bx.getBoundingClientRect || !sn) return;   // (lean: one rule in words, always the same room)
       bx.style.top = '';
       bx.classList.remove('co-tight');
       box.classList.remove('hm-short');
@@ -87652,12 +88000,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       try { Promise.all([F.load('700 92px Cinzel'), F.load('600 19px "Barlow Condensed"')]).then(() => F.ready).then(go, go); } catch (err) { go(); }
     }
     // a frame after the first paint, so the sky, the logo and the buttons are never held up by the figures
-    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => timers.push(setTimeout(() => draw(W), 0)));
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => timers.push(setTimeout(() => drawBd(W), 0)));
     // the window changed the stage's width (app.js fit, a wide window): the field is laid out again for it
     const stg = app.stage || (root.closest ? root.closest('#stage') : null);
-    const onShape = (ev) => { const w = Math.max(1180, Math.round((ev && ev.detail && ev.detail.w) || 1180)); if (w !== drawnW) draw(w); setCoal(); };
+    const onShape = (ev) => { const w = Math.max(1180, Math.round((ev && ev.detail && ev.detail.w) || 1180)); if (w !== drawnW) drawBd(w); setCoal(); };
     if (stg && stg.addEventListener) stg.addEventListener('l1:shape', onShape);
-    root.addEventListener('click', (ev) => {
+    const onClick = (ev) => {
       const n = ev.target.closest ? ev.target.closest('[data-a]') : null;
       if (!n || !root.contains(n) || (btns.contains(n) && !btns.classList.contains('live'))) return;
       const a = n.dataset.a;
@@ -87675,12 +88023,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         try { if (G.L1Sfx && G.L1Sfx.play) G.L1Sfx.play('pick'); } catch (err) { /* sound only */ }
         return;
       }
+      if (a === 'coalx') { const on = n.classList.toggle('open'); n.setAttribute('aria-expanded', String(on)); return; }
       if (a === 'coal') {
         const v = +n.dataset.n || 0, bx = n.closest('.co-box');
         app.setCoalPref(v);
         bx.dataset.n = v;
         bx.querySelectorAll('.co-b').forEach((x, k) => { x.classList.toggle('on', k === v); x.classList.toggle('in', k > 0 && k < v); x.setAttribute('aria-checked', String(k === v)); });
-        bx.querySelector('.co-ls').innerHTML = G.L1Coalition.linesHtml(v);
+        bx.querySelector('.co-ls').innerHTML = LN ? G.L1Coalition.leanLines(v) : G.L1Coalition.linesHtml(v);
         try { if (G.L1Sfx && G.L1Sfx.play) G.L1Sfx.play('pick'); } catch (err) { /* sound only */ }
         return;
       }
@@ -87713,8 +88062,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           app.newRun();
         }
       }
-    });
-    return { destroy() { timers.forEach((t) => clearTimeout(t)); if (stg && stg.removeEventListener) stg.removeEventListener('l1:shape', onShape); if (rb) rb.destroy(); } };
+    };
+    root.addEventListener('click', onClick);
+    return { destroy() { root.removeEventListener('click', onClick); timers.forEach((t) => clearTimeout(t)); if (stg && stg.removeEventListener) stg.removeEventListener('l1:shape', onShape); if (rb) rb.destroy(); } };
   }
 
   G.L1Records = { empty, norm, update, abandon, reached, before, stood, honours, marchBefore, view, standing, inProgress, canDaily };
@@ -88899,21 +89249,23 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const extra = me && me.rank > TOP ? Object.assign({}, me, { place: me.rank, me: true }) : null;
     return { mode, line: modeLine(mode), rows, extra, empty: !rows.length };
   }
-  function rowHtml(r) {
+  // 2026-12-30, lean mode: the Coalition as its crown and level, the words in the title
+  const coMark = (n) => '<small class="rb-co" title="Coalition ' + n + '" aria-label="Coalition ' + n + '">' + (G.L1Icons && G.L1Icons.use ? G.L1Icons.use('crown') : '') + n + '</small>';
+  function rowHtml(r, ln) {
     // (2026-12-13: a row with its best battle's replay: the score is its button, data-rp the row's place)
     const s = r.rp ? '<button type="button" class="s rb-rp" data-rp="' + r.place + '" data-sfx="open" aria-label="Watch ' + esc(r.name) + '\u2019s best battle, ' + esc(short(r.best)) + '" title="Watch this battle">' + esc(short(r.best)) + '</button>'
       : '<span class="s">' + esc(short(r.best)) + '</span>';
     return '<div class="rb-r' + (r.place === 1 ? ' first' : '') + (r.me ? ' me' : '') + '"><i>' + r.place + '</i><span class="n"><span class="nm">' + esc(r.name) + '</span>' +
-      (r.me ? '<small> · you</small>' : '') + '</span><span class="b' + (r.won ? ' w' : '') + '">' + (r.won ? 'Won the war' : 'Battle ' + Math.floor(r.battle)) + (r.coal ? '<small> · Coalition ' + r.coal + '</small>' : '') + '</span>' +
+      (r.me && !ln ? '<small> · you</small>' : '') + '</span><span class="b' + (r.won ? ' w' : '') + '">' + (r.won ? 'Won the war' : 'Battle ' + Math.floor(r.battle)) + (r.coal ? (ln ? coMark(r.coal) : '<small> · Coalition ' + r.coal + '</small>') : '') + '</span>' +
       s + '</div>';
   }
   /** A player's block: the name, then the scores of the best runs (the score alone). */
-  function playerHtml(p, i) {
+  function playerHtml(p, i, ln) {
     const cell = (r, k) => {
       const s = esc(short(r.best));
-      return '<span class="c">' + (r.rp ? '<button type="button" class="s rb-rp" data-rp="' + i + '-' + k + '" data-sfx="open" aria-label="Watch the best battle of this run by ' + esc(p.name) + ', ' + s + '" title="Watch this battle">' + s + '</button>' : '<span class="s">' + s + '</span>') + (r.coal ? '<small class="rb-co">Coalition ' + r.coal + '</small>' : '') + '</span>';   // (the owner, 2026-12-25: "just the score": the battle is in its replay)
+      return '<span class="c">' + (r.rp ? '<button type="button" class="s rb-rp" data-rp="' + i + '-' + k + '" data-sfx="open" aria-label="Watch the best battle of this run by ' + esc(p.name) + ', ' + s + '" title="Watch this battle">' + s + '</button>' : '<span class="s">' + s + '</span>') + (r.coal ? (ln ? coMark(r.coal) : '<small class="rb-co">Coalition ' + r.coal + '</small>') : '') + '</span>';   // (the owner, 2026-12-25: "just the score": the battle is in its replay)
     };
-    return '<div class="rb-p' + (p.me ? ' me' : '') + (p.runs.some((r) => r.coal) ? ' rb-hasco' : '') + '"><span class="n"><span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' + (p.me ? '<small>you</small>' : '') + '</span>' + p.runs.map(cell).join('') + '</div>';
+    return '<div class="rb-p' + (p.me ? ' me' : '') + (p.runs.some((r) => r.coal) ? ' rb-hasco' : '') + '"><span class="n"><span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' + (p.me && !ln ? '<small>you</small>' : '') + '</span>' + p.runs.map(cell).join('') + '</div>';
   }
   /** The row a score's button names (data-rp): place `p` in view v (its five, or the player's row under them), or in the new
    *  layout "player-run"; or null. */
@@ -88924,15 +89276,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   };
   const rowOfPlace = (v, p) => (v ? (v.rows || []).concat(v.extra ? [v.extra] : []).find((r) => r.place === +p) || null : null);
   /** The panel's markup: status 'ok' (v the view), 'loading', or 'off' (''; the board is hidden). */
-  function panelHtml(v, status) {
+  function panelHtml(v, status, ln) {
     if (status === 'off') return '';
     let body;
     if (!v) body = '<div class="rb-e">Loading</div>';
-    else if (v.empty && !v.extra) body = '<div class="rb-e">' + EMPTY + '</div>';
-    else if (v.players) body = v.players.map(playerHtml).join('');
-    else body = v.rows.map(rowHtml).join('') + (v.extra ? '<div class="rb-gap" aria-hidden="true"></div>' + rowHtml(v.extra) : '');
-    return '<div class="rb' + (v && v.players ? ' rb-top' + (v.players.length > TOP ? ' more' : '') : '') + '" role="group" aria-label="Run Board"><div class="rb-h">Run Board</div>' +
-      (v ? '<div class="rb-m">' + v.line + '</div>' : '') + '<div class="rb-rows">' + body + '</div>' + (v ? '<div class="rb-f">' + (v.players ? FOOT_TOP : FOOT) + '</div>' : '') + '</div>';
+    else if (v.empty && !v.extra) body = '<div class="rb-e">' + (ln ? 'No runs yet' : EMPTY) + '</div>';
+    else if (v.players) body = v.players.map((p, i) => playerHtml(p, i, ln)).join('');
+    else body = v.rows.map((r) => rowHtml(r, ln)).join('') + (v.extra ? '<div class="rb-gap" aria-hidden="true"></div>' + rowHtml(v.extra, ln) : '');
+    return '<div class="rb' + (v && v.players ? ' rb-top' + (v.players.length > TOP ? ' more' : '') : '') + '" role="group" aria-label="Run Board"><div class="rb-h"' + (ln && v ? ' title="' + (v.players ? FOOT_TOP : FOOT) + '"' : '') + '>Run Board</div>' +
+      (v && !ln ? '<div class="rb-m">' + v.line + '</div>' : '') + '<div class="rb-rows">' + body + '</div>' + (v && !ln ? '<div class="rb-f">' + (v.players ? FOOT_TOP : FOOT) + '</div>' : '') + '</div>';
   }
 
   // ---- the answer, kept --------------------------------------------------------------------------------------------
@@ -88983,11 +89335,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const status = () => (cached() ? 'ok' : failed || !getFetch() || !endpoint() ? 'off' : 'loading');
   const myName = () => { try { return G.L1RunName && G.L1RunName.get ? G.L1RunName.get() : ''; } catch (e) { return ''; } };
 
+  const isLean = (app) => !!(app && app.lean && app.lean());
   const BTN = '<button class="btn ghost hm-btn rb-open" data-a="runboard" data-sfx="open" aria-haspopup="dialog">Run Board</button>';
   /** The title's markup for the board (in .hm-btns, last): the side panel and the pop-up's button. */
   function html(app) {
     const st = status(), v = st === 'ok' ? view(cached(), modeOf(app), myName()) : null;
-    return '<div class="rb-side' + (st === 'off' ? ' off' : '') + '" aria-live="polite" data-m="' + esc(modeOf(app)) + '">' + panelHtml(v, st) + '</div>' + BTN;
+    return '<div class="rb-side' + (st === 'off' ? ' off' : '') + '" aria-live="polite" data-m="' + esc(modeOf(app)) + '">' + panelHtml(v, st, isLean(app)) + '</div>' + BTN;
   }
 
   /** The run that ended and has not shown its place: {seed, mode, battle, won, best}, or null. */
@@ -89027,7 +89380,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const paint = () => {
       const st = status(), v = st === 'ok' ? view(cached(), mode, myName()) : null;
       shown = v;
-      const h = panelHtml(v, st);
+      const h = panelHtml(v, st, isLean(app));
       btns.classList.toggle('rb-none', st === 'off');
       side.classList.toggle('off', st === 'off');
       if (side.dataset) side.dataset.m = mode;
