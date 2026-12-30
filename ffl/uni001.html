@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="0c855b7ef0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="01c32d277c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13489,29 +13489,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
 /* ---- a stall: its name and its wares, no rule under the name, no frame round a ware ---- */
 #stage .store-lean .so-one :is(.so-ph .lab, .so-c .qm-sl .k)::after { display: none; }
-/* (landscape: the portrait store sizes its own rows) */
-#stage:not([data-portrait]) .store-lean .so-offers :is(.qm-pill, .qm-mb.qm-tbtn) { min-width: 74px; justify-content: center; }
 /* generals: the plaque without its box, the gem beside the price */
 .store-lean .so-hire .sa-off.hc .l1plaque:not(.legendary) { height: auto; background: none; border-color: transparent; box-shadow: none; }
 .store-lean .so-hire .sa-off.hc .l1plaque:not(.legendary) .lvl { right: 50%; margin-right: -62px; }
-#stage:not([data-portrait]) .store-lean .so-hire .sa-off.hc:not(.one) { gap: 14px; justify-content: center; }
-#stage:not([data-portrait]) .store-lean .so-hire .sa-hire:not(.n3) .sa-off.hc:not(.one) .l1plaque { zoom: 1.12; }
 .store-lean .so-hire .sa-off.hc .hc-t { flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
 .store-lean .so-hire .sa-off.hc .hc-f .sub { display: none; }
 /* (the gem hangs beside the price, which stays centred) */
 .store-lean .so-hire .sa-off.hc .hc-t .ln-gem { margin: 0 0 0 -19px; }
-/* the Quartermaster: emblem, name over its short line, price */
+/* the Quartermaster, the Sappers: their short line */
 .store-lean .so-qm .so-ware .qd .ql { display: none; }
 .store-lean .so-qm .so-ware .qd .qs { display: inline; }
 .store-lean .so-qm .so-ware.so-rm:not(.no) .qd { display: none; }
-#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-qws > .so-ware { grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "e h f" "e d f"; align-content: center; align-items: center; column-gap: 14px; row-gap: 2px; border-top: 0; padding: 6px 2px; }
-#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware .qe { width: 36px; height: 36px; font-size: 19px; }
-#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware .qd { padding-left: 0; font-size: var(--fs-sm, 15px); }
-#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware .qh b { font-size: var(--fs-md, 17px); }
-#stage:not([data-portrait]) .store-lean .so-one .so-qm .so-ware.so-rm:not(.no) .qh { grid-row: 1 / 3; align-self: center; }
+.store-lean .qm-srow .qo-t.full:not(.only) { display: none; }
+.store-lean .qm-srow .qo-t.short { display: block; }
 /* your formation: its shape, its next size, its × */
 .store-lean .ln-grow .so-grs { cursor: pointer; gap: 18px; }
-#stage:not([data-portrait]) .store-lean .ln-grow .vp-grid { --vt: 40px; }
 .store-lean .ln-grow .so-grn b { font-family: var(--label); font-size: 22px; }
 .store-lean .ln-grow .so-grn .ar { margin: 0 5px; color: var(--ink-brass, #e6c98a); }
 #stage .store-lean .so-one .ln-grow .so-foot { justify-content: center; }
@@ -13523,14 +13515,76 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .store-lean .ln-io .ln-s { font-size: var(--fs-sm, 15px); line-height: 1.3; color: var(--ink-body, #e6d7b6); text-wrap: balance; }
 .store-lean .ln-s em { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
 #stage .store-lean .so-one .so-imp .so-io .ln-io .sa-ip { margin-top: 6px; align-self: center; }
-/* the Sappers: as the Quartermaster's rows, their short line */
-#stage:not([data-portrait]) .store-lean .so-one .qm-srows { gap: 0; }
-#stage:not([data-portrait]) .store-lean .so-one .so-row .qm-orow.qm-srow { flex: 1 1 0; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "e n f" "e t f"; align-content: center; column-gap: 14px; row-gap: 2px; padding: 6px 2px; background: none; box-shadow: none; }
-#stage:not([data-portrait]) .store-lean .so-one .so-row .qm-orow .qo-e { display: grid; width: 36px; height: 36px; }
-#stage:not([data-portrait]) .store-lean .so-one .so-row .qm-orow .qo-t { font-size: var(--fs-sm, 15px); }
-.store-lean .qm-srow .qo-t.full:not(.only) { display: none; }
-.store-lean .qm-srow .qo-t.short { display: block; }
+
+/* ---- landscape (.ln-off, s-store.js offersHtml and fitLean): the stalls share a row by what they hold, their wares grow into them ---- */
+#stage .store-lean .so-one .so-offers.ln-off { --b-h: 50px; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+#stage .store-lean .so-one .so-offers.ln-off.ln-few { grid-template-rows: minmax(0, 1fr) minmax(0, 1.12fr); }
+#stage .store-lean .so-one .ln-off :is(.qm-pill, .qm-mb.qm-tbtn) { height: var(--b-h); min-width: 96px; padding: 0 18px; justify-content: center; font-size: 18px; }
+#stage .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) { height: 26px; gap: 7px; font-size: 24px; }
+#stage .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) .ic { width: 21px; height: 21px; font-size: 21px; }
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-ware .qm-mb.qm-tbtn, .so-imp .sa-io1 .sa-ip .qm-pill, .sa-cell .qm-pr) { height: var(--b-h); }
+/* a card or a pack, its price beside it */
+#stage .store-lean .so-one .ln-side .qm-ware { flex-direction: row; align-items: center; justify-content: center; gap: 24px; }
+#stage .store-lean .so-one .ln-side.k-pack .qm-ware { gap: 28px; }
+#stage .store-lean .so-one .ln-side.k-pack .qm-pside { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+#stage .store-lean .so-one .ln-side.k-pack .qm-pinfo { gap: 8px; max-width: 190px; }
+#stage .store-lean .so-one .ln-side.k-pack .qm-pinfo :is(.w, .t) { font-size: 22px; line-height: 1.15; text-wrap: balance; }
+#stage .store-lean .so-one .ln-off .qm-pill .was { font-size: 19px; margin-right: 3px; }
+/* generals */
+.store-lean .ln-off .so-hire .sa-off.hc:not(.one) { gap: 12px; justify-content: center; }
+.store-lean .ln-off .so-hire .sa-offs.n2:has(.gn.two) .sa-off.hc:not(.one) .l1plaque { width: 276px; }
+.store-lean .ln-off .so-hire .ln-gem { width: 14px; height: 14px; }
+.store-lean .ln-off .so-hire .sa-off.hc .hc-t .ln-gem { margin-left: -22px; }
+/* rows of wares: one group, centred */
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-qws, .qm-srows) { display: flex; flex-direction: column; justify-content: center; gap: 14px; --le: 58px; --lg: 30px; --ln: 22px; --ls: 18px; }
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-qws > .so-ware, .qm-orow.qm-srow) { flex: 0 1 auto; min-height: 0; height: auto; display: grid; grid-template-columns: var(--le) minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 16px; row-gap: 3px; padding: 6px 4px; border-top: 0; background: none; box-shadow: none; }
+#stage .store-lean .so-one .ln-off .so-qm .so-qws > .so-ware { grid-template-areas: "e h f" "e d f"; }
+#stage .store-lean .so-one .ln-off .qm-orow.qm-srow { grid-template-areas: "e n f" "e t f"; }
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-ware .qe, .qm-orow .qo-e) { display: grid; width: var(--le); height: var(--le); font-size: var(--lg); }
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-ware .qh b, .qm-orow .qo-n) { font-size: var(--ln); line-height: 1.12; white-space: normal; }
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-ware .qd, .qm-orow .qo-t) { padding-left: 0; font-size: var(--ls); line-height: 1.22; }
+#stage .store-lean .so-one .ln-off .so-qm .so-ware.so-rm:not(.no) .qh { grid-row: 1 / 3; align-self: center; }
+/* (one or two wares: larger still) */
+#stage .store-lean .so-one .ln-off :is(.so-qm .so-qws, .qm-srows):not(:has(> :nth-child(3))) { gap: 26px; --le: 74px; --lg: 38px; --ln: 25px; --ls: 21px; }
+/* your formation */
+#stage .store-lean .so-one .ln-off .ln-grow .so-grs { flex: 0 1 auto; margin-top: auto; gap: 22px; flex-direction: row; }
+#stage .store-lean .so-one .ln-off .ln-grow .so-grg .vp-grid { --vt: min(62px, 150px / var(--vw, 2), 144px / var(--vh, 1)); }
+#stage .store-lean .so-one .ln-off .ln-grow .so-grn { flex-direction: column; gap: 8px; }
+#stage .store-lean .so-one .ln-off .ln-grow .so-grn b { font-size: 36px; line-height: 1; }
+#stage .store-lean .so-one .ln-off .ln-grow .so-fx { font-size: 22px; padding: 3px 10px; }
+#stage .store-lean .so-one .ln-off .ln-grow .so-grx { margin: 18px 0 20px; max-width: 240px; font-size: 18px; }
+#stage .store-lean .so-one .ln-off .ln-grow .so-grb { height: 10px; }
+#stage .store-lean .so-one .ln-off .ln-grow .so-foot { margin-bottom: auto; }
+/* an improvement */
+#stage .store-lean .so-one .ln-off .so-imp .so-io .sa-io1.ln-io { gap: 12px; }
+#stage .store-lean .so-one .ln-off .so-imp .ln-io .sa-ib { width: 84px; height: 84px; font-size: 44px; }
+#stage .store-lean .so-one .ln-off .so-imp .ln-io .n { font-size: 26px; line-height: 1.1; }
+#stage .store-lean .so-one .ln-off .ln-io .ln-s { font-size: 20px; line-height: 1.25; }
+.store-lean .ln-off .ln-io .ln-pips i { width: 11px; height: 11px; }
+
 /* ---- your generals, your improvements ---- */
+#stage .store-lean .so-one .so-gb.ln-gb { align-items: center; justify-content: center; gap: 8px; padding: 10px; }
+.store-lean .ln-gb .l1plaque { height: auto; flex: none; width: 230px; }
+.store-lean .so-gg.n4 .ln-gb .l1plaque { width: 196px; }
+.store-lean .ln-gb .l1plaque:not(.legendary) { background: none; border-color: transparent; box-shadow: none; }
+.store-lean .ln-gb .l1plaque:not(.legendary) .lvl { right: 50%; margin-right: -62px; }
+#stage .store-lean .so-one .ln-gb .so-gnow { padding: 0; font-size: 18px; }
+#stage .store-lean .so-one .ln-gb .so-pb { margin: 0; padding: 0; align-self: center; gap: 8px; }
+#stage:not([data-portrait]) .store-lean .so-one :is(.ln-gb .sa-rb, .so-oh .qm-mb) { height: 46px; padding: 0 18px; border-radius: 23px; font-size: 17px; }
+#stage:not([data-portrait]) .store-lean .so-one :is(.ln-gb .sa-rb .pp, .ln-gb .sa-rb .pp .n, .so-oh .qm-mb .qm-mp) { font-size: 21px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-gb.so-seat { align-items: center; justify-content: center; }
+#stage:not([data-portrait]) .store-lean .so-one .so-gb.so-seat b { font-size: 22px; opacity: .7; }
+#stage:not([data-portrait]) .store-lean .so-one .so-own.solo .so-gg.n4 { grid-auto-rows: auto; }
+#stage:not([data-portrait]) .store-lean .so-one .so-own.solo:has(> .so-ogs > .so-gg.n4) { align-items: start; }
+#stage:not([data-portrait]) .store-lean .so-one .so-own.solo .so-gg:is(.n4, .n7, .n8) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* (the improvements, up to five: a taller row; more keep the store's small one) */
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im { padding: 14px 16px; gap: 18px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im > .gi { width: 62px; height: 62px; font-size: 26px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .ln-im > .gi > :only-child { zoom: 1.35; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-h b { font-size: 23px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-t p { font-size: 19px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-b :is(.sa-rb, .qm-mb) { height: 48px; padding: 0 18px; border-radius: 24px; font-size: 17px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-l:not(.two) .im-b :is(.pp, .pp .n, .qm-mp) { font-size: 21px; }
 .store-lean .ln-im { cursor: pointer; }
 #stage .store-lean .so-one .ln-im .im-h { align-items: center; }
 
@@ -13548,6 +13602,33 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "e h f" "e d f"; align-items: center; column-gap: 12px; row-gap: 2px; border-top: 0; }
 #stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware .qd { padding-left: 0; }
 #stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware.so-rm:not(.no) .qh { grid-row: 1 / 3; }
+
+/* ---- the upright screens (phone-store.css draws them): the same, in their one or two columns ---- */
+#stage[data-portrait] .store-lean .so-one.ps-store .so-offers .qm-ware > .qm-med:not(.qm-obj) { margin-top: 18px; }
+#stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware { grid-template-columns: 42px minmax(0, 1fr) auto; }
+#stage[data-portrait] .store-lean .so-one.ps-store .so-qm .so-ware .qe { width: 40px; height: 40px; font-size: 22px; align-self: center; }
+#stage[data-portrait] .store-lean .so-one.ps-store .ln-grow .so-grs { gap: 24px; }
+#stage[data-portrait] .store-lean .so-one.ps-store .ln-grow .vp-grid { --vt: min(42px, 112px / var(--vw), 112px / var(--vh)); }
+#stage[data-portrait] .store-lean .so-one.ps-store .ln-grow .so-grn b { font-size: 27px; }
+#stage[data-portrait] .store-lean .so-one.ps-store .ln-grow .so-fx { font-size: 18px; }
+#stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-hire .sa-hire.n2 .sa-off.hc { padding: 0 0 4px; gap: 4px; }
+#stage[data-portrait="phone"] .store-lean .so-one.ps-store .so-hire .sa-hire.n2 .sa-off.hc .hc-p .l1plaque { zoom: .8; }
+/* (the upright iPad: a card beside its price, centred - its name is on it; the generals larger) */
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-ware:has(> .qm-med:not(.qm-obj)) { flex-direction: row; gap: 34px; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-ware:has(> .qm-med:not(.qm-obj)) > .qm-pr { flex: none; width: auto; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-ware:has(> .qm-obj) { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 40px; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-ware > .qm-med.qm-obj { scale: .9; margin: 0 -15px -19px 0; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .ps-w2 .qm-pside { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) > .ps-wt { display: none; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) > .qm-pr { align-self: center; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc { padding: 0 0 6px; gap: 6px; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-p { width: auto; height: auto; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-p .l1plaque { zoom: 1.28; scale: none; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-hire .sa-hire.n3 .sa-off.hc .hc-p .l1plaque { zoom: .86; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-t { flex-direction: row; justify-content: center; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .ln-grow .so-grs { margin-top: auto; }
+#stage[data-portrait="tablet"] .store-lean .so-one.ps-store .ln-grow .so-foot { margin-top: 10px; margin-bottom: auto; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -76324,6 +76405,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
   // picture (growPanel, packHtml, impOfferHtml, the tabs), and one rule for every stall: a click on a thing reads it, a click on its
   // price buys it; what is paid for good (a pack, a Quartermaster ware, Remove, an improvement, Grow) says so first (leanSheet).
   const lean = () => !!(globalThis.L1App && L1App.leanStore && L1App.leanStore());
+  /** What each stall's wares take across, in stage px: the shares of a landscape row (offersHtml). */
+  const LEAN_W = { recruit: 330, hire: 800, leader: 330, armoury: 330, pack: 400, improvement: 380, quartermaster: 480, sappers: 480, grow: 310 };
   /** A rarity as its gem (the cards' colours), its word for a screen reader and on hover. */
   const leanGem = (rar) => (rar ? '<span class="ln-gem ' + esc(rar) + '" role="img" aria-label="' + esc(cap1(rar)) + '" title="' + esc(cap1(rar)) + '"></span>' : '');
   /** Level l of top as pips ('' for a single level). */
@@ -78193,6 +78276,12 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const crowd = (xs) => !tall() && xs.length >= 4;
       const cols = (xs) => xs.map((e) => 'minmax(0, ' + (tall() ? (e.k === 'quartermaster' ? 1.6 : e.k === 'academy' ? 1.05 : OFFER[e.k].wide ? 1.25 : 1) : crowd(xs) ? (e.k === 'quartermaster' ? 1.5 : e.k === 'grow' ? 0.85 : e.k === 'pack' ? 0.85 : e.k === 'evolve' ? 1.2 : msale(e) ? 1.45 : OFFER[e.k].wide ? 1.4 : 1) : e.k === 'quartermaster' ? 1.5 : e.k === 'evolve' ? 1.35 : e.k === 'grow' ? 1.15 : msale(e) ? 1.32 : OFFER[e.k].wide ? 1.25 : 1) + 'fr)').join(' ');
       const mu = O.top.some((e) => e.k === 'hire' && ((e.x || {}).items || []).length > 2);
+      // (2026-12-30, the lean store in landscape: each stall as wide as what it holds, LEAN_W; one or two drawn stalls take a taller row)
+      if (lean() && !tall() && !phoneOn()) {
+        const cs = (xs, x) => xs.map((e) => 'minmax(0, ' + (LEAN_W[e.k] || 340) + 'fr)').join(' ') + (x ? ' minmax(0, 340fr)' : '');
+        return '<div class="so-offers ln-off' + (O.drawn.length + (ch ? 1 : 0) < 3 ? ' ln-few' : '') + (mu ? ' mu' : '') + (bar ? ' rsb' : '') + '">' + (bar || '') + '<div class="so-row r1" style="grid-template-columns:' + cs(O.top) + '">' + O.top.map((e) => one(e, 1)).join('') + '</div>' +
+          '<div class="so-row r2 n' + O.drawn.length + '" style="grid-template-columns:' + (cs(O.drawn, ch) || '1fr') + '">' + O.drawn.map((e) => one(e, 2)).join('') + ch + '</div></div>';
+      }
       const d4 = O.drawn.length + (ch ? 1 : 0) > 3; // portrait: four stalls or more stand two by two (store.css)
       // (tri001 rules 2: a Recruit with its type chips beside the card takes a wider first column; 2026-11-29: not in the
       // Royal Muster's store, where its chips go under the card and the Muster keeps frm002's width for its rules)
@@ -78413,6 +78502,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
       const sell = r.sell === null || r.sell === undefined ? '' : '<button class="sa-rb sell" data-a="gsell" data-k="' + esc(id) + '" data-sfx="none" aria-label="' + esc('Sell ' + r.name + ' for ' + r.sell + ' gold') + '"><span class="v">Sell</span><span class="pp">+' + icon('gold') + '<span class="n">' + r.sell + '</span></span></button>';
       // (tri001 2026-11-30, owner: seven generals must fit) his one-line rule with its number; a tap on the box (not its
       // buttons) opens his pop-up with the whole rule (openOwnGen)
+      // (2026-12-30, the lean store in landscape: his plaque, as large as the box holds - fitLean)
+      if (lean() && !tall() && !phoneOn()) return '<div class="so-gb sa-g so-pg ln-gb" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '">' + plaque(g, { T, run, size: 'm', long: true }) +
+        (nw ? '<span class="so-gnow">now <b class="x">' + esc(nw.x) + '</b></span>' : '') + '<div class="so-pb">' + pro + sell + '</div></div>';
       return '<div class="so-gb sa-g so-pg' + (f.legend ? ' lg' : '') + '" data-k="' + esc(id) + '" data-a="gview" role="button" tabindex="0" aria-label="' + esc(f.name + ', ' + lvWords(f) + ': open for the full rule') + '"><div class="so-ph2"><span class="gi">' + (f.line.glyph || icon('general')) + '</span><b class="n">' + esc(f.name) + '</b>' + (lean() ? leanPips(f.level, f.top) : '<span class="lv">' + esc(lvWords(f)) + '</span>') + '</div>' +
         shortRule(f) + (nw ? '<span class="so-gnow">' + esc('now ') + '<b class="x">' + esc(nw.x) + '</b>' + esc(' (' + nw.n + ')') + '</span>' : '') +
         '<div class="so-gf">' + up + (pro || sell ? '<div class="so-pb">' + pro + sell + '</div>' : '') + '</div></div>';
@@ -78771,11 +78863,51 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
         if (p.scrollHeight > p.clientHeight + 1 || (ws && ws.scrollHeight > ws.clientHeight + 1) || (ws && Array.from(ws.children).some((x) => x.scrollHeight > x.clientHeight + 1))) p.classList.add('tight');
       });
     }
+    /** The lean store in landscape: a card, a pack or a general as large as its stall holds beside (or over) its price. */
+    function fitLean() {
+      // tab 2: every general at one size
+      const bs = Array.from(layer.querySelectorAll('.so-gg > .ln-gb')), ps = bs.map((b) => b.querySelector('.l1plaque'));
+      if (bs.length && ps.every(Boolean)) {
+        const few = bs[0].parentNode.children.length < 5;
+        ps.forEach((x) => { x.style.zoom = 1; x.style.minHeight = ''; });
+        // (as tall as the tallest with its 'now' line: every Sell stands level)
+        const nh = bs.map((b) => { const n = b.querySelector('.so-gnow'); return n ? n.offsetHeight + 8 : 0; });
+        const top = Math.max(...ps.map((x, i) => x.offsetHeight + nh[i]));
+        ps.forEach((x, i) => { x.style.minHeight = (top - nh[i]) + 'px'; });
+        const zs = bs.map((b, i) => Math.min(few ? 1.7 : (b.clientHeight - 24 - Array.from(b.children).filter((x) => x !== ps[i]).reduce((n, x) => n + x.offsetHeight + 8, 0)) / ps[i].offsetHeight, (b.clientWidth - 24) / ps[i].offsetWidth, 1.7));
+        const z = Math.max(0.7, Math.min.apply(null, zs)).toFixed(2);
+        ps.forEach((x) => { x.style.zoom = z; });
+      }
+      const off = layer.querySelector('.ln-off');
+      if (!off) return;
+      off.querySelectorAll('.so-row').forEach((row) => {
+        const cards = [];
+        row.querySelectorAll(':scope > .sa-cell').forEach((cell) => {
+          const sb = cell.querySelector('.qm-sb'), meds = sb ? Array.from(sb.querySelectorAll('.qm-med')) : [];
+          if (meds.length !== 1 || cell.querySelector('.l1plaque')) return;
+          cell.classList.add('ln-side');
+          const w = sb.clientWidth, h = sb.clientHeight;
+          if (cell.classList.contains('k-pack')) setZ(meds, Math.max(0.5, Math.min(1.7, h / 196, (w - 176) / 150)).toFixed(2));
+          else cards.push({ meds, z: Math.min(1.3, (h - 4) / 270, (w - 134) / 178) });
+        });
+        const z = Math.max(0.5, Math.min.apply(null, cards.map((c) => c.z).concat(1.3))).toFixed(2);
+        cards.forEach((c) => setZ(c.meds, z));
+      });
+      const hc = Array.from(off.querySelectorAll('.so-hire .sa-off.hc:not(.one)')), pl = hc.map((o) => o.querySelector('.l1plaque'));
+      if (!hc.length || pl.some((x) => !x)) return;
+      pl.forEach((x) => { x.style.zoom = 1; x.style.minHeight = ''; });
+      // (one height for all of them: their faces, their lines and their prices stand level)
+      const top = Math.max(...pl.map((x) => x.offsetHeight));
+      pl.forEach((x) => { x.style.minHeight = top + 'px'; });
+      const z = Math.max(0.8, Math.min.apply(null, hc.map((o, i) => Math.min(1.75, (o.clientHeight - 8 - 12 - (o.querySelector('.hc-t') || o).offsetHeight) / pl[i].offsetHeight, (o.clientWidth - 16) / pl[i].offsetWidth))));
+      pl.forEach((x) => { x.style.zoom = (Math.floor(z * 50) / 50).toFixed(2); });
+    }
     function fitA() {
       if (dead || !layer.classList.contains('sa')) return;
       // (frm002 rules 3: the first-visit tip's ring stands round the recruit card as fitted: placed again if the card moved)
       const cd0 = tipUp === 's-arm' ? layer.querySelector('.sa-cell .l1card') : null, b0 = cd0 ? cd0.getBoundingClientRect() : null;
       try { if (!phoneOn()) { fitOne(); fitRooms(); fitOwn(); } } catch (e) { /* layout only */ }
+      try { if (lean() && !phoneOn()) fitLean(); } catch (e) { /* layout only */ }
       const b1 = cd0 && cd0.isConnected ? cd0.getBoundingClientRect() : null;
       if (b0 && b1 && (Math.abs(b0.top - b1.top) > 1 || Math.abs(b0.height - b1.height) > 1) && Coach() && Coach().hide) { try { Coach().hide(); } catch (e) { /* tips only */ } tipUp = null; armTip(); }
     }
