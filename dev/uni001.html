@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="5">
-<script>(function(){var B="349bd52c8f";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="0b56e4fed8";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=5;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10682,6 +10682,7 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 #stage[data-shape="tall"] .h-dots:has(> :nth-child(23)) .h-dot { width: 47px; }
 #stage[data-shape="tall"] .h-dots:has(> :nth-child(25)) .h-dot { width: 40px; }   /* (uni001 stage E5: 27 pages, 14 to a row: the third row fell off the page) */
 #stage[data-shape="tall"] .h-dots:has(> :nth-child(29)) .h-dot { width: 37px; }
+#stage[data-shape="tall"] .h-dots:has(> :nth-child(31)) .h-dot { width: 35px; }   /* (2026-12-30: 31 pages, 16 to a row) */
 
 /* uni001 stage E5: the Legendaries page on the parchment: its rows were brown on brown, the War Machines' icon the paper's own colour */
 .l1help .h-lrow { background: linear-gradient(180deg, #6a3120, #4a1d12); }
@@ -10749,6 +10750,9 @@ button.dk-tab::after { content: ''; position: absolute; left: -2px; right: -2px;
 #stage .h-stalls .h-qrow .ot span { white-space: normal; overflow: visible; text-overflow: clip; }
 #stage:not([data-shape="tall"]) .h-stalls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
 #stage:not([data-shape="tall"]) .h-stalls .h-orow { min-height: 50px; }
+/* (a phone on its side: the stage draws at under half size, so the disc and its picture take the row's height) */
+#stage[data-small="2"]:not([data-portrait]) > .l1help .h-pics .osl { width: 46px; height: 46px; }
+#stage[data-small="2"]:not([data-portrait]) > .l1help .h-pics .osl .ic { width: 36px; height: 36px; }
 </style>
 <style>
 /*
@@ -13991,6 +13995,268 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait] .mo-hon .mo-h { flex: 1 1 auto; }
 #stage.ttf-lean[data-portrait="phone"] .mo.mo-lost.mo-table.tl[data-lay="port"] .ch-slot .mo-title { font-size: 17px; }
 #stage.ttf-lean[data-portrait="phone"] .mo.mo-lost.mo-table.tl[data-lay="port"] .ch-slot .mo-sub { display: block; margin: 0; font-size: 13px; line-height: 1.1; letter-spacing: 0; }
+</style>
+<style>
+/*
+ * uni001/css/picks-lean.css - 2026-12-30: the picks, the chests, the packs, the level-ups, a card's page, the deck, the Gauntlet's
+ * plate, the Daily and the notices with the lean screens on (L1App.lean). Every selector holds .ttf-lean
+ * (test/uni001-lean-picks.test.js), so with the switch off nothing here applies. A card's own rule is never touched: what goes
+ * is the chrome around it, and Help's "Picks and chests" page says what went. "Land" below: the landscape stage (a PC, an iPad,
+ * a phone on its side), 1180 x 820 stage px.
+ */
+
+/* ==== the picks: the opening's and the ones after a battle (s-moments.js pick, upScreen) ==== */
+#stage.ttf-lean .mo-pick :is(.pk-story, .vp-sub, .vp-n, .vp-kt, .mo-sub),
+#stage.ttf-lean .mo-pick .vp-mini.next,
+#stage.ttf-lean .mo-pick .mo-step .t { display: none; }
+#stage.ttf-lean .mo-pick .mo-steps { gap: 8px; }
+#stage.ttf-lean .mo-pick .mo-link { width: 40px; }
+#stage.ttf-lean .mo-pick .vp-foot { justify-content: center; }
+/* the pick's reason: a line under the cards once one is chosen (his name is on his card, the ribbon says Recommended) */
+#stage.ttf-lean .mo-pick .mo-why > :is(i, b) { display: none; }
+#stage.ttf-lean .mo-pick .mo-why::first-letter { text-transform: uppercase; }
+#stage.ttf-lean .mo-pick .mo-opts:not(.has-sel):not(:has(.mo-opt.on)) ~ .mo-act .mo-why { display: none; }
+/* the sizes held: the shape and its x */
+#stage.ttf-lean .mo-pick .vp-mini .vp-ml { font-size: 0; }
+#stage.ttf-lean .mo-pick .vp-mini .vp-ml b { font-size: var(--fs-lg, 20px); }
+/* the deck under a pick: a type, its count, how many of them the shape asks for */
+#stage.ttf-lean .mo-pick .mo-deck :is(.lab .mo-n, .mo-ms, .mo-ldn) { display: none; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-deck { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 14px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-deck > .lab { order: 2; flex: none; margin: 0; padding: 0; font-size: 0; letter-spacing: 0; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-deck > .lab::before, #stage.ttf-lean:not([data-portrait]) .mo-pick .mo-deck > .lab::after { display: none; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-deck > .mo-meter { flex: 1 1 auto; margin: 0; }
+#stage.ttf-lean .mo-pick .mo-deck .mo-mh > b { display: none; }
+#stage.ttf-lean .mo-pick .mo-deck .mo-mn { font-size: 26px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-deck .mo-mq { font-size: var(--fs-md, 17px); }
+#stage.ttf-lean .mo-pick .mo-act { margin-top: 26px; }
+
+/* land: the freed lines go to the cards */
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-title { font-size: 44px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-variant .vp-title.mo-title { font-size: 44px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-variant .vp-title .vp-lv { font-size: 26px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-step .d { width: 38px; height: 38px; font-size: 21px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-variant .mo-opts.vp-opts { zoom: 1.16; margin-top: 28px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-variant .mo-opts.vp-opts.n4 { zoom: 1.04; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-line .mo-opts.vp-opts { zoom: 1.2; margin-top: 34px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-line .vp-card { height: 316px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-line .vp-grid { --vt: 74px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .vp-foot .vp-x { height: 42px; padding: 0 20px; border-radius: 21px; font-size: 28px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .vp-add { font-size: var(--fs-lg, 20px); text-align: center; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-line .vp-add { font-size: var(--fs-md, 17px); letter-spacing: 0; white-space: nowrap; }
+#stage.ttf-lean .mo-pick .mo-act { justify-content: center; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-act { display: flex; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .vp-keep { margin-top: 24px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .vp-mini { height: 48px; padding: 0 16px 0 10px; gap: 10px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .mo-ok { width: 300px; height: 62px; font-size: 24px; }
+/* past 8 units: the three upgrades as tall as their picture and their rule need */
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-up.s-kind .vp-card { height: 306px; }
+#stage.ttf-lean .mo-pick.k-up.s-kind .vp-foot { display: none; }
+/* the opening's general: five taller plaques, his portrait and his rule larger */
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 { margin-top: 44px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big { height: 322px; padding-top: 26px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gp { width: 156px; height: 156px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gn { font-size: var(--fs-lg, 20px); margin-top: 16px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gn:is(.n3, .n4) { font-size: var(--fs-md, 17px); }
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .ge { font-size: 20px; }
+/* the recruits and the orders: the card says its own name and rule */
+#stage.ttf-lean:not([data-portrait]) .mo-pick .pk-un > b { display: none; }
+#stage.ttf-lean .mo-pick .pk-uh { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 26px; color: var(--ink-hi, #f1dfb2); }
+#stage.ttf-lean .mo-pick .pk-uh .ln-n { display: inline; font-size: 26px; }
+#stage.ttf-lean .mo-pick .pk-uh .ic { font-size: 22px; color: #e7c879; }
+#stage.ttf-lean .mo-pick .pk-ord .pk-uh { display: block; font-size: var(--fs-md, 17px); }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .pk-un { min-height: 58px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .pk-unit > .l1card { zoom: 1.36; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick .pk-un { width: 220px; }
+
+#stage.ttf-lean:not([data-portrait]) .mo-pick:is(.k-drum, .k-courier, .k-unit) .mo-deck { margin-top: 22px; }
+#stage.ttf-lean:not([data-portrait]) .mo-pick:is(.k-drum, .k-courier, .k-unit) .mo-act { margin-top: 22px; }
+
+/* ==== the army step: the two slips, the deck, March ==== */
+#stage.ttf-lean .k-army :is(.ar-k, .ar-sub, .ar-sx, .ar-bh, .ar-hint) { display: none; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-gl { font-size: 19px; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-mid .mo-title { font-size: 42px; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-mid .mo-link { width: 34px; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-bc { font-size: 28px; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-bn { font-size: 21px; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-lv { height: 32px; padding: 0 11px 0 5px; border-radius: 16px; font-size: 18px; }
+#stage.ttf-lean:not([data-portrait]) .k-army .ar-lv i { min-width: 24px; height: 24px; border-radius: 12px; }
+
+/* ==== the level-ups (levelStrip, levelMoment) ==== */
+#stage.ttf-lean .mo-strip .mo-sub, #stage.ttf-lean .mo-strip .mo-lst > b { display: none; }
+#stage.ttf-lean .mo-strip .mo-lst > span { font-size: 21px; font-weight: 600; }
+#stage.ttf-lean:not([data-portrait]) .mo-strip .mo-kick { font-size: 30px; }
+#stage.ttf-lean:not([data-portrait]) .mo-strip .mo-lvp { zoom: 1.24; }
+
+/* ==== the chests over the battle screen (chests.js) ==== */
+#stage.ttf-lean .chx.cer .chx-hd .chx-nm > span { display: none; }
+#stage.ttf-lean .chx-toks em, #stage.ttf-lean .chx-take .mk em { display: none; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft > .chx-deck { visibility: hidden; }   /* (the deck's count stands in the bar over it) */
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-hd .chx-take { display: flex; align-items: center; gap: 14px; padding: 7px 16px; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-hd .chx-take[hidden] { display: none; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-mid { top: 74px; height: 520px; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-hd:has(.chx-take:not([hidden])) ~ .chx-mid { top: 112px; height: 482px; }
+/* (a general as tall as a card, his portrait and his rule larger: in a chest and in a pack) */
+#stage.ttf-lean :is(.chx.cer .chx-face, .qm-pack .qm-fan) .l1plaque.s-m { height: 236px; padding-top: 16px; }
+#stage.ttf-lean :is(.chx.cer .chx-face, .qm-pack .qm-fan) .l1plaque.s-m .gp { width: 112px; height: 112px; }
+#stage.ttf-lean :is(.chx.cer .chx-face, .qm-pack .qm-fan) .l1plaque.s-m .gn { margin-top: 12px; }
+#stage.ttf-lean :is(.chx.cer .chx-face, .qm-pack .qm-fan) .l1plaque.s-m .ge { font-size: var(--fs-md, 17px); margin-top: 8px; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-fan:is(.n5, .n6, .n7, .k-general) { padding-top: 44px; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-big { zoom: .74; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft .chx-b { min-height: 56px; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft .chx-takeb { min-width: 260px; }
+#stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft .chx-note { font-size: var(--fs-md, 17px); }
+#stage.ttf-lean .chx-tok { zoom: 1.4; }
+
+/* ==== the store's packs (s-store.js packPop) ==== */
+#stage.ttf-lean .qm-pack .qm-pkh .qm-ms { display: none; }
+#stage.ttf-lean .qm-pack .qm-pkd .v { display: none; }
+#stage.ttf-lean:not([data-portrait]) .qm-pack { zoom: 1.2; top: 40px; }
+#stage.ttf-lean:not([data-portrait]) .qm-pack:has(.qm-fan:is(.n5, .n6, .n7, .n8)) { zoom: 1.06; top: 64px; }
+#stage.ttf-lean:not([data-portrait]) .qm-pack .qm-mh { font-size: 32px; }
+#stage.ttf-lean .qm-pack .chx-take { display: flex; align-items: center; gap: 14px; }
+#stage.ttf-lean .qm-pack .chx-take[hidden] { display: none; }
+
+/* ==== a card's page (cards.js detailHtml): the card, its rule in full, its levels ==== */
+#stage.ttf-lean .l1detail .kind .tag:not(:is(.t-uncommon, .t-rare, .t-legendary, .t-form, .t-top)) { display: none; }
+#stage.ttf-lean .l1detail .det:not(.fdet) > .kind + .blk > :is(.lab, .rulebig) { display: none; }
+#stage.ttf-lean .l1detail .lab:has(+ :is(.lvls, .lvlrow)) { display: none; }
+#stage.ttf-lean .l1detail :is(.lvnote, .ln-how) { display: none; }
+#stage.ttf-lean .l1detail .close.ln-x { position: absolute; margin: 0; right: 0; top: -58px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: #f3d58e;
+  background: rgba(22, 15, 9, .85); box-shadow: inset 0 0 0 1.5px #c99a45; }
+#stage.ttf-lean:not([data-portrait]) .l1detail:not(.onfield):not(:has(.fdet)) .dwrap { zoom: 1.22; }
+#stage.ttf-lean .l1detail .fdet .fbl + p { display: none; }
+#stage.ttf-lean:not([data-portrait]) .l1detail:not(.onfield) .det:not(.fdet) p:not(.live) { font-size: 25px; }
+#stage.ttf-lean:not([data-portrait]) .l1detail:not(.onfield) .det:not(.fdet) :is(.lvls, .lvlrow) { font-size: 20px; margin-top: 0; }
+
+/* ==== the deck and the draw pile (s-help.js deck): the counts as pictures, the wall larger ==== */
+#stage.ttf-lean .l1deck :is(.dk-facts, .ms) { display: none; }
+#stage.ttf-lean .l1deck .dk-seg > span { display: none; }
+#stage.ttf-lean .l1deck .dk-seg { justify-content: center; }
+#stage.ttf-lean .l1deck .dk-seg b { margin-left: 2px; }
+#stage.ttf-lean .l1deck .dk-rail span { display: none; }
+#stage.ttf-lean:not([data-portrait]) .l1deck .dk-rail h3 { display: none; }
+#stage.ttf-lean:not([data-portrait]) .l1deck .dk-row { grid-template-columns: 58px minmax(0, 1fr); }
+#stage.ttf-lean .l1deck .dk-tab:not(button) > span:first-child { visibility: hidden; }
+#stage.ttf-lean .l1deck .h-more > span { display: none; }
+#stage.ttf-lean .l1deck .dk-form .t { display: none; }
+#stage.ttf-lean .l1deck .dk-form { justify-self: start; gap: 16px; padding: 0 16px 0 10px; }
+#stage.ttf-lean .l1deck .dk-kind .ic { font-size: 22px; margin-right: 6px; }
+#stage.ttf-lean:not([data-portrait]) .l1deck .dk-kind b { font-size: 20px; }
+#stage.ttf-lean .l1deck .dk-sorts > span { display: none; }
+#stage.ttf-lean:not([data-portrait]) .l1deck .dk-rail .ic { font-size: 40px; }
+
+/* ==== the Gauntlet's plate (s-map.js gauntletBody) ==== */
+#stage.ttf-lean .l1-modal .gl-b { gap: 10px; font-size: 21px; }
+#stage.ttf-lean .l1-modal .gl-r { grid-template-columns: 170px 1fr; }
+
+/* ==== the Daily (s-daily.js) ==== */
+#stage.ttf-lean .dy .mo-kick, #stage.ttf-lean .dy .dy-rv span { display: none; }
+#stage.ttf-lean:not([data-portrait]) .dy:not(.dy-end) .dy-mod span { font-size: 20px; }
+#stage.ttf-lean:not([data-portrait]) .dy:not(.dy-end) .dy-mod b { font-size: 20px; }
+#stage.ttf-lean:not([data-portrait]) .dy:not(.dy-end) .dy-board { bottom: 32px; height: fit-content; min-height: 300px; max-height: 704px; margin: auto 0; }
+#stage.ttf-lean:not([data-portrait]) .dy .dy-row { height: 42px; }
+#stage.ttf-lean:not([data-portrait]) .dy .dy-row > b { font-size: 21px; }
+#stage.ttf-lean:not([data-portrait]) .dy .dy-row > :is(span, em) { font-size: 20px; }
+
+/* ==== the notices (boardreset.js) ==== */
+#stage.ttf-lean .br-intro:not(.ln-all) :is(.br-was, .br-was + ul) { display: none; }
+#stage.ttf-lean .br-intro.ln-all .ln-more { display: none; }
+#stage.ttf-lean .br-intro .br-new { font-size: 21px; }
+#stage.ttf-lean .br-intro .ln-more { margin: 16px 0 0; padding: 8px 0; min-height: 44px; border: 0; background: none; color: #7a4a10; font: 600 18px/1.2 var(--body); text-decoration: underline; cursor: pointer; }
+
+/* ==== what the run owns (cards.js ownedHtml; battle.js openImps) ==== */
+#stage.ttf-lean:not([data-portrait]) .ow .ow-t p { font-size: 20px; line-height: 1.3; }
+#stage.ttf-lean:not([data-portrait]) .ow .ow-h b { font-size: 21px; }
+#stage.ttf-lean:not([data-portrait]) .b-imp .sa-ib { width: 52px; height: 52px; font-size: 28px; }
+#stage.ttf-lean:not([data-portrait]) .b-imp .n { font-size: 20px; }
+#stage.ttf-lean:not([data-portrait]) .b-imp .u { font-size: 18px; }
+
+/* ==== the portrait stage: a phone upright (375 px) and an iPad upright ==== */
+#stage.ttf-lean[data-portrait] .mo.mo-pick.mo-draft .vp-mini .vp-ml { font-size: 0; }
+#stage.ttf-lean[data-portrait] .mo.mo-pick.mo-draft .vp-mini .vp-ml b { font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait] .mo.mo-pick.mo-draft .vp-mini { height: 36px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-line .mo-opt .vp-card { min-height: 172px; column-gap: 14px; padding: 16px 14px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-line .vp-card .vp-grid { --vt: 46px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-line .vp-card .vp-foot .vp-x { height: 36px; padding: 0 14px; font-size: var(--pf-lg); }
+/* the four recruits two by two; the orders' words at a reading size */
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-drum .mo-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-unit { flex-direction: column; gap: 6px; height: 100%; padding: 12px 4px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-unit .l1card { zoom: .66; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-drum .mo-opts { margin-top: 12px; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-un { min-height: 0; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-un > b { display: none; }
+#stage.ttf-lean[data-portrait="phone"] .mo.mo-pick.mo-draft .mo-opt .pk-ord .pk-uh { font-size: var(--pf-md); line-height: 1.3; }
+/* several level-ups: two abreast, not one long column */
+#stage.ttf-lean[data-portrait="phone"] .mo-strip .mo-lvs:has(.mo-lvi:nth-child(3)) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; max-width: none !important; }
+#stage.ttf-lean[data-portrait="phone"] .mo-strip .mo-lvs:has(.mo-lvi:nth-child(3)) > .mo-lvi { width: auto !important; }
+/* the chest's and the pack's foot */
+#stage.ttf-lean[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-gold { flex: 1.5 1 0; padding: 0 10px; letter-spacing: .3px; }
+#stage.ttf-lean[data-portrait="phone"] .qm-packpop .qm-pk:not(:has(.l1plaque)) { --pz: .92; margin: 0 -4px -8px; }
+#stage.ttf-lean[data-portrait="phone"] .qm-packpop .qm-fan:is(.n5, .n6, .n7, .n8) .qm-pk:not(:has(.l1plaque)) { --pz: .68; margin: 0 -29px -58px; }
+#stage.ttf-lean[data-portrait] .qm-packpop .qm-pkn { margin-bottom: 16px; }
+/* a card's page: the cross at the corner of the screen */
+#stage.ttf-lean[data-portrait] .l1detail .det { position: static; }
+#stage.ttf-lean[data-portrait] .l1detail .close.ln-x { top: 14px; right: 12px; }
+/* the plates */
+#stage.ttf-lean[data-portrait="phone"] .l1-modal .gl-r { grid-template-columns: 124px 1fr; }
+#stage.ttf-lean[data-portrait] .b-imps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#stage.ttf-lean[data-portrait] .b-imp .n { font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait] .b-imp .u { font-size: var(--pf-sm); }
+/* the formation's own page: its name and size stand in the head */
+#stage.ttf-lean .ow-ban .ow-h > :is(b, .ow-lv) { display: none; }
+#stage.ttf-lean:not([data-portrait]) .ow-ban .ow-h .ow-mx { font-size: 24px; }
+/* an iPad upright: each choice a row across the screen, its picture large (three narrow cards left the lower half bare) */
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts, #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts.vp-opts.n3 { grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; max-width: 620px; margin-left: auto; margin-right: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts.vp-opts .vp-card, #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts.vp-opts.n3 .vp-card { grid-template-columns: 232px minmax(0, 1fr); grid-template-areas: "shape name" "shape add" "shape foot"; justify-items: start; text-align: left;
+  min-height: 142px; column-gap: 18px; padding: 8px 16px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-grow .vp-card .vp-grid { --vt: 37px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-shape { justify-self: center; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-line .mo-opts.vp-opts.n3 .vp-card { min-height: 180px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-line .vp-card .vp-grid { --vt: 74px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-name { font-size: var(--pf-lg); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-add { font-size: var(--pf-md); letter-spacing: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts.vp-opts.n3 .vp-card .vp-foot { justify-content: flex-start; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-foot .vp-x { height: 40px; padding: 0 16px; font-size: var(--pf-lg); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-general .mo-opts.n5.n5 .mo-opt .l1plaque.s-big { grid-template-columns: 100px minmax(0, 1fr); min-height: 106px; padding: 6px 18px; column-gap: 22px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-general .mo-opts.n5.n5 { gap: 14px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-general .mo-opt .l1plaque.s-big .gp { width: 92px; height: 92px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-general .mo-opts.n5.n5 .mo-opt .l1plaque.s-big .ge { font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opt .pk-ord .l1card { zoom: .56; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-drum .mo-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-unit { flex-direction: column; gap: 6px; height: 100%; padding: 12px 4px 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-unit .l1card { zoom: .72; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-un { min-height: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-drum .mo-opt .pk-un > b { display: none; }
+/* its chest: four faces or more in two rows; its packs inside their plate */
+#stage.ttf-lean[data-portrait="tablet"] .chx.cer .chx-fan:is(.n4, .n5, .n6) { flex-wrap: wrap; justify-content: center; align-content: flex-start; }
+#stage.ttf-lean[data-portrait="tablet"] .chx.cer .chx-fan.n4 { max-width: 440px; margin-left: auto; margin-right: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .chx.cer .chx-fan:is(.n4, .n5, .n6) ~ .chx-big { display: none; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-packpop .qm-pk { --pz: .92; margin: 0 0 -18px; transform-origin: 50% 0; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-packpop .qm-fan:is(.n5, .n6, .n7, .n8) .qm-pk { --pz: .8; margin: 0 -12px -38px; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-packpop .chx-take:not([hidden]) ~ .qm-fan { margin-top: 34px; }
+#stage.ttf-lean[data-portrait="tablet"] .l1detail .dwrap:has(.fdet) { zoom: .86; }
+#stage.ttf-lean[data-portrait="tablet"] .l1ov.l1deck > .pnl.h-deck.h-wall { --z: .788; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.s-kind .mo-opts.vp-opts.n3 .vp-card { min-height: 158px; align-content: center; }
+#stage.ttf-lean[data-portrait="tablet"] .chx.cer > .chx-mid:has(.chx-fan:is(.n4, .n5, .n6)) { top: 78px; }
+/* a phone on its side draws the stage at under half size: the plates of what the run owns stand larger there */
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .pnl.fdraw.ow { zoom: 1.35; max-height: 570px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .b-imps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .b-imp .n { font-size: 27px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .b-imp .u { font-size: 24px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .b-imp .n .lv { font-size: 22px; }
+/* who leaves, who rises: the choices in the middle of the sheet and larger, a third button in a row of its own */
+#stage.ttf-lean[data-portrait] .chx-modal .chx-mrow { justify-content: center; }
+#stage.ttf-lean[data-portrait] .chx-modal .chx-its { flex: 0 1 auto; }
+#stage.ttf-lean[data-portrait] .chx-modal .chx-mbtns:has(> :nth-child(3)) { flex-wrap: wrap; }
+#stage.ttf-lean[data-portrait] .pnl.chx-modal .chx-mbtns:has(> :nth-child(3)) > .btn.chx-b:first-child { flex: 1 0 100%; }
+#stage.ttf-lean[data-portrait="phone"] .chx-modal.pro .chx-its .chx-it .l1plaque { zoom: .84; }
+#stage.ttf-lean[data-portrait="tablet"] .chx-modal .chx-mrow { gap: 18px; }
+#stage.ttf-lean[data-portrait="tablet"] .chx-modal :is(.chx-it, .chx-in) .l1card.l1card { zoom: .9; }
+#stage.ttf-lean[data-portrait="tablet"] .chx-modal :is(.chx-it, .chx-in) .l1plaque.l1plaque { zoom: .86; }
+#stage.ttf-lean[data-portrait="tablet"] .chx-modal.pro .chx-it .l1plaque.l1plaque { zoom: 1; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-pro .qm-its { display: flex; flex-wrap: wrap; justify-content: center; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-pro .qm-its .l1plaque { zoom: 1; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .pnl.chx-modal { zoom: 1.3; max-width: 1000px; max-height: 584px; }
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -61244,7 +61510,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     var b = st ? boardForms(scoreForms(st)).banner : null, on = st ? bannerScoringAll(scoreForms(st)) : [];
     var v = hold ? bannerView(hold, { T: T, run: run || st, xs: st ? bannerLiveXs(st) : null, on: on, onX: b ? b.x : null, rival: !!(st && st.bossBattle === 'rival') }) : null;
     var fronts = !!(st && C.sidesOf && C.sidesOf(st));
-    var close = '<div class="close">' + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' anywhere to close</div></div>';
+    var close = closeHtml() + '</div>';
     if (!v) return '<div class="det fdet"><h1>Your formation</h1><div class="blk"><p>' + esc(f.desc || '') + '</p></div>' + close;
     var h = '<div class="big g">' + formPlaque('banner', { T: T, size: 'big', run: hold, x: v.x }) + '</div><div class="det fdet fban">';
     h += '<h1>' + esc(v.name) + '</h1><div class="kind">' + tag('l1form', 'Formation', 't-form') + tag(v.full ? 'check' : null, v.size + ' units of ' + v.cap) + '</div>';
@@ -62423,6 +62689,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
   function tag(icon, text, cls) { return '<span class="tag' + (cls ? ' ' + cls : '') + '">' + (icon ? I(icon) : '') + esc(text) + '</span>'; }
   /** one001 rules 5: a slot order's (or a chest's pile of gold's) long-press view: its card large, its text, how it is used. */
+  /** 2026-12-30: the lean screens (L1App.lean; css/picks-lean.css). */
+  function isLean() { return !!(globalThis.L1App && L1App.lean && L1App.lean()); }
+  /** A card's page, how it closes: a line; lean, a cross in its corner (a press anywhere closes it either way). */
+  function closeHtml() {
+    return isLean() ? '<div class="close ln-x" aria-label="Close">' + I('cross') + '</div>' : '<div class="close">' + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' anywhere to close</div>';
+  }
   function kitDetailHtml(x, T) {
     var gold = x.kind === 'gold', d = gold ? null : C.slotOrderDef(x.id), name = gold ? 'Pile of Gold' : d.name, rar = gold ? 'common' : d.rarity;
     var h = '<div class="big">' + kitFace(x, { T: T, size: 'l' }) + '</div><div class="det"><h1>' + esc(name) + '</h1><div class="kind">' + tag(gold ? 'gold' : 'order', gold ? 'Gold' : 'Order') + tag(null, cap1(rar), 't-' + rar) + '</div>';
@@ -62430,7 +62702,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (one003 rules 9: an order's example line, def.detail - the General Advance's "×5 becomes ×9")
     var dt = C.slotOrderDetail ? C.slotOrderDetail(x.id, T) : '';
     return h + '<div class="blk"><div class="lab">Free to play</div><p>' + emph(C.slotOrderText(x.id, T)) + '</p>' + (dt ? '<p>' + emph(dt) + '</p>' : '') +
-      '<p>' + esc('Play it from your hand. It does not use your turn. You may play ' + (C.orderSlotTun(T).start === 1 ? 'one order' : C.orderSlotTun(T).start + ' orders') + ' a battle; the improvement Signal Corps lets you play more. It is back in your deck after the battle.') + '</p></div></div>';
+      '<p' + (isLean() ? ' class="ln-how"' : '') + '>' + esc('Play it from your hand. It does not use your turn. You may play ' + (C.orderSlotTun(T).start === 1 ? 'one order' : C.orderSlotTun(T).start + ' orders') + ' a battle; the improvement Signal Corps lets you play more. It is back in your deck after the battle.') + '</p></div>' + (isLean() ? closeHtml() : '') + '</div>';
   }
   /** 2026-12-11 (owner: "i can't hold for the full info like other cards", Signal Drums in a pack): the long-press view of an
    *  Improvement or a Quartermaster ware drawn as a card (legendItemFace): its card large, its kind and rarity, its whole text. */
@@ -62515,7 +62787,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         h += '<div class="blk"><div class="lab">Level ' + (k === 'gun' ? C.levelRoman(nf.rank) : nf.rank) + (k === 'gun' ? ' of III' : nf.open ? '' : ' of ' + nf.top) + '</div><div class="lvlrow">' + st + '<span>' + esc(lv) + '</span></div></div>';
       }
     }
-    return h + '<div class="close">' + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' anywhere to close</div></div>';
+    return h + closeHtml() + '</div>';
   }
   /** wmp001 rules 5: a formation's view (the drawer's tap): its plaque, its rule in full, learned or not.
    *  x: {kind: 'formation', id, learned?, x? (its × now)}. */
@@ -62553,7 +62825,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         '<p>' + esc('The Drill Master, a rare store stall from battle ' + evolveFrom(T) + ', evolves a formation into its next shape for gold, twice at most. It keeps its level, and its earlier shapes keep scoring.') + '</p></div>' +
         (top > 1 ? '<div class="blk flad"><div class="lab">Its × at each level</div>' + formXsHtml(v) + xl + '</div>' : '');
     }
-    return h + '<div class="close">' + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' anywhere to close</div></div>';
+    return h + closeHtml() + '</div>';
   }
   /** ×N / +N in a sentence, highlighted. */
   function emph(s) { return esc(s).replace(/(^|[^\d\w])([×+]\+?\d+(?:\.\d+)?)/g, '$1<em>$2</em>'); }
@@ -75078,9 +75350,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
   /** Its plate's rows: the ante, the target, the ground and turns, a row a twist, the prize; `gold`: what the player holds
    *  when it does not cover the ante, at the town. */
-  function gauntletBody(o, T, short) {
+  function gauntletBody(o, T, short, ln) {
     const Mo = G.L1Moments, row = (k, v, cls) => '<div class="gl-r' + (cls ? ' ' + cls : '') + '"><b>' + esc(k) + '</b><span>' + esc(v) + '</span></div>';
-    return '<div class="gl-b">' + row('Ante', o.ante + ' gold') + row('Target', tgtN(o.target) + ', ×' + o.factor + ' this town’s ' + tgtN(o.plain)) +
+    return '<div class="gl-b">' + row('Ante', o.ante + ' gold') + row('Target', tgtN(o.target) + (ln ? ' (×' + o.factor + ')' : ', ×' + o.factor + ' this town’s ' + tgtN(o.plain))) +
       row('Ground', 'Heavy broken ground, ' + o.turns + ' turns') +
       o.twists.map((t) => row(Mo && Mo.twistName ? Mo.twistName(t.id) : t.id, Mo && Mo.twistLine ? Mo.twistLine(t, T, t.id === 'short' ? o.turns : 0) : '')).join('') +
       row('Win', o.line + ', and ' + o.back + ' gold', 'pz') + (short === undefined ? '' : '<div class="gl-no">' + esc('You have ' + short + ' gold and the ante is ' + o.ante + ', so you cannot take the challenge. You fight the ordinary battle.') + '</div>') + '</div>';
@@ -75425,7 +75697,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const place = (md) => { const p = md && md.querySelector('.pnl.modal'); if (p) p.style.left = Math.round((sz.w - w) / 2) + 'px'; };
       const ask = G.L1Store && G.L1Store.asksFirst && G.L1Store.asksFirst(app.setting && app.setting('confirmBuys'), o.ante);
       const plain = { a: 'plain', label: cant ? 'Fight the ordinary battle' : 'Ordinary battle', cls: cant ? 'red' : 'ghost' };
-      const md = S.modal(app.stage || root, { w, top: tall ? 60 : 70, title: 'The Gauntlet', line: 'Lose it and only your ante is gone: the run goes on.', body: gauntletBody(o, T, cant ? (run.gold || 0) : undefined),
+      const md = S.modal(app.stage || root, { w, top: tall ? 60 : 70, title: 'The Gauntlet', line: 'Lose it and only your ante is gone: the run goes on.', body: gauntletBody(o, T, cant ? (run.gold || 0) : undefined, isLean(app)),
         buttons: !here ? [{ a: 'cancel', label: 'Close', cls: 'ghost' }] : cant ? [plain] : [plain, { a: 'ok', label: 'Pay ' + gold(o.ante), cls: 'red' }],
         on: Object.assign({ plain: () => { md.remove(); pick(false); }, ok: () => {
           if (!ask) { md.remove(); pick(true); return; }
@@ -80182,7 +80454,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (!c || !ids.length) return;
       openPop({
         w: Math.max(640, 60 + 122 + 26 + 34 + 26 + ids.length * 170 + (ids.length - 1) * 26 + 20),
-        title: 'Who leaves?', line: 'Choose the card that makes room for ' + (C.cardName ? C.cardName(c) : 'the recruit') + '.',
+        title: 'Who leaves?', plain: true, line: 'Choose the card that makes room for ' + (C.cardName ? C.cardName(c) : 'the recruit') + '.',
         pre: '<div class="qm-in card">' + card(c, { T, run, size: 's' }) + '<span class="sub">joins</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: ids.map((uid) => ({ key: uid, html: (sel) => leaveCard(uid, sel) })),
         verb: () => 'Swap', price: R.slotPrice(run, slot, pick),
@@ -80358,7 +80630,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const z = tall ? 1 : Math.max(0.78, Math.min(1, Math.floor((sw - 32 - 60) / (rowW + 8) * 100) / 100)), many = !tall && (z < 1 || per < n);
       openPop({
         w: Math.max(640, Math.ceil((rowW + 8) * z) + 62 + (many ? 0 : 120)), cls: 'qm-pro' + (many ? ' qm-many' + (per < n ? ' rows2' : '') : ''), itsStyle: many ? 'zoom:' + z + ';max-width:' + (rowW + 8) + 'px' : '',
-        title: 'Promotion', line: 'Choose the general who rises one level. It is free.',
+        title: 'Promotion', plain: true, line: 'Choose the general who rises one level. It is free.',
         // (wave 5 UI: under each plaque the step he takes, "Level I → II": L1Chests.proStep)
         items: order.map((id) => ({ key: id, html: (sel) => plaque(gen(id), { T, run, size: 'm', mark: sel ? 'pick' : null, next: true }) + (Ch() && Ch().proStep ? Ch().proStep(gen(id)) : '') })),
         verb: () => 'Raise', price: null,
@@ -80435,7 +80707,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // 2026-11-27: Take with a pick unused asks once, in the buttons' place (as a chest does: Choose another, Take anyway)
         '<div class="qm-pask" data-r="ask" role="alertdialog" hidden><b></b><div class="qm-pask-b"><button class="qm-mb ok" data-p="more" data-sfx="none"><span class="v">Choose another</span></button>' +
         '<button class="qm-mb cancel" data-p="anyway" data-sfx="none"><span class="v">Take anyway</span></button></div></div>' +
-        '<div class="qm-pkn">' + (op.gold > 0 ? 'Pick a card, or take ' + op.gold + ' gold instead. ' : '') + (ck ? 'Skip it and the chest is gone.' : 'Skipping gives no gold back.') + '</div></div>');
+        '<div class="qm-pkn">' + (op.gold > 0 && !lean() ? 'Pick a card, or take ' + op.gold + ' gold instead. ' : '') + (ck ? 'Skip it and the chest is gone.' : 'Skipping gives no gold back.') + '</div></div>');
       return el;
     }
     /** Show or drop the pack pop-up to match store.open (a reload shows it again, face up). */
@@ -80644,7 +80916,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const joins = picks.map((i) => op.cards[i]).filter((c) => c.kind !== 'general' && (c.kind !== 'order' || C.isSlotOrder(c)) && c.kind !== 'gold');
       openPop({
         multi: k, w: Math.max(700, 60 + joins.length * 148 + 60 + ids.length * 196 + 40),
-        title: 'Who leaves?', line: k > 1 ? 'Your deck is full. Choose the ' + k + ' cards that make room.' : 'Your deck is full. Choose the card that makes room.',
+        title: 'Who leaves?', plain: k < 2, line: k > 1 ? 'Your deck is full. Choose the ' + k + ' cards that make room.' : 'Your deck is full. Choose the card that makes room.',
         pre: '<div class="qm-in card"><div class="qm-ins">' + joins.map((c) => card(c, { T, run, size: 's' })).join('') + '</div><span class="sub">join' + (joins.length > 1 ? '' : 's') + '</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: ids.map((uid) => ({ key: uid, html: (sel) => leaveCard(uid, sel) })),
         verb: () => 'Swap', price: null,
@@ -80773,7 +81045,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const mp = (k) => (priceAt(k) == null ? '' : '<span class="qm-mp">' + icon('gold') + priceAt(k) + '</span>');
       // (uni001 rules 1: a press beside a paid pick does nothing - it would lose the fee; Cancel lets it go)
       el.innerHTML = '<div class="qm-scrim"' + (o.fee ? '' : ' data-p="cancel"') + '></div><div class="pnl qm-modal' + (o.cls ? ' ' + o.cls : '') + '" ' + mstyle(o.w) + '>' +
-        '<div class="qm-mh">' + esc(o.title) + '</div><div class="qm-ms">' + esc(o.line) + '</div>' +
+        '<div class="qm-mh">' + esc(o.title) + '</div>' + (o.plain && app.lean && app.lean() ? '' : '<div class="qm-ms">' + esc(o.line) + '</div>') +   // (plain: the title and the cards say it all, so the lean pop-up drops the line)
         '<div class="qm-mrow">' + (o.pre || '') + '<div class="qm-its"' + (o.itsStyle ? ' style="' + o.itsStyle + '"' : '') + '>' + items() + '</div></div>' +
         '<div class="qm-mbtns">' + (o.extra || '') + '<button class="qm-mb cancel" data-p="cancel" data-sfx="none">Cancel</button><button class="qm-mb ' + (o.danger ? 'red' : 'ok') + ' off" data-p="ok" data-sfx="none">' +
         '<span class="v">' + esc(o.verb(null)) + '</span>' + mp(null) + '</button></div></div>';
@@ -81183,7 +81455,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const n = ids.length, z = n >= 6 ? 0.82 : 1, per = n >= 7 ? Math.ceil(n / 2) : n, rowW = per * 196 + (per - 1) * 26;
       openPop({
         w: Math.max(640, Math.ceil(rowW * z) + 54 + (n >= 6 ? 24 : 140)), cls: n >= 6 ? 'qm-many' + (n >= 7 ? ' rows2' : '') : '', itsStyle: n >= 6 ? 'zoom:' + z + ';max-width:' + (rowW + 8) + 'px' : '',
-        title: 'Improve a general', line: 'One level up: his effect grows.',
+        title: 'Improve a general', plain: true, line: 'One level up: his effect grows.',
         items: ids.map((id) => ({ key: id, html: (sel) => plaque(gen(id), { T, run, size: 'm', mark: sel ? 'pick' : null, next: sel }) +
           '<div class="qm-gpr">' + pill(null, cost(id), gold >= cost(id)) + '</div>' })),
         verb: () => 'Improve', price: (sel) => (sel === null ? from : cost(sel)), again: quiet,
@@ -81906,6 +82178,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (c.kind === 'order' && c.order) return orderHtml(c, sel);
       return card(c, { T, run, mark: sel ? 'pick' : null });
     }
+    const isLean = () => !!(app.lean && app.lean());   // 2026-12-30: the lean chest (css/picks-lean.css)
     /** The fan's unit width (stage px) and zoom for the open chest's faces. */
     function fanOf(op) {
       // (one002 rules 8: a Promotion-only chest's one card, an order card's width)
@@ -81916,8 +82189,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // face at one size whatever the count - css/phone-chests.css)
       const st = app.stage || (typeof document !== 'undefined' ? document.getElementById('stage') : null), pt = (st && st.dataset && st.dataset.portrait) || '';
       if (pt === 'phone') { const z = unit === 240 ? 0.95 : unit === 220 ? 1.05 : 1.2; return { n, unit, z, w: Math.ceil(n * unit * z + Math.max(0, n - 1) * 14) }; }
-      const room = pt ? 576 : CER.room;
-      const z = fanZoom(n, unit, room, unit === 240 ? 0.9 : unit === 220 ? 1 : 1.1, pt ? 12 : 22);
+      // (the lean chest upright on a tablet: four faces or more in two rows, css/picks-lean.css)
+      if (pt === 'tablet' && n >= 4 && isLean()) return { n, unit, z: 0.86, w: 576 };
+      const ln = !pt && isLean(), room = pt ? 576 : ln ? 1090 : CER.room, big = ln ? 1.27 : 1;   // (the lean chest: no line over the fan, so larger faces)
+      const z = fanZoom(n, unit, room, (unit === 240 ? 0.9 : unit === 220 ? 1 : 1.1) * big, pt ? 12 : 22);
       return { n, unit, z, w: Math.ceil(n * unit * z + Math.max(0, n - 1) * 22) };
     }
     /** The open chest's sound material (chestMat). */
@@ -82022,7 +82297,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const shortN = (id) => { const S = Store(), full = gName(gen(id)); return S.shortName ? S.shortName(full) : full; };
       openPick({
         cls: 'gens pro',   // (one002 rules 9: the generals centred, as the store's Promotion pick)
-        title: 'Promotion', line: 'Choose the general who rises one level. It is free.',
+        title: 'Promotion', plain: true, line: 'Choose the general who rises one level. It is free.',
         // (wave 5 UI: under each plaque the step he takes, "Level I → II"; the plaque's chip shows his number now → then)
         items: order.map((id) => ({ key: id, html: (sel) => plaque(gen(id), { T, run, size: 'm', mark: sel ? 'pick' : null, next: true }) + proStep(gen(id)) })),
         verb: (sel) => (sel === null ? 'Raise' : 'Raise ' + shortN(sel)),
@@ -82099,7 +82374,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       a.innerHTML = '<button class="btn chx-b chx-takeb' + (ok ? '' : ' off') + '" data-c="take" data-sfx="none">' + esc(soleOrder(op) ? 'Take' : takeLabel(op, pk.picks)) + '</button>' +
         (op.gold > 0 ? '<button class="btn ghost chx-b chx-gold" data-c="gold" data-sfx="none">' + icon('gold') + '<span>' + esc(op.gold + ' gold instead') + '</span></button>' : '') +
         (soleOrder(op) ? '' : '<button class="btn ghost chx-b chx-skip" data-c="skip" data-sfx="none">Skip the chest</button>') +
-        '<div class="chx-note">' + (op.gold > 0 ? (pi.many ? 'Pick cards, or take ' : 'Pick a card, or take ') + op.gold + ' gold instead. ' : '') + (soleOrder(op) ? '' : 'Skip it and the chest is gone.') + '</div>';
+        '<div class="chx-note">' + (op.gold > 0 && !isLean() ? (pi.many ? 'Pick cards, or take ' : 'Pick a card, or take ') + op.gold + ' gold instead. ' : '') + (soleOrder(op) ? '' : 'Skip it and the chest is gone.') + '</div>';
     }
     function paintFaces() {
       if (!pk) return;
@@ -82349,7 +82624,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       el.className = 'chx-pop' + (calm() ? '' : ' anim');
       const items = () => o.items.map((it) => '<div class="chx-it" data-p="sel" data-k="' + esc(it.key) + '" role="button" tabindex="0" aria-pressed="' + has(String(it.key)) + '">' + it.html(has(String(it.key))) + '</div>').join('');
       el.innerHTML = '<div class="chx-scrim" data-p="cancel"></div><div class="pnl chx-modal' + (o.cls ? ' ' + o.cls : '') + '" role="dialog" aria-label="' + esc(o.title) + '">' +
-        '<div class="chx-mh">' + esc(o.title) + '</div><div class="chx-ms">' + esc(o.line) + '</div>' +
+        '<div class="chx-mh">' + esc(o.title) + '</div>' + (o.plain && isLean() ? '' : '<div class="chx-ms">' + esc(o.line) + '</div>') +
         '<div class="chx-mrow">' + (o.pre || '') + '<div class="chx-its">' + items() + '</div></div>' +
         '<div class="chx-mbtns">' + (o.extra || '') + '<button class="btn ghost chx-b" data-p="cancel" data-sfx="none">Cancel</button><button class="btn chx-b off" data-p="ok" data-sfx="none">' + esc(o.verb(null)) + '</button></div></div>';
       layer.appendChild(el);
@@ -82395,7 +82670,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const joins = picks.map((i) => op.cards[i]).filter((c) => c.kind !== 'general' && (c.kind !== 'order' || C.isSlotOrder(c)) && c.kind !== 'gold');
       openPick({
         multi: k, cls: 'cards',
-        title: 'Who leaves?', line: k > 1 ? 'Your deck is full. Choose the ' + k + ' cards that make room.' : 'Your deck is full. Choose the card that makes room.',
+        title: 'Who leaves?', plain: k < 2, line: k > 1 ? 'Your deck is full. Choose the ' + k + ' cards that make room.' : 'Your deck is full. Choose the card that makes room.',
         pre: '<div class="chx-in"><div class="chx-ins">' + joins.map((c) => card(c, { T, run })).join('') + '</div><span>join' + (joins.length > 1 ? '' : 's') + '</span></div><span class="chx-swap">' + icon('swap') + '</span>',
         items: ids.map((uid) => ({ key: uid, html: (sel) => leaveCard(uid, sel) })),
         verb: () => 'Swap',
@@ -83551,7 +83826,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const subl = stage === 'kind' ? 'Choose one' : stage === 'slot' ? nm + ' · ' + o.size + ' units' : 'Its ' + (o.size + 1) + 'th unit';
       const backBtn = stage !== 'kind' ? '<button class="btn ghost mo-back" data-a="back">Back</button>' : '';
       const nxt = stage === 'kind' && o && o.up !== 'drill' ? (o.up === 'add' ? 'Choose its type' : 'Choose its slot') : null;
-      root.innerHTML = app.topbar({ title: 'After ' + R.battleName(p.battle, true), sub, battle: run.battle }) +
+      root.innerHTML = app.topbar(Object.assign({ title: 'After ' + R.battleName(p.battle, true), sub, battle: run.battle }, BAR_LEAN)) +
         '<div class="mo mo-draft mo-pick k-grow k-variant k-up s-' + stage + (reduced(ctx) ? ' still' : '') + (hintOn(app) ? '' : ' nohint') + '"><div class="mo-glow"></div>' +
         '<div class="vp-head mo-rise" style="--d:30ms"><div class="mo-title vp-title"><span class="vp-nm">' + esc(title) + '</span></div><div class="vp-sub">' + esc(subl) + '</div></div>' +
         body() +
@@ -83682,6 +83957,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return m || true;
   }
 
+  /** The lean top bar of a pick: its title alone (the road beside it says where the run stands). */
+  const BAR_LEAN = { leanSub: '' };
+  /** A screen drawn again by the route when the Lean screens switch turns over it (2026-12-30), unless it is on its way out. */
+  const releaned = (draw) => (root, ctx) => {
+    const st = ctx.app && ctx.app.stage, cur = draw(root, ctx);
+    if (!cur || !st || !st.addEventListener) return cur;
+    const again = () => { if (!cur.busy || !cur.busy()) ctx.app.route(); };
+    st.addEventListener('l1:lean', again);
+    return { destroy: () => { st.removeEventListener('l1:lean', again); if (cur.destroy) cur.destroy(); } };
+  };
   function pick(root, ctx) {
     const app = ctx.app, run = ctx.run, T = ctx.T, p = R.pickNow(run);
     if (!p) { setTimeout(() => app.route(), 0); return null; }
@@ -83708,7 +83993,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const body = isShape ? vpOption(run, o)
         : isForm && K.formPlaque ? K.formPlaque(o.id, { T, size: 'big', offer: true })
         : isUnit ? '<div class="pk-unit t-' + o.id + '">' + (K.html ? K.html(plainUnit(o.id, uRank), { T, run }) : '') + '<div class="pk-un"><b>' + esc(TYPE_NAMES[o.id]) + '</b>' +
-          '<span class="pk-uh">' + (function () { const n = (run.deck || []).filter((c) => c.kind === 'unit' && c.type === o.id).length; return 'You have ' + n; }()) + '</span>' +
+          '<span class="pk-uh">' + (function () { const n = (run.deck || []).filter((c) => c.kind === 'unit' && c.type === o.id).length; return isLean(app) ? icon('deck') + '<b class="ln-n" aria-label="You have ' + n + '">' + n + '</b>' : 'You have ' + n; }()) + '</span>' +
           (formUses(run, o.id).length ? '<span class="pk-uf">' + icon('towers') + esc('Your ' + formUses(run, o.id).join(', ')) + '</span>' : '') + '</div></div>'
           : kind === 'courier' ? '<div class="pk-unit pk-ord">' + (K.html ? K.html({ kind: 'order', id: o.id }, { T, run }) : '') + '<div class="pk-un pk-ordt"><b>' + esc((C.slotOrderDef(o.id) || {}).name || o.id) + '</b><span class="pk-uh">' + esc(C.slotOrderText(o.id, T)) + '</span></div></div>'   // (uni001 rules 4)
           : plaque(o, { T, size: 'big', run, long: true });
@@ -83719,7 +84004,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (one001 rules 34: a growth by type - one card a type, up to four; its sub-line says the role sets the place)
     // (uni001 rules 1: Improve's growth pick was paid for in the store)
     const paid = isGrow && typeof p.price === 'number';
-    const title = isForm && opts.length === 1 ? 'A formation · free' : PICK_TITLE[kind] + (paid || kind === 'hostage' ? '' : ' · free');
+    const ln = isLean(app);   // (2026-12-30: the lean pick; css/picks-lean.css takes the rest out)
+    const title = isForm && opts.length === 1 ? 'A formation · free' : PICK_TITLE[kind] + (paid || ln || kind === 'hostage' ? '' : ' · free');
     const top = isGrow && R.lineSize ? R.lineSize(run) : 0;
     const vHead = isShape ? '<div class="vp-head mo-rise" style="--d:30ms"><div class="mo-title vp-title"><span class="vp-nm">' + esc(isLine ? 'Choose your formation' : C.lineNameOf ? C.lineNameOf(run) : 'Your formation') + '</span>' +
       (isGrow ? '<span class="vp-lv">' + (top + 1) + ' units<small> of ' + (R.lineCap ? R.lineCap(run) : 7) + '</small></span>' : '') + '</div>' +
@@ -83728,7 +84014,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // fix001 rules 6: the opening's pick (battle 0, phase 'draft') comes before battle 1
     const opening = p.battle === 0;
     const sub = opening ? 'Before battle 1' : paid ? 'Improve, in the store' : run.store && (run.store.picksOnly || run.store.shut) ? 'Then on to battle ' + (Math.floor(p.battle) + 1) : 'Before the store';
-    root.innerHTML = app.topbar({ title: opening ? 'A new run' : 'After ' + R.battleName(p.battle, true), sub, battle: run.battle }) +
+    root.innerHTML = app.topbar(Object.assign({ title: opening ? 'A new run' : 'After ' + R.battleName(p.battle, true), sub, battle: run.battle }, BAR_LEAN)) +
       '<div class="mo mo-draft mo-pick k-' + kind + (isShape ? ' k-variant' : '') + (reduced(ctx) ? ' still' : '') + (hintOn(app) ? '' : ' nohint') + '"><div class="mo-glow"></div>' +
       (lead ? '<div class="pk-story mo-rise">' + esc(lead) + '</div>' : '') +
       (isShape ? vHead : '<div class="mo-title mo-rise" style="--d:30ms">' + esc(title) + '</div>') +
@@ -83800,7 +84086,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       }
     };
     on(root, handlers);
-    return { destroy: () => { clearAll(timers); if (grown && grown.end) grown.end(); } };
+    return { busy: () => !!grown, destroy: () => { clearAll(timers); if (grown && grown.end) grown.end(); } };
   }
 
   // ---- one001 rules 25 (2026-12-09, the owner: "deck screen should be just information of the deck they'll be starting with
@@ -83892,7 +84178,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const buHtml = '<section class="ar-bu" data-r="basic" aria-label="' + esc('Basic units: ' + v.basic) + '"><div class="ar-sh"><b>Basic units</b><span class="ar-n">' + v.basic + '</span></div>' +
       '<div class="ar-bt" role="table" style="--nr:' + v.ranks.length + '">' + buRows + '</div>' +
       (v.ranks.length ? '<div class="ar-bh">' + v.ranks.map((r) => 'L' + r).join(', ') + ': your basic units by level.</div>' : '') + '</section>';
-    root.innerHTML = app.topbar({ title: 'A new run', sub: 'Before battle 1', battle: run.battle }) +
+    root.innerHTML = app.topbar(Object.assign({ title: 'A new run', sub: 'Before battle 1', battle: run.battle }, BAR_LEAN)) +
       '<div class="mo mo-draft mo-pick k-army' + (reduced(ctx) ? ' still' : '') + '"><div class="mo-glow"></div>' +
       '<div class="ar-head mo-rise">' + formHtml +
         '<div class="ar-mid"><div class="mo-title">Your army</div><div class="ar-sub">' + run.deck.length + ' cards march with you to battle 1' + '</div>' +
@@ -85283,7 +85569,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (st && st.addEventListener) st.addEventListener('l1:lean', relook);
     return { destroy: () => { if (st && st.removeEventListener) st.removeEventListener('l1:lean', relook); if (cur && cur.destroy) cur.destroy(); } };
   };
-  const SCREENS = { draft, pick, bossIntro, levelUp, won: turning(won), lost: turning(lost), levelMoment };
+  const SCREENS = { draft, pick: releaned(pick), bossIntro, levelUp, won: turning(won), lost: turning(lost), levelMoment };
   G.L1Moments = { growFacts, growMoment, beginDue, beginFacts, beginHtml, beginMoment, bossBoard, OWN_CREST, paradeHtml, finalBanner, evolveMoment, vpGrid, vpOption, vpKeep, FORM_GROW, STORY, storyOf, visitPicks, finaleCard, fieldBoard, FIN_CREST, threeFieldsBody, fieldsNeed, FIELD_PAL, setPieceBoard, skKindShort, SP_CREST, CAMP_STORY, trackScen, failedGoals, scenRules, campScene, endsAtCapital, twistCrest, splitLevelUps, stripLayout, stripHtml, levelStrip, BIG_RANK, defeatLine, wonStats, breachedWall, peekPlate, levelTimes, flecks, countAt, twistName, twistLine, twistIcon, twistBoard, siegeBoard, siegeCrest, renameLine, rankChange, changeLine, mergeLevelUps, lostScore, generalCards, rankLine, part2Left, part2Cards, skirmishOf, track30, trackStates, trackFill, deckZoom, deckLayout, roleLabel, deckMeter, deckLeaders, whyHtml, armyView, SCREENS: Object.keys(SCREENS) };
   G.L1Screens = Object.assign(G.L1Screens || {}, SCREENS);
 })();
@@ -86173,7 +86459,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         'The numeral under a level is the campaign its rule applies in.',
         'The Run Board: the best battle score of each player’s three best runs. Tap a score to watch it.',
         'Draft hint marks the recommended general. Examine the board: stay on it after the count.',
-        'Confirm purchases asks before you buy: always, never, or from ' + ((globalThis.L1Store && L1Store.BIG_BUY) || 20) + ' gold up.'] }
+        'Confirm purchases asks before you buy: always, never, or from ' + ((globalThis.L1Store && L1Store.BIG_BUY) || 20) + ' gold up.'] },
+      // 2026-12-30: the picks, the chests, the packs and a card's page (the lean ones say this in pictures)
+      { id: 'picks', title: 'Picks and chests', lines: ['Every complete copy of your formation on the board scores, at every size you hold.',
+        'Recommended marks the pick that is easiest for your deck. Tap a card to see why.',
+        'A chest you skip is gone. A pack you skip gives no gold back.',
+        'A chest or a pack of generals sometimes holds a Promotion instead of its cards.',
+        'An order is free to play and is back in your deck after the battle.'] }
     ].concat([
       { id: 'boards', title: 'Boards and numbers', lines: (big.length ? big : ['Ordinary battles grow: more tiles, more turns, the same hand.']).concat([
         'Big numbers are short: 4.76M is 4,760,000; 1.27B is 1,270,000,000.',
@@ -86214,7 +86506,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['Today’s Daily', ['daily']],
     ['The basics', ['goal', 'turn', 'score', 'battlescreen', 'words', 'boards', 'whatsnew']],
     ['Your army', ['generals', 'formations', 'formlines', 'pieces', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends']],
-    ['The store', ['store', 'stalls', 'quartermaster']],
+    ['The store', ['store', 'stalls', 'quartermaster', 'picks']],
     ['The map and the run', ['map', 'reports', 'run', 'titlepage', 'warnings']],
     ['Special battles', ['scenarios', 'tiles', 'setpieces', 'skirmishes', 'ground']]
   ];
@@ -86240,6 +86532,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['chest', 'Chest', 'A reward chest. With a star, its contents follow your score'], ['turn', 'Turns', 'Shown where the battle has its own number'],
     ['star', 'Advised', 'The town the scouts would take'], ['flag', 'Objective', 'A scenario’s must be met; another’s is optional and pays'],
     ['lock', 'Lock', 'A condition with no way round it'], ['crown', 'Prize', 'What the Hard Road or the last battle brings']];
+  const PICK_ROWS = [['plus', 'Plus', 'The unit a growth adds, ringed in its new place'], ['towers', 'Small shapes', 'The sizes you hold: each still scores its ×'],
+    ['deck', 'Deck', 'How many cards you have of each type'], ['promote', 'Promotion', 'Raises one general one level'],
+    ['eye', 'Eye', 'Hold it to see the board behind a chest'], ['star', 'Dots under a card', 'Battles won with it: full, it gains a level'],
+    ['hero', 'Crown', 'In the deck: how many heroes. The star: officers'], ['engineer', 'Tool', 'In the deck: how many Sappers']];
   const TITLE_ROWS = [['flag', 'Flag', 'Your furthest battle'], ['march', 'Arrow', 'Runs played'], ['crown', 'Crown', 'Runs won; by a score, its Coalition level'],
     ['boss', 'Helmet', 'Bosses beaten'], ['star', 'Star', 'Your best battle score; after a win, also your biggest unit'], ['target', '× after a win', 'The battle that beat its target by most'],
     ['check', 'Tick after a loss', 'Battles won of the whole run'], ['eye', 'Replay', 'Your best battle of the run again']];
@@ -86256,7 +86552,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['boss', 'The Royal Armoury', 'One legendary piece. Each legendary comes once a run.'],
     ['restock', 'Restock', 'New wares on every stall. Improvements and a legendary on show stay.']
   ];
-  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'battlescreen', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'reports', 'titlepage', 'boards', 'ground', 'warnings', 'whatsnew'];
+  const PAGE_IDS = ['contents', 'goal', 'turn', 'score', 'battlescreen', 'generals', 'formations', 'formlines', 'pieces', 'words', 'clergy', 'guns', 'works', 'orders', 'orderlist', 'legends', 'store', 'stalls', 'run', 'quartermaster', 'scenarios', 'tiles', 'setpieces', 'skirmishes', 'map', 'reports', 'titlepage', 'picks', 'boards', 'ground', 'warnings', 'whatsnew'];
   /** hlp001 rules 10 (2026-11-23, js/quartermaster.js): the Quartermaster, one page: when
    *  he comes (tun.quartermaster.every), how his wares are bought, the marks; its art lists the 16 effects (qmRows). */
   function qmPage(T) {
@@ -86900,11 +87196,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // 2026-12-30: the battle screen's pictures, one row each: the picture, its name, what it does
     if (id === 'battlescreen') {
       const row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + (r[0] ? icon(r[0]) : UNDO_ART) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
-      return '<div class="h-olist h-qlist h-stalls"><div class="h-ocl">' + SCREEN_ROWS.slice(0, 4).map(row).join('') + '</div><div class="h-ocl">' + SCREEN_ROWS.slice(4).map(row).join('') + '</div></div>';
+      return '<div class="h-olist h-qlist h-stalls h-pics"><div class="h-ocl">' + SCREEN_ROWS.slice(0, 4).map(row).join('') + '</div><div class="h-ocl">' + SCREEN_ROWS.slice(4).map(row).join('') + '</div></div>';
     }
-    if (id === 'reports' || id === 'titlepage') {
+    if (id === 'reports' || id === 'titlepage' || id === 'picks') {
       const chest = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 11.6h17.6v7.9a1.6 1.6 0 0 1-1.6 1.6H4.8a1.6 1.6 0 0 1-1.6-1.6zM3.2 10.4c0-3.7 2.6-6.1 6.3-6.1h5c3.7 0 6.3 2.4 6.3 6.1z"/></svg>';
-      const L = id === 'reports' ? REPORT_ROWS : TITLE_ROWS, row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + (r[0] === 'chest' ? chest : icon(r[0])) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
+      const plus = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg>';
+      const L = id === 'reports' ? REPORT_ROWS : id === 'picks' ? PICK_ROWS : TITLE_ROWS, row = (r) => '<div class="h-orow h-qrow"><span class="osl">' + (r[0] === 'chest' ? chest : r[0] === 'plus' ? plus : icon(r[0])) + '</span><span class="ot"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></span></div>';
       return '<div class="h-olist h-qlist h-stalls h-pics"><div class="h-ocl">' + L.slice(0, 4).map(row).join('') + '</div><div class="h-ocl">' + L.slice(4).map(row).join('') + '</div></div>';
     }
     // 2026-12-30: the stalls, one row each: its mark, its name, what it sells
@@ -87124,16 +87421,17 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const cards = o.cards || run.deck || [], K = Cards();
     if (!Array.isArray(deckView.filter)) deckView.filter = deckView.filter && deckView.filter !== 'all' ? [deckView.filter] : [];
     const types = typeTally(cards).filter((t) => t.n > 0);
-    const kinds = KIND_CHIPS.map((k) => ({ key: k.key, label: k.key === 'engineer' ? 'Sappers' : k.label, n: cards.filter((c) => c && c.kind === k.key).length })).filter((k) => k.n > 0);
+    const kinds = KIND_CHIPS.map((k) => ({ key: k.key, icon: k.icon, label: k.key === 'engineer' ? 'Sappers' : k.label, n: cards.filter((c) => c && c.kind === k.key).length })).filter((k) => k.n > 0);
     const nMarked = cards.filter(isMarked).length;   // (the Marked chip: drawn only where a card holds a mark)
     deckView.filter = deckView.filter.filter((k) => (k === MARKED ? nMarked > 0 : types.concat(kinds).some((x) => x.key === k)));
     const isOn = (key) => deckView.filter.indexOf(key) >= 0;
     // (phone wave 5: a portrait stage; there a row's name stands over its cards, not beside them. css/phone-deck.css: --z)
     const PCL = (() => { const st = (app && app.stage) || (typeof document !== 'undefined' ? document.getElementById('stage') : null); return (st && st.dataset && st.dataset.portrait) || ''; })();
+    const LNS = !!(app && app.lean && app.lean());   // 2026-12-30: the lean deck (css/picks-lean.css): a row is named by its picture
     // (2026-12-26, the owner on a wide screen: "it feels weird not to have the cards take up all that empty space on the right";
     // "A: bigger cards": off the portrait stage the cards grow until the widest row fills the wall, from 102 px to the face's own
     // 170 - `fit`, on each draw, from the rows with their stacks closed, so opening a stack never resizes the wall)
-    const CELL0 = PCL === 'phone' ? 110 : PCL === 'tablet' ? 104 : 102, CELL1 = 170, GAP0 = 10, RAIL = PCL ? 0 : 84;
+    const CELL0 = PCL === 'phone' ? 110 : PCL === 'tablet' ? (LNS ? 134 : 104) : 102, CELL1 = 170, GAP0 = 10, RAIL = PCL ? 0 : LNS ? 58 : 84;
     let CELL = CELL0, Z = CELL / 170, GAP = GAP0;   // (the gap grows with the card: its marks overhang by the card's scale)
     const DIV = 17;   // (the divider: a 1 px line, 8 px each side)
     let W = 9 * (CELL + GAP);
@@ -87178,7 +87476,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         }).join('');
       }
       if (!lv && n === 1) return '<div class="dk-st bare">' + face(cs[0]) + '</div>';
-      const inner = '<span>' + cardsWord(n) + '</span>' + (lv ? ticks(cs) : '');
+      const inner = '<span>' + (LNS ? n : cardsWord(n)) + '</span>' + (lv ? ticks(cs) : '');
       return '<div class="dk-st"' + (n > 1 ? ' data-stack="' + sig + '"' : '') + '>' + (n > 1 ? '<u></u>' : '') + (n > 2 ? '<u></u>' : '') + face(cs[0]) +
         (n > 1 ? '<button class="dk-tab" data-stack="' + sig + '" aria-expanded="false" aria-label="' + esc(cardsWord(n) + ': lay out the copies') + '">' + inner + '</button>' : '<span class="dk-tab">' + inner + '</span>') + '</div>';
     };
@@ -87214,7 +87512,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     });
 
     // ---- the head, the strip, the leaders ----
-    const f = deckFacts(cards, T), kindChip = (k) => '<button class="dk-kind" data-f="' + k.key + '" aria-pressed="false">' + esc(k.label) + '<b>' + k.n + '</b></button>';
+    const f = deckFacts(cards, T), kindChip = (k) => '<button class="dk-kind" data-f="' + k.key + '" aria-pressed="false"' + (LNS && k.icon ? ' aria-label="' + esc(k.label + ', ' + k.n) + '" title="' + esc(k.label) + '">' + icon(k.icon) : '>' + esc(k.label)) + '<b>' + k.n + '</b></button>';
     const head = '<div class="dk-head"><div class="mh">' + esc(o.title || 'Your deck') + '<b class="h-count">' + cards.length + (!o.cards && R && R.deckCapOf && R.deckCapOf(run) ? ' / ' + R.deckCapOf(run) : '') + '</b></div>' +
       (kinds.length ? '<div class="dk-kinds" role="group" aria-label="Show only">' + kinds.map(kindChip).join('') + (nMarked ? kindChip({ key: MARKED, label: 'Marked', n: nMarked }) : '') + '</div>' : '') +
       (cards.length ? '<button class="dk-vb" data-v="1" aria-expanded="false">View' + icon('chev') + '</button>' +
@@ -88253,7 +88551,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // arrangement allows at the left, the dispatch under it; Practice and the deck over the leaderboard, on torn paper,
         // in the right column)
         '<div class="dy-side"><div class="dy-act">' + btn + '<button class="btn ghost dy-deck" data-a="deck" data-sfx="open">' + icon('deck') + 'Deck<span>' + shown.deck.length + '</span></button></div>' +
-        '<div class="pnl dy-board">' + paper('dyboard' + shown.date) + '<div class="lab">Leaderboard · Daily #' + d.n + '</div><div class="dy-bd" data-r="board" aria-live="polite">' + boardHtml(o.board, o.me) + '</div></div></div>' +
+        '<div class="pnl dy-board">' + paper('dyboard' + shown.date) + '<div class="lab">Leaderboard' + (o.lean ? '' : ' · Daily #' + d.n) + '</div><div class="dy-bd" data-r="board" aria-live="polite">' + boardHtml(o.board, o.me) + '</div></div></div>' +
         '</div>';
     }
     return '<div class="mo hm dy' + (o.still ? ' still' : '') + '"><div class="mo-glow"></div>' +
@@ -88273,7 +88571,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         (() => { const x = !v.rec && earlierRecord(v.recs, v.date, (v.day && v.day.rules) || C.RULES_VERSION); return x ? '<div class="dy-rule dy-before" data-r="before">' + esc(earlierLine(x)) + '</div>' : ''; })() +
         '<div class="dy-act">' + btn + '</div>' +
       '</div>' +
-      '<div class="pnl dy-board"><div class="lab">Leaderboard · Daily #' + d.n + '</div><div class="dy-bd" data-r="board" aria-live="polite">' + boardHtml(o.board, o.me) + '</div></div>' +
+      '<div class="pnl dy-board"><div class="lab">Leaderboard' + (o.lean ? '' : ' · Daily #' + d.n) + '</div><div class="dy-bd" data-r="board" aria-live="polite">' + boardHtml(o.board, o.me) + '</div></div>' +
       '</div>';
   }
   /** The name plate: a title, the field (16 characters), OK and Skip (Cancel when editing). */
@@ -88348,7 +88646,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const me = D.player();
     let board = { status: 'loading' }, alive = true, climbing = null;
     const timers = [];
-    root.innerHTML = screenHtml(v, { just: o.just, board, me, T, still });
+    root.innerHTML = screenHtml(v, { just: o.just, board, me, T, still, lean: !!(app.lean && app.lean()) });
     const gens = root.querySelector('[data-r="gens"]');
     if (gens && Cards().bindLongPress) Cards().bindLongPress(gens, { ctx: () => ({ T }), tap: true });
     const dayKey = day && C.Daily.recKey ? C.Daily.recKey(day) : '', dayRec = (v.recs || {})[dayKey];
@@ -89681,6 +89979,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const plateHtml = () => plate('', title(), body(), notes().length ? '<b>What changed</b>' + list(notes()) : '', OK);
   /** The introduction's; `board`: this browser's board was cleared too, one sentence after the list. */
   const introHtml = (board) => plate(' br-intro', INTRO.title, INTRO.lead, list(INTRO.lines) + '<b class="br-was">' + esc(INTRO.earlier.lead) + '</b>' + list(INTRO.earlier.lines) + (board ? '<p class="br-board">' + esc(body()) + '</p>' : ''), OK_INTRO);
+  /** The lean introduction (2026-12-30): the newest rules' lines; the older ones under a button. */
+  function leanIntro(el, pnl) {
+    if (!(G.L1App && G.L1App.lean && G.L1App.lean()) || !pnl) return;
+    const at = pnl.querySelector('.br-was');
+    if (!at) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ln-more'; b.textContent = 'Earlier changes';
+    b.addEventListener('click', (e) => { e.stopPropagation(); pnl.classList.add('ln-all'); pnl.style.top = Math.max(24, Math.round((820 - pnl.offsetHeight) / 2)) + 'px'; });
+    at.parentNode.insertBefore(b, at);
+  }
   /** The plate over `stage` (a direct child: the portrait rules read `#stage > .l1menu`). */
   function show(stage, intro) {
     const host = stage || (typeof document !== 'undefined' ? document.getElementById('stage') : null);
@@ -89693,6 +90001,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     open = el;
     const free = G.L1RunName && G.L1RunName.alone ? G.L1RunName.alone(host, el) : () => {};
     const pnl = el.querySelector('[data-r="pnl"]');
+    if (intro) leanIntro(el, pnl);
     if (pnl && pnl.style) pnl.style.top = Math.max(24, Math.round((820 - (pnl.offsetHeight || 260)) / 2)) + 'px';
     let onKey = null;
     const close = () => {
