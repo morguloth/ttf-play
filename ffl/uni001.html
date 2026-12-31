@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="3c0f3032df";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="4272eda7c9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13798,6 +13798,38 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in[data-tight="4"] .h-art :is(.l1card, .l1plaque, .h-board, .mo-spmap) { zoom: .62; }
 #stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="3"], [data-tight="4"]) .h-art :is(.h-sps, .h-spw, .h-fins, .h-col, .h-row) { row-gap: 8px; }
 </style>
+<style>
+/*
+ * Take the Field: Extreme Variety - css/tablet-side.css
+ * An iPad on its side, lean screens only (2026-12-31): nothing scrolls, and nothing runs past the window, that need not. The stage is
+ * 1180 x 820 there, as on a PC, but the window is no wider than the stage: what stands in a PC window's spare width does not here.
+ * The scope, every rule under it: a window no wider than the stage (1181/820: every iPad's full screen, 4:3 to 1.43), or a finger's
+ * screen up to 8/5 (the same iPads with Safari's bars). A PC's 16:9 window, a phone on its side (over 2:1) and upright screens are not.
+ * A run won with more generals than fit under its plate is not here: placeTable (ui/s-moments.js) sets .sd2, css/screens-lean.css.
+ */
+@media (max-aspect-ratio: 1181/820), (pointer: coarse) and (max-aspect-ratio: 8/5) {
+  /* the opening's three formations: whole, a margin at either edge */
+  #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick.k-line.k-variant .mo-opts.vp-opts.vp-opts:not(.n4) { zoom: calc(1.16 * clamp(1, var(--rk, 1), 1.24)); }
+
+  /* who leaves: three cards on one line, a pixel too wide for their list before */
+  #stage.ttf-lean:not([data-portrait]) .chx-modal.cards .chx-its:not(:has(> :nth-child(4))) { gap: 8px; overflow: visible; }
+
+  /* a formation of seven sizes or more, opened in battle: its sizes on two lines, none over the next */
+  #stage.ttf-lean:not([data-portrait]) .fref.fban .fbl.ref:has(> .fbt:nth-child(7)) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 4px; }
+
+  /* eight generals: the last one clear of the free moves under them */
+  #stage.ttf-lean:not([data-portrait]) .ln-land > .gens:has(> :nth-child(8)) { gap: 8px; }
+  #stage.ttf-lean:not([data-portrait]) .fdraw.ow .ow-b:has(> :nth-child(8)) { gap: 6px; }
+
+  /* Help's Contents: its groups in four columns, all in view */
+  #stage.ttf-lean:not([data-portrait]) .l1help .h-toc { columns: 4; column-gap: 22px; max-width: none; }
+}
+
+/* The Daily's leaderboard, every window wider than high: sixteen names and more ran out of its panel, your own row under them. Its
+   rows scroll as a list then; fewer stand as before. */
+#stage.ttf-lean:not([data-portrait]) .mo.dy .pnl.dy-board { display: flex; flex-direction: column; }
+#stage.ttf-lean:not([data-portrait]) .mo.dy .pnl.dy-board > .dy-bd { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(138, 98, 38, .55) transparent; }
+</style>
 <!-- 2026-12-12 (phone wave 6): the help pages on an upright phone; the iPhone pass (the Home Screen hint) -->
 <style>
 /*
@@ -15022,6 +15054,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .top2 .wm-store .ic { transform: scaleX(-1); }
 /* (2026-12-31) the war won: each number under its name */
 #stage.ttf-lean .ln-big em { grid-column: 1 / -1; font-style: normal; font-family: var(--label); font-size: 17px; letter-spacing: .5px; color: #6a3a18; }
+/* (2026-12-31) more generals than the room under it allows (placeTable, .sd2): the two numbers side by side */
+#stage.ttf-lean .mo-table.sd2 .mo-disp { padding: 14px 14px 8px; }
+#stage.ttf-lean .mo-table.sd2 .ln-won { flex-flow: row wrap; justify-content: space-evenly; gap: 6px 4px; padding: 0; }
+#stage.ttf-lean .mo-table.sd2 .ln-big { gap: 0 5px; }
+#stage.ttf-lean .mo-table.sd2 .ln-big + .ln-big { padding-top: 0; border-top: 0; }
+#stage.ttf-lean .mo-table.sd2 .ln-big b { font-size: 28px; }
+#stage.ttf-lean .mo-table.sd2 .ln-big .ic { font-size: 22px; }
 
 /* the generals beside the chart: each its whole short line */
 #stage.ttf-lean .mo-table:is([data-lay="grid"], [data-lay="row"]) .mo-gcard .ge { flex-wrap: wrap; justify-content: center; white-space: normal; text-align: center; }
@@ -86636,6 +86675,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       mo.dataset.lay = 'port';
       return { kind: 'port' };
     }
+    if (mo.classList) mo.classList.remove('sd2');
     const am = /aspect-ratio:\s*([0-9.]+)\s*\/\s*([0-9.]+)/.exec((rec && rec.getAttribute('style')) || ''), a = am ? +am[1] / +am[2] : 1.5;
     const g = gens ? gens.children.length : 0;
     const px = (v) => Math.round(v) + 'px';
@@ -86699,7 +86739,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       put(side, x0 + cw + G0, y0);
       put(gw, x0 + cw + G0, y0 + sh + G0);
     } else if (best.kind === 'row') {
-      const sh0 = sideOf(TL.side), r = lay('row', best.sw);
+      let sh0 = sideOf(TL.side);
+      const r = lay('row', best.sw);
+      // (2026-12-31, lean: a dispatch too tall for the room over the scraps stood under the top bar: its two numbers go side by side)
+      if (isLean(app) && !sm && sh0 + G0 + r.h > Hc + 1) { mo.classList.add('sd2'); sh0 = sideOf(TL.side); }
       const zs = sm ? Math.max(1, Math.min(1.35, (Wc - cw - G0) / TL.side, ch / sh0)) : 1, sh = sh0 * zs, sw = TL.side * zs;
       if (zs > 1) { side.style.transformOrigin = '0 0'; side.style.scale = zs.toFixed(3); }
       const topH = Math.max(ch, sh), y0 = Y + (Hc - (topH + G0 + r.h)) / 2, x0 = TL.pad + (Wc - (cw + G0 + sw)) / 2;
