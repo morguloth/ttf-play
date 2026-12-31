@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="5895a55450";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="18937d8f59";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8305,8 +8305,9 @@ button.sc-sum { cursor: pointer; }
 .chx-c:focus-visible, .chx-it:focus-visible { outline: 3px solid #f3d58e; outline-offset: 4px; border-radius: 12px; }
 
 /* ---- upright phones, 2026-12-31 (kept out of css/phone-chests.css: its rules are plain ones) ---- */
-/* 2026-12-31: a chest's gold on a line of its own ("8 gold instead" ran over its button's edge) */
-#stage[data-portrait="phone"]:not(.ttf-lean) .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-gold { flex: 1 1 100%; }
+/* 2026-12-31: a chest's gold beside Take, Skip under them ("8 gold instead" ran over its button's edge) */
+#stage[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-gold { flex: 1.5 1 0; padding: 0 10px; letter-spacing: .3px; }
+#stage[data-portrait="phone"] .chx.cer .chx-ft > .chx-r:has(> .chx-gold) > .btn.chx-b.chx-skip { flex: 1 1 100%; }
 #stage[data-portrait="phone"] .pnl .chx-mbtns:has(> .chx-seatx) { flex-wrap: wrap; }
 #stage[data-portrait="phone"] .pnl .chx-mbtns .btn.chx-b.chx-seatx { flex: 1 1 100%; order: -1; white-space: nowrap; }
 </style>
@@ -12422,6 +12423,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] > .l1-modal.aidm .aidrow.none span { padding: 0; font-size: var(--pf-sm); text-align: left; }
 #stage[data-portrait] > .l1-modal.aidm .aidcred { margin: 12px 0 0; font-size: var(--pf-sm); }
 #stage[data-portrait] > .l1-modal.aidm .mbtns .btn .mp { font-size: var(--pf-md); }
+/* (2026-12-31: the seal's glow, wider than the window, slid the whole plate sideways) */
+#stage[data-portrait] > .screen.pb-on > [data-r="over"] > .bintro { overflow-x: hidden; }
 </style>
 <style>
 /*
@@ -12748,6 +12751,21 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* (the Muster's narrow columns: the level and tags, then the seats line and Hire, each centred and wrapping) */
 #stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc .hc-t { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; }
 #stage[data-portrait="tablet"] .so-one.ps-store .so-hire .sa-hire:not(.n1) .sa-off.hc :is(.sa-oh, .hc-f) { flex-wrap: wrap; justify-content: center; gap: 6px; text-align: center; }
+/* 2026-12-31, the full store on a phone (the lean one: store-lean.css): the stalls of one thing two abreast (ui/phone.js phoneFull
+   marks the whole rows .ps-f2), each card over its name and price; the stalls' own lines closer. The list still scrolls; Restock,
+   March and the tabs stay where they are */
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store > .so-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 8px; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > .ps-f2 { grid-column: 1 / -1 !important; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > * { min-width: 0; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-ware { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-hire.ps-f2 .sa-hire.n2 .sa-off.hc .hc-p .l1plaque { zoom: .66; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > :not(.ps-f2) > .qm-sl :is(.k, .lab) { white-space: normal; letter-spacing: .6px; line-height: 1.15; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > .sale:not(.ps-f2) > .qm-sl { padding-right: 40px; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-med .l1plaque { zoom: .74; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-own .so-gb.so-pg { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-own .so-gb.so-pg > * { grid-column: 1; }
+#stage[data-portrait="phone"]:not(.ttf-lean) .so-one.ps-store .so-own .so-gb.so-pg > .so-gf { grid-column: 2; grid-row: 1 / 5; }
 </style>
 <style>
 /*
@@ -13153,8 +13171,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
  * uni001/css/phone-chests.css - the chests on the portrait stage (tasks/phone-plan.md wave 5, 2026-12-12; look only, rules
  * 36 kept). They open over the portrait battle's board as they do over the landscape one (chests.js over(): the veil, the
  * chest lifting, the cards rising out of it and turning). Here: under the top bar, the chest's name and line at the top;
- * the faces in the middle - on a phone a row that swipes, one face at a time centred (chests.js fanOf: one size, x1.2 a
- * card), on a tablet a row that fits (fanOf: its 576 px); the chest under them, smaller; at the foot, clear of the home
+ * the faces in the middle - on a phone all of them in rows (chests.js phoneFan), on a tablet a row that fits (fanOf: its 576 px); the chest under them, smaller; at the foot, clear of the home
  * bar, Your deck and the battle's chests in one line, then Take, the gold and Skip, then the note. Who leaves (a full
  * deck, a full staff) and the forfeited chest as full panels. Every rule starts under #stage[data-portrait].
  */
@@ -13173,10 +13190,14 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .chx.cer > .chx-mid { top: 112px; bottom: 236px; height: auto; }
 #stage[data-portrait] .chx.cer .chx-fan { gap: 12px; padding-top: 18px; }
 #stage[data-portrait] .chx.cer .chx-fan .chx-c { rotate: none; translate: none; }
-#stage[data-portrait="phone"] .chx.cer .chx-fan { justify-content: flex-start; gap: 14px; padding: 18px 0 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
-  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; scrollbar-width: none; }
-#stage[data-portrait="phone"] .chx.cer .chx-fan > .chx-c { flex: none; scroll-snap-align: center; touch-action: pan-x; }
-#stage[data-portrait="phone"] .chx.cer .chx-fan::before, #stage[data-portrait="phone"] .chx.cer .chx-fan::after { content: ''; flex: none; width: calc(50% - 116px); }
+/* (2026-12-31, the owner on his phone: "a bunch of seemingly unnecessary scrolling ... chests/picks": a phone's faces were a row
+   to swipe, one and a half in sight. Now all of them at once, in rows: ui/chests.js phoneFan sizes them and sets the room) */
+#stage[data-portrait="phone"] .chx.cer > .chx-mid { top: var(--ct, 112px); bottom: var(--cb, 236px); }
+#stage[data-portrait="phone"] .chx.cer .chx-fan { flex-wrap: wrap; align-content: flex-start; gap: 20px 12px; width: var(--fw, 366px); margin: 0 auto; padding: 18px 0 0; }
+#stage[data-portrait="phone"] .chx.cer.tight .chx-fan { box-sizing: border-box; height: 100%; align-content: center; padding: 18px 0 16px; }
+#stage[data-portrait="phone"] .chx.cer .chx-fan > .chx-c { flex: none; touch-action: manipulation; }
+#stage[data-portrait="phone"] .chx.cer.tight .chx-big { opacity: 0; transition: opacity .35s ease; }
+#stage[data-portrait="phone"] .chx.cer.tight.cer-in .chx-big { opacity: 1; }
 #stage[data-portrait] .chx.cer .chx-big { zoom: .72; }
 #stage[data-portrait] .chx.cer .chx-empty { font-size: var(--pf-md); }
 /* the foot: Your deck and the chests, the actions, the note */
@@ -13189,6 +13210,11 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .chx.cer .chx-ft > .chx-r { order: 2; flex: 1 1 100%; width: auto; gap: 8px; }
 #stage[data-portrait] .chx.cer .chx-ft > .chx-r > .btn.chx-b { flex: 1 1 0; min-width: 0; min-height: 48px; font-size: var(--pf-md); touch-action: manipulation; }
 #stage[data-portrait] .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-takeb { flex: 1 1 100%; min-height: 56px; font-size: var(--pf-lg); }
+/* (2026-12-31: a phone's Take and Skip side by side, as an open pack's; a chest's gold keeps Take on a line of its own) */
+#stage[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .btn.chx-b { min-height: 52px; padding: 0 8px; }
+#stage[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-takeb { flex: 1 1 0; min-height: 52px; }
+#stage[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-skip { flex: 1.2 1 0; letter-spacing: .5px; white-space: nowrap; }
+#stage[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .chx-note { order: 3; }
 #stage[data-portrait] .chx.cer .chx-ft > .chx-r > .btn.chx-gold span { white-space: nowrap; }
 #stage[data-portrait] .chx.cer .chx-ft > .chx-r > .chx-note { font-size: var(--pf-xs); }
 #stage[data-portrait] .chx.cer .chx-ft .chx-ask b { font-size: var(--pf-sm); }
@@ -13224,6 +13250,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 
 /* one002 rules 5: the found Promotion's strip, upright: a full-width band just above the actions (the mid ends 236px up) */
 #stage[data-portrait] .chx.cer > .chx-promo { left: 10px; right: 10px; top: auto; bottom: 204px; width: auto; max-width: none; }
+#stage[data-portrait="phone"] .chx.cer > .chx-promo { bottom: var(--cf, 204px); }
 #stage[data-portrait] .chx-pro { padding: 5px 8px; gap: 8px; }
 #stage[data-portrait] .chx-pro .t { font-size: var(--pf-xs); }
 #stage[data-portrait] .chx-pro .chx-prob { min-height: 44px; }
@@ -13270,13 +13297,17 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .l1deck .dk-fact { gap: 6px; font-size: var(--pf-sm); white-space: nowrap; }
 #stage[data-portrait] .l1deck .dk-fact b { font-size: var(--pf-lg); }
 #stage[data-portrait] .l1deck .dk-fact span { width: auto; min-width: 0; }
-/* the generals and the formation: a row that scrolls sideways */
+/* the generals and the formation: a row that scrolls sideways (an upright iPad; the phone's below) */
 #stage[data-portrait] .l1deck .dk-lead { display: flex; gap: 8px; margin: 2px -12px 0; padding: 4px 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; scrollbar-width: none; }
 #stage[data-portrait] .l1deck .dk-lead > .l1plaque.s-chip { flex: none; width: 236px; height: 56px; }
 #stage[data-portrait] .l1deck .dk-form { flex: none; width: 236px; height: 56px; box-sizing: border-box; }
-/* (polish wave 5: the formation was cut at the phone's right edge - it comes first, whole, before the generals;
-   the row still scrolls sideways, and ends clear of the edge) */
-#stage[data-portrait="phone"] .l1deck .dk-lead::after { content: ''; flex: 0 0 4px; }
+/* a phone (2026-12-31: it slid sideways, a general and a half in view): all of them at once, each his face over his number, the
+   formation first; a tap opens each, as before */
+#stage[data-portrait="phone"] .l1deck .dk-lead { gap: 4px; overflow: visible; touch-action: auto; }
+#stage[data-portrait="phone"] .l1deck .dk-lead > .l1plaque.s-chip, #stage[data-portrait="phone"] .l1deck .dk-lead > .dk-form { flex: 1 1 0; width: auto; min-width: 0; max-width: 96px; height: 68px; box-sizing: border-box; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+#stage[data-portrait="phone"] .l1deck .dk-lead > .l1plaque.s-chip > .gt, #stage[data-portrait="phone"] .l1deck .dk-lead > .dk-form > .t { display: none; }
+#stage[data-portrait="phone"] .l1deck .dk-lead > .l1plaque.s-chip > .gp { width: 40px; height: 40px; margin: 0; flex: none; }
+#stage[data-portrait="phone"] .l1deck .dk-lead > * > .l1fx { height: 20px; margin: 0; padding: 0 5px; font-size: var(--pf-sm); }
 #stage[data-portrait="phone"] .l1deck .dk-lead .dk-form { order: -1; }
 /* the wall */
 #stage[data-portrait] .l1deck .h-wall .h-grid { margin: 2px 0 0; padding: 8px 0 24px 4px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-gutter: auto; }
@@ -13346,6 +13377,266 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* 2026-12-25 (the looks pass, wave 4): the whole sheet and back, at the foot of the map; the map keeps its size */
 #stage[data-portrait] .tw-whole { position: relative; z-index: 3; display: block; margin: -52px 8px 0 auto; min-height: 44px; padding: 0 14px; border: 1.5px solid #b07d1a; border-radius: 8px; background: #fbefcb; color: #3b2513; font-family: var(--label); font-weight: 700; font-size: var(--pf-sm); letter-spacing: .6px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 #stage[data-portrait] .tw-whole[aria-pressed="true"] { background: #2c1c0f; border-color: #e2ad38; color: #f8e9c4; }
+</style>
+<style>
+/*
+ * Take the Field: Extreme Variety - css/phone-tight.css
+ * Nothing scrolls that need not (2026-12-31, the owner on his phone: "a bunch of seemingly unnecessary scrolling").
+ * An upright phone's screen that runs past the window wears data-tight="1" to "4", the first step at which it all shows
+ * (ui/phone.js fitDown, TIGHT); what each step gives up is here. A screen that fits wears none and is drawn as ever.
+ * Words keep the phone's own sizes; what is tapped keeps 40 px or more; what goes is one tap away. The lean store's
+ * steps stand with it (css/store-lean.css).
+ */
+/* ---------- nothing scrolls that need not (2026-12-31, the owner on his phone; ui/phone.js fitDown) ----------
+   A pick that runs past the window wears data-tight="1" to "4", the first step at which it all shows. What each gives up: 1 your
+   deck is one line of counts; 2 the title and its count share a line, the options draw closer; 3 and 4 smaller shapes and faces.
+   Words keep their sizes; a row to tap keeps 40 px or more. */
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 8px; padding: 4px 10px; min-height: 40px; box-sizing: border-box; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck > .lab { order: 2; flex: none; margin: 0; padding: 0; font: 0/0 var(--label); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck > .lab::before, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck > .lab::after, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck > .lab > .mo-n, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck > .mo-ldn, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck .mo-mh > b, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck .mo-ms, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck .mo-mbar { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck > .mo-meter { display: flex; order: 1; flex: 1 1 auto; justify-content: space-between; gap: 4px; margin: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck .mo-mt { flex: 0 1 auto; width: auto; min-width: 0; min-height: 0; margin: 0; padding: 2px 4px; background: none; border-color: transparent; box-shadow: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.mo-deck .mo-mn { font-size: var(--pf-lg); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opts, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opts.vp-opts { gap: 10px; margin-top: 12px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .vp-below { margin-top: 6px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-act { padding-top: 12px; margin-top: auto; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card { min-height: 0; padding: 10px 14px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card.named, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card.up-card { padding-top: 10px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .l1plaque.s-big, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opts.n5.n5 .mo-opt .l1plaque.s-big { padding-top: 8px; padding-bottom: 8px; min-height: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .vp-title { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 2px 10px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .vp-title .vp-lv { margin: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-title, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .vp-title.mo-title { font-size: var(--pf-lg); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-steps { margin-top: 2px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card .vp-grid { --vt: 34px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card.up-card .up-grid { --vt: 24px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card { padding: 7px 12px; row-gap: 2px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .l1plaque.s-big, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opts.n5.n5 .mo-opt .l1plaque.s-big { grid-template-columns: 62px minmax(0, 1fr); padding-top: 5px; padding-bottom: 5px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .l1plaque.s-big .gp { width: 62px; height: 62px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .pk-unit .l1card { zoom: .52; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .pk-ord .l1card { zoom: .44; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .pk-unit { padding-top: 8px; padding-bottom: 6px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-act { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opts, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opts.vp-opts { gap: 7px; margin-top: 10px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opt .vp-card .vp-grid { --vt: 28px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opt .l1plaque.s-big, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opts.n5.n5 .mo-opt .l1plaque.s-big { grid-template-columns: 54px minmax(0, 1fr); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opt .l1plaque.s-big .gp { width: 54px; height: 54px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opt .pk-unit .l1card { zoom: .44; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-opt .pk-ord .l1card { zoom: .4; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="3"], [data-tight="4"]) .mo-confirm .btn { min-height: 48px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="4"]) .mo-opt .vp-card .vp-grid { --vt: 23px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="4"]) .mo-opt .vp-card.up-card .up-grid { --vt: 21px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft:is([data-tight="4"]) .mo-opt .vp-card { padding: 4px 10px; }
+/* the starting army: 1 the slips and the basic units closer; 2 each type's pair without its head (the cards carry its colour), the
+   basic units a line of counts (their levels: Your deck, the top bar); 3 and 4 smaller cards (a tap opens each) */
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-head { gap: 6px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-form, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-gp, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-gp.l1plaque { min-height: 52px; height: auto; padding: 4px 12px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-gp .gp { width: 44px; height: 44px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-types, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bot { margin-top: 8px; gap: 8px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-col, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-saps, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bu { padding-top: 5px; padding-bottom: 6px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bt { row-gap: 2px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-mid { display: flex; flex-flow: row nowrap; align-items: center; justify-content: center; gap: 14px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-ch { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-col { padding-top: 12px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bh, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bn, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-lv { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="3"], [data-tight="4"]) .ar-sh { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="3"], [data-tight="4"]) .ar-saps { padding-top: 12px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-cd, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-sl.many .ar-cd, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-sl.lots .ar-cd { --cz: .36; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-line:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .vp-card { min-height: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-drum:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-drum:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .pk-unit { flex-direction: column; gap: 4px; height: 100%; padding: 10px 4px 8px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-drum:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .pk-un > b { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-drum:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .pk-unit .l1card { zoom: .56; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-drum:is([data-tight="3"], [data-tight="4"]) .mo-opt .pk-unit .l1card { zoom: .48; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-mid > .mo-title, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-mid > .mo-steps { flex: none; width: auto; margin: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bu { display: flex; flex-flow: row nowrap; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bu > .ar-sh { display: flex; flex: none; width: auto; margin: 0; padding: 0; border: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bu > .ar-sh > .ar-n { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bt { display: flex; flex-flow: row nowrap; flex: 0 1 auto; justify-content: flex-end; gap: 12px; margin: 0; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-br { display: flex; align-items: center; gap: 4px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bl { display: none; }
+/* the end of a run: 1 the generals two abreast, the plate's figures side by side; 2 a smaller map; 3 the generals as faces with
+   their levels (a tap opens each); 4 a smaller map still */
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) { gap: 8px; padding-top: 8px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-side { gap: 6px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-hon { gap: 4px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard { width: auto; padding: 5px 8px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .l1plaque.s-m { grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .gp { width: 44px; height: 44px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .ge { flex-wrap: wrap; gap: 0 4px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .ge > .l1gi { display: none; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .ge > .gw { flex: 0 1 auto; max-width: 100%; white-space: normal; overflow: visible; min-width: 0; line-height: 1.1; text-align: left; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .lvl { left: 32px; right: auto; top: -4px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ln-won { display: flex; justify-content: space-evenly; align-items: center; gap: 12px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ln-won > .ln-big { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; border: 0; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-disp, #stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-score { padding-top: 12px; padding-bottom: 10px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-alt, #stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-ebs .btn { min-height: 46px; height: 46px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-parade { display: none; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-march { width: 66%; align-self: center; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gens { display: flex; flex-flow: row wrap; justify-content: center; gap: 4px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard { width: 54px; padding: 4px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .l1plaque.s-m { display: block; padding: 0; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .gp { width: 46px; height: 46px; margin: 0; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard :is(.gn, .ge) { display: none; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="4"]) { gap: 5px; padding-top: 5px; padding-bottom: 5px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="4"]) .mo-hon .mo-h { min-height: 0; padding-top: 2px; padding-bottom: 2px; }
+/* the Daily: 1 the rows closer, Deck beside Play; 2 the day beside its number, a smaller map; 3 and 4 closer still */
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-n { margin-top: 0; font-size: var(--pf-2xl); }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-date { font-size: var(--pf-md); }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-mods, #stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-disp .dy-mods { margin-top: 6px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-mod, #stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-disp .dy-mod { padding: 4px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-act { margin-top: 8px; flex-flow: row nowrap; align-items: stretch; gap: 10px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-act > .btn-go.mo-go.dy-go { flex: 1 1 auto; width: auto; height: 54px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-act > .btn.dy-deck { flex: none; width: auto; margin: 0; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-side { margin-top: 8px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .pnl.dy-board { margin-top: 8px; padding-top: 10px; padding-bottom: 8px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-row { height: 32px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-disp { padding-top: 8px; padding-bottom: 8px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-res { gap: 2px; padding-top: 6px; padding-bottom: 6px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-march { width: 72% !important; align-self: center; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-mod span, #stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-disp .dy-mod span { font-size: var(--pf-sm); line-height: 1.2; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-row { height: 28px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-col { gap: 4px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-march { width: 52% !important; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-res { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 2px 14px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-rh { font-size: var(--pf-md); }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-mod, #stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-disp .dy-mod { padding: 2px 4px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-march .ch-slot { display: none; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-march .ch-rec { aspect-ratio: auto !important; height: auto; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-march .ch-fnote.at { position: static; transform: none; width: 100%; justify-content: center; padding: 2px 0; background: none; font-size: var(--pf-sm); text-shadow: none; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-march .ch-fnote :is(b, span) { color: #e9d9ae; font-size: var(--pf-sm); }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-march .ch-xat { display: none; }
+/* (4: the picture of the march makes room, its line stays) */
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="4"]) .dy-march .ch-rec > :not(.ch-fnote) { display: none; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-row { height: 25px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .dy-side, #stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="3"], [data-tight="4"]) .pnl.dy-board { margin-top: 4px; }
+#stage[data-portrait="phone"] .mo.hm.dy.dy-end:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-disp .dy-mod span { font-size: var(--pf-sm); line-height: 1.2; }
+#stage[data-portrait="phone"] .mo.hm.dy.dy-end:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-disp .dy-mod b { font-size: var(--pf-sm); line-height: 1.2; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="4"]) .dy-col > .btn.dy-deck, #stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="4"]) .btn.dy-deck { margin-top: 4px; min-height: 42px; height: 42px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="4"]) .dy-act { margin-top: 4px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="4"]) .dy-act > .btn-go.mo-go.dy-go { height: 48px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ln-won.ln-won.ln-won { display: flex; flex-flow: row wrap; justify-content: space-evenly; align-items: center; gap: 4px 12px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ln-won.ln-won > .ln-big { flex: 1 1 40%; min-width: 0; margin: 0; padding: 0; border: 0; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-disp .mo-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-disp .mo-stats > .mo-stat { border-top: 0; padding: 2px 0; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-ebs .btn.mo-eb { display: flex; flex-flow: row nowrap; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; font-size: var(--pf-sm); letter-spacing: .3px; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-gwrap.mo-gwrap .mo-gcard .ge.mo-chiponly > .gw { display: inline; white-space: normal; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ch-slot :is(.mo-kick, .mo-title + .mo-sub:empty) { display: none; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ch-slot .mo-sub { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="4"]) .mo-march { width: 64%; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-sub, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-mid .mo-step .t, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-hint { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-head { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "mid mid" "form gen"; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-form, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-gp, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-gp.l1plaque { height: 100%; min-height: 58px; padding: 4px 8px; gap: 8px; box-sizing: border-box; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-k { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-ft b { font-size: var(--pf-sm); }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-gp .gp { width: 38px; height: 38px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-gl > span:first-child:not(.l1fx) { display: none; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-fg { width: auto; }
+#stage[data-portrait="phone"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"]) .mo-gwrap.mo-gwrap .mo-gcard .ge.mo-drop { display: flex; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-types, #stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-bot { margin-top: 5px; gap: 6px; }
+#stage[data-portrait="phone"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="4"]) .ar-fl { white-space: nowrap; gap: 6px; }
+#stage[data-portrait="phone"] .mo.hm.dy:is([data-tight="4"]) .dy-act > .btn.dy-deck { margin-top: 0; height: 48px; }
+
+/* 2026-12-31: the menu shows whole (ui/phone.js fitDown): 1 the first buttons two abreast, the rows closer; 2 the switches too */
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-col:first-child > .h-g:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-col:first-child > .h-g:first-child > .lab { grid-column: 1 / -1; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-g > .btn, #stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-set { min-height: 46px; margin-top: 0; margin-bottom: 0; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-g { gap: 6px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-cols, #stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-col { gap: 8px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .lab { margin: 0; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-vol { padding-top: 4px; padding-bottom: 4px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="2"], [data-tight="3"]) .h-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="2"], [data-tight="3"]) .h-g > :is(.lab, .h-vol, .h-row-go, .h-saved) { grid-column: 1 / -1; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="2"], [data-tight="3"]) .h-set { min-height: 42px; padding: 2px 8px 2px 10px; font-size: var(--pf-sm); }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="2"], [data-tight="3"]) .h-g > .btn { min-height: 42px; height: 42px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="3"]) .h-vol { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="3"]) .h-cols, #stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="3"]) .h-col { gap: 4px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="3"]) .lab { font-size: var(--pf-xs); }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-g { width: 100%; box-sizing: border-box; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-g > .btn { padding: 0 6px; font-size: var(--pf-sm); white-space: nowrap; letter-spacing: .4px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .h-saved { grid-column: 1 / -1; order: 9; margin: 0; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-main:is([data-tight="2"], [data-tight="3"]) .h-g > .lab + .h-set:not(.h-row-go) { grid-column: 1 / -1; }
+
+/* 2026-12-31: a card's own page shows whole where it can (ui/phone.js fitDown): 1 to 3 a smaller picture, the lines closer */
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dwrap { gap: 8px; padding-top: 14px; padding-bottom: 12px; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .big { zoom: .74; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .blk { margin-top: 9px; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .big { zoom: .6; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) p { font-size: var(--pf-md); }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .rulebig { zoom: 1; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="3"], [data-tight="4"]) .big { zoom: .48; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="3"], [data-tight="4"]) .blk { margin-top: 6px; }
+#stage[data-portrait="phone"] > .l1detail:is([data-tight="3"], [data-tight="4"]) h1 { font-size: var(--pf-xl); }
+
+/* 2026-12-31: a plate that ran a little past a short phone stands closer (ui/phone.js fitDown) */
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) { padding-top: 14px; padding-bottom: 12px; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .mh { font-size: var(--pf-xl); margin-bottom: 2px; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .ms { font-size: var(--pf-sm); line-height: 1.25; margin-bottom: 6px; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .gl-r { padding-top: 2px; padding-bottom: 2px; margin-top: 0; margin-bottom: 0; line-height: 1.2; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .gl-r > b { font-size: var(--pf-sm); }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .gl-r > span { font-size: var(--pf-md); }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .mbtns { margin-top: 10px; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .aidcap { padding-top: 6px; padding-bottom: 6px; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .aidcols { gap: 8px; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .aidl { margin-top: 2px; margin-bottom: 2px; }
+#stage[data-portrait="phone"] > .l1-modal.aidm > .pnl:is([data-tight="2"], [data-tight="3"]) .aidcw { zoom: .44; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="2"], [data-tight="3"]) .gl-r > span { font-size: var(--pf-sm); }
+#stage[data-portrait="phone"] > .l1-modal.aidm > .pnl:is([data-tight="3"]) .aidcw { zoom: .37; }
+#stage[data-portrait="phone"] :is(.l1-modal, .qm-pop) > .pnl:is([data-tight="3"]) .aidp { width: 34px; height: 34px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .ebody.ebody { margin-top: 6px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .ebody.two { gap: 6px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .esec { margin-top: 0; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .eladder { margin-top: 4px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .esc { margin-top: 6px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .er { padding-top: 1px; padding-bottom: 1px; min-height: 0; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .er.tot { margin-top: 2px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="2"], [data-tight="3"]) .eh { font-size: var(--pf-2xl); line-height: 1.05; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="2"], [data-tight="3"]) .er.tot .eri { zoom: .7; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="2"], [data-tight="3"]) .esh { margin-top: 2px; margin-bottom: 0; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="3"]) .erung > i { display: none; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="3"]) .ebody.two .ecol > .esec + .esec { margin-top: 2px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr.pp-scr:is([data-tight="3"]) { padding-top: 26px; padding-bottom: 2px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="3"]) .esc { margin-top: 2px; }
+#stage[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .pnl.endplate > .pp-scr:is([data-tight="3"]) .eladder { margin-top: 0; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-pro:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .l1plaque { zoom: .72; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-pro:is([data-tight="2"], [data-tight="3"]) .l1plaque { zoom: .64; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-pro:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .qm-its { gap: 4px; }
+
+/* 2026-12-31: the report closer before it scrolls (ui/phone.js fitDown; the map gives up its height first, s-map.js fitMap); a slip
+   too long all the same scrolls, its March at the foot of the window */
+#stage[data-portrait="phone"] .wm.tw-screen:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .tw-side { margin-top: 4px; margin-bottom: 4px; padding: 6px 10px; }
+#stage[data-portrait="phone"] .wm.tw-screen:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .wm-tools { margin-top: 6px; }
+#stage[data-portrait="phone"] .wm.tw-screen:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .wr-cards { gap: 6px; }
+#stage[data-portrait="phone"] .wm.tw-screen:is([data-tight="2"], [data-tight="3"]) .sr :is(.wm-cl, .wm-adv, .wm-gb) { margin-top: 1px; margin-bottom: 1px; line-height: 1.15; }
+#stage[data-portrait="phone"] .wm.tw-screen:is([data-tight="2"], [data-tight="3"]) .sr .wm-go { min-height: 44px; margin-top: 4px; }
+#stage[data-portrait="phone"] .wm.tw-screen:is([data-tight="3"]) .sr > .sr-act { position: sticky; bottom: 6px; z-index: 4; }
+
+/* a chest's question (who leaves, the Promotion): 1 and 2 its generals a little smaller, the rows closer */
+#stage[data-portrait="phone"] .pnl.chx-modal:is([data-tight="1"], [data-tight="2"]) .chx-its { gap: 4px 8px; padding-top: 6px; }
+#stage[data-portrait="phone"] .pnl.chx-modal:is([data-tight="1"], [data-tight="2"]) .chx-lvstep { margin-top: 2px; }
+#stage[data-portrait="phone"] .pnl.chx-modal:is([data-tight="1"], [data-tight="2"]) .chx-mrow { gap: 4px; margin-top: 4px; margin-bottom: 4px; }
+#stage[data-portrait="phone"] .pnl.chx-modal:is([data-tight="1"], [data-tight="2"]) .chx-its .chx-it .l1plaque.l1plaque { zoom: .6; }
+#stage[data-portrait="phone"] .pnl.chx-modal:is([data-tight="1"], [data-tight="2"]) .chx-in .l1plaque.l1plaque { zoom: .58; }
+#stage[data-portrait="phone"] .pnl.chx-modal.pro:is([data-tight="1"], [data-tight="2"]) .chx-its .chx-it .l1plaque.l1plaque { zoom: .72; }
+#stage[data-portrait="phone"] .pnl.chx-modal:is([data-tight="2"]) .chx-its .chx-it .l1plaque.l1plaque { zoom: .54; }
+#stage[data-portrait="phone"] .pnl.chx-modal.pro:is([data-tight="2"]) .chx-its .chx-it .l1plaque.l1plaque { zoom: .62; }
+
+/* a ware's pick of cards: 1 the space round the rows and the two boxes at the foot; 2 and 3 its cards smaller (two rows of six to pick from) */
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .qm-qb { gap: 6px; margin-top: 0; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .qm-qpick { gap: 4px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .qm-qg { gap: 6px; padding: 8px 6px 6px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .qm-qprev { padding: 6px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"]) .qm-qq { min-height: 64px; gap: 2px; padding: 4px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="2"], [data-tight="3"]) .qm-qg:not(.qm-qhero) .qm-qz { zoom: .5; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="2"], [data-tight="3"]) .qm-qg.qm-qhero .qm-qz { zoom: .74; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="3"]) .qm-qg:not(.qm-qhero) .qm-qz { zoom: .44; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qstep { font-size: var(--pf-sm); line-height: 1.15; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qq { min-height: 34px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qq > b { display: none; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qprev { padding: 4px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qprev .qm-qz { zoom: .26; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qg { padding: 6px 6px 4px; gap: 4px 6px; }
+#stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] > .qm-mbtns { margin-top: 0; padding-top: 4px; }
 </style>
 <!-- 2026-12-12 (phone wave 6): the help pages on an upright phone; the iPhone pass (the Home Screen hint) -->
 <style>
@@ -13873,6 +14164,120 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oh .so-h i { font-size: 21px; }
 /* 2026-12-31: a few improvements stand larger in the wide store */
 #stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-imt .im-l:not(:has(> :nth-child(5))) { zoom: 1.28; }
+
+/* ---- 2026-12-31: an upright phone, the whole store in one look (the owner: "a bunch of seemingly unnecessary scrolling") ----
+   Restock stands beside March; the stalls of one thing two abreast (ui/phone.js phoneFull: .ps-f2 is a whole row); the generals for
+   hire in rows, as the Quartermaster's wares. data-tight (ui/phone.js fitDown): each step a little closer, the first that fits. */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > :is(.so-offers, .so-own, .so-imt) { grid-column: 1 / -1; grid-row: 1; padding: 8px 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .sa-rs.sa-rst { grid-column: 1; grid-row: 2; height: 56px; margin: 6px 0 8px 10px; padding: 0 6px 0 4px; gap: 2px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .sa-rs.sa-rst .t { display: none; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .sa-rs.sa-rst .qm-pill { min-width: 0; padding: 0 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .btn-go.so-go { grid-column: 1 / -1; grid-row: 2; margin: 6px 10px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:has(> .so-tabs > .sa-rst) > .btn-go.so-go { grid-column: 2; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .so-tl { grid-column: 1 / -1; grid-row: 3; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; align-content: space-evenly; gap: 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > * { display: flex; flex-direction: column; min-width: 0; padding: 8px 10px 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > .ps-f2 { grid-column: 1 / -1 !important; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > * > :is(.qm-sb, .sa-io) { flex: 1 1 auto; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .ps-say { display: none; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > * > :is(.qm-sl, .sa-ph) :is(.k, .lab) { letter-spacing: .8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) > :is(.qm-sl, .sa-ph) :is(.k, .lab) { white-space: normal; line-height: 1.15; letter-spacing: .4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > .sale:not(.ps-f2) > .qm-sl .k { display: block; padding-right: 44px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-med .l1plaque { zoom: .74; }
+/* a card over its price; alone on its row, beside it */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .ps-f2 .qm-ware:has(> .qm-med:not(.qm-obj)) { flex-direction: row; gap: 34px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .qm-ware > .qm-med:not(.qm-obj) { --z: .66; margin: 12px 0 0; }
+/* a pack: its picture beside its price, what is in it under them */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw { flex: 1 1 auto; display: grid; grid-template-columns: 58px minmax(0, 1fr); align-content: center; gap: 8px 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw :is(.qm-pside, .qm-pinfo) { display: contents; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw > .qm-med.qm-obj { grid-area: 1 / 1 / 3 / 2; margin: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw .t { grid-area: 1 / 2; justify-self: center; align-self: end; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw .qm-pr { grid-area: 2 / 2; align-self: start; justify-content: center; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > :not(.ps-f2) .qm-packw .w { grid-area: 3 / 1 / 4 / 3; text-align: center; }
+/* an improvement alone on its row: as one of the Quartermaster's wares */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp.ps-f2 .ln-io { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-areas: "i n p" "i l p" "i s p"; align-items: center; column-gap: 12px; row-gap: 1px; padding: 0; text-align: left; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp.ps-f2 .ln-io > .sa-ib { grid-area: i; width: 46px; height: 46px; margin: 0; font-size: 26px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp.ps-f2 .ln-io > .n { grid-area: n; justify-self: start; text-align: left; font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp.ps-f2 .ln-io > .ln-pips { grid-area: l; justify-self: start; margin: 2px 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp.ps-f2 .ln-io > .ln-s { grid-area: s; justify-self: start; text-align: left; font-size: var(--pf-sm); }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp.ps-f2 .ln-io > .sa-ip { grid-area: p; margin: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp:not(.ps-f2) .ln-io { height: 100%; justify-content: center; padding: 0; gap: 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp:not(.ps-f2) .ln-io > .n { font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-imp:not(.ps-f2) .ln-io > .ln-s { font-size: var(--pf-sm); }
+/* the generals for hire, a row each: his face, his name and line, his price */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire.sa-hire { display: flex; flex-direction: column; gap: 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc { flex: none; display: flex; flex-direction: row; align-items: center; gap: 10px; height: auto; min-height: 58px; padding: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .hc-p { flex: 1 1 auto; min-width: 0; width: auto; height: auto; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .hc-p .l1plaque { zoom: 1; display: grid; grid-template-columns: 54px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 0; align-items: center; width: 100%; height: auto; min-height: 0; padding: 0; text-align: left; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .gp { grid-area: 1 / 1 / 3 / 2; width: 54px; height: 54px; margin: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .gn { grid-area: 1 / 2; align-self: end; min-height: 0 !important; margin: 0; justify-self: start; font-size: var(--pf-md); line-height: 1.12; text-align: left; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .ge { grid-area: 2 / 2; align-self: start; justify-self: start; justify-content: flex-start; min-height: 0 !important; margin: 0; font-size: var(--pf-sm); text-align: left; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .lvl { left: 42px; right: auto; top: -2px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-hire.ps-f2 .sa-hire .sa-off.hc .hc-t { flex: none; width: auto; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-qm .so-qws { gap: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-qm .so-ware { min-height: 50px; padding: 2px 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .qm-srows { gap: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .qm-orow.qm-srow { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; grid-template-areas: "e n f" "e t f"; align-items: center; column-gap: 12px; row-gap: 1px; min-height: 50px; padding: 2px 0; background: none; box-shadow: none; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .qm-orow.qm-srow > .qo-e { grid-area: e; width: 40px; height: 40px; font-size: 22px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .qm-orow.qm-srow > .qo-n { grid-area: n; align-self: end; font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .qm-orow.qm-srow > .qo-t.short { grid-area: t; align-self: start; margin: 0; padding: 0; line-height: 1.15; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .qm-orow.qm-srow > .qo-f { grid-area: f; }
+/* closer */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) > .so-offers { gap: 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-row > * { padding: 6px 10px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware > .qm-med:not(.qm-obj) { --z: .6; margin-top: 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware:has(> .qm-med:not(.qm-obj)) { gap: 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-hire.ps-f2 .sa-hire.sa-hire { gap: 2px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware > .qm-med:not(.qm-obj) { --z: .5; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-row > * > :is(.qm-sl, .sa-ph) { min-height: 0; margin-bottom: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-qm .so-ware .qe { width: 36px; height: 36px; font-size: 20px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-qm .so-ware { min-height: 46px; padding: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-qm .so-qws { gap: 2px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-hire.ps-f2 .sa-hire .sa-off.hc { min-height: 48px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-hire.ps-f2 .sa-hire .sa-off.hc .hc-p .l1plaque { grid-template-columns: 46px minmax(0, 1fr); }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .gp { width: 46px; height: 46px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .lvl { left: 34px; }
+/* closer still (a short phone): the price beside the card again */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) > :is(.so-offers, .so-own, .so-imt) { padding: 4px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) > .so-offers { gap: 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-offers .so-row > * { padding: 4px 8px 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-offers .so-row > :not(.ps-f2) .qm-ware:has(> .qm-med:not(.qm-obj)) { flex-direction: row; gap: 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-offers .qm-ware > .qm-med:not(.qm-obj) { --z: .48; margin-top: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-offers .so-row > :not(.ps-f2) .qm-pill { padding: 0 8px; min-width: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-imp:not(.ps-f2) .ln-io > .sa-ib { display: none; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) > .so-tabs > .so-tl { height: 54px; padding: 2px 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) > .so-tabs .so-tl > .so-tab { height: 50px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) > .so-offers { gap: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) > .so-tabs > .sa-rs.sa-rst { height: 48px; margin-top: 2px; margin-bottom: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store[data-tight="4"] > .btn-go.so-go { height: 48px; margin-top: 2px; margin-bottom: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-hire.ps-f2 .sa-hire .sa-off.hc .l1plaque .gn { font-size: var(--pf-sm); }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .qm-orow.qm-srow { min-height: 46px; padding: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-offers .ps-f2 .qm-ware > .qm-med:not(.qm-obj) { --z: .4; margin-top: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-offers .so-row > .ps-f2.sa-cell:not(.w2) > .qm-sl { height: 12px; }
+/* Your generals, a row each: his face, his level on it, his name over his line, Sell; the open seats two abreast, the formation in a row */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-own :is(.so-oh, .so-h) { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 0; margin-bottom: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-own .so-h > i { flex: none; margin: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store > .so-own .so-oh > .so-h { flex-flow: row nowrap; flex: 1 1 auto; margin: 0; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg { grid-column: 1 / -1; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 0; min-height: 68px; padding: 5px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg .ln-face { grid-row: 1 / 3; width: 56px; height: 56px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg .ln-face :is(.l1plaque, .gp) { width: 56px; height: 56px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg .so-ph2 > .n { grid-column: 2; padding: 0; line-height: 1.12; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg .so-ph2 > .ln-pips { display: none; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg .ln-face .l1plaque > .lvl { display: grid; left: auto; right: -6px; top: -3px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg > .hc-s { grid-column: 2; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg > .so-gnow { grid-column: 2 / 4; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg > .so-gf { grid-row: 1 / 3; align-self: center; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-pg .sa-rb.sell { padding: 0 10px; gap: 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-own .so-gg .so-gb.so-seat { min-height: 44px; padding: 4px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gg .so-gb.so-seat .sub { display: none; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gg { gap: 3px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gg .so-gb.so-pg { min-height: 60px; padding: 2px 8px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-gg .so-gb.so-seat { min-height: 30px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-fb { padding: 4px 10px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-own .so-gg .so-gb.so-pg .so-ph2 > .n { font-size: var(--pf-sm); }
 </style>
 <style>
 /*
@@ -14398,7 +14803,6 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="phone"] .mo-strip .mo-lvs:has(.mo-lvi:nth-child(3)) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; max-width: none !important; }
 #stage.ttf-lean[data-portrait="phone"] .mo-strip .mo-lvs:has(.mo-lvi:nth-child(3)) > .mo-lvi { width: auto !important; }
 /* the chest's and the pack's foot */
-#stage.ttf-lean[data-portrait="phone"] .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-gold { flex: 1.5 1 0; padding: 0 10px; letter-spacing: .3px; }
 #stage.ttf-lean[data-portrait="phone"] .qm-packpop .qm-pk:not(:has(.l1plaque)) { --pz: .92; margin: 0 -4px -8px; }
 #stage.ttf-lean[data-portrait="phone"] .qm-packpop .qm-fan:is(.n5, .n6, .n7, .n8) .qm-pk:not(:has(.l1plaque)) { --pz: .68; margin: 0 -29px -58px; }
 #stage.ttf-lean[data-portrait] .qm-packpop .qm-pkn { margin-bottom: 16px; }
@@ -71453,6 +71857,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       el.over.insertAdjacentHTML('beforeend', '<div class="pnl endplate' + cls + repCls + (two ? ' two' : '') + (cls === ' won' ? ' vic-plate' + (tier ? ' t' + tier : '') : '') + (crest ? ' crest' : '') + (rib ? ' erib' : '') + '" data-a="continue">' +
         (crest && !rib ? '<div class="ecrest">' + icon(crest) + '</div>' : '') + (port ? '<div class="pp-scr">' + ev + '</div>' : ev) + et + '</div>');
       // (2026-12-24: the best battle's seal on the plate's corner; its stamp: plateFx)
+      if (port && L1Phone.tighten) { L1Phone.tighten(el.over); setTimeout(() => { if (el.over.isConnected) L1Phone.tighten(el.over, true); }, 60); }   // (2026-12-31: closer before it scrolls; again once its last lines stand)
       if (best) el.over.querySelector('.endplate').insertAdjacentHTML('beforeend', '<div class="ebseal" role="img" aria-label="Your best battle">Your<br>best<br>battle</div>');
       if (lean()) { const ps = el.over.querySelectorAll('.endplate .ech.rw'); ps.forEach((x) => { const m = x.querySelector('.erl > small'); if (m) { x.title = m.textContent; x.classList.add('ln-tap'); } }); }
       // (lean: on a sideways phone the plate as large as the room under the bar)
@@ -75622,7 +76027,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    * chest on a chest day, the capital last), a line of where the army stands, then one slip a town open today (its name,
    * its kind and target; picked out, its whole report and March; on an upright stage every slip open). A tap on a ringed
    * town picks out its slip; on another town, a line of what it is. The chart of the march (ui/chart.js) stays for the
-   * Victory and defeat screens. Returns {destroy, select, march, cards, note}.
+   * Victory and defeat screens. Returns {destroy, select, march, fit, cards, note}.
    */
   /**
    * The map screen (L1Screens.map). A turn of the window or a new size of it draws the map again for its shape, in the same
@@ -75647,6 +76052,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       host.parentNode.replaceChild(el, host);
       host = el;
       cur = mapScreen(el, ctx, keep);
+      if (cur && cur.fit) { try { cur.fit(); } catch (e) { /* layout only */ } }
       try { overTurned(app, stage); } catch (e) { /* layout only */ }
     };
     // (2026-12-30: and when the menu's Lean screens switch turns over it)
@@ -75821,9 +76227,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const baseNote = (here ? 'Your army stands at ' + here + '. ' : '') +
       (day >= 10 ? 'The capital: its battle must be fought.' : 'Every march heads on toward ' + capN + '; battle ' + last + ' is at its walls.');
     const lone = reps.length === 1;
-    const view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(LN ? Math.max(240, Math.min(sz.w * 1.1, sz.h - 414)) : Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
+    let view = m && tall && TW ? TW.phoneView(m, sz.w, Math.round(LN ? Math.max(240, Math.min(sz.w * 1.1, sz.h - 414)) : Math.min(sz.w * 0.92, sz.h * 0.5))) : null;
     // (the phone's other view, 2026-12-25: the whole sheet in the same box, only home, the towns open today and the capital named)
-    const all = view && TW.wholeView ? TW.wholeView(sz.w, sz.w * view.h / view.w) : null;
+    let all = view && TW.wholeView ? TW.wholeView(sz.w, sz.w * view.h / view.w) : null;
     let whole = !!(was && was.whole && all);
     let sel = was && cs.some((u) => u.id === was.sel) ? was.sel : cs.some((u) => u.id === best) ? best : (reps[0] || {}).id || null;
     const box = tall ? undefined : { w: sz.w, h: Math.max(300, sz.h - 64) }, calm = !!(app.reducedMotion && app.reducedMotion());
@@ -75865,6 +76271,21 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (R.canBackToStore && R.canBackToStore(run)) { const res = root.querySelector('.top2 .res'); if (res) res.insertAdjacentHTML('beforeend', '<button class="chip2 wm-store" data-a="store" data-sfx="open" aria-label="Back to the store">' + (LN ? icon('march') + '<span class="n">Store</span></button>' : icon('march') + '<span class="n">Back to the store</span></button>')); }
     const sheetEl = root.querySelector('[data-r="sheet"]'), noteEl = root.querySelector('[data-r="note"]');
     let gone = false, marching = false, marchGo = null, tagAt = null;
+    // 2026-12-31 (the owner: "seemingly unnecessary scrolling"): on an upright phone the map gives up the height the report
+    // under it needs, down to MAP_MIN, so that March shows without a scroll (a boss's long slip still scrolls, March stays).
+    // -> true when the map must be drawn again
+    const MAP_MIN = 230;
+    const fitMap = () => {
+      const st = app.stage, sc = root.querySelector('.tw-screen');
+      if (!view || !sheetEl || !sc || !st || !st.dataset || st.dataset.portrait !== 'phone') return false;
+      const over = sc.scrollHeight - sc.clientHeight, h = sheetEl.offsetHeight;
+      if (!(over > 1) || h <= MAP_MIN) return false;
+      view = TW.phoneView(m, sz.w, Math.max(MAP_MIN, h - over - 1));
+      if (all) all = TW.wholeView(sz.w, sz.w * view.h / view.w);
+      sheetEl.style.aspectRatio = view.w + ' / ' + view.h;
+      return true;
+    };
+    const fit = () => { if (!gone && !marching && fitMap()) sheetEl.innerHTML = draw(); };   // (ui/phone.js, once the screen stands)
     // (the map's March plays the march, once: the sound of the press, app.js onPress)
     const goSfx = (v) => { if (roads) root.querySelectorAll('[data-a="march"]').forEach((n) => { n.dataset.sfx = v; }); };
     goSfx('march');
@@ -75961,6 +76382,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (sheetEl) sheetEl.innerHTML = draw();
       if (other && !calm && TW.pickIn) TW.pickIn(sheetEl);
       mark();
+      if (fitMap()) sheetEl.innerHTML = draw();
       const el = repEl(id);
       // (beside the sheet one report shows at a time: the new one fades in)
       if (other && !calm && !tall && el && el.animate) { try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); } catch (e) { /* look only */ } }
@@ -76059,7 +76481,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       /** The window turned: -> true when the march under way ends for it (or the map is already left). */
       turned() { if (gone) return true; if (!(marching && marchGo)) return false; marchGo(); return true; },
       keep: () => ({ sel, picked, whole }),
-      select, march, cards: () => reps.map((u) => u.id), note: () => (noteEl ? noteEl.textContent : ''), selected: () => sel, model: () => m, tag: () => (tagAt ? tagAt.n.innerHTML : '')
+      select, march, fit, cards: () => reps.map((u) => u.id), note: () => (noteEl ? noteEl.textContent : ''), selected: () => sel, model: () => m, tag: () => (tagAt ? tagAt.n.innerHTML : '')
     };
   }
   /** What town `id` of the sheet is, for its label: {name, icon, kind: its kind and what a win there gives, line: when it is
@@ -82239,7 +82661,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * (zoomed to fit), and the actions (Take, a Gold chest's gold, Skip). A pick left unused asks once, inline. The eye on the
  * panel's corner fades it to look at the board (hold it, or click it to keep the board in view until the next tap).
  * Pure helpers (test/uni001-chestover.test.js): L1Chests = {pickInfo, takeLabel, unusedLeft, unusedWords, chestLine,
- * tokensOf, chestCount, forfeitWords, fanZoom, kindOf}.
+ * tokensOf, chestCount, forfeitWords, fanZoom, gridZoom, kindOf}.
  * 2026-12-25 (tasks/one003-moments2-plan.md items 1 and 2; look only; test/uni001-flair-open.test.js): the opening goes by the
  * chest's level (chestTier: 0 plain and Bronze, 1 Silver, 2 Gold, 3 a boss's and the Hard Road's prize), every beat of it from
  * one timetable (chestPlan), and the cards leave and turn in order of rarity, the rarest last. spoilsName: "Spoils of ...".
@@ -82358,6 +82780,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function fanZoom(n, unit, room, top, gap) {
     const g = gap === undefined ? 16 : gap, need = n * unit + Math.max(0, n - 1) * g;
     return Math.max(0.5, Math.min(top || 0.86, need > 0 ? (room - Math.max(0, n - 1) * g) / (n * unit) : 1));
+  }
+  /** 2026-12-31 (the phone anti-scrolling pass: the faces were a row to swipe, one and a half in sight): n faces of `w` x `h` px
+   *  laid in `W` x `H` px, `gx` and `gy` between them, in the columns that show them largest -> {cols, rows, z (at most `top`)}. */
+  function gridZoom(n, w, h, W, H, gx, gy, top) {
+    let best = { cols: 1, rows: Math.max(1, n), z: 0 };
+    for (let c = Math.max(1, n); c > 0; c--) { // (two sizes alike: the fewer rows)
+      const r = Math.ceil(Math.max(1, n) / c), z = Math.min(top || 1.2, (W - (c - 1) * gx) / (c * w), (H - (r - 1) * gy) / (r * h));
+      if (z > best.z + 0.001) best = { cols: c, rows: r, z };
+    }
+    return best;
   }
 
   // ---- the panel over the battle screen ----------------------------------------------------------------
@@ -82531,8 +82963,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const cs = op.cards || [], n = op.promoOnly ? 1 : cs.length, kind = kindOf(op);
       const unit = op.promoOnly ? 220 : kind === 'general' || cs.some((c) => c.kind === 'general') ? 240 : kind === 'order' ? 220 : 170;
       // (polish wave 4: the fan in the middle of the screen, larger: the room across it, up to x1.1 a card)
-      // (phone wave 5, 2026-12-12: on the portrait stage a tablet's fan fits its 600 px; a phone's is a row that swipes, each
-      // face at one size whatever the count - css/phone-chests.css)
+      // (phone wave 5, 2026-12-12: on the portrait stage a tablet's fan fits its 600 px; a phone's is sized once it stands:
+      // phoneFan)
       const st = app.stage || (typeof document !== 'undefined' ? document.getElementById('stage') : null), pt = (st && st.dataset && st.dataset.portrait) || '';
       if (pt === 'phone') { const z = unit === 240 ? 0.95 : unit === 220 ? 1.05 : 1.2; return { n, unit, z, w: Math.ceil(n * unit * z + Math.max(0, n - 1) * 14) }; }
       // (the lean chest upright on a tablet: four faces or more in two rows, css/picks-lean.css)
@@ -82541,6 +82973,26 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         big = sm ? (unit === 240 ? 1.58 : 1.32) : ln ? 1.27 : 1;   // (the lean chest: no line over the fan, so larger faces; on a phone on its side the window's side room too)
       const z = fanZoom(n, unit, room, (unit === 240 ? 0.9 : unit === 220 ? 1 : 1.1) * big, pt ? 12 : 22);
       return { n, unit, z, w: Math.ceil(n * unit * z + Math.max(0, n - 1) * 22) };
+    }
+    /** 2026-12-31: on an upright phone every face at once, two or three abreast, as large as the room between the head and the
+     *  actions allows (gridZoom); the chest under them only while it opens, or where its room is left over. The room is read
+     *  from the panel as it stands, so it is asked again when the window's height changes. */
+    function phoneFan(el, op) {
+      const st = app.stage || document.getElementById('stage');
+      if (!st || !st.dataset || st.dataset.portrait !== 'phone' || !el || !el.querySelector) return;
+      const at = (q) => { const n = el.querySelector(q); return n && !n.hidden ? n.offsetHeight || 0 : 0; }, fan = el.querySelector('.chx-fan'), f = fanOf(op), H0 = el.clientHeight;
+      if (!fan || !H0) return;
+      const cs = op.cards || [], gens = f.unit === 240, allGens = cs.length > 0 && cs.every((c) => c.kind === 'general');
+      const w = gens ? 195 : f.unit, h = allGens ? (isLean() ? 236 : 168) : f.unit === 220 ? 268 : 250;
+      const many = pickInfo(op, []).many, foot = Math.max(at('.chx-ft'), many ? 178 : 0) + (at('.chx-promo') ? at('.chx-promo') + 10 : 0), top = 10 + at('.chx-hd') + 6;
+      const H = H0 - top - foot, g = gridZoom(f.n, w, h, 352, H - 34, 12, 20, gens ? 1.1 : f.unit === 220 ? 1.05 : 1);
+      const used = g.rows * h * g.z + (g.rows - 1) * 20 + 34;
+      el.style.setProperty('--z', g.z.toFixed(3));
+      el.style.setProperty('--ct', top + Math.max(0, Math.min(22, Math.floor((H - used) / 3))) + 'px');   // (room left over: off the title)
+      el.style.setProperty('--cb', foot + 'px');
+      el.style.setProperty('--cf', at('.chx-ft') + 8 + 'px');
+      el.style.setProperty('--fw', Math.ceil(g.cols * w * g.z + (g.cols - 1) * 12 + 2) + 'px');
+      el.classList.toggle('tight', H - used < 130);
     }
     /** The open chest's sound material (chestMat). */
     function matOf(op) {
@@ -82758,6 +83210,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (flip && !turn) sfx('chestOpen', { mat: matOf(op) });
       paintFaces();
       paintActs();
+      phoneFan(el, op);
       if (turn) {
         // polish wave 4: the opening - each card leaves from the chest's mouth (its offset measured as laid out), then the
         // opening's class starts every beat at once (chests.css .cer-in); its end, or a tap, leaves the laid-out state
@@ -82975,6 +83428,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         '<div class="chx-mrow">' + (o.pre || '') + '<div class="chx-its">' + items() + '</div></div>' +
         '<div class="chx-mbtns">' + (o.extra || '') + '<button class="btn ghost chx-b" data-p="cancel" data-sfx="none">Cancel</button><button class="btn chx-b off" data-p="ok" data-sfx="none">' + esc(o.verb(null)) + '</button></div></div>';
       layer.appendChild(el);
+      if (globalThis.L1Phone && L1Phone.tighten) L1Phone.tighten(el);   // (a phone: closer before it scrolls)
       if (pk) pk.el.classList.add('under');
       sfx('open');
       const okB = el.querySelector('[data-p="ok"]');
@@ -83090,7 +83544,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (dead) return;
       if (e.key === 'Escape' && pop) { e.stopPropagation(); closePop(); }
     };
+    const onSize = () => { const op = !dead && run.store && run.store.open; if (pk && !pk.forf && op) phoneFan(pk.el, op); };
     layer.addEventListener('pointerdown', onDown);
+    addEventListener('resize', onSize);
     addEventListener('pointerup', onUp, true);
     addEventListener('pointercancel', onUp, true);
     addEventListener('keydown', onKey, true);
@@ -83103,6 +83559,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         dead = true;
         if (lgm) lgm.destroy();
         later.forEach(clearTimeout);
+        removeEventListener('resize', onSize);
         removeEventListener('pointerup', onUp, true);
         removeEventListener('pointercancel', onUp, true);
         removeEventListener('keydown', onKey, true);
@@ -83133,7 +83590,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return over(root, ctx);
   }
 
-  globalThis.L1Chests = { promoWords, promoFace, proStep, over, screen, pickInfo, takeLabel, unusedLeft, unusedWords, chestLine, tokensOf, chestCount, forfeitWords, fanZoom, kindOf, CER, cerMs, chestMat, glowOf, chestTier, chestPlan, spoilsName };
+  globalThis.L1Chests = { promoWords, promoFace, proStep, over, screen, pickInfo, takeLabel, unusedLeft, unusedWords, chestLine, tokensOf, chestCount, forfeitWords, fanZoom, gridZoom, kindOf, CER, cerMs, chestMat, glowOf, chestTier, chestPlan, spoilsName };
   if (globalThis.L1Screens) globalThis.L1Screens.chests = screen;
 })();
 </script>
@@ -90461,11 +90918,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * the run's end, the moments' plates; the deck view and a card's view over any of them (css/phone-screens.css,
  * phone-chests.css, phone-deck.css, phone-map.css).
  *
+ * 2026-12-31 (the owner on his phone: "a bunch of seemingly unnecessary scrolling"): a screen that would run past an upright
+ * phone's window is drawn closer until it fits (fitDown: data-tight on its host; TIGHT names the screens; the steps:
+ * css/phone-tight.css, the lean store's in css/store-lean.css); the store's stalls of one thing stand two abreast (phoneFull).
+ *
  * L1Phone = {SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, classOf(w, h), decide(w, h, screen, o), handLook(n, cls, h), standUp(o),
  *   chipsOf(st, run, deps), hintOf(o), previewWords(before, after), plateWord(o), sheet(host, o), Sheets,
  *   mounted(name, root, ctl, app), fitted(stage), portrait(), flat(), setFlat(on), holding(), ending(root), countBox(),
  *   fireSlot(), fireAt(id, text), leave(), STORE_TABS, STALL_SAY, SAY_MAX, stallKind(el), stallSay(kind, o), wareLine(cardEl),
- *   storeDrawn(layer, o)}
+ *   storeDrawn(layer, o), phoneFull(kinds), fitDown(host, sc, max, keep), tighten(root, keep)}
  * Storage: FLAT_KEY ('ttf-uni001:flatBoard', the dev site's under 'ttf-uni001:dev:'): true while the Flat board was on
  * (missing: tilted). Board pass 2 (2026-12-13): kept as it is stored, read by no board now - the portrait board is always
  * tilted and the menu has no Flat board row. Nothing else.
@@ -90685,6 +91146,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (B) detach(false);
     hold = false;
     cur = { name, root, ctl, app };
+    if (ctl && ctl.fit) ctl.fit();   // (the map gives up its height first: s-map.js)
+    tightWatch(name, root, app);
     if (!battleUp()) return;
     // (wave 5: the chests open over the portrait battle - css/phone-chests.css - so the battle stays portrait under them)
     fitted(app.stage);
@@ -90789,6 +91252,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
   /** app.js fit is done: attach to (or leave) the battle as the stage now is. */
   function fitted(stage) {
+    if (!battleUp()) tighten(stage);
     const on = !!(stage && stage.dataset && stage.dataset.portrait) && battleUp() && !hold;
     if (on && !B) attach();
     else if (!on && B) detach(true);
@@ -91312,11 +91776,57 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const stalls = Array.from(layer.querySelectorAll('.so-offers .so-row > *'));
     const wide = offerWide(stalls.map((s) => s.matches(WIDE_STALL)));
     stalls.forEach((s, i) => s.classList.toggle('ps-w2', wide[i]));
+    // (2026-12-31, a phone: the stalls of one thing two abreast, css/phone-store.css and store-lean.css .ps-f2)
+    const full = phoneFull(stalls.map((s) => (s.matches(WIDE_STALL + ', .so-grow, .so-chests, .so-acad, .so-evo, .so-imp:not(:has(.n1))') ? 'w' : s.matches('.so-imp') ? 'i' : s.matches('.k-pack') ? 'p' : 'c')));
+    stalls.forEach((s, i) => s.classList.toggle('ps-f2', full[i]));
+  }
+  /** 2026-12-31: which of a phone's stalls stand across the whole width: a stall of rows ('w'), and with an odd number of
+   *  the others one of those, the one that is lowest as a row of its own: an improvement 'i', a pack 'p', else the last card 'c'. */
+  function phoneFull(kinds) {
+    const out = kinds.map((k) => k === 'w');
+    if (out.filter((x) => !x).length % 2) { const at = kinds.indexOf('i') >= 0 ? kinds.indexOf('i') : kinds.indexOf('p') >= 0 ? kinds.indexOf('p') : out.lastIndexOf(false); out[at] = true; }
+    return out;
+  }
+
+  // ---- nothing scrolls that need not (2026-12-31) --------------------------------------------------------------------
+  /**
+   * The owner on his phone: "a bunch of seemingly unnecessary scrolling". A screen that would run past the window by a little
+   * is drawn closer instead: `host` wears data-tight="1", then "2" ... to `max`, the first at which `sc` (the part that
+   * scrolls, or a list of them) holds everything; what each step gives up is css, never words or a target under 40 px. What does not fit at the
+   * last step scrolls, as before. `keep`: from the step it wears (a tap that adds a line never loosens it). -> true when it fits.
+   */
+  function fitDown(host, sc, max, keep) {
+    if (!host || !host.dataset || !sc) return true;
+    if (!keep) delete host.dataset.tight;
+    const over = () => [].concat(sc).some((x) => x.scrollHeight > x.clientHeight + 1);
+    for (let k = (+host.dataset.tight || 0) + 1; k <= max && over(); k++) host.dataset.tight = String(k);
+    return !over();
+  }
+  /** The upright screens that are fitted: [the host, the part of it that scrolls ('' itself), its steps, phones only]. */
+  const TIGHT = [['.so-one.ps-store', '.so-offers, .so-own, .so-imt', 4], ['.mo.mo-pick.mo-draft', '', 4], ['.mo.mo-table.tl[data-lay="port"]', '', 4], ['.mo.hm.dy', '', 4],
+    ['.wm.tw-screen', '', 3], ['.l1menu > .h-menu', '', 3], ['.l1detail', '', 3], ['.pnl.chx-modal', '.chx-its', 2], ['.l1-modal > .modal, .l1-modal > .pnl, .qm-pop > .qm-modal', '.mrow', 3], ['.endplate > .pp-scr', '', 3]];
+  /** Fit every screen of TIGHT under `root`. */
+  function tighten(root, keep) {
+    const st = G.document && document.getElementById('stage');
+    if (!root || !root.querySelectorAll || !st || !st.dataset || st.dataset.portrait !== 'phone') return;
+    for (const [h, s, max] of TIGHT) root.querySelectorAll(h).forEach((n) => { if (n.offsetParent !== null || n.offsetHeight) fitDown(n, s ? [n].concat([...n.querySelectorAll(s)]) : n, max, keep); });
+  }
+  let tmo = null;
+  /** Fit now and whenever something is drawn anew on the stage: a screen's own layer (a battle's: only what opens over it). */
+  function tightWatch(name, root, app) {
+    const st = app && app.stage;
+    if (tmo) { tmo.disconnect(); tmo = null; }
+    if (!st || typeof MutationObserver !== 'function') return;
+    tmo = new MutationObserver((ms) => { const seen = []; ms.forEach((m) => { const t = m.target; if (m.addedNodes.length && t.isConnected && !seen.includes(t)) seen.push(t); }); if (seen.length) tighten(st, true); });
+    tmo.observe(st, { childList: true });
+    if (name !== 'battle' && name !== 'chests' && root) tmo.observe(root, { childList: true, subtree: true });
+    tighten(st);
+    if (G.document && document.fonts && document.fonts.status === 'loading') document.fonts.ready.then(() => tighten(st));
   }
 
   G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, STRIP_FIG, stripGap, POP_PUNCH, POP_RISE, popFit, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
     previewWords, plateWord, countRoom, sheet, Sheets, mounted, fitted, portrait, flat, setFlat, holding: () => hold, attached: () => !!B, ending, countBox, fireSlot, fireAt, leave,
-    STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, offerWide, WIDE_STALL, storeDrawn };
+    STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, offerWide, WIDE_STALL, storeDrawn, phoneFull, fitDown, tighten };
 })();
 </script>
 <script>
