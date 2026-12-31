@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="187d17ffd9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="5895a55450";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12145,6 +12145,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .pb-bar { min-height: 44px; margin-top: 4px; }
 #stage[data-portrait] > .screen.pb-on > .hand { padding-top: 16px; }
 #stage[data-portrait="tablet"] > .screen.pb-on > .hand { padding-top: 18px; }
+#stage[data-portrait="phone"] > .screen.pb-lift > .hand { padding-bottom: 8px; }
 /* (a counsel that only repeats the strip's columns: ui/phone.js dupCall) */
 #stage[data-portrait] > .screen.pb-dup > [data-r="over"] > .sgcall { display: none; }
 /* (the general firing now on a compact strip's one line: ui/phone.js fireSlot) */
@@ -13418,6 +13419,44 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="tablet"] .mo.hm > .hm-a2hs { right: auto; width: 380px; }
 /* the report and title pages (2026-12-30): their pictures are what a player looks up, so they fill the disc */
 #stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-pics .osl .ic { width: 40px; height: 40px; }
+/* (2026-12-31, loose ends) four pages ran a little past the screen's foot: their words keep their size, their rows and pictures
+   stand closer. Artillery and the stalls: the list the width of the page, a row's name and its sentence run on together; the
+   great battles: each board beside its words; the store: its five services sized to what they say. The long lists still scroll. */
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-body,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-body,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-body,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="setpieces"] .h-body { gap: 14px; padding: 6px 0 8px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-lines,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-lines,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-lines,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="setpieces"] .h-lines { margin-top: 10px; gap: 10px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-lines p,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-lines p,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-lines p,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="setpieces"] .h-lines p { line-height: 1.2; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-art,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-art,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-olist,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-olist { width: 100%; gap: 4px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-ocl,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-ocl { max-width: none; gap: 4px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-orow,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-orow { min-height: 80px; padding-top: 4px; padding-bottom: 4px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-orow .ot,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-orow .ot { display: block; line-height: 1.15; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-orow .ot b,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-orow .ot span,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-orow .ot b,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-orow .ot span { display: inline; line-height: 1.15; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="guns"] .h-orow .ot b,
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="stalls"] .h-orow .ot b { margin-right: 14px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="setpieces"] .h-spc { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="setpieces"] .h-spm { flex: 0 0 130px; display: flex; justify-content: center; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-store { gap: 14px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-store .h-row { gap: 10px 30px; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-svcs { display: grid; grid-template-columns: 1.1fr 1.1fr 1.3fr 1.1fr 1.9fr; gap: 8px; width: 100%; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-svc { width: auto; }
+#stage[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-page="store"] .h-svc .h-cap { line-height: 1.12; }
 </style>
 <style>
 /* uni001/css/coalition.css - the Coalition (ui/coalition.js): the title's level picker, left of the buttons as the Run Board is
@@ -13568,7 +13607,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage .store-lean .so-offers :is(.qm-pill:not(.qm-free), .qm-tbtn) .v:not(.ln-keep) { display: none; }
 #stage .store-lean .so-offers :is(.qm-pill:not(.qm-free) .p, .v:not(.ln-keep) + .qm-mp) { padding-left: 0; border-left: 0; }
 /* a basic card: its type is its colour and its emblem */
-.store-lean .so-offers .l1card.k-unit .tword { display: none; }
+:is(.store-lean .so-offers, .qm-ghost.ln-face) .l1card.k-unit .tword { display: none; }
 
 /* ---- the marks that stand for words ---- */
 /* a rarity is the colour of the ring round a face or of an emblem: silver, blue, orange, legend's gold */
@@ -80230,11 +80269,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const r = el.getBoundingClientRect(), k = scale(), p = app.toStage ? app.toStage(r.left, r.top) : { x: r.left, y: r.top };
       return { x: p.x, y: p.y, w: r.width / k, h: r.height / k };
     }
-    /** A copy of a card or plaque `html` (natural size w0 x h0) flying from rect `from` into `to`. */
-    function fly(html, from, w0, h0, to, then) {
+    /** A copy of a card or plaque `html` (natural size w0 x h0) flying from rect `from` into `to`; `cls`: a class of its own. */
+    function fly(html, from, w0, h0, to, then, cls) {
       if (calm() || !from || !to || typeof Element === 'undefined' || !Element.prototype.animate) { if (then) then(); return; }
       const g = document.createElement('div');
-      g.className = 'qm-ghost';
+      g.className = 'qm-ghost' + (cls ? ' ' + cls : '');
       g.innerHTML = html;
       const cx = from.x + from.w / 2, cy = from.y + from.h / 2, s0 = from.w / w0;
       g.style.cssText = 'left:' + (cx - w0 / 2) + 'px;top:' + (cy - h0 / 2) + 'px;width:' + w0 + 'px;height:' + h0 + 'px';
@@ -80551,7 +80590,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (p) backToast(r);
       if (p) settle(p, 'qm-out', 420);
       const dv = deckDv();
-      if (!moment) fly(html, from, 170, 250, dv ? rectOf(dv) : null, () => bump(deckDv()));
+      // (lean: a copy lifted off its stall is the stall's card, without its type word: css/store-lean.css .ln-face)
+      if (!moment) fly(html, from, 170, 250, dv ? rectOf(dv) : null, () => bump(deckDv()), lean() && src === el ? 'ln-face' : '');
       if (p && !calm() && src && src !== el) (src.closest('.qm-in') || src).style.visibility = 'hidden';
       if (!p && R.swapsOf(run)) wait(calm() ? 0 : 700, () => { fullDue = true; deckFull(); });
     }
@@ -90405,7 +90445,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * (css/phone-plates.css; plateRise). During the count the board, at the scale it had, stands centred in its room and the
  * count's free band (layout: wave 5). Wave 6: the Field of Kings' front tags count in the board's depth. Wave 7 (the owner:
  * the board "crazy small" at the Field of Kings, the score block and the cards "giant"): the board takes the full width
- * first and is centred in its room; the hand has what is left - its cards smaller, then sunk below the stage's foot
+ * first and is centred in its room; the hand has what is left - its cards smaller, down to their least at rest
  * (.pb-lift: the bar over the chips, the held card stood up whole over the chips); a boss battle's strip is compact (Total
  * and the turns on one line, the sides or fronts side by side; its details on a tap, .pb-sx) and a counsel that only
  * repeats it stands down (.pb-dup).
@@ -90473,15 +90513,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const HAND_SIDE = 15, HAND_SIDE_TAB = 20, HAND_TAB = 0.86;
   // wave 7 (2026-12-12, the owner: the board "crazy small", the cards "giant"): the board takes the full width first. The hand
   // has what that leaves: its cards at their own size (a tablet's at most HAND_TAB), smaller down to their least at rest
-  // (HAND_LIFT on a tablet, PHONE_LIFT on a phone), then sinking below the stage's foot down to PEEK of their height showing
-  // (.pb-lift: the bar stands over the chips, the held card stands up whole over the chips); only past that is the board
-  // drawn smaller (layout)
-  const HAND_LIFT = 0.62, PHONE_LIFT = 0.56, PEEK = 0.72;
-  // (uni001 stage D3, 2026-12-29: a tablet's hand shows whole - its foot, the text of the cards, fell below the screen's edge:
-  // the board is drawn a little smaller instead)
-  const PEEK_TAB = 1;
+  // (HAND_LIFT on a tablet, PHONE_LIFT on a phone: .pb-lift - the bar stands over the chips, the held card stands up over
+  // the chips); past that the board is drawn smaller (layout)
+  // (uni001, 2026-12-29 a tablet, 2026-12-31 a phone: the hand shows whole. Its foot, the text of the cards, stood below the
+  // screen's edge on boards of six rows; the board is drawn a little smaller instead, and a phone's cards at rest are 0.5, not 0.56)
+  const HAND_LIFT = 0.62, PHONE_LIFT = 0.5;
   // (board pass 2, 2026-12-13: the Flat board is dropped - the owner: "It looks weird. It takes up more space" - with it
-  // its own head room and its sunk hand, HEAD_FLAT and PEEK_FLAT)
+  // its own head room and its sunk hand)
   // (board pass 2, the owner: the score strip "a bit crowded up against the top", a large empty gap under it: the strip
   // stands as far under the top bar as over the board's back edge - layout - but never nearer that edge than the back
   // row's figures stand over it: STRIP_FIG of a tile at the board's scale, as measured on the tallest of them, the pikes)
@@ -90943,8 +90981,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const kft = B.box.querySelector('.kft');
     if (kft) ph += kft.offsetHeight + 6;
     // the room shared by the board and the hand: the board at the full width first, the hand's cards smaller to make room
-    // (wave 7: down to their least at rest, then sinking below the stage's foot - HAND_LIFT, PHONE_LIFT, PEEK; past that the
-    // board is drawn smaller); once the end begins the hand's room is the count's (no hand)
+    // (wave 7: down to their least at rest - HAND_LIFT, PHONE_LIFT; past that the board is drawn smaller, and the hand sinks
+    // below the stage's foot only where the board is at its least, BOX_MIN); once the end begins the hand's room is the count's (no hand)
     const hand = B.el.hand, kcur = +hand.style.getPropertyValue('--pb-cz') || 0.7, hh = B.end ? 0 : hand.offsetHeight;
     // (rough spots: what of the hand runs past the stage's foot - the board's room at its least, a tall strip above, wave 7's
     // sunk cards - is room the hand does not have)
@@ -90957,7 +90995,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const kt = (room - over - CARD_H * HAND_TAB - 2 * pad) / (ph + head);
     if (!B.end) {
       lift = (room - Math.max(BOX_MIN, (ph + head) * kw + 2 * pad) - over) / CARD_H < kRest;
-      if (lift) kw = Math.min(kw, (room - (tab ? over : padT) - CARD_H * kRest * (tab ? PEEK_TAB : PEEK) - 2 * pad) / (ph + head));
+      if (lift) kw = Math.min(kw, (room - over - CARD_H * kRest - 2 * pad) / (ph + head));
     }
     if (!B.end && !!B.lift !== lift) { B.lift = lift; B.root.classList.toggle('pb-lift', lift); changed = true; }
     // (rough spots, 2026-12-12: never less than the board's room at its least - css/phone-battle.css .pb-board min-height,
@@ -91276,7 +91314,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     stalls.forEach((s, i) => s.classList.toggle('ps-w2', wide[i]));
   }
 
-  G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, PEEK, PEEK_TAB, STRIP_FIG, stripGap, POP_PUNCH, POP_RISE, popFit, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
+  G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, STRIP_FIG, stripGap, POP_PUNCH, POP_RISE, popFit, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
     previewWords, plateWord, countRoom, sheet, Sheets, mounted, fitted, portrait, flat, setFlat, holding: () => hold, attached: () => !!B, ending, countBox, fireSlot, fireAt, leave,
     STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, offerWide, WIDE_STALL, storeDrawn };
 })();
