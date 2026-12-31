@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="18937d8f59";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="bc5ea7da9d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14278,6 +14278,84 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-gg .so-gb.so-seat { min-height: 30px; }
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-fb { padding: 4px 10px; }
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-own .so-gg .so-gb.so-pg .so-ph2 > .n { font-size: var(--pf-sm); }
+
+/* ---- 2026-12-31, the composed store (PC and iPad on its side; the owner: "the tabs are off to the left and the panels are all
+   lopsided and different sizes") ---- one block of two columns and two equal rows, in the middle: the tabs on its left edge, Restock
+   on its right. .ln-cmp and the width .c-n / .c-w / .c-x: leanCmp, each drawn stall's place (data-ln): leanPlan (ui/s-store.js). */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp { --ca: 240px; --cb: 700px; --cm: 260px; --cg: 12px; --bw: calc(var(--ca) + var(--cg) + var(--cb)); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp.c-w { --cb: 812px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp.c-x { --cb: 892px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp > .so-tabs { justify-self: center; width: var(--bw); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp > .so-offers.ln-off { justify-self: center; width: var(--bw); gap: var(--cg); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-offers > .so-row { gap: var(--cg); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-offers > .so-row.r1 { grid-template-columns: var(--ca) minmax(0, 1fr) !important; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-offers > .so-row.r2 { grid-template-columns: var(--lc) !important; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-row > * { min-width: 0; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-row > [data-ln~="o1"] { order: 1; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-row > [data-ln~="o2"] { order: 2; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-row > [data-ln~="o3"] { order: 3; }
+/* the generals: names on one or two lines, the portraits as large as before */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-hire .sa-offs { column-gap: 20px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off .so-hire .sa-off.hc:not(.one) { padding-left: 0; padding-right: 0; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off .so-hire .sa-off.hc:not(.one) .l1plaque.l1plaque { width: 206px; }
+/* a list: its wares side by side, one width and one height */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] :is(.so-qws, .qm-srows):is(.so-qws, .qm-srows) { display: grid; flex: 1 1 auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-content: center; align-items: stretch; gap: 0 12px; --le: 72px; --lg: 37px; --ln: 20px; --ls: 18px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] :is(.so-qws > .so-ware, .qm-orow.qm-srow):is(.so-ware, .qm-srow) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "e" "n" "d" "f"; justify-items: center; align-content: start; align-items: start; row-gap: 7px; padding: 8px 4px; text-align: center; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="tiles"] :is(.qe, .qo-e) { grid-area: e; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] :is(.qh, .qo-n):is(.qh, .qo-n) { grid-area: n !important; width: 100%; align-self: center; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="tiles"] .qh b { min-width: 0; max-width: 100%; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] :is(.qd, .qo-t):is(.qd, .qo-t) { grid-area: d; padding: 0; max-width: 100%; text-wrap: balance; text-align: center; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] :is(.qf, .qo-f):is(.qf, .qo-f) { grid-area: f; justify-self: center; align-self: end; display: grid; place-items: center; min-height: var(--b-h); margin: 4px 0 0; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] .qf :is(.qm-qna, .qm-sold) { max-width: none; font-size: 15px; text-align: center; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="tiles"] .qd .sa-tag { display: table; margin: 0 auto 4px; }
+/* one thing in the wide cell: its picture, then its words and its price */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-sb { display: flex; flex-direction: row; align-items: center; justify-content: center; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-hrow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 36px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .k-armoury .l1plaque.lg.lg { height: auto; min-height: 162px; padding-bottom: 14px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"] .ln-w { display: block; max-width: 300px; }
+.store-lean .ln-w { display: none; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-sb.qm-sb > .qm-ware { display: grid; flex: none; grid-template-columns: auto auto; grid-template-rows: 1fr auto auto 1fr; justify-content: center; column-gap: 34px; row-gap: 16px; width: auto; height: auto; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware > .qm-med { grid-area: 1 / 1 / -1 / 2; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware > .ln-w { grid-area: 2 / 2; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware > .qm-pr { grid-area: 3 / 2; justify-self: start; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-w b { font-family: var(--label); font-size: 24px; line-height: 1.12; color: var(--ink-hi, #f1dfb2); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-w p { margin: 6px 0 0; font-size: 19px; line-height: 1.28; color: var(--ink-body, #e6d7b6); text-wrap: pretty; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-w p em { font-style: normal; font-weight: 700; color: var(--ink-brass, #f3d58e); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .so-io .sa-io1.ln-io.ln-io { display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr auto auto auto auto 1fr; justify-content: center; align-content: center; justify-items: start; column-gap: 30px; row-gap: 6px; text-align: left; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .ln-io > .sa-ib.sa-ib { grid-column: 1; grid-row: 1 / -1; align-self: center; width: 108px; height: 108px; font-size: 56px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .ln-io > .n { grid-area: 2 / 2; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .ln-io > .ln-pips { grid-area: 3 / 2; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .ln-io > .ln-s.ln-s { grid-area: 4 / 2; max-width: 300px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .ln-io.ln-io > .sa-ip.sa-ip { grid-area: 5 / 2; justify-self: start; align-self: start; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-imp[data-ln~="wid"] .ln-io > .qm-stamp.qm-stamp { grid-area: 5 / 2; position: static; justify-self: start; margin: 8px 0 0; transform: rotate(-4deg); }
+/* one thing in the narrow column: under one another */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].k-pack .qm-ware { flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].k-pack .qm-pside { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].k-pack .qm-pinfo { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].k-pack .qm-pinfo :is(.w, .t) { font-size: 18px; line-height: 1.15; text-align: center; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].so-imp .so-io .ln-io.ln-io > .n { width: 100%; font-size: 22px; text-wrap: balance; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].so-imp .so-io .ln-io.ln-io > .ln-s { font-size: 18px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].ln-grow .so-grs.so-grs { flex-direction: column; gap: 10px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].ln-grow .so-grg.so-grg .vp-grid { --vt: min(40px, 120px / var(--vw, 2), 96px / var(--vh, 1)); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].ln-grow .so-grn.so-grn { flex-direction: row; align-items: center; gap: 12px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].ln-grow .so-grx.so-grx { margin: 10px 0 12px; }
+/* your formation between two others */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="mid"].ln-grow .so-grg.so-grg .vp-grid { --vt: min(52px, 104px / var(--vw, 2), 144px / var(--vh, 1)); }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="mid"].ln-grow .so-grs.so-grs { gap: 16px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="mid"].ln-grow .so-grn.so-grn b { font-size: 30px; }
+/* the other two tabs: what you hold right under the same tab line */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp > :is(.so-own.solo:has(> .so-ogs > .so-gg:is(.n1, .n2, .n3, .n4)), .so-imt:has(:is(.im-l, .im-none))) { align-items: start !important; align-content: start; align-self: start; }
+/* a long name of a pack over the narrow column: closer, then on two lines, clear of the Sale ribbon */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off :is(.so-ph .lab, .so-c .qm-sl .k) { font-size: 14px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .ln-off [data-ln~="nar"].k-pack .qm-sl .k { display: block; font-size: 13px; white-space: normal; letter-spacing: .4px; line-height: 1.25; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].sale:not(.spent) .qm-sl .k::before { content: ''; float: right; width: 46px; height: 34px; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="nar"].k-pack.sale .qm-sl { padding-right: 0; }
+/* the price straight under the portrait (an empty line of tags stood beside it) */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .so-hire .hc-t > .sa-oh:not(:has(.ln-pact)) { display: none; }
+/* the Armoury's card, bought: alone, in the middle */
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware:is(.gone, .sold)::after { content: none; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware.gone:not(:has(.ln-w)) > .qm-pr { display: none; }
+#stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .k-armoury .qm-empty > span { text-align: center; }
 </style>
 <style>
 /*
@@ -78076,6 +78154,21 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** What each stall's wares take across, in stage px: the shares of a landscape row (offersHtml). */
   const LEAN_W = { recruit: 270, hire: 860, leader: 330, armoury: 330, pack: 400, improvement: 380, quartermaster: 480, sappers: 480, grow: 310 };
   /** Level l of top as pips ('' for a single level). */
+  /** 2026-12-31, the composed store (PC and iPad on its side): the Offers tab is one block on a grid of two columns. kinds: the drawn
+   *  stalls, in slot order; wares: how many a list shows -> {size: the block's width ('n', 'w' the Royal Muster or three stalls, 'x' three with two lists), cells:
+   *  [{k, at: its place in the row, as: 'nar' (under Recruit) | 'wid' (picture left, words right) | 'mid' | 'tiles', w: its column}]}.
+   *  A stall that shows several wares is a list (LEAN_LISTS: side by side as tiles); one that shows one thing takes the narrow column
+   *  in the order of LEAN_NARROW. A new stall kind joins one of the two. null: a row this grid does not know (the old one stands). */
+  const LEAN_LISTS = ['sappers', 'quartermaster'], LEAN_NARROW = ['leader', 'improvement', 'pack', 'grow', 'armoury'];
+  function leanPlan(kinds, muster, wares) {
+    if (!kinds.length || kinds.length > 3 || kinds.some((k) => LEAN_LISTS.indexOf(k) < 0 && LEAN_NARROW.indexOf(k) < 0)) return null;
+    const by = (L) => kinds.filter((k) => L.indexOf(k) >= 0).sort((a, b) => L.indexOf(a) - L.indexOf(b)), lists = by(LEAN_LISTS), ones = by(LEAN_NARROW), n = kinds.length;
+    const NAR = 'var(--ca)', fr = (x) => 'minmax(0, ' + x + 'fr)', many = (k) => fr((wares || {})[k] || (k === 'quartermaster' ? 3 : 2)), cell = (k, as, w) => ({ k, as, w });
+    const cells = n === 1 ? [cell(kinds[0], lists.length ? 'tiles' : 'wid', fr(1))]
+      : !ones.length ? lists.map((k) => cell(k, 'tiles', many(k)))
+      : [cell(ones[0], 'nar', NAR)].concat(ones.slice(1).map((k) => cell(k, n === 2 ? 'wid' : 'mid', lists.length ? 'var(--cm)' : fr(1))), lists.map((k) => cell(k, 'tiles', many(k))));
+    return { size: n > 2 && lists.length > 1 ? 'x' : n > 2 || muster ? 'w' : 'n', cells: cells.map((c, i) => Object.assign(c, { at: i + 1 })) };
+  }
   const leanPips = (l, top) => (top > 1 ? '<span class="ln-pips" role="img" aria-label="Level ' + l + ' of ' + top + '" title="Level ' + l + ' of ' + top + '">' + Array.from({ length: top }, (x, k) => '<i' + (k < l ? ' class="on"' : '') + '></i>').join('') + '</span>' : '');
   /** `take` of `show` cards as small cards, the ones you keep lit (more than six: the count). */
   const leanTake = (take, show, words) => '<span class="t ln-n" role="img" aria-label="' + esc(words) + '" title="' + esc(words) + '">' +
@@ -79388,8 +79481,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (x.spent) return '<div class="qm-ware gone"><div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr"></div></div>';
       const ok = R.canBuySlot(v, x.i, it.pick);
       return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="recruits" data-i="' + it.vi + '" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(wareSay(it.item, T)) + '">' +
-        '<div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + pill(wareVerb('recruits'), it.price, ok) + '</div></div>';
+        '<div class="qm-med">' + card(it.item, { T, run }) + '</div>' + (lean() && x.kind === 'armoury' ? leanWords(it.item) : '') + '<div class="qm-pr">' + pill(wareVerb('recruits'), it.price, ok) + '</div></div>';
     }
+    /** (lean) The words beside a card that has the wide cell of the composed store (drawn there only: css .ln-w). */
+    const leanWords = (it) => { const c = leanCard(it), d = it.kind === 'ware' ? C.QM.desc(it.id, tunOf(run)) : it.kind === 'improvement' ? impView(T, it.id, 1).desc : ''; if (d) c.text = d; return '<div class="ln-w"><b>' + esc(c.name) + '</b><p>' + emph(c.text) + '</p></div>'; };
     function hireHtml(v, x, dl) {
       if (!x.items.length) return '<div class="qm-empty pl">' + icon('general') + '<span>None for hire</span></div>';
       const many = x.items.length > 1;
@@ -79927,6 +80022,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       drawn.sort((a, b) => at(a.k) - at(b.k));
       return { top, drawn, chests: P.chests };
     }
+    /** leanPlan of the offers O, or null: a store whose top row is not Recruit and the hire, with a chest line, or one stall kind too many. */
+    function leanGrid(O) {
+      if (O.curated || O.chests.length || O.top.map((e) => e.k).join() !== 'recruit,hire') return null;
+      const sap = O.drawn.find((e) => e.k === 'sappers'), q = R.qmOf ? R.qmOf(run) : null, rm = services(run).some((x) => x.id === 'remove') || (run.store && run.store.removeSpent);
+      return leanPlan(O.drawn.map((e) => e.k), ((O.top[1].x || {}).items || []).length > 2, { sappers: sap ? sap.cell.xs[0].items.length : 0, quartermaster: (q ? q.wares.length : 0) + (rm ? 1 : 0) });
+    }
+    /** The composed store stands (every tab: the tab row keeps its place): lean, landscape, not a phone on its side (its stage is
+     *  drawn at under 62 % of its size, as in the battle: the rows of before). */
+    const leanCmp = (v, stalls) => { const p = lean() && !tall() && !phoneOn() && scale() >= 0.62 ? leanGrid(offerStalls(v, stalls)) : null; return p ? ' ln-cmp c-' + p.size : ''; };
     function offersHtml(v, stalls, dealCls, bar) {
       const O = offerStalls(v, stalls);
       const one = (e, row) => {
@@ -79952,9 +80056,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const mu = O.top.some((e) => e.k === 'hire' && ((e.x || {}).items || []).length > 2);
       // (2026-12-30, the lean store in landscape: each stall as wide as what it holds, LEAN_W)
       if (lean() && !tall() && !phoneOn()) {
+        // (2026-12-31: each drawn stall's place in the composed block, data-ln; read by css under .ln-cmp only)
+        const plan = leanGrid(O), tag = (e) => { const c = plan && plan.cells.find((y) => y.k === e.k); return c ? one(e, 2).replace('class="', 'data-ln="' + c.as + ' o' + c.at + '" class="') : one(e, 2); };
         const cs = (xs, x) => xs.map((e) => 'minmax(0, ' + (LEAN_W[e.k] || 340) + 'fr)').join(' ') + (x ? ' minmax(0, 340fr)' : '');
         return '<div class="so-offers ln-off' + (mu ? ' mu' : '') + (bar ? ' rsb' : '') + '">' + (bar || '') + '<div class="so-row r1" style="grid-template-columns:' + cs(O.top) + '">' + O.top.map((e) => one(e, 1)).join('') + '</div>' +
-          '<div class="so-row r2 n' + O.drawn.length + '" style="grid-template-columns:' + (cs(O.drawn, ch) || '1fr') + '">' + O.drawn.map((e) => one(e, 2)).join('') + ch + '</div></div>';
+          '<div class="so-row r2 n' + O.drawn.length + '" style="' + (plan ? '--lc:' + plan.cells.map((c) => c.w).join(' ') + ';' : '') + 'grid-template-columns:' + (cs(O.drawn, ch) || '1fr') + '">' + O.drawn.map(tag).join('') + ch + '</div></div>';
       }
       const d4 = O.drawn.length + (ch ? 1 : 0) > 3; // portrait: four stalls or more stand two by two (store.css)
       // (tri001 rules 2: a Recruit with its type chips beside the card takes a wider first column; 2026-11-29: not in the
@@ -80294,7 +80400,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // top bar holds the run (title, track, deck, gold, debt, help, menu, March On); Restock heads the offers it re-rolls
       layer.innerHTML = app.topbar({ title: 'Store', leanSub: 'Next: Battle ' + next, sub: (phoneOn() ? 'Next: Battle ' : 'Then march to Battle ') + next /* (uni001 stage E5: the phone's bar cut the long one) */, battle: next, deck: deckOfCap(v), deckTitle: 'View deck: ' + (v.deck || []).length + (R.deckCapOf(v) ? ' of ' + R.deckCapOf(v) : '') + ' cards' }) +
         // tri001 (2026-11-30): the tab row (the two tabs; on Offers Restock), then the tab on show
-        '<div class="so-one t' + tab + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
+        '<div class="so-one t' + tab + leanCmp(v, stalls) + '">' + tabsHtml(v, rsHtml) + (tab === 2 ? ownHtml(v, gi) : tab === 3 ? impTabHtml(v) : offersHtml(v, stalls, dealCls, '')) + '</div>';
       // (March On at the top bar's end, as the owner's mock; on the portrait stage, under your army)
       const res = layer.querySelector('.top2 .res'), one = layer.querySelector('.so-one');
       if (tall() && one) one.insertAdjacentHTML('beforeend', go); else if (res) res.insertAdjacentHTML('beforeend', go);
@@ -80537,9 +80643,17 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         if (p.scrollHeight > p.clientHeight + 1 || (ws && ws.scrollHeight > ws.clientHeight + 1) || (ws && Array.from(ws.children).some((x) => x.scrollHeight > x.clientHeight + 1))) p.classList.add('tight');
       });
     }
+    /** The composed store: the names and the lines of a list's tiles level; a name whose longest word is wider than its room, smaller. */
+    function fitTiles(off) {
+      off.querySelectorAll('[data-ln] :is(.qh b, .qo-n, .ln-io .n)').forEach((b) => {
+        b.style.fontSize = '';
+        for (let z = parseFloat(getComputedStyle(b).fontSize) || 0; z > 15 && b.scrollWidth > b.clientWidth + 1;) b.style.fontSize = --z + 'px';
+      });
+      leanLevel(Array.from(off.querySelectorAll('[data-ln~="tiles"] :is(.so-ware, .qm-srow)')), ['.qh, .qo-n', '.qd, .qo-t.short']);
+    }
     /** Generals side by side (plaques ps): one height for every name and every line, so faces, names, lines and prices stand level. */
-    function leanLevel(ps) {
-      ['.gn', '.ge'].forEach((q) => {
+    function leanLevel(ps, qs) {
+      (qs || ['.gn', '.ge']).forEach((q) => {
         const e = ps.map((p) => p && p.querySelector(q)).filter(Boolean);
         e.forEach((x) => { x.style.minHeight = ''; });
         const h = Math.max(0, ...e.map((x) => x.offsetHeight));
@@ -80568,6 +80682,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (own) own.classList.add('ln-set');
       const off = layer.querySelector('.ln-off');
       if (!off) return;
+      // (the composed store: its cells have their size already, and only what they hold is fitted to them)
+      if (layer.querySelector('.ln-cmp')) { fitStalls(off); fitTiles(off); return; }
       off.classList.remove('ln-set');
       fitStalls(off);
       off.classList.add('ln-set');
@@ -80578,10 +80694,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         row.querySelectorAll(':scope > .sa-cell').forEach((cell) => {
           const sb = cell.querySelector('.qm-sb'), meds = sb ? Array.from(sb.querySelectorAll('.qm-med')) : [];
           if (meds.length !== 1 || cell.querySelector('.l1plaque')) return;
-          const under = !cell.classList.contains('k-pack');   // (a card: its price under it, centred; a pack: beside it, with what it holds)
+          const side = cell.closest('.ln-cmp') ? cell.matches('[data-ln~="wid"]') : cell.classList.contains('k-pack'), under = !side;   // (the composed store: beside it in the wide cell alone; before it, a card: its price under it, centred; a pack: beside it, with what it holds)
           cell.classList.add(under ? 'ln-under' : 'ln-side');
           const w = sb.clientWidth, h = sb.clientHeight;
-          if (cell.classList.contains('k-pack')) setZ(meds, Math.max(0.5, Math.min(1.7, h / 196, (w - 176) / 150)).toFixed(2));
+          if (cell.classList.contains('k-pack')) setZ(meds, Math.max(0.5, side ? Math.min(1.7, h / 196, (w - 176) / 150) : Math.min(1.1, (h - 146) / 170, w / 160)).toFixed(2));
           else cards.push({ meds, z: Math.min(1.3, (h - 66) / 256, w / 186) });
         });
         const z = Math.max(0.5, Math.min.apply(null, cards.map((c) => c.z).concat(1.3))).toFixed(2);
@@ -82629,7 +82745,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       '<div class="so-orw n' + Math.min(3, o.held) + '">' + (o.held ? o.list.map(col).join('') : '<p class="so-ort">No order in your deck.</p>') + '</div>' +
       '<p class="so-ofo">Play ' + (o.slots === 1 ? 'one order' : o.slots === 2 ? 'two orders' : o.slots + ' orders') + ' a battle, from your hand. It does not use your turn, and it is back in your deck after the battle.</p></section></div>';
   }
-  globalThis.L1Store = { receipt, packTier, packPlan, ordersTabOn, ordersCount, ordersSay, ordersTabHtml, actLine, ONE_PRESS, BIG_BUY, asksFirst, FEE_LINE, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, hardPress, pressGuard, whyNot, wareWhy, leaverOf, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { leanPlan, LEAN_LISTS, LEAN_NARROW, receipt, packTier, packPlan, ordersTabOn, ordersCount, ordersSay, ordersTabHtml, actLine, ONE_PRESS, BIG_BUY, asksFirst, FEE_LINE, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, hardPress, pressGuard, whyNot, wareWhy, leaverOf, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
