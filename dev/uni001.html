@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="bc5ea7da9d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="dece7ff4a3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14278,6 +14278,15 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-gg .so-gb.so-seat { min-height: 30px; }
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-fb { padding: 4px 10px; }
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-own .so-gg .so-gb.so-pg .so-ph2 > .n { font-size: var(--pf-sm); }
+/* 2026-12-31 (the owner, on his phone: "label and cards overlap"): a stall's label has a line of its own at every step, the card
+   with what stands out of its top corners (its power, a crown: some 20 px of the card's own) all under it. The margin is in the card's px (zoom) */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .qm-ware > .qm-med:not(.qm-obj) { margin-top: 24px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware > .qm-med:not(.qm-obj) { margin-top: 24px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-offers .ps-f2 .qm-ware > .qm-med:not(.qm-obj) { margin-top: 24px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="4"]) .so-offers .so-row > .ps-f2.sa-cell:not(.w2) > .qm-sl { height: auto; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-row > * > .sa-ph, #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .so-row > .k-sappers > .qm-sl { margin-bottom: 6px; }
+/* (a legendary general of the Royal Armoury: his crown stands higher over his plaque) */
+#stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store .so-offers .qm-hrow > .qm-med:has(> .l1plaque.lg) { margin-top: 12px; }
 
 /* ---- 2026-12-31, the composed store (PC and iPad on its side; the owner: "the tabs are off to the left and the panels are all
    lopsided and different sizes") ---- one block of two columns and two equal rows, in the middle: the tabs on its left edge, Restock
@@ -14488,6 +14497,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 .ttf-lean .sc-objs.bo .ln-ob .bo-top .bo-hd { margin: 0; flex: none; }
 .ttf-lean .sc-objs.bo .ln-ob .bo-rw { font-size: 15px; line-height: 1.1; white-space: nowrap; }
 .ttf-lean .sc-objs.bo .ln-ob .bo-g { display: block; }
+/* 2026-12-31: a scenario's banner on one line, or its rule alone (ui/phone.js callLine) */
+#stage.ttf-lean[data-portrait] .sgcall.scb.ln-1 { white-space: nowrap; }
+#stage.ttf-lean[data-portrait="phone"] .sgcall.scb.ln-1 { gap: 5px; padding-left: 9px; padding-right: 11px; }
+#stage.ttf-lean[data-portrait="phone"] .sgcall.scb.ln-1 b { letter-spacing: 0; }
+#stage.ttf-lean[data-portrait] .sgcall.scb.ln-r > :is(b, .sep) { display: none; }
 #stage.ttf-lean[data-portrait] .sc-objs.bo .ln-ob .bo-top { order: 1; margin: 0 0 0 auto; }
 #stage.ttf-lean[data-portrait] .sc-objs.bo .ln-ob .ln-more { order: 2; flex: 1 0 100%; }
 
@@ -14573,6 +14587,26 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .wm.lm-on.tall .wm-tools { display: none; }
 #stage.ttf-lean .wm.lm-on.tall .wr { padding: 0; }
 #stage.ttf-lean .wm.lm-on.tall .tw-whole { min-width: 48px; display: grid; place-items: center; font-size: 24px; }
+/* 2026-12-31 (the owner, on his phone: "the world map and report touch"): the button whole on the map, 10 px off its foot, and
+   13 px of the page between the map and the report (its torn edge stands 3 px over its box) */
+#stage.ttf-lean .wm.lm-on.tall .tw-whole { margin-top: -54px; margin-bottom: 23px; }
+#stage.ttf-lean .wm.lm-on.tall .tw-map + .tw-side { margin-top: 13px; }
+/* (an upright iPad: its longest report, a scenario's, still fits) */
+#stage.ttf-lean[data-portrait="tablet"] .wm.lm-on.tall .tw-side { margin-bottom: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .wm.lm-on.tall .tw-whole { margin-bottom: 20px; }
+#stage.ttf-lean[data-portrait="tablet"] .wm.lm-on.tall .wr-cards > .sr.lm { padding-bottom: 6px; }
+
+/* the slim bar on an upright phone: with the way back to the store or the orders in it the chips stand closer, so that the
+   title is whole; a title still too long for its room takes a second line, never three dots */
+#stage.ttf-lean[data-portrait="phone"] .top2:has(.wm-store, .ords) { padding: 0 4px 0 6px; gap: 5px; }
+#stage.ttf-lean[data-portrait="phone"] .top2:has(.wm-store, .ords) .res { gap: 4px; }
+#stage.ttf-lean[data-portrait="phone"] .top2:has(.wm-store):has(.ords) .res { gap: 3px; }
+#stage.ttf-lean[data-portrait="phone"] .top2:has(.wm-store):has(.ords) .chip2 { min-width: 40px; padding: 0 4px; gap: 2px; }
+/* (the store's deck chip is the widest, "50 / 70": its chips close up whenever the orders are there; "Next: Battle 9" one line) */
+#stage.ttf-lean[data-portrait="phone"] .store-lean > .top2:has(.ords) .res { gap: 3px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean > .top2:has(.ords) .chip2 { min-width: 40px; padding: 0 4px; gap: 2px; }
+#stage.ttf-lean[data-portrait="phone"] .store-lean > .top2 .where span { display: block; white-space: nowrap; letter-spacing: 0; }
+#stage.ttf-lean[data-portrait="phone"] .top2:not(.rp-top) .where b:only-child { white-space: normal; text-overflow: clip; }
 
 /* ==== the title (s-home.js draw, coalition.js leanPick, runboard.js) ==== */
 #stage.ttf-lean .hm-lrecs { padding: 12px 10px; }
@@ -67322,6 +67356,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const over = !!(R && R.battleOver && R.battleOver(st));
     // (the note once, under the last objective the countdown lists)
     const ids = cd && cd.rows ? sc.objectives.map((o, k) => 'ob:' + k).filter((id) => cd.rows[id]) : [];
+    // (2026-12-31: a phone's banner may leave the scenario's name out: a goal that does not say it has it under the tap)
+    const named = sc.objectives.some((o) => String(o.goal || '').indexOf(sc.name) === 0);
     return '<div class="sc-objs" data-r="objs">' + (ln ? '' : '<div class="lab">' + icon('flag') + esc(sc.name) + '</div>') + sc.objectives.map((o0, k) => {
       const o = over && !o0.met ? Object.assign({}, o0, { failed: true }) : o0;
       const cls = o.failed ? ' fail' : o.met ? ' met' : '', left = (o.by || 1) - (st.turn || 0);
@@ -67335,7 +67371,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // (lean, 2026-12-30: the goal and its count; a tap opens the rest, with the scenario's own rule under the last one; a
       // countdown gone amber or red, a Seize running out and a goal that failed say so in full unasked)
       if (ln) {
-        const ct = /\d+\/\d+/.exec(sub || ''), ask = askOf(o.goal), more = [ask === o.goal ? '' : o.goal, String(sub || '').replace(/ · (\d+ turns left|last turn to seize)$/, ''), ox ? ox.replace(/<[^>]*>/g, '').replace(/^ · /, '').replace(/^y/, 'Y') : ''].concat(k === sc.objectives.length - 1 ? [scenHint(st)] : []).filter(Boolean);
+        const ct = /\d+\/\d+/.exec(sub || ''), ask = askOf(o.goal), more = [ask === o.goal ? '' : o.goal, String(sub || '').replace(/ · (\d+ turns left|last turn to seize)$/, ''), ox ? ox.replace(/<[^>]*>/g, '').replace(/^ · /, '').replace(/^y/, 'Y') : ''].concat(k === sc.objectives.length - 1 ? [scenHint(st), named ? '' : sc.name] : []).filter(Boolean);
         const tl = o.kind === 'seize' && !o.met && !o.failed ? '<span class="ocd">' + (left > 1 ? left + ' turns left' : 'Last turn to seize') + '</span>' : cdl && cd.state !== 'ok' ? cdl : '';
         return '<div class="sc-ob ln-ob' + cls + cdc + (o.kind === 'seize' && !o.met && !o.failed && left <= 1 ? ' warn' : '') + '" data-kind="' + o.kind + '" data-a="obx" role="button" tabindex="0" aria-label="' + esc(ask + '. ' + more.join('. ')) + '"><span class="oi">' + icon(o.failed ? 'xmark' : o.met ? 'check' : 'flag') + '</span>' +
           '<span class="ot">' + esc(ask) + tl + '<span class="ln-more">' + more.map((x) => '<small>' + esc(x) + '</small>').join('') + '</span></span>' + (ct ? '<b class="ln-ct">' + ct[0] + '</b>' : '') + '</div>';
@@ -91681,6 +91717,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // shows its details - the scoring rule, the objective's line - while tapped open or a front's twist is named: .pb-sx)
     B.root.classList.toggle('pb-dup', dupCall(st, run));
     B.root.classList.toggle('pb-sx', !!B.sx || !!B.el.score.querySelector('.kf-side.open'));
+    callLine();
     callSlot();
     // the bar
     const held = ctl.held !== null && ctl.held !== undefined, card = held && st.offer ? st.offer[ctl.held] : null;
@@ -91720,6 +91757,20 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       B.dupText = cn && (cn.kind === 'kings' || cn.kind === 'siege') && !cn.tone ? cn.text : null;
     }
     return !!B.dupText && n.textContent === B.dupText;
+  }
+  /** 2026-12-31 (the owner, lean: "no need to have it on two lines"): a scenario's banner on one line - its name as wide as it
+   *  is, the rule after it (.ln-1); no room for both: the rule alone (.ln-r), the name a tap on the score strip's goal away. */
+  function callLine() {
+    const n = B.end ? null : B.el.over.querySelector('.sgcall');
+    if (!n) return;
+    const on = !!(G.L1App && L1App.lean && L1App.lean()) && n.classList.contains('scb') && !!n.querySelector('.sep');
+    n.classList.remove('ln-r');
+    n.classList.toggle('ln-1', on);
+    if (!on) return;
+    // (its words against its own right padding: a flex row's words run out over the padding before scrollWidth tells)
+    const g = document.createRange(), r = n.getBoundingClientRect(), k = r.width / (n.offsetWidth || 1) || 1;
+    g.selectNodeContents(n);
+    if (g.getBoundingClientRect().right > r.right - (parseFloat(getComputedStyle(n).paddingRight) - 1) * k) { n.classList.remove('ln-1'); n.classList.add('ln-r'); }
   }
   /** The boss's banner's slot (sync): --pb-cs its height (0: none, .pb-call off), --pb-cy its top (stage px: under the strip). */
   function callSlot() {
