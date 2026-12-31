@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="4272eda7c9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="c5954316d9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15405,6 +15405,52 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 /* an iPad upright: a larger shape on its card */
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-grow .mo-opts.vp-opts.n3 .vp-card { grid-template-columns: 300px minmax(0, 1fr); }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-grow .vp-card .vp-grid { --vt: min(54px, calc(272px / var(--vw) - 4px), calc(112px / var(--vh) - 4px)); }
+</style>
+<style>
+/*
+ * Take the Field: Extreme Variety - css/phone-side.css
+ * A phone on its side, lean screens only (2026-12-31): nothing scrolls, is cut or lies over another thing that need not. The stage is
+ * 820 px high there, drawn at under half size, so a phone's 375 px are what a PC's 820 are; what is spare is width.
+ * The scope, every rule under it: a window lying down and no more than 480 px high (phones: 325 with the browser's bars to 440). Every
+ * iPad and PC window is higher. Three things are measured in js instead, where the stage is drawn that small: the generals over the
+ * orders (fitGens) and the opened formation under Undo (placeRef), both ui/battle.js, and a run won with eight generals (placeTable,
+ * ui/s-moments.js).
+ */
+@media (orientation: landscape) and (max-height: 480px) {
+  /* a chest: the way out beside the choice, as on a pack, and larger; the faces clear of the title */
+  #stage.ttf-lean:not([data-portrait]) .chx.cer > .chx-mid { top: 138px; height: 478px; }
+  #stage.ttf-lean:not([data-portrait]) .chx.cer > .chx-ft { top: 624px; }
+  #stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft > .chx-r { width: 860px; gap: 8px 16px; }
+  #stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft > .chx-r > .btn.chx-b { min-height: 72px; padding: 0 26px; font-size: 24px; }
+  #stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft > .chx-r > .btn.chx-b.chx-takeb { min-width: 230px; }
+  #stage.ttf-lean:not([data-portrait]) .chx.cer .chx-ft > .chx-r > .chx-note { order: 3; font-size: 21px; }
+
+  /* seven or eight generals to choose among: four a row, their buttons in the window */
+  #stage.ttf-lean:not([data-portrait]) .qm-pop > .qm-modal.qm-rview:has(.qm-its > :nth-child(7)) { width: 1240px; left: calc(50% - 620px); }
+  #stage.ttf-lean:not([data-portrait]) .qm-pop > .qm-modal.qm-rview:has(.qm-its > :nth-child(7)) .qm-its { max-width: none; }
+
+  /* what the run owns: seven generals or more, seven improvements or more, in two columns */
+  #stage.ttf-lean:not([data-portrait]) .pnl.fdraw.ow:has(.ow-b > :nth-child(7)) { width: 940px; }
+  #stage.ttf-lean:not([data-portrait]) .fdraw.ow .ow-b:has(> :nth-child(7)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #stage.ttf-lean:not([data-portrait]) .l1-modal > .modal:has(.b-imps > :nth-child(6)) { left: calc(50% - 600px) !important; top: 16px !important; width: 1200px !important; }
+  #stage.ttf-lean:not([data-portrait]) .l1-modal > .modal:has(.b-imps > :nth-child(6)) :is(.mrow, .mbtns) { margin-top: 16px; }
+  #stage.ttf-lean:not([data-portrait]) .b-imps:has(> :nth-child(6)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 28px; max-height: 590px; }
+
+  /* a formation opened in battle with seven sizes and the next one, or more: its sizes on two lines, no × over the next */
+  #stage.ttf-lean:not([data-portrait]) .fref.fban .fbl.ref:has(> .fbt:nth-child(8)) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 4px; }
+
+  /* its largest sizes at rest, four tiles a row: a wide shape stays inside its tile */
+  #stage.ttf-lean:not([data-portrait]) .fcol .fcl:has(> .lnsz:nth-child(7)) .l1plaque.form.lnsz:nth-child(n+7) .gp.gform .l1fex { --fc: 9px; }
+
+  /* Help's Contents: its groups in four columns, all in view */
+  #stage.ttf-lean:not([data-portrait]) .l1help .h-toc { columns: 4; column-gap: 22px; max-width: none; zoom: 1.14; }
+
+  /* a report with every line opened: its lines closer, so the March button stays in view */
+  #stage.ttf-lean:not([data-portrait]) .wm.lm-on .lm-more small { margin-top: 2px; line-height: 1.14; }
+
+  /* the Daily's leaderboard: its foot in the window */
+  #stage.ttf-lean:not([data-portrait]) .dy:not(.dy-end) .pnl.dy-board { max-height: calc(738px / clamp(1, var(--rk, 1) * .97, 1.2)); }
+}
 </style>
 <!-- shared painted art (figures, props, ground) -->
 <script>
@@ -68470,9 +68516,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         S.lane = null;
       }
       fitLines(g);
-      if (g.offsetTop + g.offsetHeight <= room) return true;
+      // (2026-12-31: on a phone on its side the orders under seven generals lay over the last one: their height counts, and a
+      // column made tight for them is drawn as large as it then fits)
+      const kb = L.on && stageK() < 0.62 && el.kbar && el.kbar.children.length ? el.kbar.offsetHeight + 12 : 0, foot = () => g.offsetTop + g.offsetHeight + kb;
+      if (foot() <= room) return true;
       g.classList.add('tight');
-      if (g.offsetTop + g.offsetHeight > room) g.classList.add('tighter');
+      if (foot() > room) g.classList.add('tighter');
+      if (kb) { L.zl = Math.max(1, Math.floor(Math.min(L.cl, (room - 96) / (g.offsetHeight + kb - 12)) * 100) / 100); leanVars(); }
       fitLines(g);
       return true;
     }
@@ -68664,7 +68714,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       n.style.maxHeight = Math.max(160, bot - 90) + 'px';
       // (taller than the room under the score panel: its compact look - the shape a size smaller, the gaps closed up - and
       // only past that over the score panel's foot)
-      const room = bot - (el.score.offsetTop + el.score.offsetHeight + 8);
+      // (2026-12-31, a phone on its side: under Undo and Call for Aid, which the card would otherwise lie half over)
+      const over = L.on && stageK() < 0.62 && el.acts.children.length ? el.acts : el.score, room = bot - (over.offsetTop + over.offsetHeight + 8);
       // 2026-12-04 (the owner, the card cutting through the score panel's objective: "that's not right"): the card stays under
       // the score panel - its compact look, then without its rule line (.cmp2: the units line says the types), then drawn
       // smaller (never under REF_MIN of its size); only past all that over the score panel's foot. Its height is read as
@@ -70818,6 +70869,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           el.kbar.classList.toggle('klast', !!h && (kitLast() || canWait()));
           if (!!h !== had) S.lane = null;
           fitKit();
+          if (L.on && stageK() < 0.62) fitGens();
         }
       }
       placeSig();
@@ -86742,7 +86794,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       let sh0 = sideOf(TL.side);
       const r = lay('row', best.sw);
       // (2026-12-31, lean: a dispatch too tall for the room over the scraps stood under the top bar: its two numbers go side by side)
-      if (isLean(app) && !sm && sh0 + G0 + r.h > Hc + 1) { mo.classList.add('sd2'); sh0 = sideOf(TL.side); }
+      if (isLean(app) && sh0 + G0 + r.h > Hc + 1) { mo.classList.add('sd2'); sh0 = sideOf(TL.side); }
       const zs = sm ? Math.max(1, Math.min(1.35, (Wc - cw - G0) / TL.side, ch / sh0)) : 1, sh = sh0 * zs, sw = TL.side * zs;
       if (zs > 1) { side.style.transformOrigin = '0 0'; side.style.scale = zs.toFixed(3); }
       const topH = Math.max(ch, sh), y0 = Y + (Hc - (topH + G0 + r.h)) / 2, x0 = TL.pad + (Wc - (cw + G0 + sw)) / 2;
