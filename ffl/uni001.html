@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="f169903981";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="187d17ffd9";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13629,6 +13629,20 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) { height: 26px; gap: 7px; font-size: 24px; }
 #stage .store-lean .so-one .ln-off :is(.qm-pill .p, .qm-mb .qm-mp) .ic { width: 21px; height: 21px; font-size: 21px; }
 #stage .store-lean .so-one .ln-off :is(.so-qm .so-ware .qm-mb.qm-tbtn, .so-imp .sa-io1 .sa-ip .qm-pill, .sa-cell .qm-pr) { height: var(--b-h); }
+/* (once its wares have their size: every stall as wide as what it holds, the rows in the middle, 2026-12-31, the owner: "not a huge
+   fan of these store stalls stretched out to fill the space") */
+#stage .store-lean .so-one .so-offers.ln-set { grid-template-rows: auto auto; align-content: center; }
+#stage .store-lean .so-one .so-offers.ln-set.rsb { grid-template-rows: auto auto auto; }
+#stage .store-lean .so-one .ln-set > .so-row { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: auto; justify-content: center; }
+#stage .store-lean .so-one .ln-set > .so-row > * { min-width: 170px; padding-left: 22px; padding-right: 22px; }
+#stage .store-lean .so-one .ln-set .so-hire .sa-offs { justify-content: center; column-gap: 26px; }
+#stage .store-lean .so-one .ln-set :is(.so-qm .so-ware .qd, .qm-orow .qo-t, .ln-io .ln-s) { max-width: 24em; }
+/* (your generals, your improvements: the same, a panel as wide as what it holds) */
+#stage:not([data-portrait]) .store-lean .so-one .so-own.solo.ln-set { justify-self: center; width: max-content; max-width: 100%; }
+#stage:not([data-portrait]) .store-lean .so-one .so-own.solo.ln-set .so-gb { padding-left: 22px; padding-right: 22px; min-width: 250px; box-sizing: border-box; }
+#stage:not([data-portrait]) .store-lean .so-one .so-imt { justify-self: center; width: max-content; max-width: 100%; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim :is(.im-l, .im-none) { min-width: 560px; }
+#stage:not([data-portrait]) .store-lean .so-one .so-oim .im-t p { max-width: 26em; }
 /* a card or a pack, its price beside it */
 #stage .store-lean .so-one .ln-side .qm-ware { flex-direction: row; align-items: center; justify-content: center; gap: 24px; }
 #stage .store-lean .so-one .ln-under .qm-ware { flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
@@ -13819,7 +13833,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oh .so-h { font-size: 20px; }
 #stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oh .so-h i { font-size: 21px; }
 /* 2026-12-31: a few improvements stand larger in the wide store */
-#stage:not([data-portrait]) .store-lean .so-one .so-imt .im-l:not(:has(> :nth-child(5))) { zoom: 1.28; }
+#stage[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-imt .im-l:not(:has(> :nth-child(5))) { zoom: 1.28; }
 </style>
 <style>
 /*
@@ -13851,6 +13865,10 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .ttf-lean:not([data-portrait]) .scorep .sc-tgt { font-size: 30px; }
 .ttf-lean .scorep .lab.ln-wg:empty { display: none; }
 .ttf-lean:not([data-portrait]) .scorep .lab.sc-ml { margin-top: 8px; }
+.ttf-lean:not([data-portrait]) .scorep .sc-tgt { margin-top: 0; }
+.ttf-lean:not([data-portrait]) .scorep:not(.cmp1):not(.cmp2) .sc-tot:not(.sgtot) { min-height: 74px; margin-top: 12px; line-height: .8; }
+.ttf-lean:not([data-portrait]) .scorep .sc-tot:is(.xlong, .xxlong):not(.sgtot) { row-gap: 12px; }
+.ttf-lean:not([data-portrait]) .scorep .tn { margin-top: 8px; }
 .ttf-lean .sc-ob.ln-ob { cursor: pointer; }
 .ttf-lean .sc-ob.ln-ob .ln-ct { flex: none; margin-left: auto; font-size: 17px; font-weight: 700; }
 .ttf-lean .sc-ob.ln-ob .ln-more { display: none; }
@@ -13862,6 +13880,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 /* ---- the formation: its sizes as tiles, each its shape and its × ---- */
 .ttf-lean .fcol.fbcol .fcnt { font-size: 18px; font-weight: 700; color: var(--ink); }
 .ttf-lean .fcol .fcl:has(> .lnsz) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
+/* one size held: its tile on its side, a single low row (shape, its ×, its experience), so the panel is no taller than that */
 .ttf-lean .fcol .fcl:has(> .lnsz:only-child) { grid-template-columns: minmax(0, 1fr); }
 .ttf-lean .fcol .fcl:has(> .lnsz:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ttf-lean .fcol .fcl:has(> .lnsz:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -13872,11 +13891,13 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 .ttf-lean .fcol .l1plaque.form.lnsz .gp.gform .l1fex { --fc: 13px; gap: 2px; padding: 0; }
 .ttf-lean .fcol .fcl:has(> .lnsz:nth-child(5)) .l1plaque.form.lnsz .gp.gform .l1fex { --fc: 11px; }
 .ttf-lean .fcol .l1plaque.form.lnsz.fbtop .gp.gform .l1fex { --fc: 11px; }
-/* one size held: the whole width is its own, so its shape is drawn large */
-.ttf-lean .fcol .fcl > .l1plaque.form.lnsz.fbtop:only-child .gp.gform .l1fex { --fc: 24px; gap: 3px; }
 .ttf-lean .fcol .lnsz .lnxp { display: flex; align-items: center; gap: 5px; width: 100%; padding: 0 4px; box-sizing: border-box; }
 .ttf-lean .fcol .lnsz .lnxp .fxpb.chip { position: static; flex: 1; width: auto; height: 7px; margin: 0; }
 .ttf-lean .fcol .lnsz .lnxp b { font-size: 14px; line-height: 1; }
+
+#stage.ttf-lean:not([data-portrait]) .fcol .fcl > .l1plaque.s-chip.lnsz:only-child { flex-direction: row; gap: 10px; padding: 8px 12px; }
+#stage.ttf-lean:not([data-portrait]) .fcol .fcl > .lnsz:only-child > .gp.gform { flex: none; width: auto; min-height: 0; margin: 0; }
+#stage.ttf-lean:not([data-portrait]) .fcol .fcl > .lnsz:only-child .lnxp { flex: 1 1 0; width: auto; min-width: 0; padding: 0; }
 
 /* ---- the keys under the panel: one family ---- */
 .ttf-lean:not([data-portrait]) .acts { gap: 8px; }
@@ -13948,19 +13969,6 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait] .sc-objs.bo .ln-ob .bo-top { order: 1; margin: 0 0 0 auto; }
 #stage.ttf-lean[data-portrait] .sc-objs.bo .ln-ob .ln-more { order: 2; flex: 1 0 100%; }
 
-/* ==== 2026-12-31 (owner: "there's a lot of empty space everywhere"): one or two generals stand as medallions down the free column,
-   three to six as larger chips; seven and more keep the chip's size, so the column still holds a full set ==== */
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(7))) .l1plaque.s-chip { height: 88px; border-radius: 44px 14px 14px 44px; padding-right: 9px; gap: 8px; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(7))) .l1plaque.s-chip .gp { width: 76px; height: 76px; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(7))) .l1plaque.s-chip .gw { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) { gap: 18px; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip { flex-direction: column; justify-content: center; height: auto; min-height: 236px; padding: 14px 12px; gap: 10px; border-radius: 14px; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip .gp { width: 116px; height: 116px; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip .gt { flex: none; width: 100%; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip :is(.gn, .gn.n3, .gn.n4, .gn.w1) { font-size: 17px; letter-spacing: 0; text-align: center; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip .gw { font-size: 15px; line-height: 1.15; text-align: center; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip > .l1fx { height: 32px; font-size: 21px; border-radius: 16px; padding: 0 13px; }
-.ttf-lean .ln-land > .gens:not(:has(> :nth-child(3))) .l1plaque.s-chip > .lvl { left: calc(50% - 66px); right: auto; top: 106px; bottom: auto; margin: 0; }
 /* an iPad upright: the Victory plate whole, nothing under its foot */
 #stage.ttf-lean[data-portrait="tablet"] > .screen.pb-on > [data-r="over"] > .pnl.endplate.vic-plate { top: 440px; max-height: 676px; }
 #stage.ttf-lean[data-portrait="tablet"] > .screen.pb-on > [data-r="over"] > .pnl.endplate.vic-plate.crest > .pp-scr { padding-top: 28px; }
@@ -13972,7 +13980,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * nothing here applies.
  */
 
-/* ==== the map: one report, as tall as the sheet beside it (s-map.js leanCard) ==== */
+/* ==== the map: one report, as tall as what it says (s-map.js leanCard) ==== */
 #stage.ttf-lean .lm-land { --lm-name: 30px; --lm-big: 42px; --lm-row: 21px; --lm-sm: 17px; }
 #stage.ttf-lean .lm { --lm-name: 24px; --lm-big: 32px; --lm-row: 18px; --lm-sm: 15px; }
 #stage.ttf-lean .lm.lm-land { --lm-name: 30px; --lm-big: 42px; --lm-row: 21px; --lm-sm: 17px; }
@@ -13981,12 +13989,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .wm.lm-on:not(.tall) .wr-cards { flex: 1 1 auto; min-width: 0; margin-bottom: 8px; }
 #stage.ttf-lean .wm.lm-on .wr-cards > .sr.lm { display: flex; flex-direction: column; max-height: none; overflow: visible; padding: 16px 16px 14px; }
 #stage.ttf-lean .wm.lm-on .wr-cards > .sr.lm:not(.sel) { display: none; }
-#stage.ttf-lean .wm.lm-on:not(.tall) .wr-cards > .sr.lm { flex: 1 0 auto; }
+#stage.ttf-lean .wm.lm-on:not(.tall) .wr-cards > .sr.lm { flex: none; }
 #stage.ttf-lean .lm > .sr-in { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; }
 #stage.ttf-lean .lm-h { display: flex; align-items: center; gap: 10px; }
 #stage.ttf-lean .lm-h b { flex: 1 1 auto; min-width: 0; font-family: var(--label); font-weight: 700; font-size: var(--lm-name); line-height: 1.05; letter-spacing: .5px; color: #2a1606; text-wrap: balance; }
 #stage.ttf-lean .lm-adv { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #8e2318; color: #f8e3b4; font-size: 20px; box-shadow: inset 0 0 0 2px rgba(60, 10, 6, .5); }
-#stage.ttf-lean .lm-art { position: relative; flex: 1 1 150px; min-height: 130px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgba(60, 34, 12, .65); }
+#stage.ttf-lean .lm-art { position: relative; flex: none; height: 96px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgba(60, 34, 12, .65); }
 #stage.ttf-lean .lm-pic { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-50%); overflow: visible; display: block; }
 #stage.ttf-lean .lm-art::after { content: ''; position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgba(60, 34, 12, .65); pointer-events: none; }
 #stage.ttf-lean .lm-k { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; background: #8e2318; color: #f8e9c4; font-family: var(--label); font-weight: 700; font-size: var(--lm-sm); line-height: 1.2; letter-spacing: .8px; }
@@ -14034,7 +14042,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .lm .tw-gl .lm-n .ic { color: #f3cf7a; }
 #stage.ttf-lean .lm-go { width: 9px; height: 9px; border: solid #f3cf7a; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-right: 4px; }
 /* upright: the sheet is over the report, so no picture; the whole report and March in sight */
-#stage.ttf-lean .wm.lm-on.tall .lm-art { flex: none; min-height: 0; overflow: visible; box-shadow: none; }
+#stage.ttf-lean .wm.lm-on.tall .lm-art { height: auto; overflow: visible; box-shadow: none; }
 #stage.ttf-lean .wm.lm-on.tall .lm-pic { display: none; }
 #stage.ttf-lean .wm.lm-on.tall .lm-art::after { display: none; }
 #stage.ttf-lean .wm.lm-on.tall .lm-art:empty { display: none; }
@@ -14079,6 +14087,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .rb-p .c .rb-co, #stage.ttf-lean .rb-r .rb-co { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; color: #e2ad38; }
 #stage.ttf-lean .rb-r .rb-co { margin-left: 6px; }
 #stage.ttf-lean .rb-co .ic { font-size: 13px; }
+/* (many players: the rows close up before the list scrolls, runboard.js settle) */
+#stage.ttf-lean .rb-side.rb-tight .rb-p { height: 34px; }
+#stage.ttf-lean .rb-side.rb-tight .rb-p:has(.rb-co) { height: 40px; }
+#stage.ttf-lean .rb-side.rb-snug .rb-p { height: 31px; }
+#stage.ttf-lean .rb-side.rb-snug .rb-p:has(.rb-co) { height: 37px; }
+#stage.ttf-lean .rb-side.rb-tight .rb-h { margin-bottom: 4px; }
 #stage.ttf-lean .hm-snd { gap: 12px; }
 
 /* ==== the menu (s-help.js main) ==== */
@@ -14140,24 +14154,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="phone"] .mo.mo-lost.mo-table.tl[data-lay="port"] .ch-slot .mo-title { font-size: 17px; }
 #stage.ttf-lean[data-portrait="phone"] .mo.mo-lost.mo-table.tl[data-lay="port"] .ch-slot .mo-sub { display: block; margin: 0; font-size: 13px; line-height: 1.1; letter-spacing: 0; }
 #stage.ttf-lean .top2 .wm-store .ic { transform: scaleX(-1); }
-/* (2026-12-31) the war won: each number under its name; beside a grid of generals the scraps and the dispatch are as tall as the
-   chart and its honours (s-moments.js placeTable: --gh a scrap, --sh the side) */
+/* (2026-12-31) the war won: each number under its name */
 #stage.ttf-lean .ln-big em { grid-column: 1 / -1; font-style: normal; font-family: var(--label); font-size: 17px; letter-spacing: .5px; color: #6a3a18; }
-#stage.ttf-lean .mo-table.ln-fill .mo-gcard { height: var(--gh); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-#stage.ttf-lean .mo-table.ln-fill .mo-gcard .l1plaque { height: auto; }
-#stage.ttf-lean .mo-table.ln-fill .mo-gcard .gp { width: 112px; height: 112px; }
-#stage.ttf-lean .mo-table.ln-fill .mo-gcard .gn { margin-top: 12px; font-size: 18px; }
-#stage.ttf-lean .mo-table.ln-fill .mo-gcard .ge { margin-top: 8px; font-size: 17px; flex-wrap: wrap; justify-content: center; white-space: normal; text-align: center; }
-#stage.ttf-lean .mo-table.ln-fill .mo-gcard .ge .gw { display: inline; }
-#stage.ttf-lean .mo-table.ln-fill .mo-side { height: var(--sh); }
-#stage.ttf-lean .mo-table.ln-fill .mo-side > .mo-disp { flex: 1 1 auto; box-sizing: border-box; }
-#stage.ttf-lean .mo-table.ln-fill .ln-won { height: 100%; justify-content: space-evenly; }
-#stage.ttf-lean .mo-table.ln-fill .ln-big b { font-size: 48px; }
-#stage.ttf-lean .mo-table.ln-fill .ln-big .ic { font-size: 38px; }
 
-/* ==== 2026-12-31 (owner: "there's a lot of empty space everywhere"): the title's panels grow into the window (--rk: app.js fit) ==== */
-#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .hm-lean .hm-btns { zoom: clamp(1, calc(var(--rk, 1) * .98), 1.2); }
-#stage.ttf-lean[data-portrait="tablet"] .hm-lean .hm-btns { zoom: 1.1; }
+/* the generals beside the chart: each its whole short line */
+#stage.ttf-lean .mo-table:is([data-lay="grid"], [data-lay="row"]) .mo-gcard .ge { flex-wrap: wrap; justify-content: center; white-space: normal; text-align: center; }
+#stage.ttf-lean .mo-table:is([data-lay="grid"], [data-lay="row"]) .mo-gcard .ge .gw { display: inline; }
+/* the title's panels on a phone on its side, where the stage is drawn small */
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .hm-lean .hm-btns { zoom: 1.2; }
 </style>
 <style>
 /*
@@ -14248,7 +14252,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .mo-strip .mo-sub, #stage.ttf-lean .mo-strip .mo-lst > b { display: none; }
 #stage.ttf-lean .mo-strip .mo-lst > span { font-size: 21px; font-weight: 600; }
 #stage.ttf-lean:not([data-portrait]) .mo-strip .mo-kick { font-size: 30px; }
-#stage.ttf-lean:not([data-portrait]) .mo-strip .mo-lvp { zoom: 1.24; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-strip .mo-lvp { zoom: 1.24; }
 
 /* ==== the chests over the battle screen (chests.js) ==== */
 #stage.ttf-lean .chx.cer .chx-hd .chx-nm > span { display: none; }
@@ -14286,7 +14290,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .l1detail :is(.lvnote, .ln-how) { display: none; }
 #stage.ttf-lean .l1detail .close.ln-x { position: absolute; margin: 0; right: 0; top: -58px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: #f3d58e;
   background: rgba(22, 15, 9, .85); box-shadow: inset 0 0 0 1.5px #c99a45; }
-#stage.ttf-lean:not([data-portrait]) .l1detail:not(.onfield):not(:has(.fdet)) .dwrap { zoom: 1.22; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1detail:not(.onfield):not(:has(.fdet)) .dwrap { zoom: 1.22; }
 #stage.ttf-lean .l1detail .fdet .fbl + p { display: none; }
 #stage.ttf-lean:not([data-portrait]) .l1detail:not(.onfield) .det:not(.fdet) p:not(.live) { font-size: 25px; }
 #stage.ttf-lean:not([data-portrait]) .l1detail:not(.onfield) .det:not(.fdet) :is(.lvls, .lvlrow) { font-size: 20px; margin-top: 0; }
@@ -14377,7 +14381,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-grow .vp-card .vp-grid { --vt: 37px; }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-shape { justify-self: center; }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-line .mo-opts.vp-opts.n3 .vp-card { min-height: 180px; }
-#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-line .vp-card .vp-grid { --vt: 74px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft.k-line .vp-card .vp-grid { --vt: min(74px, calc(218px / var(--vw) - 3px)); }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-name { font-size: var(--pf-lg); }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .vp-card .vp-add { font-size: var(--pf-md); letter-spacing: 0; }
 #stage.ttf-lean[data-portrait="tablet"] .mo.mo-pick.mo-draft .mo-opts.vp-opts.n3 .vp-card .vp-foot { justify-content: flex-start; }
@@ -14481,17 +14485,17 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick.k-variant.k-grow .vp-card { padding-top: 24px; }
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick.k-general .mo-opts.n5 { zoom: min(var(--rk, 1), 1.2); }
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick:is(.k-drum, .k-courier, .k-unit) .mo-opts { zoom: min(var(--rk, 1), 1.1); }
-#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick.k-line.k-variant .vp-card.named .vp-grid { --vt: 88px; gap: 7px; padding: 10px; }
+#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick.k-line.k-variant .vp-card.named .vp-grid { --vt: min(88px, calc(247px / var(--vw) - 7px), calc(151px / var(--vh) - 7px)); gap: 7px; padding: 10px; }
 /* the chest: its fan has the window's side room (chests.js fanOf), the bar as wide as the battle's; the chest itself smaller */
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"])[data-screen="chests"] > .screen > .top2 { left: calc(-1 * var(--side, 0px)); right: calc(-1 * var(--side, 0px)); }
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .chx.cer .chx-big { zoom: .56; }
 /* the Daily: both halves larger, about the middle of the window */
-#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .dy:not(.dy-end) .dy-col { left: calc(50% - 572px); zoom: clamp(1, calc(var(--rk, 1) * .95), 1.17); }
-#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .dy:not(.dy-end) .pnl.dy-board { left: calc(50% + 44px); zoom: clamp(1, calc(var(--rk, 1) * .97), 1.2); }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy:not(.dy-end) .dy-col { left: calc(50% - 572px); zoom: clamp(1, calc(var(--rk, 1) * .95), 1.17); }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy:not(.dy-end) .pnl.dy-board { left: calc(50% + 44px); zoom: clamp(1, calc(var(--rk, 1) * .97), 1.2); }
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .dy.dy-end .dy-side { left: min(812px, calc(100% - 382px)); width: auto; }
 /* what grew after a battle: one card large, several in the window's width */
-#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-lvp { zoom: min(var(--rk, 1), 1.18); }
-#stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-lvp:has(.mo-lvs > :only-child) { zoom: 1.32; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-lvp { zoom: min(var(--rk, 1), 1.18); }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-lvp:has(.mo-lvs > :only-child) { zoom: 1.32; }
 /* one card's own moment stands in the middle of the wide stage */
 #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-lv > :is(.mo-rays, .mo-halo, .mo-cardz) { margin-left: calc(50% - 590px); }
 /* an iPad upright: a larger shape on its card */
@@ -59235,10 +59239,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // o.zone (2026-11-24, store layout A: every counter holds names and prices): the plate goes in that stage rect (the top
     // bar's track), centred, its notch toward the anchor below it; the ring stays on the anchor
     // (2026-12-31, lean mode: the battle's columns and the map stand out in the window's side room, so a tip may too)
-    const sd = G.L1App && G.L1App.lean && G.L1App.lean() && G.L1App.sideRoom && !o.zone && stage.querySelector(':scope > .screen:not(.l1-out):is(.ln-land, [data-wide]), :scope > .screen:not(.l1-out) .wm') && !(stage.dataset && stage.dataset.portrait) ? G.L1App.sideRoom() : 0;
+    const sd = G.L1App && G.L1App.lean && G.L1App.lean() && G.L1App.sideRoom && !o.zone && stageWH().w <= W0 && stage.querySelector(':scope > .screen:not(.l1-out):is(.ln-land, [data-wide]), :scope > .screen:not(.l1-out) .wm') && !(stage.dataset && stage.dataset.portrait) ? G.L1App.sideRoom() : 0;
     const out = (r) => (sd ? Object.assign({}, r, { x: r.x + sd }) : r);
     const L = o.zone ? zoneAt(o.zone, a, { w: el.offsetWidth, h: el.offsetHeight }, stageWH())
       : layout(out(a), { w: el.offsetWidth, h: el.offsetHeight }, o.place, { W: stageWH().w + 2 * sd, H: stageWH().h, top: bar && !o.bar ? TOPBAR : 0, avoid: numbers(an, stage, o.avoid).map(out) });
+    // (out there the stage's edge would squeeze the plate to a word a line: it keeps the width it was measured at)
+    if (sd) { el.style.boxSizing = 'border-box'; el.style.width = Math.ceil(el.offsetWidth + 1) + 'px'; }
     L.x -= sd;
     el.classList.add('p-' + L.place);
     el.style.left = L.x + 'px';
@@ -67245,7 +67251,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       }
       // (a window no wider than the stage, an iPad's: the hand needs the width between the columns, which keep their size)
       if (bx >= 60) {
-        const cap = 1.8, out = bx - 6;
+        const cap = Math.max(1.25, Math.min(1.8, 1.2 / stageK())), out = bx - 6;
         L.cl = Math.max(1, Math.min(cap, (bl - 28 - 22 + out) / 240));
         L.cr = Math.max(1, Math.min(cap, (1158 + out - br - 28) / 260));
         // the columns stand at the room's edge, or nearer when that would leave a wide gap beside the board
@@ -67295,7 +67301,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // next hand's markup (colChanged), not their child counts - a hand tab switched, or a hand of four drawn narrower,
       // changes the next hand's height with the same children, and the plan made for the old height was kept
       const key = (S.colH.score || '') + '|' + vk + '|' + (S.colH.acts || '') + '|' + (S.colH.peek || '') + '|' + (t ? t.childElementCount + ':' + (t._mk || (t._mk = ++S.mkSeq)) : '');
-      if (S.cmpKey === key) return S.cmpLv || 0;
+      // (lean, 2026-12-31: a preview can make the panel taller without new markup - its + amount under a long total, a line
+      // more on an objective - and the Formations panel, one size in every look there, lay over the Undo key: weighed again)
+      if (S.cmpKey === key && !(L.on && Math.abs(el.score.offsetHeight - S.cmpH) > 2)) return S.cmpLv || 0;
       const set = (k) => { el.score.classList.toggle('cmp1', k >= 1); el.score.classList.toggle('cmp2', k >= 2); };
       // the next hand measured at its own size and the column at its own gaps (an earlier plan's fit undone)
       el.peek.classList.remove('fit');
@@ -67329,6 +67337,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         el.peek.classList.add('fit');
       }
       S.cmpLv = k;
+      if (L.on) S.cmpH = el.score.offsetHeight;
       S.cmpKey = fontsReady() ? key : null;
       return k;
     }
@@ -69495,6 +69504,17 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const LAST_MARCH_LINE = 'No credit on the last march. The free companies have seen how wars end, and no one lends to a general who may not come back.';
     const creditBox = (O) => (O && O.offers.some((x) => x.ok && x.credit) ? '<div class="aidcred">' + esc(CREDIT_LINE) + '</div>'
       : O && O.offers.some((x) => x.ok && x.noCredit) ? '<div class="aidcred lastm">' + esc(LAST_MARCH_LINE) + '</div>' : '');
+    /** 2026-12-31: the companies' pop-up with a line under them (a debt's, the last march's) stood taller than the stage, its
+     *  buttons below the window: it moves up as far as it must, then is drawn smaller. Upright it scrolls (phone-plates.css). */
+    function fitAid(m) {
+      const p = m && m.querySelector && m.querySelector('.pnl');
+      if (!p || !p.style || (app.stage && app.stage.dataset && app.stage.dataset.portrait)) return;
+      const h = p.offsetHeight, foot = 806;
+      if (!(p.offsetTop + h > foot)) return;
+      const top = Math.max(14, foot - h);
+      p.style.setProperty('top', top + 'px', 'important');
+      if (top + h > foot) { p.style.transformOrigin = '50% 0'; p.style.scale = String(Math.floor(1000 * (foot - top) / h) / 1000); }
+    }
     /** The pop-up: three captains, cheapest first; pick one, then Hire (the gold is paid then: it cannot be undone).
      *  Cancel costs nothing and the call stays open. The offers are solved once, here (R.aidOffers). */
     function openAid(btn) {
@@ -69540,6 +69560,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         }
       });
       m.classList.add('aidm');
+      fitAid(m);
       if (Cards && Cards.bindLongPress) Cards.bindLongPress(m);
       coachDone('b-aid');
     }
@@ -69582,6 +69603,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         }
       });
       m.classList.add('aidm', 'aidlast');
+      fitAid(m);
       armAsk(m);
       const col = m.querySelector('.aidcap[data-k="' + o.k + '"]');
       if (col) col.classList.add('on');
@@ -71395,7 +71417,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (best) el.over.querySelector('.endplate').insertAdjacentHTML('beforeend', '<div class="ebseal" role="img" aria-label="Your best battle">Your<br>best<br>battle</div>');
       if (lean()) { const ps = el.over.querySelectorAll('.endplate .ech.rw'); ps.forEach((x) => { const m = x.querySelector('.erl > small'); if (m) { x.title = m.textContent; x.classList.add('ln-tap'); } }); }
       // (lean: on a sideways phone the plate as large as the room under the bar)
-      if (L.on) { const sm = stageK() < 0.62, p = el.over.querySelector('.endplate'); p.style.setProperty('--ep', Math.max(1, Math.min(sm ? 1.35 : 1.22, (sm ? 700 : 670) / (p.offsetHeight || 700))).toFixed(3)); }
+      if (L.on && stageK() < 0.62) { const p = el.over.querySelector('.endplate'); p.style.setProperty('--ep', Math.max(1, Math.min(1.35, 700 / (p.offsetHeight || 700))).toFixed(3)); }
       S.plateAt = Date.now();
       // (polish wave 4, the wave 3 review: the pennants behind the plate's top corners read as stray red bars - gone; the
       // ribbon's own forked ends carry Crushing and Total)
@@ -77199,14 +77221,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
 
   /** 2026-12-30 (the lean report, s-map.js leanCard): town `id`, or the capital, alone in its country: a small picture drawn with
-   *  the sheet's own marks. It fills whatever box it is given, its middle always in sight. */
+   *  the sheet's own marks, the town about as large as on the sheet (2026-12-31, the owner: a picture is never stretched to fill a panel). */
   function scene(m, id) {
     const cap = id === m.sheet.capital.id, t = cap ? null : m.byId[id], k = t && KINDS.indexOf(t.region) >= 0 ? t.region : cap ? 'hills' : 'plains', c = LAND_INK[k];
     const put = (x, y, size) => g(x, y, LAND_MARK[k][size][1](c));
     let mid = '';
     if (cap) { const st = siteOf(m, 'capital'), z = Math.min(78 / (st.up + st.down), 112 / (st.r - st.l)); mid = '<g transform="translate(' + f1(80 - (st.l + st.r) / 2 * z) + ' ' + f1(56 + (st.up - st.down) / 2 * z) + ') scale(' + Math.round(z * 1000) / 1000 + ')">' + st.svg + '</g>'; }
     else if (t) mid = townGlyph(Object.assign({}, t, { x: 80, y: 60, river: false }), 1, 2);
-    return '<svg class="lm-pic" viewBox="' + (cap ? '0 0 160 110' : '26 16 108 86') + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-200" y="-200" width="560" height="510" fill="' + TINT[k] + '"/>' +
+    return '<svg class="lm-pic" viewBox="' + (cap ? '-70 8 300 96' : '-35 18 230 74') + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-200" y="-200" width="560" height="510" fill="' + TINT[k] + '"/>' +
       [[22, 24, 0], [128, 18, 0], [80, -18, 0], [30, -50, 0], [128, -56, 0], [80, -90, 0], [18, 88, 1], [138, 92, 0], [80, 128, 0], [26, 152, 0], [132, 160, 0], [80, 196, 0], [-30, 50, 0], [190, 52, 0]].map((q) => put(q[0], q[1], q[2])).join('') +
       (t && t.river ? '<path d="M-60 96C10 60 50 88 80 70S150 40 220 20" fill="none" stroke="' + INK + '" stroke-opacity=".55" stroke-width="13"/><path d="M-60 96C10 60 50 88 80 70S150 40 220 20" fill="none" stroke="#8fb9bb" stroke-width="11"/>' : '') + mid + '</svg>';
   }
@@ -80063,9 +80085,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         e.forEach((x) => { x.style.minHeight = h + 'px'; });
       });
     }
-    /** The lean store in landscape: a card, a pack or a general as large as its stall holds beside (or over) its price. */
+    /** The lean store in landscape: a card, a pack or a general as large as its share of the row holds beside (or over) its price;
+     *  then each stall drawn in to what it holds (.ln-set, css/store-lean.css), the rows in the middle, the room left round them. */
     function fitLean() {
       // tab 2: every general at one size
+      const own = layer.querySelector('.so-own.solo');
+      if (own) own.classList.remove('ln-set');
       const bs = Array.from(layer.querySelectorAll('.so-gg > .ln-gb')), ps = bs.map((b) => b.querySelector('.l1plaque'));
       if (bs.length && ps.every(Boolean)) {
         const few = bs[0].parentNode.children.length < 5;
@@ -80075,23 +80100,28 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         const nh = bs.map((b) => { const n = b.querySelector('.so-gnow'); return n ? n.offsetHeight + 8 : 0; });
         const top = Math.max(...ps.map((x, i) => x.offsetHeight + nh[i]));
         ps.forEach((x, i) => { x.style.minHeight = (top - nh[i]) + 'px'; });
-        const zs = bs.map((b, i) => Math.min(few ? 1.7 : (b.clientHeight - 24 - Array.from(b.children).filter((x) => x !== ps[i]).reduce((n, x) => n + x.offsetHeight + 8, 0)) / ps[i].offsetHeight, (b.clientWidth - 24) / ps[i].offsetWidth, 1.7));
+        const zs = bs.map((b, i) => Math.min(few ? 1.35 : (b.clientHeight - 24 - Array.from(b.children).filter((x) => x !== ps[i]).reduce((n, x) => n + x.offsetHeight + 8, 0)) / ps[i].offsetHeight, (b.clientWidth - 24) / ps[i].offsetWidth, 1.35));
         const z = Math.max(0.7, Math.min.apply(null, zs)).toFixed(2);
         ps.forEach((x) => { x.style.zoom = z; });
       }
+      if (own) own.classList.add('ln-set');
       const off = layer.querySelector('.ln-off');
       if (!off) return;
+      off.classList.remove('ln-set');
+      fitStalls(off);
+      off.classList.add('ln-set');
+    }
+    function fitStalls(off) {
       off.querySelectorAll('.so-row').forEach((row) => {
         const cards = [];
         row.querySelectorAll(':scope > .sa-cell').forEach((cell) => {
           const sb = cell.querySelector('.qm-sb'), meds = sb ? Array.from(sb.querySelectorAll('.qm-med')) : [];
           if (meds.length !== 1 || cell.querySelector('.l1plaque')) return;
-          const under = cell.classList.contains('k-recruit');   // (a recruit: its price under it, centred)
+          const under = !cell.classList.contains('k-pack');   // (a card: its price under it, centred; a pack: beside it, with what it holds)
           cell.classList.add(under ? 'ln-under' : 'ln-side');
           const w = sb.clientWidth, h = sb.clientHeight;
           if (cell.classList.contains('k-pack')) setZ(meds, Math.max(0.5, Math.min(1.7, h / 196, (w - 176) / 150)).toFixed(2));
-          else if (under) setZ(meds, Math.max(0.5, Math.min(1.3, (h - 66) / 256, w / 186)).toFixed(2));
-          else cards.push({ meds, z: Math.min(1.3, (h - 4) / 270, (w - 134) / 178) });
+          else cards.push({ meds, z: Math.min(1.3, (h - 66) / 256, w / 186) });
         });
         const z = Math.max(0.5, Math.min.apply(null, cards.map((c) => c.z).concat(1.3))).toFixed(2);
         cards.forEach((c) => setZ(c.meds, z));
@@ -82467,8 +82497,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (pt === 'phone') { const z = unit === 240 ? 0.95 : unit === 220 ? 1.05 : 1.2; return { n, unit, z, w: Math.ceil(n * unit * z + Math.max(0, n - 1) * 14) }; }
       // (the lean chest upright on a tablet: four faces or more in two rows, css/picks-lean.css)
       if (pt === 'tablet' && n >= 4 && isLean()) return { n, unit, z: 0.86, w: 576 };
-      const ln = !pt && isLean(), side = ln && app.sideRoom ? app.sideRoom() : 0, room = pt ? 576 : ln ? 1090 + 2 * Math.max(0, side - 20) : CER.room,
-        big = ln ? (unit === 240 ? 1.58 : 1.32) : 1;   // (the lean chest: no line over the fan and the window's side room, so larger faces)
+      const ln = !pt && isLean(), sm = ln && st && st.dataset && st.dataset.small === '2', side = sm && app.sideRoom ? app.sideRoom() : 0, room = pt ? 576 : ln ? 1090 + 2 * Math.max(0, side - 20) : CER.room,
+        big = sm ? (unit === 240 ? 1.58 : 1.32) : ln ? 1.27 : 1;   // (the lean chest: no line over the fan, so larger faces; on a phone on its side the window's side room too)
       const z = fanZoom(n, unit, room, (unit === 240 ? 0.9 : unit === 220 ? 1 : 1.1) * big, pt ? 12 : 22);
       return { n, unit, z, w: Math.ceil(n * unit * z + Math.max(0, n - 1) * 22) };
     }
@@ -85672,12 +85702,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       how = beside > under + 1 && honAt(TL.hon, true) <= hMax ? 'beside' : 'under';
       return how === 'beside' ? beside : under;
     };
+    const sm = isLean(app) && !!app.stage && !!app.stage.dataset && app.stage.dataset.small === '2';
+    // (lean, a phone on its side: the stage is drawn small, so the dispatch, its buttons and the scraps are a step larger)
     const opts = [];
     if (!g) opts.push({ kind: 'none', cw: chartW(Wc - G0 - TL.side, Hc), how });
     else {
       // (one to three: the column beside the chart, if the dispatch, the orders and the scraps stand in it)
       if (g <= 3) { const sh = sideOf(TL.col), c = lay('col', TL.col); if (sh + G0 + c.h <= Hc) opts.push({ kind: 'col', sw: TL.col, cw: chartW(Wc - G0 - TL.col, Hc), how }); }
-      const swR = Math.max(120, Math.min(g <= 3 ? 230 : isLean(app) ? 260 : 200, Math.floor((Wc - (g - 1) * 10) / g))), r = lay('row', swR);
+      const swR = Math.max(120, Math.min(g <= 3 ? 230 : sm ? 260 : 200, Math.floor((Wc - (g - 1) * 10) / g))), r = lay('row', swR);
       opts.push({ kind: 'row', sw: swR, cw: chartW(Wc - G0 - TL.side, Hc - r.h - G0), how });
       for (const cols of g <= 3 ? [1] : [2, 3]) {
         const swG = [0, 230, 180, 150][cols], q = lay('grid', swG, cols);
@@ -85685,9 +85717,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       }
     }
     const best = opts.reduce((p, o) => (o.cw > p.cw + 1 ? o : p), opts[0]);
-    // (2026-12-31, lean: beside a grid of generals the dispatch and its buttons grow, the chart giving them the width)
-    mo.classList.remove('ln-fill');
-    const gz = isLean(app) && best.kind === 'grid' && !hon ? Math.max(1, Math.min(1.45, best.cw / a / sideOf(TL.side))) : 1;
+    const gz = sm && best.kind === 'grid' && !hon ? Math.max(1, Math.min(1.45, best.cw / a / sideOf(TL.side))) : 1;
     if (gz > 1) best.cw -= TL.side * (gz - 1);
     // (the chart with its honours is one block, bw x ch: its place is set as the chart's was)
     const mw = best.cw, mh = mw / a, Y = TL.top, side2 = hon && best.how === 'beside', hh = hon ? honAt(side2 ? TL.hon : mw, side2) : 0;
@@ -85698,10 +85728,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     };
     march.style.width = px(mw);
     mo.dataset.lay = best.kind;
-    mo.classList.remove('ln-fill');
     side.style.scale = ''; side.style.transformOrigin = '';
     if (best.kind === 'none') {
-      const sh0 = sideOf(TL.side), zs = isLean(app) ? Math.max(1, Math.min(1.45, (Wc - cw - G0) / TL.side, ch / sh0)) : 1, sh = sh0 * zs, x0 = TL.pad + (Wc - (cw + G0 + TL.side * zs)) / 2;
+      const sh0 = sideOf(TL.side), zs = sm ? Math.max(1, Math.min(1.45, (Wc - cw - G0) / TL.side, ch / sh0)) : 1, sh = sh0 * zs, x0 = TL.pad + (Wc - (cw + G0 + TL.side * zs)) / 2;
       if (zs > 1) { side.style.transformOrigin = '0 0'; side.style.scale = zs.toFixed(3); }
       putChart(x0, Y + (Hc - ch) / 2);
       put(side, x0 + cw + G0, Y + (Hc - sh) / 2);
@@ -85712,20 +85741,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       put(gw, x0 + cw + G0, y0 + sh + G0);
     } else if (best.kind === 'row') {
       const sh0 = sideOf(TL.side), r = lay('row', best.sw);
-      // (2026-12-31, lean: the dispatch and its buttons grow into the room beside the chart)
-      const zs = isLean(app) ? Math.max(1, Math.min(1.35, (Wc - cw - G0) / TL.side, ch / sh0)) : 1, sh = sh0 * zs, sw = TL.side * zs;
+      const zs = sm ? Math.max(1, Math.min(1.35, (Wc - cw - G0) / TL.side, ch / sh0)) : 1, sh = sh0 * zs, sw = TL.side * zs;
       if (zs > 1) { side.style.transformOrigin = '0 0'; side.style.scale = zs.toFixed(3); }
       const topH = Math.max(ch, sh), y0 = Y + (Hc - (topH + G0 + r.h)) / 2, x0 = TL.pad + (Wc - (cw + G0 + sw)) / 2;
       putChart(x0, y0 + (topH - ch) / 2);
       put(side, x0 + cw + G0, y0 + (topH - sh) / 2);
       put(gw, TL.pad + (Wc - r.w) / 2, y0 + topH + G0);
     } else {
-      let q = lay('grid', best.sw, best.cols);
-      // (2026-12-31, lean: the generals and the dispatch as tall as the chart and its honours beside them, so no band stands empty)
-      if (isLean(app)) {
-        const rows = Math.ceil(g / best.cols), gh = Math.floor((ch - (rows - 1) * 12) / rows);
-        if (gh > (gens.children[0].offsetHeight || 0) + 8 && side.offsetHeight * gz < ch + 1) { mo.classList.add('ln-fill'); mo.style.setProperty('--gh', px(gh)); mo.style.setProperty('--sh', side.querySelector('.mo-disp') ? px(ch / gz) : 'auto'); q = { w: gw.offsetWidth, h: gw.offsetHeight }; }
-      }
+      const q = lay('grid', best.sw, best.cols);
       if (gz > 1) { side.style.transformOrigin = '0 0'; side.style.scale = gz.toFixed(3); }
       const sh = sideOf(TL.side) * gz, x0 = TL.pad + (Wc - (cw + q.w + TL.side * gz + 2 * G0)) / 2;
       putChart(x0, Y + (Hc - ch) / 2);
@@ -90050,6 +90073,27 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // 2026-12-25 (the owner: "doesn't require scrolling wherever possible"): the players' list grows to show everybody while
       // the title has the room - up to the ceiling above and down to the stage's foot (or whatever sits under the panel there);
       // only past that it scrolls, cut on half a row so it reads as going on. The panel may run below the block's foot.
+      // (what lies under the panel: the stage's foot, or whatever sits above it there)
+      let below = s.bottom - 14 * k;
+      for (const n of [...((col && col.children) || []), ...(root.querySelectorAll ? root.querySelectorAll('.hm-snd, .hm-menu') : [])]) {
+        if (n === btns || !n.getBoundingClientRect) continue;
+        const r = n.getBoundingClientRect();
+        if (r.width && r.top >= b.bottom - 1 && r.left < x1 && r.right > x0) below = Math.min(below, r.top - 8 * k);
+      }
+      // 2026-12-31 (lean): every player in sight with the panel's top on the buttons', the rows a little shorter if they must be
+      // (.rb-tight, .rb-snug), before any of the steps under this
+      const list = isLean(app) ? side.querySelector('.rb-top .rb-rows') : null;
+      if (list && list.style) {
+        list.style.maxHeight = 'none';
+        for (const step of [0, 1, 2]) {
+          side.classList.toggle('rb-tight', step >= 1);
+          side.classList.toggle('rb-snug', step >= 2);
+          const h = pnl.getBoundingClientRect().height;
+          if (h > 0 && b.top + h <= below + 1) return true;
+        }
+        list.style.maxHeight = '';
+        side.classList.remove('rb-tight', 'rb-snug');
+      }
       let drop = 0;
       const rows = side.querySelector('.rb-top .rb-rows');
       if (rows && rows.style) {
@@ -90063,7 +90107,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
             const r = n.getBoundingClientRect();
             if (r.width && r.top >= b.bottom - 1 && r.left < x1 && r.right > x0) floor = Math.min(floor, r.top - 8 * k);
           }
-          const room = (floor - ceil) / k - (pnl.getBoundingClientRect().height / k - seen);
+          // (the lean title draws the row larger, css zoom: the list's own px are z stage px)
+          const z = pnl.offsetHeight > 0 ? Math.max(1, pnl.getBoundingClientRect().height / (k * pnl.offsetHeight)) : 1;
+          const room = ((floor - ceil) - pnl.getBoundingClientRect().height) / (k * z) + seen;
           const one = (rows.firstElementChild && rows.firstElementChild.offsetHeight) || 36;
           const h = all <= room ? all : Math.floor(room / one - 0.5) * one + one / 2;
           // (a list that is all in sight may run below the foot too: five players under the records' plate)
@@ -90075,12 +90121,6 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // taller than the block keeps its top on the buttons' and runs down past the block's foot, as far as the stage's foot (or
       // whatever sits under it there) allows - at full size, then tight, then snug. Only when none of those fits is it lifted, as
       // before (was: lifted first, its foot on the block's).
-      let below = s.bottom - 14 * k;
-      for (const n of [...((col && col.children) || []), ...(root.querySelectorAll ? root.querySelectorAll('.hm-snd, .hm-menu') : [])]) {
-        if (n === btns || !n.getBoundingClientRect) continue;
-        const r = n.getBoundingClientRect();
-        if (r.width && r.top >= b.bottom - 1 && r.left < x1 && r.right > x0) below = Math.min(below, r.top - 8 * k);
-      }
       const down = Math.max(0, below - b.bottom);
       for (const lifted of [false, true]) {
         for (const step of [0, 1, 2]) {
@@ -91694,7 +91734,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     watch = { mo, deep };
   }
   A.toStage = (x, y) => {
-    const r = stage.getBoundingClientRect(), k = r.width / shape.w || 1;
+    const r = stage.getBoundingClientRect(), k = r.width / A.stageSize().w || 1;   // (2026-12-31: a wide screen's stage is wider than its shape)
     return { x: (x - r.left) / k, y: (y - r.top) / k };
   };
   /**
@@ -91761,14 +91801,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const a = A.toStage(r.left, r.top), b = A.toStage(r.right, r.bottom);
       const below = a.y < 150;
       t.classList.add('at', below ? 'below' : 'above');
-      t.style.left = Math.round(Math.max(130, Math.min(shape.w - 130, (a.x + b.x) / 2))) + 'px';
+      t.style.left = Math.round(Math.max(130, Math.min(A.stageSize().w - 130, (a.x + b.x) / 2))) + 'px';
       t.style.top = Math.round(below ? b.y + 12 : a.y - 12) + 'px';
     } else t.classList.add('top');
     stage.appendChild(t);
     // (board pass, 2026-12-13: on the portrait stage an anchored toast is kept inside the stage by its own width -
     // L1Phone.keepIn; its 130 px clamp is the landscape's)
     if (r && stage.dataset.portrait && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, stage.offsetWidth);
-    else if (r && o.fit && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, shape.w);   // (a long one by the bar's end)
+    else if (r && o.fit && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, A.stageSize().w);   // (a long one by the bar's end)
     return t;
   }
   // ---- 2026-12-31, lean mode: what a picture stands for, on a tap ------------------------------------------------------
