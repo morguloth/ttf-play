@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="dece7ff4a3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="3c0f3032df";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13638,6 +13638,166 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] .qm-qg { padding: 6px 6px 4px; gap: 4px 6px; }
 #stage[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"] > .qm-mbtns { margin-top: 0; padding-top: 4px; }
 </style>
+<style>
+/*
+ * Take the Field: Extreme Variety - css/tablet-tight.css
+ * An iPad held upright, lean screens only (2026-12-31): nothing scrolls that need not. Room is found by arranging (two and three
+ * abreast), not by smaller words; what is tapped keeps 44 px or more. A screen that still runs past the window wears data-tight="1"
+ * to "4", the first step at which it all shows (ui/phone.js fitDown, TIGHT); the steps below are the tablet's own. Long lists (the
+ * deck, a leaderboard, the reference pages of Help) scroll as lists, their buttons in view. The store: css/store-lean.css .ps-tb.
+ */
+
+/* ---------- the end of a run ----------
+   The map with the plate beside it, the honours, New run beside Replay, Picture and Title, the generals three abreast. */
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); grid-template-areas: "map plate" "hon hon" "go ebs" "gens gens"; grid-template-rows: auto auto auto auto; align-content: safe center; gap: 14px 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-side { display: contents; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-march { grid-area: map; align-self: center; width: 100%; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-hon { grid-area: hon; align-self: center; justify-self: center; width: 100%; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-side > :is(.mo-disp, .mo-score) { grid-area: plate; align-self: stretch; justify-content: center; min-width: 0; padding: 20px 14px 14px; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-side > .mo-go { grid-area: go; width: 100%; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-side > .mo-ebs { grid-area: ebs; width: 100%; align-self: stretch; gap: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-side > .mo-ebs .btn { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: var(--pf-sm); letter-spacing: .3px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap { grid-area: gens; max-width: none; width: 100%; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard { width: auto; min-width: 0; padding: 14px 10px 8px; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .l1plaque.s-m { grid-template-columns: 56px minmax(0, 1fr); column-gap: 8px; row-gap: 2px; padding: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .gp { width: 54px; height: 54px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .lvl { left: 28px; right: auto; top: 42px; transform: translateX(-50%); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .gn { font-size: var(--pf-sm); line-height: 1.1; text-align: left; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .ge { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 5px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .ge > .l1gi { display: none; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .ge > .gw { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; overflow: visible; line-height: 1.1; text-align: left; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-gwrap .mo-gcard .lgpc { left: 27px !important; right: auto !important; top: -11px !important; margin: 0; transform: translateX(-50%) scale(.8); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] .mo-march .ch-slot { gap: 1px; padding: 2px 4px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"].mo-lost .mo-march .ch-slot .mo-title { font-size: var(--pf-sm); line-height: 1.05; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"].mo-lost .mo-march .ch-slot .mo-sub { font-size: var(--pf-xs); line-height: 1.1; margin: 0; text-wrap: balance; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] .ln-won { flex-direction: column; gap: 14px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-side > .mo-ebs .btn > span { font-size: var(--pf-xs); letter-spacing: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"] > .mo-parade { display: none; }
+/* (no general to show: the map the width of the window, the plate under it) */
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:not(:has(.mo-gcard)) { grid-template-areas: "map map" "hon hon" "plate plate" "go ebs"; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:not(:has(.mo-gcard)) > .mo-march { width: 480px; justify-self: center; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:not(:has(.mo-gcard)) > .mo-side > :is(.mo-disp, .mo-score) { width: 420px; justify-self: center; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:not(:has(.mo-gcard)) .ln-won { flex-direction: row; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:not(:has(.mo-gcard)):is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) > .mo-march { width: 420px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:not(:has(.mo-gcard)):is([data-tight="2"], [data-tight="3"], [data-tight="4"]) > .mo-march { width: 360px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) { gap: 10px 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) > .mo-gwrap .mo-gens { gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo-table.tl[data-lay="port"]:is([data-tight="3"], [data-tight="4"]) { gap: 7px 12px; padding-top: 8px; padding-bottom: 8px; }
+
+/* ---------- the starting army ----------
+   A type's name beside its two cards; the sappers on one line; the basic units two abreast. */
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army .ar-head { gap: 8px 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army .ar-types { margin-top: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army .ar-bot { margin-top: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-cd, #stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-sl.many .ar-cd { --cz: .51; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-col { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 4px; padding: 10px 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-ch { flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: auto; margin: 0; padding: 0; border: 0; text-align: center; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-pair { padding: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-saps { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; padding: 8px 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-saps > .ar-sh { flex-direction: column; justify-content: center; gap: 4px; height: auto; margin: 0; padding: 0; border: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bu { padding: 6px 10px 8px; gap: 4px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bu > .ar-sh { justify-content: flex-start; gap: 10px; height: 26px; margin: 0; padding: 0; border: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) :is(.ar-sh, .ar-bu .ar-sh) > .ar-n { margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-br { display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-bl { gap: 3px; margin-left: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-mid { flex-direction: row; align-items: center; justify-content: center; gap: 22px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-mid > :is(.mo-title, .mo-steps) { flex: none; width: auto; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-cd, #stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .ar-sl.many .ar-cd { --cz: .48; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="3"], [data-tight="4"]) .ar-cd, #stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="3"], [data-tight="4"]) .ar-sl.many .ar-cd { --cz: .44; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="3"], [data-tight="4"]) .ar-form, #stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-army:is([data-tight="3"], [data-tight="4"]) .ar-gp.l1plaque { min-height: 64px; height: 100%; padding: 4px 10px; box-sizing: border-box; }
+
+/* ---------- the other picks ---------- a few px over: 1 the space between the options; 2 to 4 the deck's strip, its label beside its counts */
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opts { gap: 8px; margin-top: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) > .mo-act { padding-top: 10px; margin-top: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) > .pnl.mo-deck { margin-top: 8px; padding-top: 5px; padding-bottom: 5px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft.k-general:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .mo-opt .l1plaque.s-big { height: 98px; min-height: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) > .pnl.mo-deck { display: flex; align-items: center; gap: 14px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) > .pnl.mo-deck > .lab { flex: none; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) > .pnl.mo-deck > .mo-meter { flex: 1 1 auto; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.mo.mo-pick.mo-draft:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) > .vp-below { margin-top: 8px; }
+
+/* ---------- the menu ---------- two columns: the game, you and the sound; how it plays */
+#stage.ttf-lean[data-portrait="tablet"] > .l1menu > .h-menu.h-main { left: 12px !important; right: auto; width: 576px !important; max-width: none; margin-left: 0; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1menu > .h-menu.h-main .h-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1menu > .h-menu.h-main .h-seg .btn, #stage.ttf-lean[data-portrait="tablet"] > .l1menu > .h-menu.h-main .h-seg button { padding-left: 8px; padding-right: 8px; }
+
+/* ---------- the Daily ----------
+   Before it is played: the number, the day's rules, its result beside the deck, the board under them. Ended: the map, then the result
+   and the board side by side. The board's rows scroll as a list when there are many. */
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) { padding-bottom: 16px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) .dy-col:has(> .dy-res) { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; justify-items: center; gap: 8px 24px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) .dy-col:has(> .dy-res) > * { grid-column: 1 / -1; margin-top: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) .dy-col:has(> .dy-res) > .dy-deck { grid-column: 1; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) .dy-col:has(> .dy-res) > .dy-res { grid-column: 2; grid-row: 5; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) > .pnl.dy-board { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 160px; margin-top: 12px; padding-bottom: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy .dy-rh { white-space: nowrap; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy .pnl.dy-board .dy-row { height: 38px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-rh { font-size: var(--pf-lg); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-march .ch-slot .mo-title { white-space: nowrap; font-size: var(--pf-md); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-row { grid-template-columns: 26px minmax(0, 1fr) 40px 62px; gap: 5px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy:not(.dy-end) > .pnl.dy-board > .dy-bd { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "head head" "march march" "disp board" "act act"; grid-template-rows: auto auto auto auto; align-content: safe center; justify-items: center; gap: 12px; padding: 12px 24px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end > :is(.dy-col, .dy-side) { display: contents; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-head { grid-area: head; flex-direction: row; align-items: baseline; gap: 16px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-n { margin: 0; font-size: var(--pf-2xl); }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-march { grid-area: march; width: 440px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-disp { grid-area: disp; width: 100%; align-self: stretch; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-disp .dy-mod { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 5px 2px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-act { grid-area: act; margin: 0; max-width: 552px; width: 100%; flex-direction: row; align-items: stretch; gap: 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-act > .dy-go { flex: 1 1 auto; width: auto; height: 60px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .dy-act > .dy-deck { flex: none; min-height: 60px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .pnl.dy-board { grid-area: board; align-self: stretch; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; height: 0; min-height: 100%; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end .pnl.dy-board > .dy-bd { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-march { width: 380px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .dy-march { width: 330px; }
+#stage.ttf-lean[data-portrait="tablet"] .mo.hm.dy.dy-end[data-tight="4"] .dy-march { width: 260px; }
+
+/* ---------- the deck ---------- its generals stand in rows, none off to the side */
+#stage.ttf-lean[data-portrait="tablet"] .l1deck .dk-lead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2px 0 0; padding: 4px 0; overflow: visible; touch-action: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .l1deck .dk-lead > .dk-form { width: auto; min-width: 0; height: 52px; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="tablet"] .l1deck .dk-lead > .l1plaque.s-chip { width: auto; min-width: 0; height: 52px; gap: 6px; padding: 2px 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .l1deck .dk-lead > .l1plaque.s-chip > .gp { width: 40px; height: 40px; }
+#stage.ttf-lean[data-portrait="tablet"] .l1deck .dk-lead > .l1plaque.s-chip .gn { font-size: var(--pf-xs); letter-spacing: 0; overflow-wrap: normal; word-break: normal; }
+
+/* ---------- a ware's pick of cards ----------
+   1 the space round the rows, a lower box for what comes of it; 2 the cards a little smaller; 3 six abreast (two rows to pick from). */
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .qm-qb { gap: 8px; margin-top: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .qm-qpick { gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .qm-qg { row-gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .qm-qprev { padding: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .qm-qq.dim { min-height: 78px; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .qm-qg:not(.qm-qhero) .qm-qz { zoom: .7; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="3"], [data-tight="4"]) .qm-qg:not(.qm-qhero) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 2px; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop:is([data-tight="3"], [data-tight="4"]) .qm-qg:not(.qm-qhero) .qm-qz { zoom: .52; }
+
+/* ---------- a call for aid ---------- a company's name beside its card */
+#stage.ttf-lean[data-portrait="tablet"] > .l1-modal.aidm > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .aidcap:not(.no) { grid-template-areas: "card hd" "card l" "card to" "card pr"; column-gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1-modal.aidm > .pnl:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .aidcap.no { padding-top: 8px; padding-bottom: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1-modal.aidm > .pnl:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .aidcw { zoom: .54; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1-modal.aidm > .pnl:is([data-tight="3"], [data-tight="4"]) .aidcw { zoom: .48; }
+
+/* ---------- a card's own page ---------- the picture a little smaller, the lines closer */
+#stage.ttf-lean[data-portrait="tablet"] > .l1detail:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .dwrap { gap: 12px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1detail:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .blk { margin-top: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1detail:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .big { zoom: .86; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1detail:is([data-tight="3"], [data-tight="4"]) .big { zoom: .74; }
+
+/* ---------- Help ----------
+   1 and 2 the space and the lines, never under the words a picture holds; 2 to 4 the cards, boards and drawings of its picture. */
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .h-body { gap: 14px; padding: 8px 6px 12px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .h-body > .h-lines { gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .h-body > .h-lines p { font-size: 24px; line-height: 1.28; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .h-body > .h-lines p.st { min-height: 36px; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .h-body > .h-lines p { font-size: 22px; line-height: 1.25; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .h-art :is(.l1card, .l1plaque, .h-board, .mo-spmap) { zoom: .86; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="3"], [data-tight="4"]) .h-art :is(.l1card, .l1plaque, .h-board, .mo-spmap) { zoom: .74; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in[data-tight="4"] .h-art :is(.l1card, .l1plaque, .h-board, .mo-spmap) { zoom: .62; }
+#stage.ttf-lean[data-portrait="tablet"] > .l1help .h-in:is([data-tight="3"], [data-tight="4"]) .h-art :is(.h-sps, .h-spw, .h-fins, .h-col, .h-row) { row-gap: 8px; }
+</style>
 <!-- 2026-12-12 (phone wave 6): the help pages on an upright phone; the iPhone pass (the Home Screen hint) -->
 <style>
 /*
@@ -14365,6 +14525,156 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware:is(.gone, .sold)::after { content: none; }
 #stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp [data-ln~="wid"].k-armoury .qm-ware.gone:not(:has(.ln-w)) > .qm-pr { display: none; }
 #stage.ttf-lean:not([data-portrait]) .store-lean .so-one.ln-cmp .k-armoury .qm-empty > span { text-align: center; }
+
+/* ---- 2026-12-31, the upright iPad: nothing scrolls that need not ---- the phone's order (Restock beside March), then one block of
+   three equal columns (.ps-tb: ui/phone.js tabletPlan, storeDrawn; data-tb: a stall's columns). .r2: two equal rows;
+   .r3a, .r3b, .r3c: three, in a visit with your formation's stall and a list, or with two lists. Nothing with words is
+   zoomed (iPad WebKit): a card is scaled whole in a box of its size. */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store > :is(.so-offers, .so-own, .so-imt) { grid-column: 1 / -1; grid-row: 1; padding: 10px 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .sa-rs.sa-rst { grid-column: 1; grid-row: 2; height: 60px; margin: 6px 0 10px 12px; padding: 0 8px 0 6px; gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .sa-rs.sa-rst .t { display: none; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store > .btn-go.so-go { grid-column: 1 / -1; grid-row: 2; height: 60px; margin: 6px 12px 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:has(> .so-tabs > .sa-rst) > .btn-go.so-go { grid-column: 2; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store > .so-tabs > .so-tl { grid-column: 1 / -1; grid-row: 3; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb > .so-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(min-content, 286px)); grid-auto-rows: auto; grid-auto-flow: row; align-content: center; align-items: stretch; gap: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2) > .so-offers { grid-template-rows: auto auto auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3b > .so-offers { grid-template-rows: minmax(min-content, 270px) auto auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > * { display: flex; flex-direction: column; min-width: 0; min-height: auto; padding: 8px 12px 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > [data-tb="2"] { grid-column: span 2 !important; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > [data-tb="3"] { grid-column: 1 / -1 !important; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > * > :is(.qm-sl, .sa-ph) { min-height: 20px; margin: 0; flex: none; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > * > :is(.qm-sl, .sa-ph) :is(.k, .lab) { white-space: normal; line-height: 1.2; letter-spacing: .8px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .sale > .qm-sl .k { display: block; padding-right: 44px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > * > :is(.qm-sb, .sa-hire, .sa-io) { flex: 1 0 auto; min-height: auto; margin: 0; }
+/* a card: over its price; in a wide place beside it */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-ware.qm-ware { display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="2"] .qm-ware.qm-ware, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .qm-ware.qm-ware { flex-direction: row; gap: 34px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj):has(> .l1card) { --z: 1; flex: none; width: 122px; height: 180px; margin: 10px 0 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj) > .l1card { scale: .72; transform-origin: 0 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-ware.qm-ware > .qm-pr { flex: none; width: auto; align-self: center; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-ware.qm-ware > .ps-wt { display: none; }
+/* a pack: its crate, then what it holds */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-ware.qm-ware > .qm-med.qm-obj { scale: .74; transform-origin: 0 0; margin: 0 -39px -49px 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-pside.qm-pside { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-pinfo.qm-pinfo { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-pinfo.qm-pinfo :is(.w, .t) { font-size: 17px; line-height: 1.15; }
+/* the generals: a face, a name, a line, a price */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-content: center; gap: 0 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire .sa-off.hc.hc { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; width: auto; height: auto; padding: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-off.hc.hc .hc-p { width: 100%; height: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-off.hc.hc .hc-p .l1plaque { zoom: 1; scale: none; width: 100%; min-height: 0; padding: 4px 0 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-off.hc.hc .hc-p .l1plaque .gp { width: 88px; height: 88px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-off.hc.hc .hc-p .l1plaque .gn { font-size: 17px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-off.hc.hc .hc-p .l1plaque .ge { font-size: 16px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-off.hc.hc .hc-t { flex: none; flex-direction: row; justify-content: center; }
+/* a list: a row a ware, its price at the end; over the whole width side by side, a ware over its price */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers :is(.so-qws, .qm-srows):is(.so-qws, .qm-srows) { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: space-evenly; gap: 6px; height: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers :is(.so-qm .so-ware, .qm-orow.qm-srow):is(.so-ware, .qm-srow) { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; row-gap: 1px; padding: 0; min-height: 56px; background: none; box-shadow: none; border: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-qm .so-ware.so-ware { grid-template-areas: "e h f" "e d f"; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-orow.qm-srow { grid-template-areas: "e n f" "e t f"; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers :is(.so-ware .qe, .qm-srow > .qo-e):is(.qe, .qo-e) { display: grid; place-items: center; align-self: center; width: 48px; height: 48px; font-size: 26px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-srow > .qo-e { grid-area: e; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-srow > .qo-n.qo-n { grid-area: n; align-self: end; font-size: 18px; white-space: normal; line-height: 1.15; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-srow > .qo-t.short.short { grid-area: t; align-self: start; margin: 0; padding: 0; font-size: 16px; line-height: 1.2; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-srow > .qo-f.qo-f { grid-area: f; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-ware .qh b { font-size: 18px; white-space: normal; line-height: 1.15; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-ware .qd { font-size: 16px; line-height: 1.2; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] :is(.so-qws, .qm-srows):is(.so-qws, .qm-srows) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-content: center; gap: 0 28px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-ware.so-ware { grid-template-areas: "e h h" "e d f"; column-gap: 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .qm-orow.qm-srow.qm-srow { grid-template-areas: "e n n" "e t f"; column-gap: 12px; }
+/* three abreast: the price under the picture, the words beside both */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) { gap: 0 14px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) > .so-ware.so-ware { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(40px, auto) minmax(44px, auto); grid-template-areas: "e h" "f d"; align-content: start; column-gap: 8px; row-gap: 4px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) > .so-ware > .qe.qe { width: 40px; height: 40px; font-size: 22px; justify-self: center; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) > .so-ware .qh { align-self: center; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) > .so-ware .qh b { font-size: 16px; letter-spacing: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) > .so-rm.so-rm > .qh { grid-area: h; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] > :is(.so-qws, .qm-srows) { padding-top: 5px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .so-qws:has(> :nth-child(3)) > .so-ware .qd { align-self: center; }
+/* the Royal Armoury's general: his plaque, its price beside it */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-hrow.qm-hrow { display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="2"] .qm-hrow.qm-hrow, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="3"] .qm-hrow.qm-hrow { flex-direction: row; gap: 28px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .qm-hrow > .qm-med { margin: 0; }
+/* an improvement; your formation */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-imp .so-io .sa-io1.ln-io { flex: 1 1 auto; height: auto; padding: 0; gap: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-imp .ln-io .sa-ib { width: 64px; height: 64px; font-size: 34px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-imp .ln-io > .n { font-size: 18px; line-height: 1.15; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-imp .ln-io > .ln-s { font-size: 16px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .ln-grow .so-grs.so-grs { flex: 0 0 auto; min-height: auto; flex-direction: column; margin: auto 0 0; gap: 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .ln-grow .vp-grid { --vt: min(40px, 120px / var(--vw, 2), 88px / var(--vh, 1)); }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .ln-grow .so-grn.so-grn { flex-direction: row; align-items: center; gap: 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .ln-grow .so-foot { margin: 8px 0 auto; }
+/* the crate in one column */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="1"] .qm-ware.qm-ware > .qm-med.qm-obj { scale: .58; margin: 0 -63px -79px 0; }
+/* the Royal Muster's three, and the hire over a store of three rows: a row a general, his price at its end */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire { display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc { flex: none; flex-direction: row; gap: 12px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-p, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p { flex: 1 1 auto; min-width: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-p .l1plaque, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque { display: grid; grid-template-columns: 66px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; column-gap: 16px; row-gap: 2px; min-height: 0 !important; padding: 0; text-align: left; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-p .l1plaque .gp, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .gp, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .gp { grid-area: 1 / 1 / 3 / 2; width: 66px; height: 66px; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-p .l1plaque .gn, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .gn, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .gn { grid-area: 1 / 2; align-self: end; justify-self: start; min-height: 0 !important; margin: 0; text-align: left; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-p .l1plaque .ge, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .ge, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .ge { grid-area: 2 / 2; align-self: start; justify-self: start; min-height: 0 !important; margin: 0; text-align: left; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-p .l1plaque .lvl, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .lvl, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-p .l1plaque .lvl { left: 52px; right: auto; top: -4px; margin: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire { display: grid; }
+/* lower places */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj):has(> .l1card), #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj):has(> .l1card) { width: 95px; height: 140px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj) > .l1card, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj) > .l1card { scale: .56; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .qm-ware.qm-ware { flex-direction: row; gap: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .sa-off.hc.hc .hc-t, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-t, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .sa-off.hc.hc .hc-t { flex-direction: column; gap: 2px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-hire .sa-hire.sa-hire.n3 .ln-pact, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire .ln-pact, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3c .so-offers .so-hire .sa-hire.sa-hire .ln-pact { position: static; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire.sa-hire { gap: 0 28px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire:not(.n3) .sa-off.hc.hc { position: relative; align-items: flex-start; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire:not(.n3) .sa-off.hc.hc .hc-t { position: absolute; right: 0; bottom: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire:not(.n3) .sa-off.hc.hc .hc-p .l1plaque { min-height: 72px !important; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire:not(.n3) .sa-off.hc.hc .hc-p .l1plaque .ge { padding-right: 66px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .so-hire .sa-hire:not(.n3) .sa-off.hc.hc:has(.ln-pact) .hc-p .l1plaque .gn { padding-right: 66px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2) .so-offers .so-hire .sa-hire.n3.n3 { display: flex; gap: 4px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2) .so-offers .so-hire .sa-hire.n3.n3 .hc-p .l1plaque { grid-template-columns: 52px minmax(0, 1fr); }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2) .so-offers .so-hire .sa-hire.n3.n3 .hc-p .l1plaque .gp.gp { width: 52px; height: 52px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2) .so-offers .so-hire .sa-hire.n3.n3 .hc-p .l1plaque .lvl { left: 40px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .qm-ware.qm-ware, #stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .qm-pside.qm-pside { gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers [data-tb="1"] .qm-ware.qm-ware > .qm-med.qm-obj { scale: .42; margin: 0 -87px -109px 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers .qm-pinfo.qm-pinfo :is(.w, .t) { font-size: 16px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="1"] .qm-hrow > .qm-med { height: auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers [data-tb="1"] .qm-hrow.qm-hrow { gap: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers [data-tb="1"] .qm-hrow .l1plaque.lg .gp { width: 58px; height: 58px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="1"] .l1plaque.lg.lg { width: 100%; height: auto; min-height: 0; box-sizing: border-box; padding: 16px 6px 10px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3a .so-offers [data-tb="1"] .l1plaque.lg.lg { padding: 14px 6px 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers [data-tb="1"] .qm-hrow > .qm-med { width: 100%; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > [data-tb="1"] > :is(.qm-sl, .sa-ph) :is(.k, .lab) { letter-spacing: .2px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .sale[data-tb="1"] > .qm-sl .k { padding-right: 24px; margin-top: 3px; font-size: var(--pf-xs); letter-spacing: 0; }
+/* one column: the Sale ribbon nearer its corner, clear of a long word; a legendary's crown clear of a label on two lines */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .sale[data-tb="1"] > .qm-sl { padding-right: 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .sale.k-pack[data-tb="1"] > .qm-sl .k { margin-top: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .sale[data-tb="1"] > .qm-ribbon { width: 66px; height: 66px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .sale[data-tb="1"] > .qm-ribbon b { top: 12px; right: -26px; width: 100px; padding: 3px 0; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > [data-tb="1"]:has(.l1plaque.lg) > .qm-sl { margin-bottom: 13px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb .so-offers .so-row > .k-sappers[data-tb="3"] > .qm-sl { margin-bottom: 5px; }
+/* what still runs past the window: the pictures a step smaller (ui/phone.js fitDown) */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r2:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-hire .sa-hire .sa-off.hc.hc .hc-p .l1plaque .gp { width: 70px; height: 70px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-row > * { padding: 7px 12px 9px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r2:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj):has(> .l1card) { width: 109px; height: 160px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r2:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj) > .l1card { scale: .64; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-row > * { padding: 5px 12px 7px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj):has(> .l1card) { width: 88px; height: 130px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .qm-ware.qm-ware > .qm-med:not(.qm-obj) > .l1card { scale: .52; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) > .so-offers { gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb.r3b:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-hire .sa-hire:not(.n3) .sa-off.hc.hc .hc-p .l1plaque .gp { width: 70px; height: 70px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .ln-grow .vp-grid { --vt: min(34px, 110px / var(--vw, 2), 66px / var(--vh, 1)); }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .ln-grow .so-grs.so-grs { gap: 4px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .ln-grow .so-foot { margin: 4px 0 auto; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-hire .sa-hire.n3.n3 { gap: 2px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-offers .so-hire .sa-hire.n3.n3 .hc-p .l1plaque .gp.gp { width: 46px; height: 46px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="3"], [data-tight="4"]) .so-offers .ln-grow .vp-grid { --vt: min(28px, 100px / var(--vw, 2), 56px / var(--vh, 1)); }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store.ps-tb:not(.r2):is([data-tight="3"], [data-tight="4"]) .so-offers .so-row > * { padding: 3px 12px 5px; }
+/* your generals, eight seats and all: 1 the rows closer; 2 an empty seat a line */
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gg { gap: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gb.sa-g { padding-top: 7px; padding-bottom: 7px; row-gap: 2px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gb.sa-g .so-pb { padding-top: 2px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="1"], [data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gb.so-seat { min-height: 52px; padding-top: 4px; padding-bottom: 4px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="2"], [data-tight="3"], [data-tight="4"]) .so-own .so-gb.so-seat { min-height: 40px; }
+#stage.ttf-lean[data-portrait="tablet"] .store-lean.qm.sa.one .so-one.ps-store:is([data-tight="3"], [data-tight="4"]) .so-own .so-gb.sa-g { padding-top: 4px; padding-bottom: 5px; }
 </style>
 <style>
 /*
@@ -91078,7 +91388,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *   chipsOf(st, run, deps), hintOf(o), previewWords(before, after), plateWord(o), sheet(host, o), Sheets,
  *   mounted(name, root, ctl, app), fitted(stage), portrait(), flat(), setFlat(on), holding(), ending(root), countBox(),
  *   fireSlot(), fireAt(id, text), leave(), STORE_TABS, STALL_SAY, SAY_MAX, stallKind(el), stallSay(kind, o), wareLine(cardEl),
- *   storeDrawn(layer, o), phoneFull(kinds), fitDown(host, sc, max, keep), tighten(root, keep)}
+ *   storeDrawn(layer, o), phoneFull(kinds), tabletPlan(kinds), fitDown(host, sc, max, keep), tighten(root, keep)}
  * Storage: FLAT_KEY ('ttf-uni001:flatBoard', the dev site's under 'ttf-uni001:dev:'): true while the Flat board was on
  * (missing: tilted). Board pass 2 (2026-12-13): kept as it is stored, read by no board now - the portrait board is always
  * tilted and the menu has no Flat board row. Nothing else.
@@ -91946,6 +92256,24 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (2026-12-31, a phone: the stalls of one thing two abreast, css/phone-store.css and store-lean.css .ps-f2)
     const full = phoneFull(stalls.map((s) => (s.matches(WIDE_STALL + ', .so-grow, .so-chests, .so-acad, .so-evo, .so-imp:not(:has(.n1))') ? 'w' : s.matches('.so-imp') ? 'i' : s.matches('.k-pack') ? 'p' : 'c')));
     stalls.forEach((s, i) => s.classList.toggle('ps-f2', full[i]));
+    // (2026-12-31, the lean store on an upright tablet: one block on three columns, css/store-lean.css .ps-tb)
+    const st = G.document && document.getElementById && document.getElementById('stage'), tab = !!(st && st.dataset && st.dataset.portrait === 'tablet' && G.L1App && L1App.lean && L1App.lean()), plan = tab ? tabletPlan(stalls.map(stallKind)) : null;
+    if (one && plan) one.classList.add('ps-tb', plan.lay);
+    stalls.forEach((s, i) => { const c = plan && plan.cells[i]; if (!c) return; s.dataset.tb = c.w; s.style.order = String(c.at); s.classList.remove('ps-w2'); });
+  }
+  /** 2026-12-31, the lean store on an upright tablet: its Offers stand as one block of three equal columns. kinds: every stall, in the
+   *  drawn order -> {lay: 'r2' | 'r3a' | 'r3b' | 'r3c', cells: [{w (columns), at (its place)}]}, or null (a stall it does not know, a chest:
+   *  the columns of before). r2: Recruit beside the hire (two columns), then the drawn stalls, a single thing in one column (TB_ONE, the
+   *  earlier the sooner), a list (TB_LIST) in two. r3a, two single things and a list: the hire, the single things beside Recruit, the
+   *  list across. r3b, two lists: each across under Recruit and the hire. r3c, those two and a single thing: it stands beside the first. */
+  const TB_ONE = ['leader', 'improvement', 'pack', 'grow', 'armoury'], TB_LIST = ['sappers', 'quartermaster'];
+  function tabletPlan(kinds) {
+    const by = (L) => L.filter((k) => kinds.indexOf(k) >= 0), ones = by(TB_ONE), lists = by(TB_LIST), n = ones.length + lists.length;
+    if (kinds.length !== n + 2 || kinds.indexOf('recruit') < 0 || kinds.indexOf('hire') < 0 || !n || n > 3) return null;
+    const lay = lists.length === 2 ? (n === 3 ? 'r3c' : 'r3b') : n === 3 && lists.length ? 'r3a' : 'r2', a = lay === 'r3a';
+    const row = (a ? ['hire', 'recruit'] : ['recruit', 'hire']).concat(ones, lists), last = row[row.length - 1];
+    const wide = (k) => (k === 'recruit' ? 1 : k === 'hire' ? (a ? 3 : 2) : lists.indexOf(k) >= 0 ? (n === 1 || a || lay === 'r3b' || (lay === 'r3c' && k === last) ? 3 : 2) : n === 1 ? 3 : lay === 'r2' && n === 2 && k === last ? 2 : 1);
+    return { lay, cells: kinds.map((k) => ({ w: wide(k), at: row.indexOf(k) + 1 })) };
   }
   /** 2026-12-31: which of a phone's stalls stand across the whole width: a stall of rows ('w'), and with an odd number of
    *  the others one of those, the one that is lowest as a row of its own: an improvement 'i', a pack 'p', else the last card 'c'. */
@@ -91972,11 +92300,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** The upright screens that are fitted: [the host, the part of it that scrolls ('' itself), its steps, phones only]. */
   const TIGHT = [['.so-one.ps-store', '.so-offers, .so-own, .so-imt', 4], ['.mo.mo-pick.mo-draft', '', 4], ['.mo.mo-table.tl[data-lay="port"]', '', 4], ['.mo.hm.dy', '', 4],
     ['.wm.tw-screen', '', 3], ['.l1menu > .h-menu', '', 3], ['.l1detail', '', 3], ['.pnl.chx-modal', '.chx-its', 2], ['.l1-modal > .modal, .l1-modal > .pnl, .qm-pop > .qm-modal', '.mrow', 3], ['.endplate > .pp-scr', '', 3]];
+  /** An upright tablet's as well: Help, drawn on its own wide stage there. */
+  const TIGHT_TAB = [['.l1help .h-in', '.h-body', 4]];
+  /** A stage that is fitted: a phone's; an upright tablet's in lean mode (css/tablet-tight.css, store-lean.css; its steps are its own). */
+  const fits = (st) => st.dataset.portrait === 'phone' || (st.dataset.portrait === 'tablet' && st.classList.contains('ttf-lean'));
   /** Fit every screen of TIGHT under `root`. */
   function tighten(root, keep) {
     const st = G.document && document.getElementById('stage');
-    if (!root || !root.querySelectorAll || !st || !st.dataset || st.dataset.portrait !== 'phone') return;
-    for (const [h, s, max] of TIGHT) root.querySelectorAll(h).forEach((n) => { if (n.offsetParent !== null || n.offsetHeight) fitDown(n, s ? [n].concat([...n.querySelectorAll(s)]) : n, max, keep); });
+    if (!root || !root.querySelectorAll || !st || !st.dataset || !fits(st)) return;
+    for (const [h, s, max] of st.dataset.portrait === 'tablet' ? TIGHT.concat(TIGHT_TAB) : TIGHT) root.querySelectorAll(h).forEach((n) => { if (n.offsetParent !== null || n.offsetHeight) fitDown(n, s ? [n].concat([...n.querySelectorAll(s)]) : n, max, keep); });
   }
   let tmo = null;
   /** Fit now and whenever something is drawn anew on the stage: a screen's own layer (a battle's: only what opens over it). */
@@ -91984,7 +92316,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const st = app && app.stage;
     if (tmo) { tmo.disconnect(); tmo = null; }
     if (!st || typeof MutationObserver !== 'function') return;
-    tmo = new MutationObserver((ms) => { const seen = []; ms.forEach((m) => { const t = m.target; if (m.addedNodes.length && t.isConnected && !seen.includes(t)) seen.push(t); }); if (seen.length) tighten(st, true); });
+    tmo = new MutationObserver((ms) => { const seen = []; ms.forEach((m) => { const t = m.target; if (m.addedNodes.length && t.isConnected && !seen.includes(t)) seen.push(t); }); if (st.dataset.portrait === 'tablet') ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.classList && n.classList.contains('l1help')) tmo.observe(n, { childList: true, subtree: true }); })); if (seen.length) tighten(st, true); });
     tmo.observe(st, { childList: true });
     if (name !== 'battle' && name !== 'chests' && root) tmo.observe(root, { childList: true, subtree: true });
     tighten(st);
@@ -91993,7 +92325,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   G.L1Phone = { SCREENS, PHONE_W, TABLET_W, TABLET_MIN, FLAT_KEY, CARD_W, CARD_H, HAND_MIN, HAND_MIN_TAB, HAND_SIDE, HAND_SIDE_TAB, HAND_TAB, HAND_LIFT, PHONE_LIFT, STRIP_FIG, stripGap, POP_PUNCH, POP_RISE, popFit, KEEP, KEEP_M, keepX, keepIn, standUp, classOf, decide, handLook, chipsOf, hintOf,
     previewWords, plateWord, countRoom, sheet, Sheets, mounted, fitted, portrait, flat, setFlat, holding: () => hold, attached: () => !!B, ending, countBox, fireSlot, fireAt, leave,
-    STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, offerWide, WIDE_STALL, storeDrawn, phoneFull, fitDown, tighten };
+    STORE_TABS, STALL_SAY, SAY_MAX, stallKind, stallSay, wareLine, offerWide, WIDE_STALL, storeDrawn, phoneFull, tabletPlan, fitDown, tighten };
 })();
 </script>
 <script>
