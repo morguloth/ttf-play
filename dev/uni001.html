@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="f183cae8c7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="04acb14ae3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15675,6 +15675,197 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   /* the Daily's leaderboard: its foot in the window */
   #stage.ttf-lean:not([data-portrait]) .dy:not(.dy-end) .pnl.dy-board { max-height: calc(738px / clamp(1, var(--rk, 1) * .97, 1.2)); }
+}
+</style>
+<style>
+/*
+ * Take the Field: Extreme Variety - css/fingers.css
+ * A finger's 44 px, lean screens on a touch screen only (2027-01-02; linked last, so it finishes the sheets before it). --fg is 44 px of
+ * the window (and half a one for the rounding) in stage px (app.js): 97 on a phone on its side, 46 upright, 47 to 51 on an iPad. What is
+ * drawn smaller wears an unseen target of that size about its middle, and where two targets would meet the things themselves stand
+ * further apart. LeanCheck.taps() (tools/uni001-lean-check.js) reads what a finger really gets. Older targets of a fixed size:
+ * css/picks-lean.css, "a finger's 44 px".
+ */
+@media (pointer: coarse) {
+  :root #stage.ttf-lean .top2 :is(.chip2, .btn-round, .btn-go) { position: relative; }
+  :root #stage.ttf-lean .top2 :is(.chip2, .btn-round, .btn-go)::after { content: ''; position: absolute; left: 50%; right: auto; top: 50%; bottom: auto; width: max(100%, var(--fg)); height: max(100%, var(--fg)); transform: translate(-50%, -50%); border-radius: 0; }
+
+  /* (a pick's page upright took the lower part of the top bar's buttons) */
+  #stage.ttf-lean[data-portrait="phone"] .screen:has(> .mo) > .top2 { z-index: 47; }
+
+  /* a growth card's type counts: a tap says the type's name; a bonus or a scenario's goal: a tap opens its words; the button for the next
+     lines; the end of a run's buttons, whose torn edge is no part of them; the deck's orders */
+  #stage.ttf-lean .mo .pnl.mo-deck .mo-mt[title] { position: relative; overflow: visible; }
+  #stage.ttf-lean .mo .pnl.mo-deck .mo-mt[title]::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--fh)); height: max(100%, var(--fh)); transform: translate(-50%, -50%); }
+  #stage.ttf-lean { --fh: var(--fg); }
+  #stage.ttf-lean[data-portrait="tablet"] { --fh: calc(var(--fg) / .8); }   /* (that panel is drawn at .8 there) */
+  #stage.ttf-lean .sc-ob.ln-ob { position: relative; }
+  #stage.ttf-lean .sc-ob.ln-ob::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+  :root #stage.ttf-lean[data-portrait] .mo.mo-table.tl[data-lay] .mo-ebs .btn.mo-eb.mo-alt { min-height: calc(var(--fg) + 6px); }
+  #stage.ttf-lean .endplate .er.ln-tap { position: relative; }
+  #stage.ttf-lean .endplate .er.ln-tap::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+  #stage.ttf-lean .h-menu .h-back::after { content: ''; position: absolute; inset: 0; border-radius: 0; }
+  #stage.ttf-lean[data-portrait="phone"] .h-menu :is(.h-g > .btn, .h-set) { position: relative; }
+  #stage.ttf-lean[data-portrait="phone"] .h-menu :is(.h-g > .btn, .h-set)::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+  /* the cross of a card to take out; a battle watched again */
+  #stage.ttf-lean :is(.rp-x, .cnt-gow .cnt-go, .pb-x, .mbtns .btn) { position: relative; }
+  #stage.ttf-lean :is(.ln-x, .rp-x, .cnt-go, .mo-peek, .pb-x, .dy-back, .mbtns .btn)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--fg)); height: max(100%, var(--fg)); transform: translate(-50%, -50%); }
+  #stage.ttf-lean[data-portrait] .sc-twist { position: relative; }
+  #stage.ttf-lean[data-portrait] .sc-twist::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+  #stage.ttf-lean:not([data-small="2"]):not([data-portrait]) .wm.lm-on .lm-r.tap { min-height: var(--fg); }
+  :root #stage.ttf-lean[data-portrait] .dy .btn.dy-deck { height: auto; min-height: calc(var(--fg) + 4px); }
+  /* the map upright: its button, its report's lines and the reward */
+  #stage.ttf-lean[data-portrait] .wm.lm-on.tall .tw-whole { min-height: calc(var(--fg) + 1px); }
+  #stage.ttf-lean[data-portrait] .wm.lm-on.tall .lm-r.tap { min-height: var(--fg); }
+  #stage.ttf-lean:not([data-small="2"]) .wm.lm-on .lm-gv.tap { position: relative; }
+  #stage.ttf-lean:not([data-small="2"]) .wm.lm-on .lm-gv.tap::before { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: max(100%, var(--fg)); }
+  :root #stage.ttf-lean .l1deck .dk-sort { min-width: var(--fg); }
+
+  /* Help: no row of 31 dots to hit, the page's number between the arrows, as an upright phone has it; the Contents' rows */
+  #stage.ttf-lean > .l1help .h-foot > .h-dots { display: none; }
+  #stage.ttf-lean > .l1help .h-foot > .h-pgn { display: block; grid-column: 2; grid-row: 1; text-align: center; font: 700 21px/1 var(--label, 'Cinzel', serif); color: var(--ink-h, #6b4a18); }
+  #stage.ttf-lean:not([data-portrait="phone"]) > .l1help .h-foot { height: 66px; align-items: center; }
+  #stage.ttf-lean > .l1help .h-foot > .h-nav { position: relative; }
+  #stage.ttf-lean:not([data-small="2"]) > .l1help .h-in > .h-mb { left: 0; bottom: 0; margin-bottom: 14px; }   /* (it stands in the column: its half a page's offset cut it at the edge) */
+  #stage.ttf-lean:not([data-small="2"]) > .l1help .h-in > .h-mb::after { inset: -6px 0 auto; height: max(100%, var(--fg)); }
+  #stage.ttf-lean > .l1help .h-toc .h-ti { min-height: var(--fg); }
+}
+
+/* ---------- a phone on its side: 375 px of window draw 820 of the stage, so a finger is 96 of them. Height is short, width is spare ---------- */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
+  /* every button that stands free: its target about its middle */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.top2 .chip2, .top2 .btn-round, .top2 .btn-go, .acts .abtn, .prompt .btn, .frx, .ow-x, .so-tab, .sa-rst, .sa-hb, .sa-rb, .qm-pop .qm-mb, .chx .qm-mb, .so-one .qm-mb, .endplate .et, .l1-modal .btn, .chx-b, .mo-act .btn, .mo-confirm, .mo-alt, .hm-btn, .dy-deck, .dy-go, .h-tocb, .h-nav)::after { left: 50%; right: auto; top: 50%; bottom: auto; width: max(100%, var(--fg)); height: max(100%, var(--fg)); transform: translate(-50%, -50%); border-radius: 0; }
+
+  /* the top bar: its counts and its two round buttons a finger apart; the road between gives the width */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .top2 .res { gap: 8px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .top2 .res > .chip2 { min-width: calc(var(--fg) - 8px); justify-content: center; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .top2 :is(.chip2, .btn-round, .btn-go, .qm-go)::after { top: -6px; transform: translateX(-50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .top2 .res > .btn-round { margin: 0 calc((var(--fg) - 60px) / 2); }
+
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .screen:has(> [data-r="over"] > :is(.endplate, .bintro), > .mo) > .top2 { z-index: 47; }   /* (the veil of a battle's end or start, or a pick's page, took the lower half of each) */
+
+  /* a run's end: as high as a finger inside their torn edge, and where the sheet is drawn smaller (a narrow window) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side :is(.mo-eb, .mo-go) { min-height: calc(var(--fg) * 1.1); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side .ln-why::after { top: 50%; bottom: auto; height: calc(var(--fg) * 1.12); transform: translateY(-50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side .ln-why { z-index: 3; }   /* (the stamp under it does nothing on a tap) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy.dy-end .dy-side .dy-go { min-height: calc(var(--fg) * 1.06); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy.dy-end .dy-side .dy-deck { min-height: calc(var(--fg) * 1.06); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1-modal .mbtns { row-gap: 38px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .qm-seatsfull .qm-mrow { margin-bottom: 8px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .top2 .rp-x::after { top: -6px; transform: translateX(-50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .cnt-go::after { top: auto; bottom: -20px; transform: translateX(-50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .kord { position: relative; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .kord::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+
+  /* the battle's rule lines: alone, a finger high; three of them (the Gauntlet) share the room between them */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .sc-twist { position: relative; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .sc-twist::before { content: ''; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.sc-twist.ln-rule, .sc-twist:not(.sc-twist ~ .sc-twist):not(:has(~ .sc-twist)))::before { top: auto; bottom: -4px; height: max(100%, var(--fg)); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.bi-go, .mo-peek, .mo-go.red, .br-intro .ln-more)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--fg)); height: max(100%, var(--fg)); transform: translate(-50%, -50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.bi-go, .mo-go.red, .br-intro .ln-more, .qm-qo) { position: relative; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-intro .ln-more::after { top: auto; bottom: 0; transform: translateX(-50%); }   /* (the last line of a list that may scroll) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .qm-qo::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .mo-ok { position: relative; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .mo-ok::after { content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: var(--fg); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .ar-gp::after { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -10px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx.forf .chx-peek::after { inset: auto; left: -27px; bottom: -14px; width: var(--fg); height: var(--fg); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu.h-from-r .h-back::after { inset: -28px -22px -26px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy-back::after { inset: -22px -24px -24px -20px; width: auto; height: auto; transform: none; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx-peek::after { inset: -27px; }
+
+  /* the store: its tabs down the left side and Restock at the right, so the stalls have the height the tabs had */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one { top: 98px; bottom: 8px; display: block; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-tabs { position: absolute; left: 0; right: 0; top: 0; height: 0; min-height: 0; z-index: 2; display: block; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .so-tl { position: absolute; left: 0; top: 0; display: grid; gap: 12px; padding: 6px; width: 194px; box-sizing: border-box; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs .so-tab { height: calc(var(--fg) - 12px); padding: 0 8px; justify-content: center; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .sa-rst { position: absolute; right: 0; top: 0; flex-direction: column; justify-content: center; gap: 6px; width: 76px; height: auto; min-height: calc(var(--fg) + 2px); padding: 8px 4px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > :not(.so-tabs) { position: absolute; left: 206px; right: 0; top: 0; bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers { right: 206px; }
+  /* what is bought: a ware's whole line, and a price with room over and under it */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off :is(.so-qm .so-qws, .qm-srows) { gap: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off :is(.so-qm .so-qws > .so-ware, .qm-orow.qm-srow) { min-height: min(calc(var(--fg) + 2px), 100px); padding-top: 0; padding-bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off .so-hire .sa-off.hc.one { gap: 22px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off .ln-under .qm-ware { gap: 13px; }
+
+  /* your generals: Sell at its seat's foot with a finger's room (the seat cuts what stands out of it) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-gb.ln-gb { padding: 0 10px 25px; justify-content: flex-start; gap: 4px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-gb .l1plaque { padding-top: 4px; padding-bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-gb .l1plaque .gn { margin-top: 4px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-gb .l1plaque .ge { margin-top: 1px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .ln-gb .so-pb { margin-top: auto; }
+
+  /* the map's report: its lines and its buttons a finger high; the reward's target reaches up, over the picture */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side :is(.lm-r.tap, .tw-gl, .wm-go) { min-height: var(--fg); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side .btn.wm-go { min-height: calc(var(--fg) + 10px); }   /* (its torn edge is no part of it) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side .lm-r.tap { align-items: center; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side .lm-r.tap::before { top: 0; bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side .lm-r.tap:not(.open)::after { align-self: center; margin-top: -4px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side .lm-gv.tap { position: relative; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .tw-side .lm-gv.tap::before { content: ''; position: absolute; left: 50%; bottom: -8px; width: max(100%, var(--fg)); height: var(--fg); transform: translateX(-50%); }
+
+  /* the deck: its counts, orders and types a finger high; the types' colours are drawn lower than they are pressed; the way down at the
+     right, where no stack stands */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .pnl.h-deck.h-wall { width: 1240px; padding-top: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-head { height: var(--fg); min-height: 0; flex-wrap: nowrap; padding-right: calc(var(--fg) - 22px); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-head > .mh { flex: none; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-kinds { margin-left: 8px; gap: 0; padding: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck :is(.dk-kinds, .dk-view) { height: var(--fg); align-items: center; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck :is(.dk-kind, .dk-sort) { min-width: var(--fg); height: 40px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck :is(.dk-kind, .dk-sort, .dk-upb)::after { left: 0; right: 0; top: calc((40px - var(--fg)) / 2); bottom: calc((40px - var(--fg)) / 2); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-sort { display: grid; place-items: center; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .h-x { top: calc((var(--fg) - 44px) / 2); right: calc((var(--fg) - 44px) / 2); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .h-x::after { inset: calc((44px - var(--fg)) / 2); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-army { height: calc(var(--fg) + 2px); margin-top: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-bar { background: none; box-shadow: none; border-radius: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-seg { border: solid transparent; border-width: 12px 0; background-clip: padding-box; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-lead { margin-top: 17px; margin-bottom: 11px; row-gap: 26px; }   /* (two lines of generals: 40 px each) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-lead > * { position: relative; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-lead > *::after { content: ''; position: absolute; left: 0; right: 0; top: -17px; bottom: -17px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .dk-lead:has(> :nth-child(5)) > *::after { top: -13px; bottom: -13px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck button.dk-tab::after { top: calc(34px - var(--fg)); bottom: -16px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .h-wall .h-more { position: absolute; right: 30px; bottom: 20px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .h-wall .h-more::after { inset: auto; right: -20px; bottom: -16px; width: var(--fg); height: var(--fg); }
+
+  /* the menu: three columns in place of two, its rows a finger apart */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu.h-main { left: max(12px, calc(50% - 620px)); width: min(1240px, calc(100% - 24px)); padding-top: 18px; padding-bottom: 18px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main > .h-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 10px 26px; align-items: start; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main > .h-cols > .h-col { display: contents; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main .h-col .h-g { gap: 12px; margin-top: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main .h-col:first-child > .h-g:first-child { grid-column: 1; grid-row: 1 / 3; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main .h-col:first-child > .h-g:nth-child(2) { grid-column: 2; grid-row: 1; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main .h-col:first-child > .h-g:nth-child(3) { grid-column: 2; grid-row: 2; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-main .h-col:last-child > .h-g { grid-column: 3; grid-row: 1 / 3; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu :is(.btn, .h-set, .h-vol) { position: relative; min-height: calc(var(--fg) - 12px); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu :is(.h-g > .btn, .h-set)::after { content: ''; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu .h-seg button { position: relative; min-width: var(--fg); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu .h-seg button::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: var(--fg); transform: translateY(-50%); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu .h-cbuys { padding-bottom: 12px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu .h-cbuys .h-seg button::after { top: auto; bottom: -18px; transform: none; }   /* (up over its own words, short of the row under it) */
+  /* its Sound page: two columns, all in view */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu.h-from-r { left: calc(50% - 430px); width: 860px; box-sizing: border-box; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu .h-snd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu.h-from-r .h-snd { margin-top: 14px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu .h-snd > :is(.h-vol, .lab) { grid-column: 1 / -1; }
+
+  /* Help's Contents: every group beside the others, its lines a finger high, the two long ones in two columns */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-in[data-page="contents"] > .h-body { padding-left: 0; padding-right: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-pnl:has([data-page="contents"]) { left: 12px; right: 12px; width: auto; padding-left: 20px; padding-right: 20px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-pnl:has([data-page="contents"]) { top: 50%; height: calc(5 * var(--fg) + 210px); translate: 0 -50%; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-x::after { inset: -23px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-tocb::after { top: -2px; transform: translateX(-50%); }   /* (the page cuts it above) */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .fref .frx::after { left: calc(50% - 15px); top: calc(50% + 4px); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-toc { zoom: 1; display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; gap: 0 14px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-tg { display: grid; grid-auto-rows: auto; align-content: start; gap: 0 6px; margin: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-tg:nth-child(-n+2) { grid-template-columns: 1fr 1fr; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-tg > .h-tgh { grid-column: 1 / -1; margin: 0; white-space: nowrap; letter-spacing: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-ti { padding: 0 6px; font-size: 23px; line-height: 1.05; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 480px) and (max-aspect-ratio: 19/10) {
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side :is(.mo-eb, .mo-go) { min-height: calc(var(--fg) * 1.28); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers { right: 88px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side .ln-why::after { height: calc(var(--fg) * 1.3); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side > :is(.ln-ebs, .mo-go) { margin-left: -26px; margin-right: -26px; width: auto; }
 }
 </style>
 <!-- shared painted art (figures, props, ground) -->
@@ -60417,6 +60608,23 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     }));
     return best;
   }
+  /** 2027-01-02, a said word's place (app.js toastEl; centred on its left, hung from its top): null where it covers no word, number, picture or
+   *  panel already, else the free place nearest the thing it is said at (r: that thing's box on the screen), as wide as it is or closer, off the
+   *  top bar: {x (its centre), y, w (its width, a closer one's only)}; null too where nothing is free. */
+  function clearOf(el, r, stage) {
+    const battle = !!stage.querySelector(':scope > .screen:not(.l1-out) .dio'), S0 = stageWH(), lean = G.L1App && G.L1App.sideRoom && S0.w <= W0 && stage.querySelector(':scope > .screen.ln-land:not(.l1-out)');
+    const sd = lean ? G.L1App.sideRoom() : 0, S = { w: S0.w + 2 * sd, h: S0.h }, out = (q) => Object.assign({}, q, { x: q.x + sd });
+    const full = taken(stage, battle).map(out), bar = stage.querySelector(':scope > .screen:not(.l1-out) .top2');
+    if (bar) { const q = bar.getBoundingClientRect(); full.push({ x: 0, y: 0, w: S.w, h: toStage(q.left, q.bottom, stage).y + 2 }); }
+    const at = toStage(r.left, r.top, stage), to = toStage(r.right, r.bottom, stage), a = out({ x: at.x, y: at.y, w: to.x - at.x, h: to.y - at.y });
+    const w0 = el.offsetWidth, h0 = el.offsetHeight, below = el.classList.contains('below'), x0 = parseFloat(el.style.left) + sd - w0 / 2, y0 = parseFloat(el.style.top) - (below ? 0 : h0);
+    if (!full.some((q) => x0 < q.x + q.w && x0 + w0 > q.x && y0 < q.y + q.h && y0 + h0 > q.y)) return null;
+    el.style.boxSizing = 'border-box';
+    const sizes = [1, .62, .45].map((f) => { if (f < 1) el.style.width = Math.ceil(w0 * f) + 'px'; return { w: el.offsetWidth, h: el.offsetHeight, cost: f < 1 ? 20 / f : 0 }; });
+    el.style.width = '';
+    const p = clearSpot(a, sizes, full, S, []);
+    return p && { x: Math.round(p.x - sd + sizes[p.k].w / 2), y: p.y, w: p.k ? sizes[p.k].w : 0 };
+  }
   /** Where o.spot puts plate el on a battle, sd stage px of the window's side room with it (the boxes come shifted by sd): {x, y, place, nx | ny}, or null. */
   function spotPlace(el, an, a, stage, o, sd, out) {
     const S = { w: stageWH().w + 2 * sd, h: stageWH().h }, rc = (e) => { const q = e.getBoundingClientRect(), p = toStage(q.left, q.top, stage), t = toStage(q.right, q.bottom, stage); return out({ x: p.x, y: p.y, w: t.x - p.x, h: t.y - p.y }); };
@@ -60455,7 +60663,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const gap = kids.slice(1).map((q, i) => ({ x: kids[i].x + kids[i].w, r: q.x })).sort((p, q) => q.r - q.x - (p.r - p.x))[0], k = sizes.findIndex((z) => z.w <= gap.r - gap.x - 8 && z.h <= row.h + 2);
       if (k >= 0) { look(k); return { x: Math.round((gap.x + gap.r - sizes[k].w) / 2), y: Math.round(row.y + (row.h - sizes[k].h) / 2), place: 'free' }; }
     }
-    const at = clearSpot(a, sizes, taken(stage), S, on(o.boxes));
+    // (o.bar: the top bar whole is taken, not its words alone)
+    const at = clearSpot(a, sizes, taken(stage).concat(o.bar ? on('.screen:not(.l1-out) .top2') : []), S, on(o.boxes));
     if (!at) return null;
     look(at.k);
     const z = sizes[at.k], cx = a.x + a.w / 2, gap = at.y - (a.y + a.h);
@@ -60612,7 +60821,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return true;
   }
 
-  G.L1Coach = { tip, done, hide, clear, seen, on, layout, zoneAt, clearSpot, besideSpot, experienced, onBoard, showing: () => (cur ? cur.id : null) };
+  G.L1Coach = { tip, done, hide, clear, seen, on, layout, zoneAt, clearSpot, clearOf, besideSpot, experienced, onBoard, showing: () => (cur ? cur.id : null) };
   // decided at load, before app.js boots (and seeds the records from a run in progress)
   if (typeof location !== 'undefined') load();
 })();
@@ -77201,7 +77410,23 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       sheetEl.style.aspectRatio = view.w + ' / ' + view.h;
       return true;
     };
-    const fit = () => { if (!gone && !marching && fitMap()) sheetEl.innerHTML = draw(); };   // (ui/phone.js, once the screen stands)
+    // 2027-01-02 (lean): the button for the whole map lay over whatever town stood in that corner (the Marshal's Camp and the Bridge Fort in a
+    // phone's low map): it stays where it is while that covers no town and no name, else it goes to the corner that covers least
+    let wholeAt = 0;
+    const placeWhole = () => {
+      const n = root.querySelector('.tw-whole');
+      if (!LN || !n || !n.style || !sheetEl || !sheetEl.getBoundingClientRect) return;
+      n.style.left = n.style.top = '';
+      const q = n.getBoundingClientRect(), s = sheetEl.getBoundingClientRect(), k = q.width / (n.offsetWidth || 1);
+      if (!q.width || !(k > 0)) return;
+      const dx = (q.left - s.left) - (s.right - q.right), dy = (q.top - s.top) - (s.bottom - q.bottom), on = [...sheetEl.querySelectorAll('.tw-towns > *, .tw-hit, .tw-lbl, .tw-beat, text')].map((e) => e.getBoundingClientRect());
+      const covers = (i) => { const x = q.left - (i & 1 ? dx : 0), y = q.top - (i & 2 ? dy : 0); return on.reduce((t, r) => t + Math.max(0, Math.min(x + q.width, r.right) - Math.max(x, r.left)) * Math.max(0, Math.min(y + q.height, r.bottom) - Math.max(y, r.top)), 0); };
+      wholeAt = [wholeAt, 0, 1, 2, 3].reduce((p, i) => (covers(i) < covers(p) - 1 ? i : p));
+      if (wholeAt & 1) n.style.left = Math.round(-dx / k) + 'px';
+      if (wholeAt & 2) n.style.top = Math.round(-dy / k) + 'px';
+    };
+    placeWhole();
+    const fit = () => { if (!gone && !marching && fitMap()) sheetEl.innerHTML = draw(); placeWhole(); };   // (ui/phone.js, once the screen stands)
     // (the map's March plays the march, once: the sound of the press, app.js onPress)
     const goSfx = (v) => { if (roads) root.querySelectorAll('[data-a="march"]').forEach((n) => { n.dataset.sfx = v; }); };
     goSfx('march');
@@ -77299,6 +77524,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (other && !calm && TW.pickIn) TW.pickIn(sheetEl);
       mark();
       if (fitMap()) sheetEl.innerHTML = draw();
+      placeWhole();
       const el = repEl(id);
       // (beside the sheet one report shows at a time: the new one fades in)
       if (other && !calm && !tall && el && el.animate) { try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); } catch (e) { /* look only */ } }
@@ -77347,7 +77573,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         if (marching || !all) return;
         whole = !whole; drawn();
         if (sheetEl) sheetEl.innerHTML = draw();
-        if (LN) { a.innerHTML = wholeIc(whole); a.setAttribute('aria-label', whole ? 'Closer' : 'Whole map'); } else a.textContent = whole ? 'Closer' : 'Whole map'; a.setAttribute('aria-pressed', String(whole));
+        if (LN) { a.innerHTML = wholeIc(whole); a.setAttribute('aria-label', whole ? 'Closer' : 'Whole map'); } else a.textContent = whole ? 'Closer' : 'Whole map'; a.setAttribute('aria-pressed', String(whole)); placeWhole();
       }
       // (phone wave 5: on the portrait stage the map's two tools open the same sheets as the top bar's chips - app.js openOwned)
       else if ((k === 'forms' || k === 'gens') && app.stage && app.stage.dataset && app.stage.dataset.portrait && app.openOwned) app.openOwned(k);
@@ -80124,7 +80350,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       try {
         // (lean mode, 2027-01-01: over no label and no card: beside the tabs, upright on the free place nearest the price)
         const price = lean() ? w.querySelector('.qm-pill') : null;
-        if (price) { if (K.tip('s-arm', { anchor: price, text, icon: 'card', clear: { row: tall() ? '' : '.so-tabs', boxes: '.so-offers .so-row > *' } })) tipUp = 's-arm'; return; }
+        if (price) { if (K.tip('s-arm', { anchor: price, text, icon: 'card', clear: { row: tall() || tabsAside() ? '' : '.so-tabs', bar: tabsAside(), boxes: '.so-offers .so-row > *' } })) tipUp = 's-arm'; return; }
         if (!K.tip('s-arm', { anchor: cd, text, icon: 'card', place: 'right', avoid: TIP_AVOID })) return;
         tipUp = 's-arm';
         // (frm002 rules 3: the ring follows the card when its fit moves it after the tip went up: placed again)
@@ -80455,6 +80681,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
     // ---- 2026-11-24 (owner): layout A, three counters (Troops | Command | Deck over the Academy) ----
     const tall = () => stageW() < 1000;
+    // (2027-01-02: a phone on its side has its tabs down the side of the stalls, css/fingers.css: no room beside them in a row)
+    const tabsAside = () => { const n = layer.querySelector('.so-tabs'); return !!n && n.offsetHeight < 10; };
     let stackAt = null;   // the Recruit stack's front stall (a slot index), chosen with its switch
     const ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
     /** A Troops cell: its head (name, note), its wares, its ribbon and stamp; a rotating stall wears "This visit". */
@@ -93191,7 +93419,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     stage.style.top = z.t + 'px';
     try {
       const st = document.documentElement.style, px = (v) => v.toFixed(2) + 'px';
-      st.setProperty('--l1-bar-h', px(64 * k)); st.setProperty('--l1-top', px(z.t));
+      st.setProperty('--l1-bar-h', px(64 * k)); st.setProperty('--l1-top', px(z.t)); st.setProperty('--fg', px(44.5 / k));
       st.setProperty('--l1-sx', px(z.l)); st.setProperty('--l1-sw', px(sw * k)); st.setProperty('--l1-sh', px(sh * k));
     } catch (e) { /* layout only */ }
     if ((!wasW || (was === TALL) !== !!P.help || sw !== wasW || sh !== wasH) && stage.dispatchEvent && typeof CustomEvent === 'function') {
@@ -93249,6 +93477,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (and the stage's box on screen: a battle's end veil carries on past the stage's edge, as one vignette)
     try {
       const ds = document.documentElement.style, px = (v) => v.toFixed(2) + 'px';
+      ds.setProperty('--fg', px(44.5 / k));   // (2027-01-02: a finger's 44 px of the window, and half a one for the rounding, in stage px: css/fingers.css)
       ds.setProperty('--l1-bar-h', px(64 * k)); ds.setProperty('--l1-top', px(z.t + (h - sh * k) / 2));
       ds.setProperty('--l1-sx', px(z.l + (w - sw * k) / 2)); ds.setProperty('--l1-sw', px(sw * k)); ds.setProperty('--l1-sh', px(sh * k));
     } catch (e) { /* layout only */ }
@@ -93365,6 +93594,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // L1Phone.keepIn; its 130 px clamp is the landscape's)
     if (r && stage.dataset.portrait && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, stage.offsetWidth);
     else if (r && o.fit && globalThis.L1Phone && L1Phone.keepIn) L1Phone.keepIn(t, A.stageSize().w);   // (a long one by the bar's end)
+    // (2027-01-02: what the target is, said under it, lay over the score's first digit for some four seconds: where it would cover a word
+    // or a number it goes to the nearest place that holds none; no such place, and it stays)
+    if (r && o.clear && globalThis.L1Coach && L1Coach.clearOf) {
+      const p = L1Coach.clearOf(t, r, stage);
+      if (p) { t.classList.remove('above'); t.classList.add('below'); t.style.left = p.x + 'px'; t.style.top = p.y + 'px'; if (p.w) t.style.width = p.w + 'px'; }
+    }
     return t;
   }
   // ---- 2026-12-31, lean mode: what a picture stands for, on a tap ------------------------------------------------------
@@ -93384,7 +93619,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return b && (b === n || b.contains(n) || n.contains(b)) ? null : n;
   }
   A.sayAt = sayAt;
-  const say = (n) => { const s = sayOf(n); A.toast(s, n, { cls: 'note ln-say', fit: true, ms: Math.min(7000, 1900 + 38 * s.length) }); };
+  const say = (n) => { const s = sayOf(n); A.toast(s, n, { cls: 'note ln-say', fit: true, clear: true, ms: Math.min(7000, 1900 + 38 * s.length) }); };
   function sayOn() {
     let timer = 0, held = false, x0 = 0, y0 = 0;
     const off = () => { clearTimeout(timer); timer = 0; };
