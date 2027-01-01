@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="07bbdaeb54";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="ea154ae42d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3973,6 +3973,10 @@ button.sc-sum { cursor: pointer; }
 /* (2027-01-01: on a boss's board the tile's front edge can hold "×0.5" or "The gap": the name stands just over that mark, brought
    in front of the trees (board.js nameLift), both inside the tile) */
 .dt .stag.hgt.hgm { bottom: 25px; }
+/* (2027-01-01: on a champion's own tile the name stood at the back, in pieces behind his figure: now over his tag, the two one stack at the front edge) */
+.dt .chstk { position: absolute; left: 2px; right: 2px; bottom: 4px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 1px; pointer-events: none; }
+.dt .chstk > .stag.stag { position: static; transform: none; max-width: 100%; box-sizing: border-box; margin: 0; }
+.dt .chstk > .stag.hgt { font-family: var(--body, 'Barlow Condensed', sans-serif); font-size: 12.5px; /* off-step: the largest at which every ground's name fits its tile on one line */ letter-spacing: .1px; line-height: 1; padding: 0 5px 1px; white-space: nowrap; }
 /* one003 rules 9 (the board's cue for slot upgrades, board.js upChips): a scoring group's Post of honour, Open file and Staff
    post as the reference card's small chips (cards.css .fup) in a row just above the unit's plate, lifted with it in front of
    the figures (in the tile's corner the figures hid them); the tile's corner only for a tile without a plate */
@@ -14936,6 +14940,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean .lm-r.rule, #stage.ttf-lean .lm-r.must { color: #7a1d12; }
 #stage.ttf-lean .lm-r.must .lm-i, #stage.ttf-lean .lm-r.rule .lm-i, #stage.ttf-lean .lm-r.tw .lm-i, #stage.ttf-lean .lm-r.coal .lm-i { color: #8e2318; }
 #stage.ttf-lean .lm-r.must { font-size: calc(var(--lm-row) - 2px); }
+#stage.ttf-lean[data-portrait="phone"] .lm-r.rule { font-size: calc(var(--lm-row) - 2px); } /* (2027-01-01: a boss's rule at the size of the rows under it: The Breach's fits one line) */
 #stage.ttf-lean .lm .tap { cursor: pointer; }
 #stage.ttf-lean .lm-r.tap::after { content: ''; flex: none; align-self: flex-start; width: 8px; height: 8px; margin: 5px 4px 0 0; border: solid #6a3a18; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 #stage.ttf-lean .lm-r.tap.open::after { margin-top: 10px; transform: rotate(-135deg); }
@@ -15460,6 +15465,38 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   #stage.ttf-lean[data-portrait="phone"] .l1deck .dk-bar { height: 48px; }
   #stage.ttf-lean[data-portrait="phone"] .l1deck .dk-vb { min-height: 48px; }
   #stage.ttf-lean .ln-why::after { content: ''; position: absolute; left: 0; right: 0; top: -11px; bottom: -11px; }
+  /* (third round: what was still 33 to 43 px. A stack's count strip stands over its card's foot, so its target reaches up over it) */
+  #stage.ttf-lean .l1deck button.dk-tab { z-index: 3; }
+  #stage.ttf-lean:not([data-small="2"]):not([data-portrait]) .l1deck button.dk-tab::after { top: -26px; bottom: -12px; }
+  #stage.ttf-lean:not([data-small="2"]) .l1deck .h-more::after { top: -26px; bottom: -8px; }   /* (past the panel's foot it would make the panel scroll) */
+  #stage.ttf-lean:not([data-small="2"]) :is(.acts .abtn, .frx, .ow-x, .so-tab, .qm-tbtn, .sa-rb, .endplate .et, .chx-b, .chx-deck, .mo-alt, .ln-more, .h-mb, .l1menu .h-seg button) { position: relative; }
+  #stage.ttf-lean:not([data-small="2"]) :is(.acts .abtn, .frx, .ow-x, .qm-tbtn, .sa-rb, .endplate .et, .chx-b, .chx-deck, .mo-alt, .l1menu .h-seg button)::after { content: ''; position: absolute; left: -2px; right: -2px; top: -4px; bottom: -4px; }
+  #stage.ttf-lean:not([data-small="2"]):not([data-portrait]) .so-tab::after { content: ''; position: absolute; left: -2px; right: -2px; top: -4px; bottom: -4px; }   /* (upright they are tall enough, at the window's very foot: 2 px more made a short phone's store close up a step) */
+  #stage.ttf-lean:not([data-small="2"]) .ln-more::after { content: ''; position: absolute; left: -2px; right: -2px; top: -9px; bottom: 0; }   /* (the last thing in a list that may scroll) */
+  #stage.ttf-lean:not([data-small="2"]) .h-mb::after { content: ''; position: absolute; inset: -12px; }
+  #stage.ttf-lean:not([data-small="2"]) .chx-peek::after { content: ''; position: absolute; inset: -6px; }
+  #stage.ttf-lean:not([data-small="2"]) .sa-hb { position: relative; }
+  #stage.ttf-lean:not([data-small="2"]) .sa-hb::after { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -4px; }   /* (down only: over it is the card, whose tap reads and does not buy) */
+  #stage.ttf-lean .lm-r.tap { position: relative; }
+  #stage.ttf-lean .lm-r.tap::before { content: ''; position: absolute; left: 0; right: 0; top: -5px; bottom: -5px; }   /* (its ::after is its arrow) */
+
+  /* a phone on its side: 44 px are 96 of the stage, which the height has not. The look stays; a target takes the bare ground round it, never
+     another button's, and over a card only what that card's own button may (css px here are under half a finger's) */
+  /* (the first list stands in the flow and is made the box of its target; the second is placed already) */
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.top2 .chip2, .top2 .btn-round, .top2 .btn-go, .acts .abtn, .prompt .btn, .frx, .ow-x, .so-tab, .sa-rst, .sa-hb, .sa-rb, .qm-pop .qm-mb, .chx .qm-mb, .so-one .qm-mb, .endplate .et, .l1-modal .btn, .l1menu .btn, .chx-b, .mo-act .btn, .mo-confirm, .mo-alt, .hm-btn, .dy-deck, .dy-go, .h-tocb, .h-nav) { position: relative; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.top2 .chip2, .top2 .btn-round, .top2 .btn-go, .acts .abtn, .prompt .btn, .frx, .ow-x, .so-tab, .sa-rst, .sa-hb, .sa-rb, .qm-pop .qm-mb, .chx .qm-mb, .so-one .qm-mb, .endplate .et, .l1-modal .btn, .l1menu .btn, .chx-b, .mo-act .btn, .mo-confirm, .mo-alt, .hm-btn, .dy-deck, .dy-go, .h-tocb, .h-nav)::after { content: ''; position: absolute; left: -5px; right: -5px; top: -8px; bottom: -8px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.hm-menu, .h-back, .dy-back, .hm-snd, .l1help .h-x)::after { content: ''; position: absolute; inset: -20px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .h-x::after { content: ''; position: absolute; inset: -12px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx-peek::after { content: ''; position: absolute; inset: -24px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .top2 :is(.chip2, .btn-round, .btn-go)::after { left: -4px; right: -4px; top: -7px; bottom: -22px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .top2 :is(.chip2, .btn-round, .btn-go)::after { bottom: -8px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.l1-modal .btn, .qm-pop .qm-mb, .chx .qm-mb, .chx-b, .mo-act .btn, .mo-confirm, .endplate .et)::after { left: -7px; right: -7px; top: -12px; bottom: -22px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) :is(.frx, .ow-x, .h-nav)::after { inset: -20px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-tocb::after { top: -18px; bottom: -20px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1menu .btn::after { top: -5px; bottom: -5px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .sa-hb::after { left: -6px; right: -6px; top: 0; bottom: -16px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck .h-more::after { inset: -16px -30px; }
+  #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1deck button.dk-tab::after { top: -30px; bottom: -16px; }
 }
 
 /* ---------- 2027-01-01: the last loose ends of the upright phone and iPad (here and not in the phone's own sheets, whose tests
@@ -15555,6 +15592,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in:is([data-tight="3"], [data-tight="4"]) .h-art :is(.l1card, .l1plaque, .h-board, .mo-spmap) { zoom: .74; }
 #stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"] .h-art :is(.l1card, .l1plaque, .h-board, .mo-spmap) { zoom: .62; }
 #stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"] .h-art :is(.h-sps, .h-spw, .h-fins, .h-col, .h-row) { row-gap: 8px; }
+/* (2027-01-01: the three longest of them, Artillery, the stalls and the great battles: at the last step the title stands on the buttons' line,
+   the rows are as high as their words, and the great battles' other rows close up) */
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"]:is([data-page="guns"], [data-page="stalls"], [data-page="setpieces"]) > .h-hd { grid-template-columns: auto minmax(0, 1fr) 96px; grid-template-rows: 96px; margin-bottom: 8px; }
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"]:is([data-page="guns"], [data-page="stalls"], [data-page="setpieces"]) > .h-hd > .mh { grid-column: 2; grid-row: 1; padding: 0 4px; font-size: 38px; }
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"]:is([data-page="guns"], [data-page="stalls"], [data-page="setpieces"]) > .h-body { gap: 10px; padding: 4px 0 4px; }
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"]:is([data-page="guns"], [data-page="stalls"], [data-page="setpieces"]) > .h-body > .h-lines { gap: 6px; margin-top: 4px; }
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"]:is([data-page="guns"], [data-page="stalls"]) .h-olist { gap: 5px; }
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"]:is([data-page="guns"], [data-page="stalls"]) .h-orow { min-height: 0; padding-top: 3px; padding-bottom: 3px; }
+#stage.ttf-lean[data-portrait="phone"][data-shape="tall"] > .l1help .h-in[data-tight="4"][data-page="setpieces"] .h-art :is(.h-board, .mo-spmap) { zoom: .95; }
 /* the store on a short phone with two lists of wares and two generals: Recruit's name stands beside its card, not over it; the last ware showed half its price */
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store[data-tight="4"] .so-offers:has(.k-sappers):has(.so-qm) .so-row > .ps-f2.sa-cell:not(.w2):has(.qm-med > .l1card) > .qm-sl { position: absolute; }
 #stage.ttf-lean[data-portrait="phone"] .store-lean.qm.sa.one .so-one.ps-store[data-tight="4"] .so-offers:has(.k-sappers):has(.so-qm) .so-row > .ps-f2.sa-cell:not(.w2):has(.qm-med > .l1card) .qm-ware > .qm-med.qm-med:not(.qm-obj) { margin-top: 10px; }
@@ -15596,6 +15642,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   /* Help's Contents: its groups in four columns, all in view */
   #stage.ttf-lean:not([data-portrait]) .l1help .h-toc { columns: 4; column-gap: 22px; max-width: none; zoom: 1.14; }
+
+  /* a tapped town's label on the map: its words at 10 px of the screen (they were 7) */
+  #stage.ttf-lean:not([data-portrait]) .tw-tag { max-width: 400px; }
+  #stage.ttf-lean:not([data-portrait]) .tw-tag > b { font-size: 25px; }
+  #stage.ttf-lean:not([data-portrait]) .tw-tag :is(.tw-tk, i) { font-size: 22px; }
 
   /* a report with every line opened: its lines closer, so the March button stays in view */
   #stage.ttf-lean:not([data-portrait]) .wm.lm-on .lm-more small { margin-top: 2px; line-height: 1.14; }
@@ -60053,6 +60104,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *                               in the middle of the free part of `row` when that is on the screen, else on the free place
  *                               nearest its anchor, inside one of `boxes` or outside them rather than across an edge, a
  *                               narrower plate where that is nearer; nowhere: it waits, unseen),
+ *                               spot? (true, a battle in lean mode: the plate goes beside its anchor, its notch on it, or beside one of
+ *                               `others` (elements), where it covers no unit, number, name, card, general, banner, panel or button,
+ *                               only bare ground, and as little of that as can be; else, with `free`, on the free place nearest;
+ *                               nowhere: it waits, unseen, and `none` is called; near? with it: see spotPlace),
  *                               ms? (auto-hide after ms), avoid? (a CSS selector: more the plate
  *                               keeps clear of, on top of AVOID)}. One tip at a time: a new one
  *                               replaces it.
@@ -60294,19 +60349,23 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     } catch (e) { /* nothing to avoid */ }
     return out;
   }
-  /** Every word, picture, card and button on the screen, as stage px rects: what a plate with o.clear stays off. */
-  function taken(stage) {
+  // (a battle's panels, whole: what stands between a panel's words is not free either; its tiles' trees and hay are ground)
+  const PANELS = '.gens > *, .scorep, .acts .abtn, .fcol, .fref, .sgcall, .prompt, .kbar, .peek, .hand .hc, .dio .dt .num, .pb-chip, .pb-strip, .pnl';
+  /** Every word, picture, card and button on the screen, as stage px rects: what a plate with o.clear stays off (fight: on a battle, o.spot). */
+  function taken(stage, fight) {
     const h = stage.querySelector(':scope > .screen:not(.l1-out)'), W = stageWH().w, out = [];
     if (!h) return out;
     const put = (q) => { if (q.width < 1 || q.height < 1) return; const a = toStage(q.left, q.top, stage), b = toStage(q.right, q.bottom, stage); if (b.x - a.x < W * .8 || b.y - a.y < 300) out.push({ x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y }); };
-    const hid = (n) => getComputedStyle(n).visibility === 'hidden';
+    const hid = (n) => (fight && n.checkVisibility ? !n.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : getComputedStyle(n).visibility === 'hidden');
     const w = document.createTreeWalker(h, 4);   // (4: the words only)
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       if (!n.textContent.trim() || n.parentElement.closest('svg, script, style') || hid(n.parentElement)) continue;
       const g = document.createRange(); g.selectNodeContents(n);
       [...g.getClientRects()].forEach(put);
     }
-    h.querySelectorAll('svg, img, canvas, .l1card, .btn, .so-tab, .qm-pill, .qm-tbtn, .qe, .ln-ic').forEach((e) => { if (!hid(e)) put(e.getBoundingClientRect()); });
+    h.querySelectorAll('svg, img, canvas, .l1card, .btn, .so-tab, .qm-pill, .qm-tbtn, .qe, .ln-ic, .dio .stag').forEach((e) => { if (!(fight && e.closest('.up.prop')) && !hid(e)) put(e.getBoundingClientRect()); });
+    // (a panel still fading or rising in counts as it will stand, a little more room around it)
+    if (fight) h.querySelectorAll(PANELS).forEach((e) => { if (getComputedStyle(e).visibility !== 'hidden' && (e.children.length || e.textContent.trim())) { const q = e.getBoundingClientRect(); put({ left: q.left - 4, right: q.right + 4, top: q.top - 6, bottom: q.bottom + 6, width: q.width, height: q.height }); } });
     return out;
   }
   const CROSS_COST = 120;   // (px of distance a plate goes rather than lie across a box's edge)
@@ -60325,6 +60384,51 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       }
     });
     return best && { x: best.x, y: best.y, k: best.k };
+  }
+  /** (pure; tests) Beside which of `anchors` (the preferred first), and where, a plate of one of `sizes` ({w, h, cost}) goes off every rect
+   *  of `full` by 3 px and on a stage of S, its notch on the anchor, over the least of `ground` (the tiles): {x, y, k (which size), i (which
+   *  anchor), place, nx | ny, d}, or null. */
+  function besideSpot(anchors, sizes, full, ground, S, top) {
+    const m = 8, gap = 12;
+    let best = null;
+    anchors.forEach((a, i) => sizes.forEach((z, k) => {
+      const cx = a.x + a.w / 2, cy = a.y + a.h / 2, at = (place, x, y, off, n) => {
+        if (x < m || x + z.w > S.w - m || y < Math.max(m, top || 0) || y + z.h > S.h - m) return;
+        let d = i * 40 + (z.cost || 0) + Math.abs(off) * .15 + (place === 'above' ? 0 : place === 'below' ? 4 : 8);
+        if (best && d >= best.d) return;
+        const p = { x, y };
+        for (const r of ground) d += overlap(p, z, r) / 300;
+        if (best && d >= best.d) return;
+        if (!full.some((r) => x < r.x + r.w + 3 && x + z.w > r.x - 3 && y < r.y + r.h + 3 && y + z.h > r.y - 3)) best = Object.assign({ x: Math.round(x), y: Math.round(y), k, i, place, d }, n);
+      };
+      for (let o = 0; o <= z.w / 2 - 18; o += 6) for (const s of o ? [-o, o] : [0]) for (const pl of ['above', 'below']) at(pl, cx - z.w / 2 + s, pl === 'above' ? a.y - gap - z.h : a.y + a.h + gap, s, { nx: Math.round(z.w / 2 - s) });
+      for (let o = 0; o <= z.h / 2 - 15; o += 4) for (const s of o ? [-o, o] : [0]) for (const pl of ['left', 'right']) at(pl, pl === 'left' ? a.x - gap - z.w : a.x + a.w + gap, cy - z.h / 2 + s, s, { ny: Math.round(z.h / 2 - s) });
+    }));
+    return best;
+  }
+  /** Where o.spot puts plate el on a battle, sd stage px of the window's side room with it (the boxes come shifted by sd): {x, y, place, nx | ny}, or null. */
+  function spotPlace(el, an, a, stage, o, sd, out) {
+    const S = { w: stageWH().w + 2 * sd, h: stageWH().h }, rc = (e) => { const q = e.getBoundingClientRect(), p = toStage(q.left, q.top, stage), t = toStage(q.right, q.bottom, stage); return out({ x: p.x, y: p.y, w: t.x - p.x, h: t.y - p.y }); };
+    const f = (parseFloat(getComputedStyle(el).fontSize) || 16) / 16;
+    el.classList.add('free');
+    el.style.boxSizing = 'border-box';
+    const looks = [[560, 0], [320, 20], [230, 60], [170, 180]].map(([w, cost]) => ({ mw: Math.min(S.w - 16, Math.round(w * f)), cost }));
+    const sizes = looks.map((l) => { el.style.maxWidth = l.mw + 'px'; return { w: el.offsetWidth + 1, h: el.offsetHeight, cost: l.cost }; });
+    const full = taken(stage, true).map(out), ground = [...stage.querySelectorAll(':scope > .screen:not(.l1-out) .dio .dt > .gr')].map(rc);
+    const as = [a].concat((o.others || []).filter((e) => e && e !== an && usable(e, stage)).map((e) => out(box(e, stage))));
+    const bar = stage.querySelector(':scope > .screen:not(.l1-out) .top2'), top = bar ? rc(bar).y + rc(bar).h + 2 : 0;
+    if (top) full.push({ x: 0, y: 0, w: S.w, h: top });
+    let L = besideSpot(as, sizes, full, ground, S, top);
+    // (not beside it: off the board, else on its bare ground; with `near` ("Beat this": the thing it stands by) on the ground too where that is much nearer)
+    if (o.free && (!L || L.d > 90)) {
+      const far = (p) => Math.hypot(Math.max(0, a.x - p.x - sizes[p.k].w, p.x - a.x - a.w), Math.max(0, a.y - p.y - sizes[p.k].h, p.y - a.y - a.h));
+      const off = clearSpot(a, sizes, full.concat(ground), S), on = L || (off && !o.near) ? null : clearSpot(a, sizes, full, S), at = off && on && far(off) > far(on) + 120 ? on : off || on;
+      if (at) L = Object.assign(at, { place: 'free' });
+    }
+    if (!L) return null;
+    el.style.maxWidth = looks[L.k].mw + 'px';
+    el.style.width = sizes[L.k].w + 'px';
+    return L;
   }
   /** Plate el's looks for clearSpot, the first the preferred: one line with its icon, two lines, and each without the icon. */
   const LOOKS = [['', 0], ['two', 30], ['bare', 60], ['two bare', 90]];
@@ -60411,11 +60515,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (2026-12-31, lean mode: the battle's columns and the map stand out in the window's side room, so a tip may too)
     const sd = G.L1App && G.L1App.lean && G.L1App.lean() && G.L1App.sideRoom && !o.zone && !o.clear && stageWH().w <= W0 && stage.querySelector(':scope > .screen:not(.l1-out):is(.ln-land, [data-wide]), :scope > .screen:not(.l1-out) .wm') && !(stage.dataset && stage.dataset.portrait) ? G.L1App.sideRoom() : 0;
     const out = (r) => (sd ? Object.assign({}, r, { x: r.x + sd }) : r);
-    const L = o.clear ? clearPlace(el, a, stage, o.clear) : o.zone ? zoneAt(o.zone, a, { w: el.offsetWidth, h: el.offsetHeight }, stageWH())
+    const L = o.spot ? spotPlace(el, an, out(a), stage, o, sd, out) : o.clear ? clearPlace(el, a, stage, o.clear) : o.zone ? zoneAt(o.zone, a, { w: el.offsetWidth, h: el.offsetHeight }, stageWH())
       : layout(out(a), { w: el.offsetWidth, h: el.offsetHeight }, o.place, { W: stageWH().w + 2 * sd, H: stageWH().h, top: bar && !o.bar ? TOPBAR : 0, avoid: numbers(an, stage, o.avoid).map(out) });
-    if (!L) { drop(false); return; }
+    if (!L) { drop(false); if (o.none) o.none(); return; }
     // (out there the stage's edge would squeeze the plate to a word a line: it keeps the width it was measured at)
-    if (sd) { el.style.boxSizing = 'border-box'; el.style.width = Math.ceil(el.offsetWidth + 1) + 'px'; }
+    if (sd && !o.spot) { el.style.boxSizing = 'border-box'; el.style.width = Math.ceil(el.offsetWidth + 1) + 'px'; }
     L.x -= sd;
     el.classList.add('p-' + L.place);
     el.style.left = L.x + 'px';
@@ -60497,7 +60601,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return true;
   }
 
-  G.L1Coach = { tip, done, hide, clear, seen, on, layout, zoneAt, clearSpot, experienced, onBoard, showing: () => (cur ? cur.id : null) };
+  G.L1Coach = { tip, done, hide, clear, seen, on, layout, zoneAt, clearSpot, besideSpot, experienced, onBoard, showing: () => (cur ? cur.id : null) };
   // decided at load, before app.js boots (and seeds the records from a run in progress)
   if (typeof location !== 'undefined') load();
 })();
@@ -65544,13 +65648,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   /** 2027-01-01: a name lying on tile i, its middle `up` px over the tile's front edge, brought along the line of sight just in
    *  front of the tile's own trees, hill or figure: on the screen it stays where and as large as it was, and nothing of the tile
-   *  hides it. -> a style ('' without a board). Pure. */
-  function nameLift(g, i, up) {
+   *  hides it. `more`: px further forward (a tall stack's back edge). -> a style ('' without a board). Pure. */
+  function nameLift(g, i, up, more) {
     if (!g || !g.G) return '';
     const G = g.G, TS = g.TS, th = TILT * Math.PI / 180, cos = Math.cos(th), sin = Math.sin(th);
     const c = G.colOf ? G.colOf(i) : i % G.cols, r = G.rowOf ? G.rowOf(i) : Math.floor(i / G.cols), foot = PAD + r * (TS + GAP) + TS;
     const v = foot - up, X = PAD + c * (TS + GAP) + TS / 2 - g.W / 2, Y = v * cos, Z = v * sin;
-    const t = (foot * sin + 14 - Z) / (PERSP - Z), dy = -t * Y, dz = t * (PERSP - Z);
+    const t = (foot * sin + 14 + (more || 0) - Z) / (PERSP - Z), dy = -t * Y, dz = t * (PERSP - Z);
     if (!(t > 0 && t < 1)) return '';
     return 'translate:' + (-t * X).toFixed(1) + 'px ' + (dy * cos + dz * sin).toFixed(1) + 'px ' + (dz * cos - dy * sin).toFixed(1) + 'px;scale:' + (1 - t).toFixed(4);
   }
@@ -65973,7 +66077,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // the name goes to the tile's back, gtop, so the two never lie over each other)
       // (2027-01-01: where the front edge holds a boss's small mark, "×0.5" or "The gap", the name stands just over it, hgm)
       const under = !ob0 && !!(BC.half[i] || (BC.gap && BC.gap.slot === i));
-      if (hi && !p && !gb) h += '<span class="stag hgt' + (g.small ? ' sm' : '') + (ob0 || champ ? ' gtop' : '') + (under ? ' hgm' : '') + '" style="' + (ob0 || champ ? '' : nameLift(g, i, under ? 37 : 17)) + '" title="' + esc(HIGH_NAME[t] + ': a unit at home here ×' + (((((st.tun || C.TUN_DEFAULT).terrain) || {}).high || {}).mult || 4)) + '">' + esc(HIGH_NAME[t]) + '</span>';
+      // (2027-01-01: a champion's ground still counts for the units beside it ("for each kind of ground touching him", "next to heightened
+      // ground"), so it stays named: in one stack with his tag, just over it, the two in front of his figure)
+      let hgt = '';
+      if (hi && !p && !gb) hgt = '<span class="stag hgt' + (g.small ? ' sm' : '') + (ob0 && !champ ? ' gtop' : '') + (under ? ' hgm' : '') + '" style="' + (ob0 || champ ? '' : nameLift(g, i, under ? 37 : 17)) + '" title="' + esc(HIGH_NAME[t] + ': a unit at home here ×' + (((((st.tun || C.TUN_DEFAULT).terrain) || {}).high || {}).mult || 4)) + '">' + esc(HIGH_NAME[t]) + '</span>';
+      if (!champ) h += hgt;
       // PLAN 63: a unit that lands raises a ring of dust on the ground (battle.css; none under calm)
       if (land) h += '<span class="dust"></span>';
       // war050 rules 5: a unit Caught Unawares stood here from the start: an ember ring under it
@@ -65984,7 +66092,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (BC.hill[i]) h += stand('<span class="hillx" style="' + hillLift(g, i) + '" title="Units in this row score ' + BC.hill[i] + '">' + BC.hill[i] + '</span>', 'hillup', HILL_STAND);
       // (one002 rules 10, review: "King's Champion" - "Champion" alone is a unit trait's word; two short lines where the tile is narrow)
       if (p && p.joined && !hidden) h += '<span class="fjoin" title="Another basic unit stands here too: its power is added">+' + p.joined.power + '</span>';
-      if (champ) h += '<span class="stag chtag' + (g.small ? ' sm' : '') + '" style="' + nameLift(g, i, 17) + '"><span>King\'s</span> <span>Champion</span></span>';
+      if (champ) { const tag = (sty) => '<span class="stag chtag' + (g.small ? ' sm' : '') + '" style="' + sty + '"><span>King\'s</span> <span>Champion</span></span>'; h += hgt ? '<span class="chstk" style="' + nameLift(g, i, 24, 18) + '">' + hgt + tag('') + '</span>' : tag(nameLift(g, i, 17)); }
       if (BC.half[i] && !p && !hidden) h += '<span class="tmark halfx" title="A unit here scores ' + BC.half[i] + ' (touching a champion)">' + BC.half[i] + '</span>';
       if (BC.gap && BC.gap.slot === i && !p && !hidden) h += '<span class="tmark gapx" title="A formation with a unit here scores in full">' + (BC.gap.at === 'shut' ? 'Gap shut' : 'The gap') + '</span>';
       if (marks.home[i] && !p && !isBlocked) h += '<span class="tmark home">' + icon('home') + '</span>';
@@ -68951,8 +69059,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       n.style.maxHeight = Math.max(160, bot - 90) + 'px';
       // (taller than the room under the score panel: its compact look - the shape a size smaller, the gaps closed up - and
       // only past that over the score panel's foot)
-      // (2026-12-31, a phone on its side: under Undo and Call for Aid, which the card would otherwise lie half over)
-      const over = L.on && stageK() < 0.62 && el.acts.children.length ? el.acts : el.score, room = bot - (over.offsetTop + over.offsetHeight + 8);
+      // (2026-12-31, a phone on its side; 2027-01-01, a low PC window too: under Undo and Call for Aid, which the card would otherwise lie half over)
+      const over = L.on && stageK() < 0.8 && el.acts.children.length ? el.acts : el.score, room = bot - (over.offsetTop + over.offsetHeight + 8);
       // 2026-12-04 (the owner, the card cutting through the score panel's objective: "that's not right"): the card stays under
       // the score panel - its compact look, then without its rule line (.cmp2: the units line says the types), then drawn
       // smaller (never under REF_MIN of its size); only past all that over the score panel's foot. Its height is read as
@@ -69392,7 +69500,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const tb = el.ftab.firstElementChild, kp = el.kbar.querySelector('.kpop'), sh = el.chain.offsetHeight || 44;
       const kt = [kp, el.kbar.children.length ? el.kbar : null].map((x) => (x && x.offsetHeight ? stageBox(x).t : STAGE_H - 2)), floor = Math.min(...kt) - 10;
       const gb = el.gens.children.length ? stageBox(el.gens).b + 12 : 84, fb = (tb ? stageBox(tb).b : 600) + 10, rl = floor - gb, rr = STAGE_H - 12 - fb;
-      const right = rl < sh && rr > rl, room = right ? rr : rl, z = Math.max(0.82, Math.min(right ? L.zr : L.zl, room / sh));
+      const right = rl < sh && rr > rl, room = right ? rr : rl;
+      // (2027-01-01: on a phone on its side and in a low PC window the strip drew at 6 and 9 px: never under 11 px of the screen, over the last general while it is read)
+      const px = app.stage && app.stage.getBoundingClientRect ? app.stage.getBoundingClientRect().height / STAGE_H : 1;
+      const z = Math.max(0.82, px > 0 ? Math.min(1.6, 11.5 / (15 * px)) : 0, Math.min(right ? L.zr : L.zl, room / sh));
       el.chain.classList.toggle('side', right);
       el.chain.style.setProperty('--zc', z.toFixed(3));
       el.chain.style.top = Math.round(right ? Math.max(84, Math.min(fb, STAGE_H - 12 - sh * z)) : Math.min(gb, floor - sh * z)) + 'px';
@@ -73297,12 +73408,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (!K || !o.anchor || !tipOk() || seenTip(id)) return false;
       const prev = S.tipUp;
       let ok = false;
+      // (2027-01-01, lean: over no unit, number, general or banner: coach.js spot; where there is no such place the tip waits for a
+      // later moment, unseen)
+      if (app.lean && app.lean()) { let up = true; o = Object.assign({ free: true }, o, { spot: true, none: () => { up = false; if (S.tipUp === id) S.tipUp = null; } }); o.isUp = () => up; }
       try { ok = !!K.tip(id, o); } catch (e) { ok = false; }
       if (!ok) return false;
       // fix wave (§2 done rules): a tip with an auto-hide or 'until tap' counts as seen once it has
       // shown, even when another tip replaces it
       if (prev && prev !== id && S.timed[prev]) { try { K.done(prev); } catch (e) { /* tips only */ } }
-      S.tipUp = id;
+      S.tipUp = o.isUp && !o.isUp() ? null : id;
       if (o.ms > 0 || o.until === 'tap') S.timed[id] = 1;
       return true;
     }
@@ -73357,7 +73471,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         const s = (h.home && h.home.length ? h.home : h.legal || [])[0];
         if (tip('b-preview', { anchor: tileOf(s), text: touchy() ? 'Tap a tile to see what it scores' : 'Point at a tile to see what it scores', icon: 'eye', place: 'above' })) return;
       }
-      if (S.run.battle === 2 && S.holds === 1 && !seenTip('b-read')) {
+      if ((S.run.battle === 2 || (S.run.battle > 2 && app.lean && app.lean())) && S.holds === 1 && !seenTip('b-read')) {
         // fix wave: once the held card's lift has played (cards.css .l1card.sel, .16 s): the card's .hc
         fxLater(() => { if (S.held === i) tip('b-read', { anchor: handCard(i), text: 'Press and hold any card to read it', icon: 'card', place: 'above', ms: 5000 }); }, 180);
         return;
@@ -73402,7 +73516,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // anchor's level the number's, its left edge the panel's)
         const pa = proxy(t);
         if (pa && el.score.getBoundingClientRect) { const pr = el.score.getBoundingClientRect(), a = app.toStage(pr.left, pr.top); pa.style.left = Math.round(a.x) + 'px'; pa.style.width = '1px'; }
-        tip('b-goal', { anchor: pa, text: (C.isSiege && C.isSiege(S.st) ? 'Reach both targets in ' : 'Beat this in ') + C.turnsOf(S.st) + ' turns', icon: 'target', place: 'left', until: 'tap', ms: 4500 });
+        tip('b-goal', { anchor: pa, text: (C.isSiege && C.isSiege(S.st) ? 'Reach both targets in ' : 'Beat this in ') + C.turnsOf(S.st) + ' turns', icon: 'target', near: true, place: 'left', until: 'tap', ms: 4500 });
       }, 800);
     }
     /** one003 rules 9 b-high: the first battle with heightened ground (none before battle 6: tun.terrain.high.from), once
@@ -73418,7 +73532,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       fxLater(() => {
         const K = coach(), t = tileOf(hs[0]);
         if (!K || !t || S.st !== st0 || S.held !== null || (K.showing && K.showing())) return;
-        tip('b-high', { anchor: t, text: highTipText(S.st.tun || C.TUN_DEFAULT), icon: 'home', place: homePlace(S.st, C.geoOf(S.st), hs[0]), until: 'tap', ms: 6500 });
+        tip('b-high', { anchor: t, text: highTipText(S.st.tun || C.TUN_DEFAULT), icon: 'home', others: hs.slice(1).map(tileOf), free: false, place: homePlace(S.st, C.geoOf(S.st), hs[0]), until: 'tap', ms: 6500 });
       }, ms || 1200);
     }
     /** hlp001 rules 4 (Wave 3) b-objective: the first battle with an optional objective, once no other tip is up (at its
@@ -76856,6 +76970,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const MUST = /battle is lost|reach both|^Part 2/;
   /** The mark of a reward the icon set lacks (the map's own GLYPH). */
   const lmIcon = (ic) => (!(G.L1Icons && G.L1Icons.names && G.L1Icons.names.indexOf(ic) >= 0) && GLYPH[ic] ? '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + GLYPH[ic] + '</svg>' : icon(ic));
+  const portrait = () => (G.L1App && G.L1App.stage && G.L1App.stage.dataset.portrait) || '';
+  /** (2027-01-01: the Marshal's Camp on an upright phone: its second part on one line, the same said shorter. Pure.) */
+  const phoneSay = (t) => t.replace(/^(Part 2: target [^,]+), a new board, with only the cards part 1 leaves$/, '$1, new board, only the cards left');
   /** A row: its picture, its name, what stands at its right; with `more` (sentences) a button that opens them under it. */
   function lmRow(ic, name, o) {
     const x = o || {}, more = (x.more || []).filter(Boolean), say = esc([name].concat(more).join('. '));
@@ -76888,7 +77005,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const calm = ex.lines.filter((l) => l.cls !== 'warn' && !MUST.test(l.text)), say = f.rule || (ci.twists[0] && ci.twists[0].name) || 'Its own rules';
       rows.push(lmRow('boss', say, { more: [f.length].concat(calm.map((l) => l.text)), cls: 'rule' }));
       ci.twists.forEach((t) => { if (t.name !== say || !f.rule) twist(t); });
-      ex.lines.filter((l) => l.cls === 'warn' || MUST.test(l.text)).forEach((l) => rows.push(lmRow(l.icon, l.text, { cls: 'must' })));
+      ex.lines.filter((l) => l.cls === 'warn' || MUST.test(l.text)).forEach((l) => rows.push(lmRow(l.icon, portrait() === 'phone' ? phoneSay(l.text) : l.text, { cls: 'must' })));
     } else if (hard) {
       let plan = [];
       try { plan = R.hardPlan ? R.hardPlan(run, ci.id) : []; } catch (e) { plan = []; }
@@ -77309,7 +77426,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       '<path class="wm-flag" d="M1.5 -78H37L30 -68.5L37 -59H1.5Z"/><use href="#' + ID + 'g-general" x="10" y="-76.5" width="16" height="16" style="color:#f3d58e"/>';
   }
 
-  G.L1Map = { paper: paperSvg, homeView, CLOSE, slips: slipInfos, nameSlips, conceptsOf, CONCEPT, bossHtml, bossExtra, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
+  G.L1Map = { phoneSay, paper: paperSvg, homeView, CLOSE, slips: slipInfos, nameSlips, conceptsOf, CONCEPT, bossHtml, bossExtra, siteSvg, ASSAULT, REG, GLYPH, RW_MARK, LANDMARKS: LANDMARKS.map((l) => ({ n: l.n, name: l.name })), states, cardInfo, cardHtml, twistRows, rewardRow, groundCard, bossFacts, defsHtml, paperCss,
     trailHtml, recordHtml, WAS_FLAG, pastHtml, rumourLine, aheadOf, xOf, landmarkInk, siteMark, chartDefs, landLine, landOfState, landHtml, mount: mapView, leanCard, townSay, tagHtml, placeTag, TIP_MAP, MAP_TIPS };
   if (G.L1Screens) G.L1Screens.map = mapView;
   else G.L1Screens = { map: mapView };
