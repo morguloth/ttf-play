@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="ea154ae42d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="f183cae8c7";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1952,7 +1952,7 @@ button.chip2:active, .btn-round:active { filter: brightness(1.25); }
 .dt.member .gr, .dt.best .gr { box-shadow: inset 0 0 0 1px var(--fm-edge), inset 0 0 0 4.5px var(--fm1), inset 0 0 0 6.25px var(--fm-key), inset 0 0 16px 2px var(--fm-glow), inset 0 -10px 16px rgba(0,0,0,.14); }
 .dt.member.pclear:not(.best) .gr { box-shadow: inset 0 1.5px 0 rgba(255,246,214,.2), inset 0 0 0 1px rgba(0,0,0,.24), inset 0 -10px 16px rgba(0,0,0,.16); }
 .dt.pv:not(.best) .gr { box-shadow: inset 0 0 0 4px #f3d58e, inset 0 0 22px rgba(243,213,142,.45); }
-.dt.cand .gr { box-shadow: inset 0 0 0 3px rgba(243,213,142,.85), inset 0 0 18px rgba(243,213,142,.35); }
+:is(.dt.cand, .dt.gunat) .gr { box-shadow: inset 0 0 0 3px rgba(243,213,142,.85), inset 0 0 18px rgba(243,213,142,.35); }
 .dt.picked .gr { box-shadow: inset 0 0 0 5px #f3d58e, inset 0 0 26px rgba(243,213,142,.6); }
 .dt.nolegal .gr { filter: brightness(.7); }
 /* 2026-11-29 (a partner, tri001 battle 2: Archers on the watchtower in Battle Line read as outside it): a formation member
@@ -2838,6 +2838,17 @@ button.sc-sum { cursor: pointer; }
 .tn i.lgt { border-color: #ff9a3a; box-shadow: 0 0 8px rgba(255,130,40,.7); }
 .tn i.lgt.used { background: linear-gradient(135deg, #ffd77a, #d06a1c); }
 .tn i.now.lgt { border-color: #ffd77a; box-shadow: 0 0 12px 2px rgba(255,140,40,.85); }
+/* 2027-01-01 (owner): turns won in the battle (battle.js turnCue): their pips in the same ember for two seconds, "+1 turn" by them.
+   The label lies over what is under the row, in the panel, and takes no room. Reduced motion: both stand still, then go */
+.tn.tup { position: relative; }
+.tn.tup i.tnew { border-color: #b8501a; background: #ff9a3a; box-shadow: 0 0 10px 3px rgba(255,130,40,.8); animation: l1-tnew 2s ease-out both; animation-delay: calc(0ms - var(--el, 0ms)); }
+.tn.tup .tnup { position: absolute; right: 0; top: calc(100% + 2px); z-index: 3; padding: 2px 9px 3px; border-radius: 11px; white-space: nowrap; pointer-events: none;
+  font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-sm, 15px); line-height: 1.2; color: #fff1c2; background: #8f3a10; box-shadow: 0 0 0 1.5px #ffb25a, 0 2px 6px rgba(0,0,0,.4);
+  animation: l1-tnup 2s ease-out both; animation-delay: calc(0ms - var(--el, 0ms)); }
+@keyframes l1-tnew { 0% { transform: scale(0); } 12% { transform: scale(1.45); } 24% { transform: none; } 70% { background: #ff9a3a; box-shadow: 0 0 10px 3px rgba(255,130,40,.8); } 100% { transform: none; background: transparent; box-shadow: none; } }
+@keyframes l1-tnup { 0% { opacity: 0; transform: translateY(-4px); } 10%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tn.tup i.tnew, .tn.tup .tnup { animation: none; } }
+.calm-motion .tn.tup i.tnew, .calm-motion .tn.tup .tnup { animation: none; }
 /* a legendary's rule on screen: a gold line over the board for a moment (battle.js legendCall) */
 .lgcall { position: absolute; left: 580px; top: 74px; transform: translate(-50%, -6px); z-index: 7; display: flex; align-items: center; gap: 10px; white-space: nowrap; pointer-events: none;
   padding: 6px 18px 7px 10px; border-radius: 18px; font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-md, 17px); letter-spacing: .3px; color: #ffe7a0;
@@ -22219,7 +22230,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // wmp001 rules 21 (2026-11-20, owner): Promote an order is gone (orders level by being taken in won battles),
       // and promoteTimes with it
       messenger: { count: 2, prices: { common: 4, uncommon: 6, rare: 8 } },
-      // services: Remove a card (remove + removeUp for each removed this run; never below minDeck),
+      // services: Remove a card (remove + removeUp for each removed in this visit; never below minDeck),
       // Train a unit or hero (one level pip), Promote a general a level (levelUp + levelUpStep x (his
       // level - 1)), Restock every shelf (restock, then + restockUp for each further restock in the
       // same visit). rules 15 (2026-11-10, review, user): Train and Restock are cut (null: the service is
@@ -40690,7 +40701,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *   live: {rec?, n(run, g), x(N, n), say?(n)}  a × that moves between battles: the count (Run.genRecOf, st.genRec), his × now
  *                                     (nowX, C.genLiveX) and its words; rec 'b' | 'w' | 'boss' | 'f': what Run.recordGenerals counts
  *   skills: [C.SKILLS ids] | 'any'    a skill picked at levels II and III (Run.skillDue, learnSkill; st.genSkills)
- *   pursuit / promoteOff / supreme    p.pursuit on a unit placed past the target; Run.servicePrice; rules.js supX
+ *   pursuit / promoUp / supreme       p.pursuit on a unit placed past the target; Run.promoOdds; rules.js supX
  *   noCopy: true                      The Strategist never copies him (rules.js genScores)
  *   deckNeeds: kind                   offered only while the deck holds one (C.deckHas: Run.generalFilter, C.legendOk)
  *   like / hint                       the draft hint: his worth and ease are general `like`'s row (default his portrait's), hint
@@ -40975,7 +40986,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_master_of_the_full_table', 'Master of the Full Table', 'common', 20, 'While every general seat is filled, battle total ×{N}.', [1.5,2,3], 'b2_company_of_peers'],
     ['u1_marshal_of_the_mixed_council', 'Marshal of the Mixed Council', 'uncommon', 20, 'With a common, an uncommon and a rare general, battle total ×{N}.', [2.5,4,6], 'b2_war_council'],
     ['u1_captain_of_few_words', 'Captain of Few Words', 'common', 20, 'If you hold three generals or fewer, battle total ×{N}.', [2,3,5], 'b2_vacant_chair'],
-    ['u1_tutor_of_princes', 'Tutor of Princes', 'uncommon', 20, 'Raising a general\'s level costs {N} gold less.', [3,5,8], 'b3_chandler'],
+    ['u1_tutor_of_princes', 'Tutor of Princes', 'uncommon', 20, 'Promotions turn up ×{N} as often in chests and packs.', [1.5,1.75,2], 'b3_chandler'],
     ['u1_keeper_of_the_old_rolls', 'Keeper of the Old Rolls', 'rare', 20, 'Battle total ×{N} for each general you have sold this run, up to 8.', [1.2,1.25,1.3], 'b2_marshal_of_veterans'],
     ['u1_herald_of_legends', 'Herald of Legends', 'rare', 20, 'Battle total ×{N} for each legendary general you hold.', [1.5,1.75,2], 'b2_grand_council'],
     ['u1_supreme_commander', 'The Supreme Commander', 'legendary', 20, 'Your other generals gain +{N} to their ×.', [0.5,0.75,1], 'b2_grand_council'],
@@ -41216,7 +41227,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_master_of_the_full_table: { short: 'No empty seat: total ×{N}', hint: ['auto'], r: totalIf((L) => (L.st || {}).genSeats > 0 && C.emptySeats(L.st) === 0) },
     u1_marshal_of_the_mixed_council: { short: 'Three rarities: total ×{N}', hint: ['auto'], r: totalIf((L) => ['common', 'uncommon', 'rare'].every((x) => heldGens(L).some((g) => genRarity(g.id) === x))) },
     u1_captain_of_few_words: { short: '3 generals or fewer ×{N}', hint: ['auto'], r: totalIf((L) => heldGens(L).length <= 3) },
-    u1_tutor_of_princes: { short: 'A level costs {N} less', hint: ['run'], promoteOff: true },
+    u1_tutor_of_princes: { short: 'Promotions ×{N} as often', hint: ['run'], promoUp: true },
     u1_keeper_of_the_old_rolls: { short: 'Per general sold ×{N}', hint: ['auto'], live: { n: (run) => Math.min(8, ((run && run.log) || []).filter((e) => e && e.what === 'sell' && /^g:/.test(e.sig || '')).length), x: (N, n) => Math.pow(N, n), say: (n) => n + ' sold' }, r: { battle: nowX } },
     u1_herald_of_legends: { short: 'Per legendary general ×{N}', hint: ['auto'], r: totalPer((L) => heldGens(L).filter((g) => genRarity(g.id) === 'legendary').length) },
     // (rules.js supX: each other general's finished ×, once, when it is above ×1; no rule, so never copied)
@@ -44406,7 +44417,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *    reached?: n                     (the battle the run ended at: the lost one, or the last when won)
  *    gold: n                         (starts 0)
  *    debt?: n                        (ptl001 rules 3: owed for a company hired on credit; earn pays it first; 0 / absent: none)
- *    removals: n                     (cards removed this run: Remove's price rises with each)
+ *    removals: n                     (cards removed this run; Remove's price counts this visit's alone: removedNow)
  *    store: null | {battle, restocks, layout? 'fixed' (rules 6; a rules-5 store: theme {id, name, flavour}), slots: [slot], open: null | {slot,
  *                   pack, cards, take, all?}, recruits: [card without uid], hire: [{kind:'general', id,
  *                   level: 1, rarity}] (str001 rules 2: the views of the slots), hireUp? true (the
@@ -49780,24 +49791,19 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (svc === 'formSlot') return drawn || (!!(st && Array.isArray(st.slots)) && st.slots.some((s) => s && s.kind === 'academy'));
     return false;
   }
-  /** A service's price in the open store: 'remove' (its base + removeUp for each card removed this
-   *  run) | 'promote' (a general a level up) | 'restock' (its base, times restockX for each
+  /** A service's price in the open store: 'remove' (its base + removeUp for each card removed in this
+   *  visit: removedNow) | 'promote' (a general a level up) | 'restock' (its base, times restockX for each
    *  restock already made in this visit; no restockX in the tunables: + restockUp each). Rules 15: Promote costs tun.store.levelUp + levelUpStep x
    *  (level - 1) of general `genId` (no id: the cheapest of the promotable, else of the held, else
    *  level 1); a service that is off (serviceOk) null. Unknown: 0. */
-  // (uni001 stage D1: the Tutor of Princes, def.promoteOff, takes his number off a general's level; never under 1 gold)
   function servicePrice(run, svc, genId) {
-    const p = servicePrice0(run, svc, genId), off = svc === 'promote' && p > 0 ? heldNum(run, 'promoteOff') : 0;
-    return off > 0 ? Math.max(1, p - off) : p;
-  }
-  function servicePrice0(run, svc, genId) {
     const S = storeTun(tunOf(run));
     // str001 rules 2: null only when the tunables turn the service off (serviceOk says whether the visit has it)
     if (svc === 'restock' && !(typeof S.restock === 'number' && S.restock >= 0)) return null;
     // (uni001 stage D1: the Clerk of the Stores, def.restockOff, takes his level's gold off, never under 1)
     // (uni001 stage D3: the Barter Tent, def.freeRestock - the first N free, the price then runs as always)
     if (svc === 'restock') { const fr = heldNum(run, 'freeRestock'), n = ((run && run.store && run.store.restocks) || 0) - fr; if (n < 0) return 0; const p = S.restockX > 0 ? Math.round((S.restock || 0) * Math.pow(S.restockX, n)) : (S.restock || 0) + n * (S.restockUp || 0), off = heldNum(run, 'restockOff'), q = off > 0 && p > 0 ? Math.max(1, p - off) : p, top = impNum(run, 'restockTop'); return top > 0 ? Math.min(top, q) : q; }   // (uni001 rules 4: restockTop, the Standing Contract)
-    if (svc === 'remove') return (S.remove || 0) + ((run && run.removals) || 0) * (S.removeUp || 0);
+    if (svc === 'remove') return (S.remove || 0) + removedNow(run) * (S.removeUp || 0);
     // wmp001 rules 21: Promote an order is gone (null, as a service that is off)
     if (svc === 'promoteOrder') return null;
     if (svc === 'promote') {
@@ -49818,6 +49824,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (svc === 'formSlot') return formSlotPrice(run);
     return S[svc] || 0;
   }
+  /** 2027-01-01 (owner, no bump: "one full price"): the cards Remove a card took in this store visit (its purchases on the visit's
+   *  bought list). Remove's price rises with them and starts again at the next visit; run.removals still counts the whole run's. */
+  const removedNow = (run) => ((run && run.store && run.store.bought) || []).filter((e) => e && e.what === 'remove').length;
   const R0 = () => C.Run;
   /** uni001 stage D2: what a `win` hook reads and may do: S (the finished board's context), total / target, out (the run after the
    *  battle), raise(uid) a level, join(card), leave(uid) (within the deck's bounds), say(id, text) a line of the result (res.notes: the store's receipt). */
@@ -51766,6 +51775,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const fam = (C.packDef(s.pack) || {}).family;
     return fam === 'generals' || fam === 'legendary';
   }
+  /** The chance that an opening which may hold a Promotion holds one: tun.promo.odds, times the number of each held general with
+   *  def.promoUp (the Tutor of Princes; 2027-01-01, no bump), at most 1. */
+  const promoOdds = (run) => Math.min(1, ((run && run.generals) || []).reduce((p, g) => p * (g && (GEN(g.id) || {}).promoUp ? C.generalValue(tunOf(run), g.id, g.level || 1) : 1), promoTun(tunOf(run)).odds));
   function promoRoll(run, slot) {
     const c = promoCampaign(run);
     if (!c) return null;
@@ -51779,7 +51791,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (Array.isArray(never) && never.indexOf(s.pack) >= 0) return null;
     if (!promoTun(tunOf(run)).any && !promoFits(s)) return null;
     const x = RNG().next(RNG().seedFrom(run.seed, 'promo', run.battle, slot, s.spoils ? 0 : (st.restocks || 0))).value;
-    if (!(x < promoTun(tunOf(run)).odds)) return null;
+    if (!(x < promoOdds(run))) return null;
     const ids = promotable(run);
     return ids.length ? { kind: 'order', order: 'promote', found: true, campaign: c, ids } : null;
   }
@@ -52025,18 +52037,18 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     out.store.open = null;
     return out;
   }
-  /** Remove deck card `uid` (one of choicesFor(run, 'remove'); never below minDeckOf; run.removals
-   *  + 1, so the next costs more). str001 rules 2: only while the visit has a Remove slot. hlp001 rules 2: the card
+  /** Remove deck card `uid` (one of choicesFor(run, 'remove'); never below minDeckOf; the visit's next
+   *  costs more). A price paid as it opened (store.fee) is all it costs, whatever it was (an older save's included). str001 rules 2: only while the visit has a Remove slot. hlp001 rules 2: the card
    *  pays its refund (refundOf) once the fee is paid. */
   function removeCard(run0, uid) {
-    const run = unfee(run0, 'remove');
+    const run = unfee(run0, 'remove'), F = run0.store && run0.store.fee;
     noPack(run);
     if (!serviceOk(run, 'remove')) throw new Error('Remove is not in this visit (it comes with the Quartermaster)');
     const k = run.deck.findIndex((c) => c.uid === uid);
     if (k < 0) throw new Error('no deck card ' + uid);
     if (!canRemove(run)) throw new Error('the deck is at its smallest (' + run.deck.length + ')');
     offered(run, 'remove', uid);
-    const out = spend(run, servicePrice(run, 'remove'), 'remove', { sig: optSig(run.deck[k]), removed: uid });
+    const out = spend(run, F && F.k === 'remove' ? F.paid : servicePrice(run, 'remove'), 'remove', { sig: optSig(run.deck[k]), removed: uid });
     // hlp001 rules 2: the fee is paid first (the gold must cover it), then the card pays its refund (refundOf), logged as `back`
     const back = payBack(out, out.deck[k]);
     if (back) { out.store.bought[out.store.bought.length - 1].back = back; out.log[out.log.length - 1].back = back; }
@@ -52314,8 +52326,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // Opening a ware (or Remove a card) on the screen pays its base price at once (payFee: store.fee {k, id, paid}, logged {what:
   // 'qmFee'}); Confirm (buyQm, removeCard) takes the fee back in and charges the whole price, base and rise, as one purchase -
   // the same run, gold and draws as a purchase without the fee (the bots'); backing out (leaveFee) keeps the gold and spends the
-  // ware for the visit. What rises is charged at Confirm alone: Remove's 3 a card removed, a Duplicate's own card price, each
-  // further level at the Paymaster's Chest.
+  // ware for the visit. What rises is charged at Confirm alone: a Duplicate's own card price, each further level at the
+  // Paymaster's Chest. Remove a card has one full price, all of it paid at the opening (2027-01-01, the owner).
   // The same rule (the owner, 2026-12-28: "make improvement spending also be final, so you can't like see what you're going to
   // get and then decide you don't like it") for whatever else opens a pick from your deck for gold. Its key k: 'svc:<use>' an
   // Improvement's use (useService), 'leg:<slot>:<pick>' a legendary ware of the Royal Armoury (buyLegendWare), 'pack:<i>' card i
@@ -52330,8 +52342,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (!run || run.phase !== 'store' || !run.store) return null;
     if (k === 'remove') {
       if (!serviceOk(run, 'remove')) return null;
-      const base = Math.max(0, storeTun(tunOf(run)).remove || 0);
-      return { id: 'remove', base, rise: Math.max(0, servicePrice(run, 'remove') - base) };
+      return { id: 'remove', base: Math.max(0, servicePrice(run, 'remove') || 0), rise: 0 };
     }
     const m = feeKey(k);
     if (m) {
@@ -52801,7 +52812,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // wmp001 rules 11: the reward chests
     rewardOf, bossChestPack, chestLine,
     // hlp001 rules 5: the performance chests
-    promoRoll, promoFits, promoCampaign, takePromotion, promoTun, chestPays,
+    promoRoll, promoOdds, promoFits, promoCampaign, takePromotion, promoTun, chestPays,
     perfChestAt, perfChestOf, perfGradeOf, perfRatio, perfGoldOf, perfWords, takeChestGold, chestTun,
     // hlp001 rules 4 (Wave 3): the optional objectives on ordinary boards
     objectiveFor, objectiveOf,
@@ -67590,6 +67601,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // outranks one that makes it unwinnable; among equals, the total (a hint without `win` counts as winnable)
   const winOf = (x) => (x && x.win === false ? 0 : 1);
   const sameKey = (a, b) => winOf(a) === winOf(b) && a.total === b.total;
+  /** 2027-01-01: the turn row's cue for turns won in a battle, and how long it stands (ms; css/battle.css .tup). */
+  const TURN_UP_MS = 2000, turnUpText = (n) => '+' + n + (n === 1 ? ' turn' : ' turns');
   function bestOf(h) {
     const sl = (h && h.slots) || {}, ks = Object.keys(sl).map(Number).filter((s) => sl[s] && typeof sl[s].total === 'number');
     if (ks.length < 2) return [];
@@ -69408,6 +69421,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         L1Board.hints(el.board, null);
         setCues(null);
         decorateGens(false);
+        L1Board.mark(el.board, 'gunat', []);
         el.board.classList.remove('hweigh');
         return;
       }
@@ -69418,6 +69432,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (S.hint.pending) hintKick();
       // rules 8: a held card that can take the sealed gate lights it (the way into the city)
       const gt = C.isSiege && C.isSiege(S.st) && !C.breachedOf(S.st) && S.hint.legal.indexOf(S.st.siege.gate) >= 0 ? S.st.siege.gate : null;
+      // 2027-01-01 (owner: "it should be clearer where i can place a gun"): a held gun's tiles wear the gold rim an order's or a
+      // choice's tiles wear (.cand): dimming the others was not seen, a gun having only a few. Gone with the hold
+      const hk = heldCard().kind;
+      L1Board.mark(el.board, 'gunat', hk === 'gun' || hk === 'artillery' ? S.hint.legal : []);
       L1Board.hints(el.board, { home: S.hint.home, illegal: S.hint.illegal, type: S.hint.type, shim: shim ? S.hint.legal : [], gate: gt });
       setCues(S.hint);
       decorateGens(false);
@@ -69685,14 +69703,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (last && !S.lastGlowT && !app.reducedMotion()) S.lastGlowT = performance.now();
       const lg = last ? since(S.lastGlowT, 1000) : -1;
       let pips = '';
-      // str001 rules 7: The Khan's extra turn is the last pip, in his ember (lgt)
-      const kx = legendTurns(), kFrom = M - kx + 1;
+      // str001 rules 7: The Khan's extra turn is the last pip, in his ember (lgt); 2027-01-01: the last of the turns the battle
+      // began with (a turn won in the battle stands after his, with a cue of its own: turnUp)
+      const kx = legendTurns(), kTo = Math.min(M, C.turnsOf(S.st) - turnsWon(S.st)), kFrom = kTo - kx + 1;
+      const tu = S.turnUp && !done ? S.turnUp : null, te = tu ? Math.max(0, Math.round(performance.now() - tu.t)) : 0;
       for (let k = 1; k <= M; k++) {
-        const kc = kx && k >= kFrom ? ' lgt' : '';
+        const kc = (kx && k >= kFrom && k <= kTo ? ' lgt' : '') + (tu && k > tu.from && k <= tu.to ? ' tnew' : '');
         pips += k < N || (done && k <= N) ? '<i class="used' + kc + '"></i>'
           : k === N ? '<i class="now' + kc + (last ? ' last' + (lg >= 0 ? ' glow1" style="--el:' + lg + 'ms' : '') : '') + '"></i>' : '<i class="' + kc.trim() + '"></i>';
       }
-      if (kx && !done && N === kFrom && S.khanSeen !== S.st.turn) { S.khanSeen = S.st.turn; setTimeout(() => legendCall('The Khan: ' + (/^(8|11|18)$/.test(String(M)) ? 'an ' : 'a ') + M + 'th turn'), 600); }
+      if (kx && !done && N === kFrom && S.khanSeen !== S.st.turn) { S.khanSeen = S.st.turn; setTimeout(() => legendCall('The Khan: ' + (/^(8|11|18)$/.test(String(kTo)) ? 'an ' : 'a ') + kTo + 'th turn'), 600); }
       let part = '';
       // rules 9: each part has its own target (a rules 8 save: the two parts add up)
       if (lean() && sd.part === 1 && !sd.fields) part = '<div class="sc-part">Part 1 of 2</div>';
@@ -69774,7 +69794,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           '<div class="' + totCls + '">' + (sg || kf ? '<span class="sgl">Total</span>' : '') + '<span data-r="tot"' + totAttrs(show) + '>' + showT + '</span>' + dl + '</div>' + sumHtml + part + bans +
           // (lean: the turns are the pips; the last one says so in words)
           (LN && !last ? '' : '<div class="lab sc-tnl' + (kf ? ' kf' : '') + '">' + turnLabel(N, M) + '</div>') +
-          '<div' + (LN ? ' role="img" title="' + turnLabel(N, M) + '" aria-label="' + turnLabel(N, M) + '"' : '') + ' class="tn' + (M > 12 ? ' lots most' : M > 10 ? ' lots' : M > 8 ? ' many' : '') + '">' + pips + '</div>' + tz + twWrap(tw + (LN ? leanRule(!!tw) : '')) + objHtml(S.st, countdown(), lean()) + boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null, lean())
+          '<div' + (LN ? ' role="img" title="' + turnLabel(N, M) + '" aria-label="' + turnLabel(N, M) + '"' : '') + ' class="tn' + (M > 12 ? ' lots most' : M > 10 ? ' lots' : M > 8 ? ' many' : '') + (tu ? ' tup" style="--el:' + te + 'ms' : '') + '">' + pips + (tu ? '<b class="tnup" role="status">' + turnUpText(tu.to - tu.from) + '</b>' : '') + '</div>' + tz + twWrap(tw + (LN ? leanRule(!!tw) : '')) + objHtml(S.st, countdown(), lean()) + boardObjHtml(S.st, S.pv && !S.ending ? S.pvNext : null, lean())
       };
     }
     /** uni001 stage D1 (The Gauntlet's three twists pushed a phone's hand off the stage): two rule chips or more in a row of their
@@ -70432,6 +70452,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const reshuf = !oo.undo && (nx.reshuffled || 0) > (S.st.reshuffled || 0);
       // 2026-12-01: the countdown turned red by this play: one toast (after the render below)
       const redFrom = !oo.undo ? S.st : null;
+      if (oo.undo) S.turnUp = null; else turnCue(S.st, nx);
       S.st = nx;
       syncGold();
       S.held = null;
@@ -71110,6 +71131,27 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const gs = S.st.generals || S.run.generals || [];
       // (one002 rules 2: a def's extraTurn - The Banner II's Khan)
       return gs.some((g) => g && (g.id === 'khan' || ((C.generalDef && C.generalDef(g.id)) || {}).extraTurn)) ? 1 : 0;
+    }
+    /** 2027-01-01: the turns won in the battle itself (rules.js turnsOf): The Endless Day, The Undying Banner, The Unending
+     *  Parade, Night March. The Khan's turn and Long Day's are there from the start. */
+    const turnsWon = (st) => Math.floor(st.dayTurns || 0) + (st.undying ? 1 : 0) + Math.floor(st.paradeTurns || 0) + Math.floor((st.kitFx || {}).turns || 0);
+    /** 2027-01-01 (owner): a play from `a` to `b` gave the battle more turns: their pips light up for a moment in the score
+     *  panel's turn row with "+1 turn" by them (scoreHtml; .tup, css/battle.css), whatever gave them. Counted from the turns
+     *  before and after, so a new source needs nothing here; never on an undo, a reload or a turn the cards cannot fill. */
+    function turnCue(a, b) {
+      let from = 0, to = 0;
+      try { from = C.turnsCap(a); to = Math.min(C.turnsCap(b), from + C.turnsOf(b) - C.turnsOf(a)); } catch (e) { return; }
+      if (!(to > from) || b.phase === 'done') return;
+      const u = S.turnUp = { from, to, t: performance.now() };
+      fxLater(() => {
+        if (S.turnUp !== u) return;
+        S.turnUp = null;
+        const row = el.score.querySelector('.tn.tup');
+        if (!row) return;
+        row.classList.remove('tup');
+        row.querySelectorAll('.tnup').forEach((n) => n.remove());
+        row.querySelectorAll('.tnew').forEach((n) => n.classList.remove('tnew'));
+      }, TURN_UP_MS);
     }
     /** The Siege's banner says why a tap was refused, for a moment (ic: its icon). */
     function flashCall(text, ic) {
@@ -79967,7 +80009,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     { id: 'evolve', what: 'Evolve a formation at the Drill Master (fix001 rules 3)', how: 'one', sel: '[data-a="evolve"]' },
     { id: 'fslot', what: 'Buy a formation slot', how: 'one', sel: '[data-a="fslot"], [data-p="fslot"]' },
     { id: 'qmware', what: 'A Quartermaster ware (opening it pays its price, uni001 rules 1; its pick\'s Confirm buys it)', how: 'picker', sel: '[data-a="qmw"]' },
-    { id: 'remove', what: 'Remove a card (opening it pays the fee, uni001 rules 1; its pick\'s Remove confirms)', how: 'picker', sel: '[data-a="svc"][data-s="remove"]' },
+    { id: 'remove', what: 'Remove a card (opening it pays its price, uni001 rules 1; its pick\'s Remove confirms)', how: 'picker', sel: '[data-a="svc"][data-s="remove"]' },
     { id: 'improve', what: 'Buy an improvement (each level)', how: 'one', sel: '[data-a="imp"]' },
     { id: 'dismiss', what: 'Dismiss an improvement', how: 'one', sel: '[data-a="impd"]' },
     { id: 'skip', what: 'Skip an open pack or chest', how: 'one', sel: '[data-p="skip"]' },
@@ -80772,12 +80814,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const sureK = q && rin === 0 ? (q.wares.find((w) => w.sure) || q.wares.find((w) => (w.rarity || ((C.QM.def(w.id) || {}).rarity)) === top) || {}).k : undefined;
       // frm002 rules 3 (2026-11-28, owner): Remove a card drawn as a ware (emblem, name, Choose and its price, its line), the
       // rows sharing the panel's height evenly
-      // uni001 rules 1: the fee paid as it opens, the rise at Remove; a paid pick let go: spent for the visit
-      const rf = rm && R.feeOf ? R.feeOf(v, 'remove') : null, rgone = !rm && !!(v.store && v.store.removeSpent);
+      // uni001 rules 1: paid as it opens; a paid pick let go: spent for the visit (2027-01-01: one full price, no rise)
+      const rgone = !rm && !!(v.store && v.store.removeSpent);
       const rml = rgone ? '<div class="so-ware so-rm sold"><span class="qe">' + icon('remove') + '</span><span class="qh"><b>Remove a card</b></span><span class="qd">It leaves your deck for good.</span><span class="qf"><span class="qm-sold">Spent</span></span></div>'
-        : rm ? '<div class="so-ware so-rm' + (rm.ok ? '' : ' no') + (!rm.ok && rm.can && lean() ? ' poor' : '') + '" data-a="svc" data-s="remove" data-sfx="none" role="button" tabindex="0" aria-label="' + esc('Remove a card for ' + (rf ? rf.base : rm.price) + ' gold' + (rf && rf.rise > 0 ? ', and ' + rf.rise + ' more to remove it' : '')) + '">' +
-        '<span class="qe">' + icon('remove') + '</span><span class="qh"><b>Remove a card</b></span><span class="qd">' + esc(rm.can ? 'It leaves your deck for good.' + (rf && rf.rise > 0 ? ' Removing it costs ' + rf.rise + ' gold more.' : '') : rm.why) + '</span>' +
-        '<span class="qf"><span class="qm-mb ok qm-tbtn' + (rm.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + (rf ? rf.base : rm.price) + (lean() && rf && rf.rise > 0 ? '+' : '') + '</span></span></span></div>' : '';
+        : rm ? '<div class="so-ware so-rm' + (rm.ok ? '' : ' no') + (!rm.ok && rm.can && lean() ? ' poor' : '') + '" data-a="svc" data-s="remove" data-sfx="none" role="button" tabindex="0" aria-label="' + esc('Remove a card for ' + rm.price + ' gold') + '">' +
+        '<span class="qe">' + icon('remove') + '</span><span class="qh"><b>Remove a card</b></span><span class="qd">' + esc(rm.can ? 'It leaves your deck for good.' : rm.why) + '</span>' +
+        '<span class="qf"><span class="qm-mb ok qm-tbtn' + (rm.ok ? '' : ' no') + '"><span class="v">Choose</span><span class="qm-mp">' + icon('gold') + rm.price + '</span></span></span></div>' : '';
       const ws = q && q.wares.length ? q.wares.map((w) => qmWareRow(v, w, sureK !== undefined && w.k === sureK)) : [];
       const n = ws.length + (rml ? 1 : 0);
       return '<div class="pnl so-p so-qm"' + (q ? ' data-slot="' + q.slot + '"' : '') + '>' + head('Quartermaster', '') +
@@ -81851,9 +81893,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (a === 'svc' && n.dataset.s === 'remove') {
         const rm = services(run).find((x) => x.id === 'remove');
         if (!rm) return false;
-        const rf = R.feeOf ? R.feeOf(run, 'remove') : null, rise = rf && rf.rise > 0 ? rf.rise : 0;
-        if (onPrice && !rise) return false;
-        leanSheet({ ic: icon('remove'), name: 'Remove a card', text: 'The card you choose leaves your deck for good.' + (rise ? ' Removing it costs ' + rise + ' gold more.' : ''), note: rm.can ? FINAL_LINE : rm.why, verb: 'Open', price: rf ? rf.base : rm.price, plus: rise > 0, ok: rm.ok, why: rm.why, go: rm.can ? () => tapSvc('remove', now('[data-a="svc"][data-s="remove"]')) : null });
+        if (onPrice) return false;
+        leanSheet({ ic: icon('remove'), name: 'Remove a card', text: 'The card you choose leaves your deck for good.', note: rm.can ? FINAL_LINE : rm.why, verb: 'Open', price: rm.price, ok: rm.ok, why: rm.why, go: rm.can ? () => tapSvc('remove', now('[data-a="svc"][data-s="remove"]')) : null });
         return true;
       }
       if (a === 'grow' || a === 'growinfo') {
@@ -82702,7 +82743,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const m = /^(svc|leg|pack):(\w+)(?::(\d+))?$/.exec(F.k), t = F.take;
       // (uni001 stage C3: a Sutler's Pack's ware shows what rises alone: its base price was the pack's)
       if (m) openWare({ ...(m[1] === 'pack' && !(C.QM.def(F.id) || {}).legendary ? { id: F.id, paid: C.QM.price(run, F.id), pack: true } : { id: F.id, price: F.paid, paid: F.paid }), buy: (p) => (m[1] === 'svc' ? R.useService(run, m[2], p) : m[1] === 'leg' ? R.buyLegendWare(run, +m[2], p, +m[3]) : R.takeFromPack(run, t.picks, t.leaves && t.leaves.length ? t.leaves : undefined, t.withIds, p)) });
-      else if (F.k === 'remove') openPick('remove', Math.max(0, R.servicePrice(run, 'remove') - F.paid) || null); else openQm(F.k);
+      else if (F.k === 'remove') openPick('remove', null); else openQm(F.k);
     }
     const openRemove = () => { if (paidFee()) openFee(); else openPaid('remove', layer.querySelector('.so-rm, [data-a="svc"][data-s="remove"]'), { verb: 'Remove', name: 'a card', price: (R.feeOf(run, 'remove') || {}).base }); };
     /**
