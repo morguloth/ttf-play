@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="6">
-<script>(function(){var B="04acb14ae3";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="08c4369014";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=6;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8003,7 +8003,7 @@ button.sc-sum { cursor: pointer; }
 #stage .qm.sa.one .res > .btn-go.so-go.has-next .qm-next .t { font-size: var(--fs-xs, 13px); }
 .qm-orow .qo-e.gun { background: radial-gradient(circle at 35% 30%, var(--gun1), var(--gun2) 72%); box-shadow: 0 0 0 1.5px #120d08, inset 0 1px 0 rgba(255,255,255,.25); }   /* gne001 rules 2 */
 /* uni001 stage E5: the last skill's frame touched the plate's edge on a phone */
-#stage[data-portrait="phone"] .qm-skills { padding-bottom: 6px; }
+#stage[data-portrait="phone"] .qm-skills { padding-bottom: 14px; }
 
 /* ---- upright phones, 2026-12-31 (kept out of css/phone-store.css: its rules are plain ones) ---- */
 /* 2026-12-31: a pack of five or more at the size that shows its row whole (its outer cards were cut at both edges) */
@@ -9902,6 +9902,21 @@ html:has(.mo-lv) body::before, html:has(.mo-strip) body::before { display: none;
 .br-intro .br-new { min-height: 0; overflow-y: auto; }
 .br-intro .br-new .br-was { margin: 16px 0 6px; }
 .br-intro .br-board { margin: 14px 0 0; }
+/* (2027-01-02: What's new - its parts in two columns where the window is wide) */
+.h-menu.br-news { left: calc(50% - 480px); width: 960px; }
+.br-news .br-new { margin-top: 2px; }
+.br-news .br-cols { columns: 2; column-gap: 34px; }
+.br-news .br-sec { margin: 0 0 16px; }
+.br-news .br-sec:last-child { margin-bottom: 0; }
+.br-news .br-sec > b { break-after: avoid; }
+.br-news .br-sec p { margin: 0; }
+.br-news .br-sec li { break-inside: avoid; }
+#stage[data-portrait] .br-news .br-cols { columns: auto; }
+#stage[data-portrait="phone"] .br-news .br-sec { margin-bottom: 10px; }
+#stage[data-portrait="phone"] .br-news .br-sec > b { margin-bottom: 2px; }
+#stage[data-portrait="phone"] > .l1menu > .h-menu.h-q.br-news .br-new { font-size: var(--pf-sm); line-height: 1.3; }
+#stage[data-portrait="phone"] .br-news ul { gap: 2px; }
+#stage[data-portrait="phone"] .br-news .mbtns { margin-top: 12px; }
 .h-menu .lab { margin-top: 10px; }
 .h-menu > .btn.red { margin-top: 10px; }
 /* (2026-12-12: a menu taller than the stage - the Examine the board row - draws its rows closer: s-help.js main, .h-tight) */
@@ -15185,6 +15200,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gp { width: 156px; height: 156px; }
 #stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gn { font-size: var(--fs-lg, 20px); margin-top: 16px; }
 #stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gn:is(.n3, .n4) { font-size: var(--fs-md, 17px); }
+/* (2027-01-02: a name a little wider than its plaque - Herald of the Wager, Warden of the Woods - takes a second line, as n4) */
+#stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .gn.n3 { white-space: normal; text-wrap: balance; line-height: 20px; }
 #stage.ttf-lean:not([data-portrait]) .mo-pick.k-general .mo-opts.n5 .l1plaque.s-big .ge { font-size: 20px; }
 /* the recruits and the orders: the card says its own name and rule */
 #stage.ttf-lean:not([data-portrait]) .mo-pick .pk-un > b { display: none; }
@@ -22169,7 +22186,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // var001 rules 6 (2026-12-03, the owner): `deckCap` - the free company is given only while the whole deck holds fewer
         // than deckCap cards when the battle ends (Run.volunteersStop: "you are no longer accepting volunteers"); a deck
         // back under it took companies again until rules 19: once stopped they stay stopped (run.volunteersOff). Not a maximum deck size: chests, the store and packs still add past it.
-        formation: { offer: 3, maxLean: 2, lean: 0.5 }, general: { role: 'boost', rarity: 'common', offer: 5 } },
+        formation: { offer: 3, maxLean: 2, lean: 0.5 }, general: { role: 'boost', rarity: 'common', offer: 5,
+          // 2027-01-02 (the owner: "we should curate opening general offerings to have 2 directly related to the units of the formation
+          // chosen, one economy, one utility and a random 5th"): what each of the opening's five is (Run.seatedGens); an offer of
+          // fewer (the Daily's Short Shelves, 4) takes the first ones, so it drops the random one
+          seats: ['formation', 'formation', 'economy', 'utility', 'any'] } },
       // tri001 rules 10 (2026-11-29, owner: more room late): from battle `from` the ordinary battles, the clashes and the
       // skirmishes play on board `geo` with `turns` plays (Run.phaseAt; the bosses and the scenarios keep their own boards
       // and plays; a +play effect adds on top; tun.cardTurns still caps the plays at the cards). Absent: rules 9 (4x4, 7).
@@ -40513,7 +40534,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['b2_war_council', 'War Council', 'common', 13, 'Battle total ×{N} for each general you hold.', [1.2, 1.3, 1.5]],
     ['b2_vacant_chair', 'The Vacant Chair', 'uncommon', 13, 'Battle total ×{N} for each empty general seat.', [2, 2.5, 3]],
     ['b2_marshal_of_veterans', 'Marshal of Veterans', 'rare', 13, 'Battle total ×{N} for each rare general you hold.', [1.3, 1.5, 1.8]],
-    ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.3, 1.4, 1.5]],
+    ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.6, 1.8, 2]],
     ['b2_strategist', 'The Strategist', 'legendary', 13, 'He copies your best other general, at his own level.', [1, 2, 3]]
   ];
 
@@ -40891,7 +40912,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *   field: 'start' | 'end'            he stands on the board: a tile before turn 1, or after the last (st.fieldAt, placeOf)
  *   live: {rec?, n(run, g), x(N, n), say?(n)}  a × that moves between battles: the count (Run.genRecOf, st.genRec), his × now
  *                                     (nowX, C.genLiveX) and its words; rec 'b' | 'w' | 'boss' | 'f': what Run.recordGenerals counts
- *   skills: [C.SKILLS ids] | 'any'    a skill picked at levels II and III (Run.skillDue, learnSkill; st.genSkills)
+ *   skills: [C.SKILLS ids] | 'any'    a skill picked when hired and at levels II and III (Run.skillDue, learnSkill; st.genSkills)
  *   pursuit / promoUp / supreme       p.pursuit on a unit placed past the target; Run.promoOdds; rules.js supX
  *   noCopy: true                      The Strategist never copies him (rules.js genScores)
  *   deckNeeds: kind                   offered only while the deck holds one (C.deckHas: Run.generalFilter, C.legendOk)
@@ -40978,8 +40999,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** His × now: general def `id` at `level` with the count n; and as a rule reads it (no count, a battle of no run: a new hire's). */
   C.genLiveX = (T, id, level, n) => { const d = C.generalDef(id); return d && d.live ? r2(d.live.x(C.generalValue(T, id, level), n)) : null; };
   const nowX = (L, me) => { const n = ((L.st && L.st.genRec) || {})[me.id]; return r2(me.def.live.x(me.N, n === undefined ? me.def.live.n({ results: [], log: [], battle: 1 }, {}) : n)); };
-  const battles = (n) => n + ' battle' + (n === 1 ? '' : 's');
-  const fades = (by) => ({ rec: 'b', n: (run, g) => recN(g, 'b'), x: (N, n) => Math.max(1, N - by * n), say: (n) => 'After ' + battles(n) });
+  const fades = (by) => ({ rec: 'b', n: (run, g) => recN(g, 'b'), x: (N, n) => Math.max(1, N - by * n), say: () => '−' + by + ' a battle' });   // (2027-01-02, the owner: "after 0 battles" read oddly: what he loses, beside his × now)
   const grows = (from, rec) => ({ rec, n: (run, g) => recN(g, rec), x: (N, n) => from + N * n, from,
     say: (n) => (rec === 'boss' ? n + ' boss' + (n === 1 ? '' : 'es') + ' beaten' : rec === 'f' ? n + ' formation' + (n === 1 ? '' : 's') : n + ' win' + (n === 1 ? '' : 's')) });
   const results = (run) => ((run && run.results) || []).slice();
@@ -41109,7 +41129,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_marshal_of_numbers', 'Marshal of Numbers', 'common', 11, 'Battle total ×{N} for every 5 cards in your deck above 50.', [1.25,1.35,1.5], 'b2_war_council'],
     ['u1_captain_of_matched_pairs', 'Captain of Matched Pairs', 'common', 11, 'Basic units touching another basic unit gain ×{N}.', [2,3,5], 'b2_shield_sergeant'],
     ['u1_master_of_the_short_roll', 'Master of the Short Roll', 'uncommon', 11, 'If no officer is on the board, battle total ×{N}.', [2,2.5,3.5], 'b2_lean_column'],
-    ['u1_marshal_of_the_whole_muster', 'Marshal of the Whole Muster', 'uncommon', 11, 'If your deck holds ten or more units of every type, battle total ×{N}.', [2,3,5], 'b2_company_of_peers'],
+    ['u1_marshal_of_the_whole_muster', 'Marshal of the Whole Muster', 'uncommon', 11, 'If your deck holds seven or more units of every type, battle total ×{N}.', [2,3,5], 'b2_company_of_peers'],
     ['u1_master_of_the_rank_and_file', 'Master of the Rank and File', 'rare', 11, 'If every unit on the board is a basic unit, battle total ×{N}.', [4,6,9], 'b2_lean_column'],
     ['u1_peoples_captain', 'The People\'s Captain', 'legendary', 11, 'Basic units gain ×{N} for each basic unit on the board.', [1.2,1.25,1.3], 'b2_squire_master'],
     ['u1_lord_of_the_endless_levy', 'The Lord of the Endless Levy', 'legendary', 11, 'Battle total ×{N} for every 5 cards left in your draw pile.', [1.15,1.2,1.25], 'twin_command'],
@@ -41181,12 +41201,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_keeper_of_the_old_rolls', 'Keeper of the Old Rolls', 'rare', 20, 'Battle total ×{N} for each general you have sold this run, up to 8.', [1.2,1.25,1.3], 'b2_marshal_of_veterans'],
     ['u1_herald_of_legends', 'Herald of Legends', 'rare', 20, 'Battle total ×{N} for each legendary general you hold.', [1.5,1.75,2], 'b2_grand_council'],
     ['u1_supreme_commander', 'The Supreme Commander', 'legendary', 20, 'Your other generals gain +{N} to their ×.', [0.5,0.75,1], 'b2_grand_council'],
-    ['u1_aspirant', 'The Aspirant', 'uncommon', 21, 'Battle total ×{N}. Pick him a skill at each new level.', [1.3,1.6,2], 'b2_herald'],
-    ['u1_knight_of_the_open_road', 'Knight of the Open Road', 'uncommon', 21, 'Units on home ground gain ×{N}. Pick him a skill at each new level.', [1.5,2,2.5], 'b2_master_of_bridges'],
-    ['u1_captain_of_many_talents', 'Captain of Many Talents', 'rare', 21, 'Your largest formation gains ×{N}. Pick him a skill at each new level.', [1.5,2,3], 'b2_captain_of_honour'],
-    ['u1_master_of_the_household', 'Master of the Household', 'rare', 21, 'Heroes gain ×{N}. Pick him a skill at each new level.', [2,2.5,3.5], 'b2_paymaster'],
-    ['u1_governor_of_the_fortress', 'Governor of the Fortress', 'rare', 21, 'Units on a fort gain ×{N}. Pick him a skill at each new level.', [2,2.5,3.5], 'b2_siege_master'],
-    ['u1_golden_general', 'The Golden General', 'legendary', 21, 'Battle total ×{N}. Pick him a skill at each new level.', [2,3,4], 'b2_sovereign_of_coin'],
+    ['u1_aspirant', 'The Aspirant', 'uncommon', 21, 'Battle total ×{N}. Pick him a skill when hired and at each new level.', [1.3,1.6,2], 'b2_herald'],
+    ['u1_knight_of_the_open_road', 'Knight of the Open Road', 'uncommon', 21, 'Units on home ground gain ×{N}. Pick him a skill when hired and at each new level.', [1.5,2,2.5], 'b2_master_of_bridges'],
+    ['u1_captain_of_many_talents', 'Captain of Many Talents', 'rare', 21, 'Your largest formation gains ×{N}. Pick him a skill when hired and at each new level.', [1.5,2,3], 'b2_captain_of_honour'],
+    ['u1_master_of_the_household', 'Master of the Household', 'rare', 21, 'Heroes gain ×{N}. Pick him a skill when hired and at each new level.', [2,2.5,3.5], 'b2_paymaster'],
+    ['u1_governor_of_the_fortress', 'Governor of the Fortress', 'rare', 21, 'Units on a fort gain ×{N}. Pick him a skill when hired and at each new level.', [2,2.5,3.5], 'b2_siege_master'],
+    ['u1_golden_general', 'The Golden General', 'legendary', 21, 'Battle total ×{N}. Pick him a skill when hired and at each new level.', [2,3,4], 'b2_sovereign_of_coin'],
     ['u1_captain_of_pilgrims', 'Captain of Pilgrims', 'common', 22, 'Units touching a Clergy unit gain ×{N}.', [2.5,4,6], 'b2_squire_master'],
     ['u1_protector_of_the_chapel', 'Protector of the Chapel', 'common', 22, 'Clergy units in a formation gain ×{N}.', [4,6,10], 'b2_captain_of_supports'],
     ['u1_captain_of_the_alms_road', 'Captain of the Alms Road', 'uncommon', 22, 'When you win, each Clergy unit in a formation pays {N} gold.', [2,3,4], 'b3_captain_of_the_ransom'],
@@ -41333,7 +41353,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_marshal_of_numbers: { short: 'Per 5 cards over 50 ×{N}', late: true, hint: ['auto'], r: totalPer((L) => Math.max(0, Math.floor((deckSize(L) - 50) / 5))) },
     u1_captain_of_matched_pairs: { short: 'Basics touching ×{N}', hint: ['cards', 'basic'], r: unitIf((L, i) => kindAt(L, i, 'unit') && nearUnits(L, i).some((j) => kindAt(L, j, 'unit'))) },
     u1_master_of_the_short_roll: { short: 'No officers ×{N}', hint: ['auto'], r: totalIf((L) => !L.officers().length) },
-    u1_marshal_of_the_whole_muster: { short: 'Ten of every type: ×{N}', late: true, hint: ['auto'], r: totalIf((L) => { const m = C.armyOfSt(L.st).men || {}; return C.TYPES.every((t) => m[t] >= 10); }) },
+    u1_marshal_of_the_whole_muster: { short: 'Seven of every type: ×{N}', late: true, hint: ['auto'], r: totalIf((L) => { const m = C.armyOfSt(L.st).men || {}; return C.TYPES.every((t) => m[t] >= 7); }) },
     u1_master_of_the_rank_and_file: { short: 'Only basic units: ×{N}', hint: ['cards', 'basic'], r: totalIf((L) => { const us = units(L); return us.length > 0 && us.every((i) => kindAt(L, i, 'unit')); }) },
     u1_peoples_captain: { short: 'Basics, per basic ×{N}', hint: ['cards', 'basic'], r: unitPer((L, i) => (kindAt(L, i, 'unit') ? units(L).filter((j) => kindAt(L, j, 'unit')).length : 0)) },
     u1_lord_of_the_endless_levy: { short: 'Per 5 cards in pile ×{N}', hint: ['auto'], r: totalPer((L) => Math.floor(C.pileCount(L.st) / 5)) },
@@ -41423,7 +41443,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_herald_of_legends: { short: 'Per legendary general ×{N}', hint: ['auto'], r: totalPer((L) => heldGens(L).filter((g) => genRarity(g.id) === 'legendary').length) },
     // (rules.js supX: each other general's finished ×, once, when it is above ×1; no rule, so never copied)
     u1_supreme_commander: { short: 'Other generals\' × +{N}', step: 'mult', hint: ['auto'], supreme: true },
-    // ---- A skill at levels II and III (def.skills: C.SKILLS below; Run.skillDue, learnSkill; st.genSkills)
+    // ---- A skill when hired and at levels II and III (def.skills: C.SKILLS below; Run.skillDue, learnSkill; st.genSkills)
     u1_aspirant: { short: 'Total ×{N}, and skills', hint: ['auto'], skills: ['last', 'purse', 'hand'], r: skilled({ battle: (L, me) => me.N }) },
     u1_knight_of_the_open_road: { short: 'Home ground ×{N}, skills', hint: ['auto'], skills: ['edge', 'road', 'high'], r: skilled(unitIf((L, i) => L.atHome(i))) },
     u1_captain_of_many_talents: { short: 'Largest one ×{N}, skills', hint: ['auto'], skills: ['double', 'champions', 'ranks'], r: skilled(mainPer(() => 1)) },
@@ -41563,7 +41583,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['r4_paymaster_of_long_columns', 'Paymaster of Long Columns', 'common', 12, 'When you win, gain {N} gold for every 25 cards in your deck.', [2, 3, 5], 'b2_harvest_captain'],
     ['r4_captain_of_many_faces', 'Captain of Many Faces', 'uncommon', 12, 'Battle total ×{N} for each different hero in your deck.', [1.1, 1.15, 1.2], 'u1_marshal_of_the_whole_muster'],
     ['r4_captain_of_the_long_reserve', 'Captain of the Long Reserve', 'uncommon', 12, 'With 40 or more cards left in your draw pile, battle total ×{N}.', [2.5, 4, 6], 'u1_lord_of_the_endless_levy'],
-    ['r4_marshal_of_the_great_encampment', 'Marshal of the Great Encampment', 'rare', 12, 'If your deck holds 70 or more cards, battle total ×{N}.', [4, 6, 10], 'u1_marshal_of_numbers'],
+    ['r4_marshal_of_the_great_encampment', 'Marshal of the Great Encampment', 'rare', 12, 'If your deck holds 60 or more cards, battle total ×{N}.', [4, 6, 10], 'u1_marshal_of_numbers'],
     ['r4_numberless_host', 'The Numberless Host', 'legendary', 12, 'Basic units gain ×{N} for every 10 cards in your deck.', [1.3, 1.4, 1.5], 'u1_peoples_captain'],
     ['r4_captain_of_the_blessed_row', 'Captain of the Blessed Row', 'common', 1, 'Units in the same row as a Clergy unit gain ×{N}.', [2.5, 4, 6], 'u1_captain_of_pilgrims'],
     ['r4_captain_of_the_procession', 'Captain of the Procession', 'uncommon', 1, 'If a Clergy unit is on the board, battle total ×{N}.', [2, 3, 5], 'u1_vicar_general'],
@@ -41631,7 +41651,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     r4_paymaster_of_long_columns: { short: 'Per 25 cards, gold +{N}', hint: ['run'], step: 'run', winGold: (run, st, N) => N * Math.floor((run.deck || []).length / 25) },
     r4_captain_of_many_faces: { short: 'Total, per hero in deck ×{N}', hint: ['cards', 'hero'], r: totalPer((L) => C.armyOfSt(L.st).heroKinds || 0) },
     r4_captain_of_the_long_reserve: { short: '40 cards in the pile ×{N}', hint: ['auto'], r: totalIf((L) => C.pileCount(L.st) >= 40) },
-    r4_marshal_of_the_great_encampment: { short: '70 cards in deck: total ×{N}', hint: ['auto'], r: totalIf((L) => deckSize(L) >= 70) },
+    r4_marshal_of_the_great_encampment: { short: '60 cards in deck: total ×{N}', hint: ['auto'], r: totalIf((L) => deckSize(L) >= 60) },
     r4_numberless_host: { short: 'Basics, per 10 cards ×{N}', hint: ['cards', 'basic'], r: unitPer((L, i) => (isBasic(L, i) ? Math.floor(deckSize(L) / 10) : 0)) },
     // ---- Clergy (a row holding one: the Clergy unit itself gains too, as The Siege Royal's War Machines do)
     r4_captain_of_the_blessed_row: { short: 'Units in a Clergy row ×{N}', deckNeeds: 'clergy', hint: ['cards', 'clergy'], r: unitIf((L, i) => inRow(L, i).some((j) => isClergy(L, j))) },
@@ -42892,7 +42912,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['r4_rider_of_mixed_country', 'Rider of Mixed Country', 'cav', 'uncommon', 'He gains ×{N} for each kind of ground touching him.', [1.5, 0.08], 'raider'],
     ['r4_river_fence_rider', 'River-Fence Rider', 'cav', 'uncommon', 'He gains ×{N} for each blocked tile on the board, up to 5.', [1.35, 0.05], 'wayfinder'],
     ['r4_colonels_galloper', 'Colonel\'s Galloper', 'cav', 'uncommon', 'He gains ×{N} for each officer on the board, up to 4.', [1.5, 0.08], 'courier_rider'],
-    ['r4_rider_of_the_grand_muster', 'Rider of the Grand Muster', 'cav', 'uncommon', 'He gains ×{N} if your deck holds ten or more units of every type.', [4.5, 0.5], 'drover'],
+    ['r4_rider_of_the_grand_muster', 'Rider of the Grand Muster', 'cav', 'uncommon', 'He gains ×{N} if your deck holds seven or more units of every type.', [4.5, 0.5], 'drover'],
     ['r4_warden_of_the_great_plain', 'Warden of the Great Plain', 'cav', 'rare', 'Every unit on plains gains ×{N}.', [1.8, 0.15], 'wayfinder'],
     ['r4_captain_of_the_joined_banners', 'Captain of the Joined Banners', 'cav', 'rare', 'Every formation that touches another formation gains ×{N}.', [1.6, 0.12], 'caracole'],
     ['r4_knight_of_the_evening_charge', 'Knight of the Evening Charge', 'cav', 'rare', 'Every unit placed before him gains ×{N}.', [1.4, 0.08], 'courier_rider'],
@@ -42960,7 +42980,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     r4_rider_of_mixed_country: { short: 'Per kind of ground touching ×{N}', area: 'cross', r: selfPer((L, me) => new Set(near(L, me.slot).map((j) => ground(L, j)).filter(Boolean)).size) },
     r4_river_fence_rider: { short: 'Per blocked tile, up to 5: ×{N}', r: selfPer((L) => Math.min(5, blockedOn(L))) },
     r4_colonels_galloper: { short: 'Per officer, up to 4: ×{N}', deckNeeds: 'officer', r: selfPer((L) => Math.min(4, officersAt(L).length)) },
-    r4_rider_of_the_grand_muster: { short: 'Ten of every type in your deck ×{N}', r: selfIf((L) => { const m = C.armyOfSt(L.st).men || {}; return C.TYPES.every((t) => m[t] >= 10); }) },
+    r4_rider_of_the_grand_muster: { short: 'Seven of every type held ×{N}', r: selfIf((L) => { const m = C.armyOfSt(L.st).men || {}; return C.TYPES.every((t) => m[t] >= 7); }) },
     r4_warden_of_the_great_plain: { short: 'Units on plains ×{N}', r: onGround('plains') },
     r4_captain_of_the_joined_banners: { short: 'Formations touching another ×{N}', r: formUnits((L, i, x) => !!x && groups(L).some((g) => g !== x && meet(L, x, g))) },
     r4_knight_of_the_evening_charge: { short: 'Units placed before him ×{N}', r: unitsIf((L, i, me) => { const xs = order(L); return xs.indexOf(i) < xs.indexOf(me.slot); }) },
@@ -43017,7 +43037,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * tun.improvements.prices (a legendary one's tun.legend.prices). A number in a def field is read by rules.js / run.js heldNum as a
  * general's at his level is. The fields, beside lib-generals3.js's:
  *   levelUps {per(card)}   (rule xp) pips more for each card that earns one: card {kind, r (its level), type}
- *   drillLess              experience less for each new size of the formation (Run.lineXpNeed)
+ *   drillLess              experience less for each new size of the formation, and each upgrade past its last (Run.lineXpNeed)
  *   idleHand / orderHand   N cards more in the next hand after a turn with no unit placed / after an order is played
  *   freeRestock            the first N Restocks of a visit are free, the price then runs as always (Run.servicePrice)
  *   packOff / markOff      N gold off a pack / off a ware that marks a card, never under 1 (Run.slotPrice, C.QM.price)
@@ -43058,7 +43078,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   const ROWS = [
     ['u1_camp_school', 'Camp School', 'common', 12, 'Level 1 cards you place earn 1 more pip for each battle won.', 'vet_trainer'],
-    ['u1_marching_drill', 'Marching Drill', 'common', 14, 'Your formation needs 1 less experience for each new size.', 'drill_master'],
+    ['u1_marching_drill', 'Marching Drill', 'common', 14, 'Your formation needs 1 less experience for each new size or upgrade.', 'drill_master'],
     ['u1_boss_honours', 'Boss Honours', 'common', 12, 'Each boss you beat gives your formation 3 experience.', 'drum_fife'],
     ['u1_water_cart', 'Water Cart', 'common', 12, 'After a turn with no unit placed, your next hand holds 2 more cards.', 'mustering'],
     ['u1_last_muster', 'Last Muster', 'common', 10, 'Your hand on the last turn holds 2 more cards.', 'rearguard_marshal'],
@@ -43114,7 +43134,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   ];
   const B = {
     u1_camp_school: { short: 'Level 1 cards: +1 pip', r: per((c) => (c.r === 1 ? 1 : 0)) },
-    u1_marching_drill: { short: 'New sizes: 1 experience less', drillLess: 1 },
+    u1_marching_drill: { short: 'Growth needs 1 less experience', drillLess: 1 },
     u1_boss_honours: { short: 'Boss beaten: 3 experience', bossXp: 3 },
     u1_water_cart: { short: 'No unit placed: +2 cards', idleHand: 2 },
     u1_last_muster: { short: 'Last hand: +2 cards', r: { hand: (S) => ((S.st.turn || 0) + 1 === C.turnsOf(S.st) ? 2 : 0) } },
@@ -43202,7 +43222,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *   firstUnitUp / firstUnitTwin     the first basic unit bought at each store: N levels more / a copy beside it (Run.firstBuy)
  *   firstHeroUp / firstOfficerUp    the first hero / officer bought each campaign: N levels more
  *   sapperFree / markFree           the first Sappers card / ware that marks a card at each store is free (Run.firstFree)
- *   buyUp / joinLevel                every card bought N levels more / every unit joins at level N or higher
+ *   buyUp / joinUp                   every card bought N levels more / every unit that joins, N levels more
  *   schoolPips      N random basic units earn 2 pips as a store opens        waresLess   N gold off every ware, never under 1
  *   restockTop      a Restock never costs more than N                        courier     one of 3 orders each campaign (picks 'courier')
  *   bossSilver      a boss beaten: a Silver Lace, free, at the visit (store.ledger from)
@@ -43363,7 +43383,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_brothers_in_arms', 'Brothers in Arms', 'uncommon', 'The first basic unit you buy at each store brings a copy.', 'u1_recruiting_drum', 'First basic unit bought: two', { firstUnitTwin: 1 }],
     ['u1_exchange_office', 'Exchange Office', 'uncommon', 'Once each store visit, pick one of 6 heroes or officers: it becomes a random one of higher rarity.', 'u1_horse_fair', 'Trade a leader each store', { service: true }],
     ['u1_honours_of_war', 'Honours of War', 'rare', 'Each boss you beat turns a basic unit you pick Silver.', 'u1_boss_honours', 'Each boss: a Silver unit', { bossSilver: 1 }],
-    ['u1_seasoned_drafts', 'Seasoned Drafts', 'rare', 'New units join your deck at level 4 or higher.', 'u1_common_cause', 'New units: level 4 or higher', { joinLevel: 4 }],
+    ['u1_seasoned_drafts', 'Seasoned Drafts', 'rare', 'New units join 2 levels higher.', 'u1_common_cause', 'New units: +2 levels', { joinUp: 2 }],
     ['u1_fencing_hall', 'Fencing Hall', 'rare', 'Once each store visit, pick one of 6 cards: it gains a level.', 'u1_regimental_school', 'A card +1 level each store', { service: true }],
     ['u1_grand_depot', 'The Grand Depot', 'legendary', 'Every card you buy gains 2 levels.', 'u1_open_purse', 'Cards bought: +2 levels', { buyUp: 2 }]
   ];
@@ -45225,7 +45245,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (free.length >= n) pool = free;
     if (run.starter) { const ok = starterOk(tunOf(run)), sub = pool.filter(ok); if (sub.length >= n) pool = sub; }
     const seed = RNG().seedFrom(run.seed, 'pickGen', run.battle);
-    const ids = skewGens(run) ? skewedGens(run, pool.map((g) => g.id), n, seed) : RNG().shuffle(seed, pool.map((g) => g.id)).value.slice(0, n);
+    const ids = skewGens(run) ? (Array.isArray(D.seats) && (pickNow(run) || {}).battle === 0 ? seatedGens(run, pool.map((g) => g.id), n, seed, D.seats) : skewedGens(run, pool.map((g) => g.id), n, seed)) : RNG().shuffle(seed, pool.map((g) => g.id)).value.slice(0, n);
     return ids.map((id) => Object.assign(generalOption(GEN(id)), { role: GEN(id).role }));
   }
   /** one001 rules 25: are the general pick's offers skewed by the formation (a run stamped 25 holding its start shape)? */
@@ -45237,19 +45257,54 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  at least one of the `n` from outside that group (the first outsider of the order takes the last place) while the pool
    *  holds one. The same seed and formation give the same five. */
   function skewedGens(run, ids0, n, seed) {
+    const { live: ids, fav, w } = genFit(run, ids0, n), R = stream(seed), rest = ids.slice(), order = [];
+    while (rest.length) order.push(rest.splice(R.index(rest.map((id) => (fav(id) ? w : 1))), 1)[0]);
+    const out = order.slice(0, n);
+    if (out.length === n && out.every(fav)) { const o = order.find((id) => !fav(id)); if (o) out[n - 1] = o; }
+    return out;
+  }
+  /** Of `ids0`, those who can work with the run's formation (live; the others too only while the pool fills an offer of n without
+   *  them not), does one favour a type of it (fav), and his weight then (w: opening.genSkew). */
+  function genFit(run, ids0, n) {
     const A = C.Advice, types = formTypes(LINE, run), k = openingTun(tunOf(run)).genSkew;
     const w = typeof k === 'number' && k > 0 ? k : 3;
     // 2026-12-09 (owner, a Shield Wall offered the Bowyer General and the Siege Marshal: "the generals offered should all work
     // with your pick"): a general who favours a type the formation lacks is left out too, as a dead one is
     const off = (id) => { const t = A.favType(id); return A.deadWith(run, id) || (!!t && types.indexOf(t) < 0); };
     const live = ids0.filter((id) => !off(id));
-    const ids = live.length >= n ? live : live.concat(ids0.filter((id) => live.indexOf(id) < 0)).slice(0, Math.max(n, live.length));
-    const fav = (id) => { const t = A.favType(id); return !!t && types.indexOf(t) >= 0; };
-    const R = stream(seed), rest = ids.slice(), order = [];
-    while (rest.length) order.push(rest.splice(R.index(rest.map((id) => (fav(id) ? w : 1))), 1)[0]);
-    const out = order.slice(0, n);
-    if (out.length === n && out.every(fav)) { const o = order.find((id) => !fav(id)); if (o) out[n - 1] = o; }
-    return out;
+    return { live: live.length >= n ? live : live.concat(ids0.filter((id) => live.indexOf(id) < 0)).slice(0, Math.max(n, live.length)),
+      fav: (id) => { const t = A.favType(id); return !!t && types.indexOf(t) >= 0; }, w };
+  }
+  // ---- the opening's five, each of a kind (2027-01-02, the owner) ----
+  /** The generals who do nothing on the first boards: no battle 1 has a blocked tile. Out of the seats, never out of the random one. */
+  const OPEN_IDLE = { u1_gate_sergeant: true, u1_captain_of_firm_footing: true };
+  /** A general who gives cards, plays or undos though his rule is counted with the boosts. */
+  const OPEN_UTILITY = { b2_vespers_captain: true };
+  /** What opening seat general `id` can fill: a unit type ('inf' ...) whose units his rule boosts, needing no card the army lacks;
+   *  'economy' (def.step 'run': gold or experience); 'utility' (def.step 'turns': the hand, swaps, undo); null: the random seat alone. */
+  function openSeat(id) {
+    const d = GEN(id);
+    if (!d || OPEN_IDLE[id]) return null;
+    if (OPEN_UTILITY[id] || d.step === 'turns') return 'utility';
+    if (d.step === 'run') return 'economy';
+    const t = C.Advice && C.Advice.favType ? C.Advice.favType(id) : null;
+    // (the boosted units are the words his rule opens with: "Units in front of a War Machines unit" boosts any unit)
+    return t && !d.deckNeeds && (d.desc || '').indexOf(C.TYPE_NAMES[t]) === 0 ? t : null;
+  }
+  /** `n` of `ids` for the opening's general pick, one for each of `seats` in turn: 'formation' (a general of each of the formation's
+   *  types in turn), 'economy', 'utility', 'any' (one of all that are left, a general of the formation's types at genSkew times the
+   *  weight, as skewedGens); each evenly among those who fit, a seat nobody fits filled as 'any'. Never one who cannot work with
+   *  the formation. Then shuffled, so a place says nothing of its seat. The same seed and formation give the same five. */
+  function seatedGens(run, ids, n, seed, seats) {
+    const { live, fav, w } = genFit(run, ids, n), types = formTypes(LINE, run), R = stream(seed), out = [];
+    const take = (from, ws) => { const id = from[R.index(ws)]; live.splice(live.indexOf(id), 1); out.push(id); };
+    let f = 0;
+    for (let k = 0; k < n && live.length; k++) {
+      const s = seats[k] || 'any', want = s === 'formation' ? types[f++ % types.length] : s;
+      const fits = s === 'any' ? [] : live.filter((id) => openSeat(id) === want);
+      if (fits.length) take(fits, fits.map(() => 1)); else take(live, live.map((id) => (fav(id) ? w : 1)));
+    }
+    return RNG().shuffle(RNG().seedFrom(seed, 'seats'), out).value;
   }
   /** The waiting pick's options ([] when none): a formation's three, a general's five, or the four types as
    *  {kind: 'unit', id: type, type}. */
@@ -45284,7 +45339,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // one001 rules 25: the army step (the deck screen) - nothing changes, nothing logged; on to battle 1 (or the next pick)
     if (p.kind === 'army') {
       if (!out.picks) out.phase = run.phase === 'draft' ? (hasMap(out) ? 'map' : 'battle') : out.phase;
-      return groundOne(out);
+      return groundOne(out.picks ? out : learnDue(out));
     }
     // fix001 rules 6: logged at the pick's battle (0: the opening's, before battle 1; a store's pick is its own battle's)
     const e = { battle: typeof p.battle === 'number' ? p.battle : run.battle, kind: 'pick', what: p.kind, id, options: opts.map((x) => x.id) };
@@ -45341,7 +45396,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // one001 rules 25: the army step next - the start deck takes its final shape now, from the two picks (shapeDeck)
     if (out.shapeDeck && out.picks && out.picks[0].kind === 'army') shapeDeck(out);
     // fix001 rules 6: the opening's last pick leads to battle 1 (its node on the map first), as the draft's did
-    if (run.phase === 'draft') { if (!out.picks) out.phase = hasMap(out) ? 'map' : 'battle'; return groundOne(out); }
+    if (run.phase === 'draft') { if (!out.picks) { out.phase = hasMap(out) ? 'map' : 'battle'; return groundOne(learnDue(out)); } return groundOne(out); }
     // tri001 rules 4: a visit of picks alone (before the general pick) marches on after its last pick; the gold carries
     if (!out.picks && out.store && out.store.picksOnly) next(out);
     return out;
@@ -45857,7 +45912,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function lineXpNeed(run) {
     if (!hasLine(run) || lineFull(run)) return null;
     // one003 rules 4: past lineCap units, tun.formations.up.xp (6) a level, without end
-    if (lineUpNow(run)) return upTun(run).xp;
+    // (2027-01-02: the Marching Drill takes its 1 off these too)
+    if (lineUpNow(run)) return Math.max(1, upTun(run).xp - impNum(run, 'drillLess'));
     const F = formTunOf(run), old = C.FV.lineView(C.linePathOf(run)[0]).size === C.FV.LINE_OLD;
     const n = lineSize(run) + 1, xs = (old && F.lineXpOld) || F.lineXp || {};
     const k = Object.keys(xs).map(Number).filter((x) => x <= n && xs[x] > 0).sort((a, b) => b - a)[0];
@@ -47856,9 +47912,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     }
   }
   /** uni001 stage D1 (def.skills: a list of C.SKILLS, or 'any'): the first held general who has reached a level and not picked its
-   *  skill yet (one at level II, one at III), or null; the skills he may pick from: his list's he has not, three of them (for
+   *  skill yet (one as he is hired, one at level II, one at III; 2027-01-02: none at the hire before), or null; the skills he may pick from: his list's he has not, three of them (for
    *  'any', three drawn on the run's own stream); and the pick (free). */
-  const skillDue = (run) => ((run && run.generals) || []).find((g) => g && (GEN(g.id) || {}).skills && Math.min(3, g.level || 1) - 1 > (g.skills || []).length) || null;
+  const skillDue = (run) => ((run && run.generals) || []).find((g) => g && (GEN(g.id) || {}).skills && Math.min(3, g.level || 1) > (g.skills || []).length && skillsLeft(g)) || null;
+  /** Has he a skill left to learn? */
+  const skillsLeft = (g) => { const s = (GEN(g.id) || {}).skills; return s === 'any' || (s || []).some((k) => (g.skills || []).indexOf(k) < 0); };
   function skillOptions(run, id) {
     const g = ((run && run.generals) || []).find((x) => x.id === id), d = g && GEN(id), has = (g && g.skills) || [];
     if (!d || !d.skills) return [];
@@ -47872,6 +47930,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const out = clone(run), g = out.generals.find((x) => x.id === id);
     g.skills = (g.skills || []).concat([k]);
     out.log.push({ battle: run.battle, kind: 'skill', id, skill: k });
+    return out;
+  }
+  /** Every skill still due, the first of its list each (a bot's run: a player is asked before this, in the store and on the
+   *  opening's picks - ui/s-store.js skillSheet). */
+  function learnDue(run) {
+    let out = run;
+    for (let g = skillDue(out); g; g = skillDue(out)) out = learnSkill(out, g.id, skillOptions(out, g.id)[0]);
     return out;
   }
   function dealtFor(run) {
@@ -51644,8 +51709,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
   function addCard(out, it, leaveId) {
     const r = {};
-    // (uni001 rules 4: Seasoned Drafts, def.joinLevel - a unit joins at that level or higher)
-    { const jr = it && (C.isBasicCard(it) || it.kind === 'hero' || it.kind === 'clergy') ? impNum(out, 'joinLevel') : 0; if (jr > 0) it = levelsUp(tunOf(out), it, jr - C.cardRank(tunOf(out), it)); }
+    // (uni001 rules 4: Seasoned Drafts, def.joinUp - a unit joins that many levels higher, its own top at most (C.rankCap: a hero or Clergy 7, a basic unit none); 2027-01-02: was "at level 4 or higher")
+    { const jr = it && (C.isBasicCard(it) || it.kind === 'hero' || it.kind === 'clergy') ? impNum(out, 'joinUp') : 0; if (jr > 0) it = levelsUp(tunOf(out), it, jr); }
     if (leaveId !== undefined && leaveId !== null) {
       const gone = out.deck.findIndex((c) => c.uid === leaveId);
       if (gone < 0) throw new Error('no deck card ' + leaveId);
@@ -52686,7 +52751,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function advance(run) {
     noPack(run);
     // uni001 stage D1: a skill not picked by then (a bot's run: the store asks for it at once) is the first of its list
-    { const g = skillDue(run); if (g) return advance(learnSkill(run, g.id, skillOptions(run, g.id)[0])); }
+    if (skillDue(run)) return advance(learnDue(run));
     const out = clone(run);
     out.log.push({ battle: run.battle, kind: 'march', bought: (run.store.bought || []).length, gold: run.gold || 0 });
     // gne001 (the Coalition): the Marcher Lords take a general before their campaign's first battle - the choice waits in a
@@ -53042,7 +53107,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // visit's stalls; stallOpen whether a drawn stall has something to offer)
     toStore, layoutOf, stallOpen, legacyStore,
     // tri001 rules 2: the plain opening, its free picks, the Recruit by type, the Academy's window
-    plainOpening, plainDeck, openPicks, rules5Opening, RULES5_OPENING, rules23Opening, RULES23_PICK0, OPEN_RULES, OPEN_RULES24, rules25Opening, shapeDeck, groundCardsOf, groundWorks, drawWorks, skewedGens, splitBy, SHAPE_FLOOR, generalAt, noGeneralsAt, genPack, picksOnlyAt, curatedAt, pickStore, objDeckOk, pickNow, pickOptions, choosePick, picksAfter, volunteersStop, volunteersNote, volunteerCap, companyRank, formLean, recruitRank, academyDue,
+    plainOpening, plainDeck, openPicks, openSeat, rules5Opening, RULES5_OPENING, rules23Opening, RULES23_PICK0, OPEN_RULES, OPEN_RULES24, rules25Opening, shapeDeck, groundCardsOf, groundWorks, drawWorks, skewedGens, splitBy, SHAPE_FLOOR, generalAt, noGeneralsAt, genPack, picksOnlyAt, curatedAt, pickStore, objDeckOk, pickNow, pickOptions, choosePick, picksAfter, volunteersStop, volunteersNote, volunteerCap, companyRank, formLean, recruitRank, academyDue,
     // wmp001 rules 14: the formation slots, selling a formation, learning in the place of one
     formSlotsOf, formSlotCapOf, formSlotPrice, formSlotsFree, formsFull, canBuyFormSlot, buyFormSlot, formListPrice, formSellPrice, formEvoPaid, sellFormation, formLeaveChoices,
     // wmp001 rules 15: the generals around the board (the Chief of Staff's seats, the Headmaster's slot, the Sutler, the Forager)
@@ -64489,8 +64554,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           return '<span class="lv1' + (c.L === gL ? ' on' : c.L < gL ? ' past' : '') + '" role="listitem" aria-label="' + esc('Level ' + roman(c.L) + ', ' + c.text + (c.L === gL ? ', his level now' : '')) + '"><b>' + roman(c.L) + '</b>' + chip(c.text, ln.form) + '</span>';
         }).join('<span class="lvar">→</span>') + '</div><p class="lvnote">' + esc(gL >= lch.length ? 'His top level.' : 'A Promotion, found by chance in a reward chest or a pack of generals, raises him one level.') + '</p></div>';
       } else h += '<div class="blk"><div class="lab">Levels</div><div class="lvlrow">' + esc(lv) + '</div></div>';
-      // uni001 stage D1: the skills he may learn, one at level II and one at level III (three of them offered each time)
-      if (d.skills) h += '<div class="blk"><div class="lab">Skills: one at level II, one at level III</div><p>' + (d.skills === 'any' ? 'Three are offered each time, drawn from the skills of every such general.'
+      // uni001 stage D1: the skills he may learn, one as he is hired, one at level II and one at level III (three of them offered each time)
+      if (d.skills) h += '<div class="blk"><div class="lab">Skills: one when hired, one at each new level</div><p>' + (d.skills === 'any' ? 'Three are offered each time, drawn from the skills of every such general.'
         : d.skills.map(function (k) { return esc(C.SKILLS[k].text) + ((x.skills || []).indexOf(k) >= 0 ? ' <b>(learnt)</b>' : ''); }).join('<br>')) + '</p></div>';
     } else if (x.kind === 'order') {
       // str001 rules 6 (2026-11-13): an order: its pay, its goal, its progress in this battle (cx.order:
@@ -80198,6 +80263,35 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       }
     };
   }
+  /** uni001 stage D1: a general just hired or a level up has a skill to pick (Run.skillDue): his skills over the screen `root`, one
+   *  tap to learn one - free, and never put off (the sheet has no way out but a pick; a reload asks again). In the store, and
+   *  2027-01-02 over the opening's picks (ui/s-moments.js: the Daily's Borrowed General). o: {root, app, run, guard, calm, sfx,
+   *  then(the run with the skill)} -> the sheet, or null with none to pick. */
+  function skillSheet(o) {
+    const run = o.run, g = R.skillDue ? R.skillDue(run) : null;
+    if (!g) return null;
+    const name = genName(g.id), ks = R.skillOptions(run, g.id), el = document.createElement('div');
+    el.className = 'qm-pop over qm-ask qm-skill' + (o.calm ? '' : ' anim');
+    el.innerHTML = '<div class="qm-scrim"></div><div class="pnl qm-modal qm-full" role="dialog" aria-modal="true" ' + mstyle(640) + '>' +
+      '<div class="qm-mh">' + (ks.length > 1 ? 'Pick a skill for ' + esc(name) : esc(name) + ' learns his last skill') + '</div><div class="qm-skills">' + ks.map((k) =>
+        '<button class="qm-sk" data-k="' + k + '" data-sfx="none"><b>' + esc(C.SKILLS[k].name) + '</b><span>' + esc(C.SKILLS[k].text) + '</span></button>').join('') + '</div></div>';
+    o.guard.modal(el);
+    el.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-k]') : null;
+      e.stopPropagation();
+      if (!b) return;
+      let r;
+      try { r = R.learnSkill(run, g.id, b.dataset.k); } catch (x) { o.sfx('refuse'); return; }
+      o.guard.mark(e, true);
+      el.remove();
+      o.sfx('take');
+      o.app.toast(name + ' learns: ' + C.SKILLS[b.dataset.k].text);
+      o.then(r);
+    });
+    o.root.appendChild(el);
+    o.sfx('open');
+    return el;
+  }
   /** uni001 rules 1 (the call of 2026-12-28): the setting Confirm purchases (app.setting 'confirmBuys': 'never' | 'big', the
    *  default | 'always') - does a one-press buy at `price` ask first? BIG_BUY: the gold a big purchase starts at. Pure (tests). */
   const BIG_BUY = 20;
@@ -80841,7 +80935,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     /** uni001 stage D1: the skills general g may still learn, one line each (none: ''). */
     function skillsHtml(g) {
       const d = C.generalDef(g.id) || {}, own = g.skills || [];
-      if (!d.skills || own.length > 1) return '';
+      if (!d.skills || own.length > 2) return '';
       return '<p class="gp-r gp-sk">' + (d.skills === 'any' ? 'Three skills are offered each time, drawn from those of every such general.'
         : 'His skills: ' + d.skills.filter((k) => own.indexOf(k) < 0).map((k) => '<br>' + esc(C.SKILLS[k].text)).join('')) + '</p>';
     }
@@ -81958,34 +82052,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (a === 'restock') { const x = services(run).find((s) => s.id === 'restock'); return x && x.ok ? { verb: 'Restock', name: '', price: x.price } : null; }
       return null;
     }
-    /** uni001 stage D1: a general who has gained a level and has a skill to pick (Run.skillDue): his skills, one tap to learn one -
-     *  free, and never put off (the sheet has no way out but a pick). */
+    /** uni001 stage D1: a general with a skill to pick (skillSheet), asked over the store as it stands. */
     function askSkill() {
-      const g = R.skillDue ? R.skillDue(run) : null;
-      if (!g || run.store.open || root.querySelector('.qm-skill')) return;
-      const name = genName(g.id), el = document.createElement('div');
-      hideTip();
-      el.className = 'qm-pop over qm-ask qm-skill' + (calm() ? '' : ' anim');
-      el.innerHTML = '<div class="qm-scrim"></div><div class="pnl qm-modal qm-full" role="dialog" aria-modal="true" ' + mstyle(640) + '>' +
-        '<div class="qm-mh">Pick a skill for ' + esc(name) + '</div><div class="qm-skills">' + R.skillOptions(run, g.id).map((k) =>
-          '<button class="qm-sk" data-k="' + k + '" data-sfx="none"><b>' + esc(C.SKILLS[k].name) + '</b><span>' + esc(C.SKILLS[k].text) + '</span></button>').join('') + '</div></div>';
-      guard.modal(el);
-      el.addEventListener('click', (e) => {
-        const b = e.target && e.target.closest ? e.target.closest('[data-k]') : null;
-        e.stopPropagation();
-        if (!b) return;
-        let r;
-        try { r = R.learnSkill(run, g.id, b.dataset.k); } catch (x) { sfx('refuse'); return; }
-        guard.mark(e, true);
-        el.remove();
-        sfx('take');
-        run = r;
-        app.setRun(r);
-        app.toast(name + ' learns: ' + C.SKILLS[b.dataset.k].text);
-        draw();
-      });
-      root.appendChild(el);
-      sfx('open');
+      if (run.store.open || root.querySelector('.qm-skill')) return;
+      if (skillSheet({ root, app, run, guard, calm: calm(), sfx, then: (r) => { run = r; app.setRun(r); draw(); } })) hideTip();
     }
     // ---- the lean store's reading and its sheet (2026-12-30, trial) ----
     let leanSure = false;   // a sheet's own button was pressed: the buy it stands for is not asked about again
@@ -83811,7 +83881,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       '<div class="so-orw n' + Math.min(3, o.held) + '">' + (o.held ? o.list.map(col).join('') : '<p class="so-ort">No order in your deck.</p>') + '</div>' +
       '<p class="so-ofo">Play ' + (o.slots === 1 ? 'one order' : o.slots === 2 ? 'two orders' : o.slots + ' orders') + ' a battle, from your hand. It does not use your turn, and it is back in your deck after the battle.</p></section></div>';
   }
-  globalThis.L1Store = { leanPlan, LEAN_LISTS, LEAN_NARROW, receipt, packTier, packPlan, ordersTabOn, ordersCount, ordersSay, ordersTabHtml, actLine, ONE_PRESS, BIG_BUY, asksFirst, FEE_LINE, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, hardPress, pressGuard, whyNot, wareWhy, leaverOf, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
+  globalThis.L1Store = { skillSheet, leanPlan, LEAN_LISTS, LEAN_NARROW, receipt, packTier, packPlan, ordersTabOn, ordersCount, ordersSay, ordersTabHtml, actLine, ONE_PRESS, BIG_BUY, asksFirst, FEE_LINE, BOUNCE_MS, SLOT_HOLD_MS, SLOT_KEYS, hardPress, pressGuard, whyNot, wareWhy, leaverOf, bossStrip, chestStage, chestRows, chestStateWords, OFFER_KINDS, DRAWN_ORDER: S_DRAWN_ORDER, impView, impRows, pressedOn, chestOf, chestName, CHEST_LABEL,gensView, gensViewHtml, formsLine, shortName, services, serviceOn, promotePrice, promotePrices, hireTitle, upkeepNote, upkeepPaid, nextBoss, wareVerb, armTipIndex,
     armyRows, tipText, restockReady, RESTOCK_GAP, ENTER_ORDER, packInfo, priceShow, viewIndex, stallOf, stallsOf, stallGrid, pickToggle, pickState, takeList,
     packLine, orderText, packArt, fanRows, fixedOf, storeParts, rowGrid, minOf, wareW, academyOf, musterOf, TILE_KINDS,
     // 2026-11-24 (owner): layout A, three counters
@@ -85947,9 +86017,17 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   /** The lean top bar of a pick: its title alone (the road beside it says where the run stands). */
   const BAR_LEAN = { leanSub: '' };
+  /** 2027-01-02: a general seated before battle 1 (the Daily's Borrowed General, the opening's own pick) picks his skill over the
+   *  opening's picks, before anything there can be pressed (L1Store.skillSheet); then the same screen again. */
+  function askOpening(root, ctx) {
+    const S = globalThis.L1Store, app = ctx.app;
+    if (ctx.run.phase !== 'draft' || !S || !S.skillSheet || !R.skillDue || !R.skillDue(ctx.run)) return;
+    S.skillSheet({ root, app, run: ctx.run, guard: S.pressGuard(), calm: reduced(ctx), sfx, then: (r) => { app.setRun(r); app.route(); } });
+  }
   /** A screen drawn again by the route when the Lean screens switch turns over it (2026-12-30), unless it is on its way out. */
   const releaned = (draw) => (root, ctx) => {
     const st = ctx.app && ctx.app.stage, cur = draw(root, ctx);
+    askOpening(root, ctx);
     if (!cur || !st || !st.addEventListener) return cur;
     const again = () => { if (!cur.busy || !cur.busy()) ctx.app.route(); };
     st.addEventListener('l1:lean', again);
@@ -88486,10 +88564,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         'On the last turn, a play that loses while another wins asks too.'] }
     ]).concat(introPage());
   }
-  /** 2026-12-29: "What is new", the introduction's list (ui/boardreset.js INTRO), to read again. */
+  /** 2026-12-29: "What is new", the title's news and the introduction's list (ui/boardreset.js NEWS, INTRO), to read again. */
   function introPage() {
     const I = (globalThis.L1BoardReset || {}).INTRO;
-    return I ? [{ id: 'whatsnew', title: 'What is new', lines: [I.lead].concat(I.lines, I.earlier.lead, I.earlier.lines), head: [0, I.lines.length + 1] }] : [];
+    if (!I) return [];
+    // (2027-01-02: over them, what changed since without a rules bump - NEWS, its heads and its lines)
+    const lines = [], head = [], add = (h, ls) => { head.push(lines.length); lines.push(h, ...ls); };
+    for (const p of (globalThis.L1BoardReset.NEWS || {}).parts || []) add(p.head, p.lines || [p.text]);
+    add(I.lead, I.lines);
+    add(I.earlier.lead, I.earlier.lines);
+    return [{ id: 'whatsnew', title: 'What is new', lines, head }];
   }
   /** gnd001 (2026-12-01, the help rebuilt): the Broken Ground page's lines (its pay read from tun.ground.pay). */
   function groundLines(T) {
@@ -91924,7 +92008,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * them never sees the board notice: its key is written at once. Dismissing writes the key. Storage that fails shows nothing and never
  * stops the title.
  *
- * L1BoardReset = {KEY, INTRO_KEY, INTRO ({title, lead, lines, earlier: {lead, lines}}), introDue(), rules() (the engine's rules number, a string; none: null), TITLE, BODY, NOTES ({rules number: [line]}), notes() (this rules number's), OK, played(), due(), seen(), plateHtml(), show(stage) -> element | null,
+ * L1BoardReset = {KEY, INTRO_KEY, INTRO ({title, lead, lines, earlier: {lead, lines}}), introDue(), NEWS_KEY, NEWS_ID, NEWS ({title, parts: [{head, text | lines}]}), newsDue(), rules() (the engine's rules number, a string; none: null), TITLE, BODY, NOTES ({rules number: [line]}), notes() (this rules number's), OK, played(), due(), seen(), plateHtml(), show(stage) -> element | null,
  *   maybe(stage) (the title, app.js show('home')) -> element | null, init() (tests: read the storage again)}
  */
 (function () {
@@ -91966,6 +92050,28 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       'Runs in progress were ended, because the cards changed.'
     ] }
   };
+  // 2027-01-02 (the owner: "add a new 'patch notes' style message to the first time players play"): what changed since without a rules
+  // bump, once a browser under a key of its own (NEWS_KEY holds the id closed last; a new id shows a new list once). It clears nothing. A
+  // browser still due the introduction or the board notice gets them under it, on the one plate; the help's "What is new" page reads it too.
+  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = '2027-01-02';
+  const NEWS = {
+    title: 'What\'s new',
+    parts: [
+      { head: 'Lean UI improvements', text: 'Every screen has been tidied for phone, iPad and PC: less scrolling, nothing cut off, bigger tap areas, and hints that stay off your units.' },
+      { head: 'In battle', lines: ['Pick up a gun and every tile it can go on lights up.', 'Cards that add a turn now show "+1 turn" beside your turns.'] },
+      { head: 'Store', lines: ['Remove a card shows one full price: 2 gold, then 5, then 8 in the same visit. It is back to 2 the next time it appears.'] },
+      { head: 'Start of a run', lines: ['Your first five generals now always include two for your formation\'s units, one for gold or experience, and one utility general.'] },
+      { head: 'Cards changed', lines: [
+        'Tutor of Princes: Promotions turn up ×1.5 as often in chests and packs (×1.75 and ×2 at higher levels).',
+        'Marshal of the Whole Muster, Rider of the Grand Muster: now need seven units of every type, down from ten.',
+        'Marshal of the Great Encampment: now needs 60 cards, down from 70.',
+        'Seasoned Drafts: new units join 2 levels higher.',
+        'Marching Drill: now also works on formation upgrades.',
+        'Grand Council: ×1.6 for each general level above the first, up from ×1.3.',
+        'The Aspirant, Knight of the Open Road, Captain of Many Talents, Master of the Household, Governor of the Fortress, The Golden General: each picks a skill when hired, as well as at each new level.'
+      ] }
+    ]
+  };
   const title = () => (carried() ? TITLE_KEPT : TITLE_CLEAR), body = () => (carried() ? BODY_KEPT : BODY_CLEAR);
   // What changed, by rules number (2026-12-27, the owner: "add the quartermaster change as an explanation/patch notes to the
   // board clear message users see"): a short list under the notice; a rules number without an entry shows none.
@@ -91977,7 +92083,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const notes = () => NOTES[rules()] || [];
   const OK = 'Understood', OK_INTRO = 'Continue';
   // storage that cannot be read: nothing is shown; the introduction closed on this page is not shown again on it, stored or not
-  let ok = true, shut = false;
+  let ok = true, shut = false, told = false;
   const EVIDENCE = ['ttf-uni001:player', 'ttf-uni001:run', 'ttf-uni001:records', 'ttf-uni001:dev:run', 'ttf-uni001:dev:records'];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LS = () => { try { return G.localStorage || null; } catch (e) { return null; } };
@@ -91989,7 +92095,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const seen = () => { const r = rules(); return r == null || read(KEY) === r; };
   /** Read the storage as this load found it: a new browser's key is written now, so the plate never shows there. */
   function init() {
-    had = false; open = null; shut = false;
+    had = false; open = null; shut = false; told = false;
     try { const s = LS(); ok = !!s; if (s) s.getItem(KEY); } catch (e) { ok = false; }
     try { had = EVIDENCE.some((k) => read(k) != null); } catch (e) { had = false; }
     if (!had && !seen()) write(KEY, rules());
@@ -91998,14 +92104,21 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const due = () => { try { return had && !seen(); } catch (e) { return false; } };
   const introDue = () => { try { return ok && !shut && rules() != null && read(INTRO_KEY) !== EDITION; } catch (e) { return false; } };
 
+  const newsDue = () => { try { return ok && !told && rules() != null && read(NEWS_KEY) !== NEWS_ID; } catch (e) { return false; } };
+
   const list = (ls) => '<ul>' + ls.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-  const plate = (cls, h, lead, inner, btn) => '<div class="scrim" data-a="ok"></div><div class="pnl h-menu h-q br-plate' + cls + '" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="br-h" aria-describedby="br-l' + (inner ? ' br-n' : '') + '">' +
-    '<div class="mh" id="br-h">' + esc(h) + '</div><div class="ms" id="br-l">' + esc(lead) + '</div>' + (inner ? '<div class="br-new" id="br-n">' + inner + '</div>' : '') +
+  const plate = (cls, h, lead, inner, btn) => '<div class="scrim" data-a="ok"></div><div class="pnl h-menu h-q br-plate' + cls + '" data-r="pnl" role="dialog" aria-modal="true" aria-labelledby="br-h" aria-describedby="' + [lead && 'br-l', inner && 'br-n'].filter(Boolean).join(' ') + '">' +
+    '<div class="mh" id="br-h">' + esc(h) + '</div>' + (lead ? '<div class="ms" id="br-l">' + esc(lead) + '</div>' : '') + (inner ? '<div class="br-new" id="br-n">' + inner + '</div>' : '') +
     '<div class="mbtns"><button class="btn" data-a="ok">' + esc(btn) + '</button></div></div>';
   /** The board notice's plate. */
   const plateHtml = () => plate('', title(), body(), notes().length ? '<b>What changed</b>' + list(notes()) : '', OK);
+  const boardLine = (board) => (board ? '<p class="br-board">' + esc(body()) + '</p>' : '');
+  const older = () => '<b class="br-was">' + esc(INTRO.earlier.lead) + '</b>' + list(INTRO.earlier.lines);
   /** The introduction's; `board`: this browser's board was cleared too, one sentence after the list. */
-  const introHtml = (board) => plate(' br-intro', INTRO.title, INTRO.lead, list(INTRO.lines) + '<b class="br-was">' + esc(INTRO.earlier.lead) + '</b>' + list(INTRO.earlier.lines) + (board ? '<p class="br-board">' + esc(body()) + '</p>' : ''), OK_INTRO);
+  const introHtml = (board) => plate(' br-intro', INTRO.title, INTRO.lead, list(INTRO.lines) + older() + boardLine(board), OK_INTRO);
+  /** What's new; `intro`: this browser has not read the introduction yet, its lines under it. */
+  const newsHtml = (intro, board) => plate(' br-intro br-news', NEWS.title, '', '<div class="br-cols">' + NEWS.parts.map((p) => '<div class="br-sec"><b>' + esc(p.head) + '</b>' + (p.text ? '<p>' + esc(p.text) + '</p>' : list(p.lines)) + '</div>').join('') + '</div>' +
+    (intro ? '<b class="br-was">' + esc(INTRO.lead) + '</b>' + list(INTRO.lines) + older() : '') + boardLine(board), OK_INTRO);
   /** The lean introduction (2026-12-30): the newest rules' lines; the older ones under a button. */
   function leanIntro(el, pnl) {
     if (!(G.L1App && G.L1App.lean && G.L1App.lean()) || !pnl) return;
@@ -92016,14 +92129,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     b.addEventListener('click', (e) => { e.stopPropagation(); pnl.classList.add('ln-all'); pnl.style.top = Math.max(24, Math.round((820 - pnl.offsetHeight) / 2)) + 'px'; });
     at.parentNode.insertBefore(b, at);
   }
-  /** The plate over `stage` (a direct child: the portrait rules read `#stage > .l1menu`). */
-  function show(stage, intro) {
+  /** The plate over `stage` (a direct child: the portrait rules read `#stage > .l1menu`): the board notice, `news` or `intro` in its place. */
+  function show(stage, intro, news) {
     const host = stage || (typeof document !== 'undefined' ? document.getElementById('stage') : null);
     if (!host || typeof document === 'undefined') return null;
     if (open && open.isConnected) return open;
     const el = document.createElement('div');
     el.className = 'l1ov l1menu br-ask';
-    el.innerHTML = intro ? introHtml(due()) : plateHtml();
+    el.innerHTML = news ? newsHtml(intro, due()) : intro ? introHtml(due()) : plateHtml();
     host.appendChild(el);
     open = el;
     const free = G.L1RunName && G.L1RunName.alone ? G.L1RunName.alone(host, el) : () => {};
@@ -92034,6 +92147,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const close = () => {
       if (rules() != null) write(KEY, rules());
       if (intro) { write(INTRO_KEY, EDITION); shut = true; }
+      if (news) { write(NEWS_KEY, NEWS_ID); told = true; }
       if (onKey && typeof removeEventListener === 'function') removeEventListener('keydown', onKey, true);
       if (G.L1Sfx && G.L1Sfx.play) { try { G.L1Sfx.play('close'); } catch (e) { /* sound only */ } }
       el.remove();
@@ -92055,11 +92169,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** On the title screen: the plate when due, else nothing. Never throws. */
   function maybe(stage) {
     // (a new browser whose storage was full as this script ran: its key is written now that room can be made)
-    try { if (!had && !seen()) write(KEY, rules()); return introDue() ? show(stage, true) : due() ? show(stage) : null; } catch (e) { return null; }
+    try { if (!had && !seen()) write(KEY, rules()); return newsDue() ? show(stage, introDue(), true) : introDue() ? show(stage, true) : due() ? show(stage) : null; } catch (e) { return null; }
   }
 
   init();
-  G.L1BoardReset = { KEY, INTRO_KEY, INTRO, introDue, introHtml, rules, get TITLE() { return title(); }, get BODY() { return body(); }, CARRIED, carried, NOTES, notes, OK, played, due, seen, plateHtml, show, maybe, init };
+  G.L1BoardReset = { KEY, INTRO_KEY, INTRO, introDue, introHtml, NEWS_KEY, NEWS_ID, NEWS, newsDue, newsHtml, rules, get TITLE() { return title(); }, get BODY() { return body(); }, CARRIED, carried, NOTES, notes, OK, played, due, seen, plateHtml, show, maybe, init };
 })();
 </script>
 <!-- 2026-12-12: the portrait layout (L1Phone: the stage's portrait decision, the sheets, the portrait battle) -->
