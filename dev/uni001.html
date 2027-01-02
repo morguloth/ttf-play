@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="07edc4b955";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="c8782fd5fe";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28526,7 +28526,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   C.greatGunAdd = (ds) => { C.GREAT_GUNS = Object.freeze(C.GREAT_GUNS.concat(ds.map((d) => (BY[d.id] = Object.freeze(d))))); C.GREAT_GUN_IDS = Object.freeze(C.GREAT_GUNS.map((d) => d.id)); };
   C.isGreatGun = (x) => !!x && x.kind === 'gun';
   /** The one line that explains a lane (the card's detail, Help). */
-  C.GUN_LANE_HELP = 'Its lane is the row of tiles straight ahead of its front end. The tiles it needs must be on the board, not blocked and hold none of your cards.';
+  C.GUN_LANE_HELP = 'Its lane is the row of tiles straight ahead of the end it fires from. The tiles it needs must be on the board, not blocked and hold none of your cards.';
 
   const gunsTun = (T) => (T && T.guns) || (C.TUN_DEFAULT || {}).guns || {};
   C.greatGunTun = gunsTun;
@@ -28684,7 +28684,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (!x.any) return 'Needs a complete formation to join';
     if (slot !== undefined && slot !== null) {
       const i = +slot;
-      if (P[i]) return 'Its front end needs an empty tile';
+      if (P[i]) return 'The end it fires from needs an empty tile';
       if (x.bl.indexOf(i) >= 0) return 'This tile is blocked';
       const ws = DIRS.map((d) => C.gunWhyAt(st, def, i, d, x));
       return ws.some((w) => !w) ? '' : ws.sort((a, b) => depth(b) - depth(a))[0];
@@ -43491,8 +43491,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1o_attack_at_dawn', 'Attack at Dawn', 'uncommon', 'target', 'draft', { factor: 2 }, (n) => 'Battle total ×' + n.factor + ', but this battle has one turn fewer.',
       battleX((st, n) => n('factor'), { pay: (n) => '×' + n.factor, fewer: 1, said: 'battle total ×2, one turn fewer', why: (st, K) => (left(st, K) <= 1 ? 'Not on the last turn' : ''),
         bot: (st, K) => left(st, K) === 2 && total(st) * 2 >= C.target(st) })],
-    ['u1o_show_the_pay_chest', 'Show the Pay Chest', 'uncommon', 'turn', 'any', { factor: 1.3 }, (n) => 'Battle total ×' + n.factor + ' for every 10 gold you hold.',
-      battleX((st, n, K) => Math.pow(n('factor'), tens(st, K)), { pay: (n) => '×' + n.factor, said: 'your gold raises the battle total', why: (st, K) => (tens(st, K) > 0 ? '' : 'You hold less than 10 gold'),
+    ['u1o_show_the_pay_chest', 'Show the Pay Chest', 'uncommon', 'turn', 'any', { step: 0.25 }, (n) => 'Battle total ×1, plus ' + n.step + ' for every 10 gold you hold.',   // (2027-01-03, no bump: adds; ×1.3 for every 10 compounded, ×543 at 240 gold)
+      battleX((st, n, K) => 1 + n('step') * tens(st, K), { pay: (n) => '+' + n.step, said: 'your gold raises the battle total', why: (st, K) => (tens(st, K) > 0 ? '' : 'You hold less than 10 gold'),
         bot: (st, K) => tens(st, K) >= 2 })],
     ['u1o_empty_the_camp', 'Empty the Camp', 'rare', 'march', 'draft', {}, () => 'Place every basic unit in your hand.', {
       pay: () => 'all', said: 'the basic units in your hand do not use your turn',
@@ -43524,8 +43524,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       answers: (st, q) => { const f = {}; for (const u of C.score(st).units || []) f[u.slot] = u.final; const out = []; for (const s of q.from.slice().sort((x, y) => (f[y] || 0) - (f[x] || 0) || x - y).slice(0, 3)) for (const t of q.to(s)) out.push({ from: s, to: t }); return out; },
       slack: (out, n) => { out.plays += n; },
       bot: best('u1o_double_the_guard', 1.2) }],
-    ['u1o_sound_all_trumpets', 'Sound All Trumpets', 'legendary', 'star', 'any', { factor: 1.6 }, (n) => 'Battle total ×' + n.factor + ' for each general you hold.',
-      battleX((st, n) => Math.pow(n('factor'), (st.generals || []).length), { pay: (n) => '×' + n.factor, said: 'your generals raise the battle total', why: (st) => ((st.generals || []).length ? '' : 'You hold no general'), bot: () => true })]
+    ['u1o_sound_all_trumpets', 'Sound All Trumpets', 'legendary', 'star', 'any', { step: 1 }, (n) => 'Battle total ×1, plus ' + n.step + ' for each general you hold.',   // (2027-01-03, no bump: adds; ×1.6 for each compounded)
+      battleX((st, n) => 1 + n('step') * (st.generals || []).length, { pay: (n) => '+' + n.step, said: 'your generals raise the battle total', why: (st) => ((st.generals || []).length ? '' : 'You hold no general'), bot: () => true })]
   ];
   /** The tiles of the row of tile s where a unit stands and Dig In would build a fort. */
   function digOf(st, s, K) {
@@ -88733,7 +88733,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         'They come wherever officers do: about one officer in five is a Clergy officer.'] },
       // gne001 rules 2: the great guns (js/lib-guns.js), as a list (gunRows); the lane's two sentences C.GUN_LANE_HELP
       { id: 'guns', title: 'Artillery', lines: ['A gun is one piece on 2, 3 or 4 tiles in a line. It is no unit: it fills no tile of a formation.',
-        'Tap the tile for its front end, then the way it fires. One of its tiles must touch a formation.']
+        'Tap the tile for the end it fires from, then the way. One of its tiles must touch a formation.']
         .concat((C.GUN_LANE_HELP || '').split(/(?<=\.) /), ['It scores from your units. With a card in its lane, or no scoring formation touching it: nothing.',
           'It cannot be moved. It levels up in won battles in which it scores. Numbers here: level I.']) },
       // frm001 rules 7: the Sappers category, its cards as a list (worksRows; gne001 rules 2: the seventeen, twenty since 2026-12-28)
@@ -92337,8 +92337,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     was: { ids: ['rules 7', 'rules 7 tuning', 'rules 7 mixed'], lead: 'What was new in rules 7:', lines: [
       'Every battle\'s target is lower.', 'Most common and uncommon generals are stronger.', 'Stores show more heroes.',
       'Many heroes and officers now simply gain ×N, with no condition. The ones that keep a condition pay much more.', 'Clergy are officers now: play one on any unit.',
-      '"Behind" and "in front" are gone from every card.', 'Regimental Guns and Grand Battery score every unit in their formation.', 'Saluting Guns score the strongest hero on the board.',
-      'Field Battery and The Thunder of Kings are stronger.'
+      '"Behind" and "in front" are gone from every card.'
     ] }
   };
   const title = () => (carried() ? TITLE_KEPT : TITLE_CLEAR), body = () => (carried() ? BODY_KEPT : BODY_CLEAR);
