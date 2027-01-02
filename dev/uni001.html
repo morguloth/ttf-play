@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="f124f013ee";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="d85b954561";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6120,6 +6120,8 @@ button.sc-sum { cursor: pointer; }
 .qm-qdone { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; min-height: 260px; justify-content: center; }
 .qm-qdone .qm-qz { zoom: .9; }
 .qm-qdone .qm-qcs { gap: 26px; }
+.qm-qdone .qm-qcs.many { --qz: .9; flex-wrap: wrap; gap: calc(20px * var(--qz)) calc(26px * var(--qz)); align-self: stretch; }   /* 2027-01-03: in rows, s-store.js fitMany */
+.qm-qdone .qm-qcs.many .qm-qz { zoom: var(--qz); }
 /* portrait (the 820 px stage): the before -> after over the grid */
 #stage[data-shape="tall"] .qm-modal.qm-qpop { top: 76px; }
 #stage[data-shape="tall"] .qm-qb { flex-direction: column-reverse; height: 800px; }
@@ -15729,6 +15731,35 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="tablet"] .pnl.chx-modal.gsw:has(.chx-its > :nth-child(7)) :is(.chx-it, .chx-in) .l1plaque.l1plaque.l1plaque { zoom: .68; }
 #stage.ttf-lean .pnl.chx-modal .chx-mbtns .btn.chx-b.chx-seatx { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(42,26,12,.6); }
 #stage.ttf-lean .pnl.chx-modal .chx-mbtns .btn.chx-b.chx-seatx.off { box-shadow: none; }
+
+/* 2027-01-03 (fifth round of loose ends). Help: a page that goes on under its fold fades out over its last line, with "More below" under it. */
+#stage.ttf-lean > .l1help .h-in.h-below > .h-body { -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
+/* a ware with two rows to pick from, an iPad upright: each of its six on one row (three across took a second row and the sheet scrolled) */
+#stage#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop .qm-q2 .qm-qg.few { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 2px; padding: 14px 6px 10px; }
+#stage#stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-qpop .qm-q2 .qm-qg.few .qm-qz { zoom: .46; }
+#stage.ttf-lean[data-portrait] .qm-pop > .qm-modal.qm-qpop > .qm-mbtns { z-index: 12; }   /* (a card's disc, scrolled under them, showed over them) */
+/* an upright phone's prompt with a sentence and two buttons: the sentence across, the buttons under it (it was a column of one word a line) */
+#stage.ttf-lean[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .prompt.longq:not(.optq):not(.pre):not(.kc):has(> .btn ~ .btn) { flex-wrap: wrap; gap: 8px; }
+#stage.ttf-lean[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .prompt.longq:not(.optq):not(.pre):not(.kc):has(> .btn ~ .btn) > .pt { flex: 1 0 100%; }
+#stage.ttf-lean[data-portrait="phone"] > .screen.pb-on > [data-r="over"] > .prompt.longq:not(.optq):not(.pre):not(.kc):has(> .btn ~ .btn) > .btn { flex: 1 1 0; min-width: 0; }
+/* nine or ten turns on one line of an upright phone's strip (the ninth stood alone under the eight) */
+#stage.ttf-lean[data-portrait="phone"] > .screen.pb-on > .scorep > .tn.many { gap: 2px; }
+#stage.ttf-lean[data-portrait="phone"] > .screen.pb-on > .scorep > .tn.many i { width: 8px; height: 8px; }
+#stage.ttf-lean[data-portrait="tablet"] > .screen.pb-on > .scorep > .tn.many { max-width: 140px; }
+/* a growth card's counts on a phone: the Sappers' number off its panel's edge */
+#stage.ttf-lean[data-portrait="phone"] .mo.mo.mo-pick .pnl.mo-deck.mo-deck .mo-mt.eng { position: relative; right: 14px; }
+/* the Tuning update's earlier changes, a wide window: in two columns as what is over them (a phone on its side scrolled them, uncued) */
+#stage.ttf-lean:not([data-portrait]) .br-news.ln-all .br-new > ul { display: block; columns: 2; column-gap: 34px; }
+#stage.ttf-lean:not([data-portrait]) .br-news.ln-all .br-new > ul > li { margin: 0 0 6px; break-inside: avoid; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-news.ln-all .br-sec { margin-bottom: 8px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-news.ln-all ul { gap: 2px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-news.ln-all .br-new { line-height: 1.16; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-news.ln-all .br-new > ul > li { margin-bottom: 2px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-news.ln-all .mbtns { margin-top: 10px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .br-news.ln-all .br-was { margin: 10px 0 4px; }
+/* a general's skills over the parchment of a run's first pages: as solid as on the store's dark sheet */
+#stage.ttf-lean .mo ~ .qm-pop .qm-full .qm-skills .qm-sk, #stage.ttf-lean .mo .qm-full .qm-skills .qm-sk { background: #2c2013; }
+#stage.ttf-lean[data-portrait="tablet"] .qm-skills { padding-bottom: 16px; }
 </style>
 <style>
 /*
@@ -15827,6 +15858,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   #stage.ttf-lean[data-portrait] .wm.lm-on.tall .lm-r.tap { min-height: var(--fg); }
   #stage.ttf-lean:not([data-small="2"]) .wm.lm-on .lm-gv.tap { position: relative; }
   #stage.ttf-lean:not([data-small="2"]) .wm.lm-on .lm-gv.tap::before { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: max(100%, var(--fg)); }
+  #stage.ttf-lean[data-portrait] .qm-pop .qm-pkd { min-height: calc(var(--fg) + 2px); }
   :root #stage.ttf-lean .l1deck .dk-sort { min-width: var(--fg); }
 
   /* Help: no row of 31 dots to hit, the page's number between the arrows, as an upright phone has it; the Contents' rows */
@@ -15835,7 +15867,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   #stage.ttf-lean:not([data-portrait="phone"]) > .l1help .h-foot { height: 66px; align-items: center; }
   #stage.ttf-lean > .l1help .h-foot > .h-nav { position: relative; }
   #stage.ttf-lean:not([data-small="2"]) > .l1help .h-in > .h-mb { left: 0; bottom: 0; margin-bottom: 14px; }   /* (it stands in the column: its half a page's offset cut it at the edge) */
-  #stage.ttf-lean:not([data-small="2"]) > .l1help .h-in > .h-mb::after { inset: -6px 0 auto; height: max(100%, var(--fg)); }
+  #stage.ttf-lean:not([data-small="2"]) > .l1help .h-in > .h-mb::after { inset: -10px 0 auto; height: calc(max(100%, var(--fg)) + 4px); }
+  #stage.ttf-lean .btn.dy-deck { position: relative; }
+  #stage.ttf-lean .btn.dy-deck::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
+  #stage.ttf-lean[data-portrait="phone"] .pb-chip { position: relative; }
+  #stage.ttf-lean[data-portrait="phone"] .pb-bar .acts .abtn::after { top: -3.5px; }   /* (Aid's target took the last pixel of the chip over it) */
+  #stage.ttf-lean[data-portrait="phone"] .pb-chip::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(max(100%, var(--fg)) + 2px); }
   #stage.ttf-lean > .l1help .h-toc .h-ti { min-height: var(--fg); }
 }
 
@@ -15875,20 +15912,52 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .qm-qo::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--fg)); transform: translateY(-50%); }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .mo-ok { position: relative; }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .mo-ok::after { content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: var(--fg); }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .ar-gp::after { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -10px; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx.forf .chx-peek::after { inset: auto; left: -27px; bottom: -14px; width: var(--fg); height: var(--fg); }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu.h-from-r .h-back::after { inset: -28px -22px -26px; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy-back::after { inset: -22px -24px -24px -20px; width: auto; height: auto; transform: none; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx-peek::after { inset: -27px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .k-army .ar-gp::after { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -16px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx.forf .chx-peek::after { inset: auto; left: -27px; bottom: -14px; width: var(--fg); height: calc(var(--fg) + 6px); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .h-menu.h-from-r .h-back::after { inset: -35px -24px -34px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .dy-back::after { inset: -25px -26px -28px -23px; width: auto; height: auto; transform: none; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx-peek::after { inset: -30px; }
 
-  /* the store: its tabs down the left side and Restock at the right, so the stalls have the height the tabs had */
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one { top: 98px; bottom: 8px; display: block; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-tabs { position: absolute; left: 0; right: 0; top: 0; height: 0; min-height: 0; z-index: 2; display: block; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .so-tl { position: absolute; left: 0; top: 0; display: grid; gap: 12px; padding: 6px; width: 194px; box-sizing: border-box; }
+  /* the store, one block (2027-01-02, fifth round): at its left a column as high as the stalls, the tabs at its top, Restock at its foot (the
+     first tip goes between them, s-store.js armTip); beside it two rows of one height and one width, a stall of one thing as wide as Recruit
+     over it. */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one { --ca: 290px; top: 96px; bottom: 10px; left: 0; right: 0; margin: 0 auto; width: min(calc(100% - 24px), 1340px); grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-tabs { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; height: auto; min-height: 0; margin: 0; padding: 6px; box-sizing: border-box; border-radius: 12px; background: rgba(8,6,4,.55); box-shadow: inset 0 0 0 1px rgba(214,177,104,.2); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .so-tl { display: grid; gap: 12px; padding: 0; width: auto; height: auto; background: none; box-shadow: none; border: 0; }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs .so-tab { height: calc(var(--fg) - 12px); padding: 0 8px; justify-content: center; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .sa-rst { position: absolute; right: 0; top: 0; flex-direction: column; justify-content: center; gap: 6px; width: 76px; height: auto; min-height: calc(var(--fg) + 2px); padding: 8px 4px; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > :not(.so-tabs) { position: absolute; left: 206px; right: 0; top: 0; bottom: 0; }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers { right: 206px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .sa-rst { justify-content: center; gap: 10px; width: 100%; height: calc(var(--fg) - 12px); margin: 0; padding: 0 8px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > :not(.so-tabs) { grid-column: 2; grid-row: 1; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers.ln-off { width: auto; min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; gap: 12px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers.ln-off > .so-row { display: flex; gap: 12px; min-height: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers.ln-off > .so-row > * { flex: 1 1 auto; min-width: 0; box-sizing: border-box; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers.ln-off > .so-row > :is(.r1 > :first-child, [data-ln~="nar"]:not(.k-pack)) { flex: 0 0 var(--ca); order: -1; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-own.solo.ln-set { justify-self: stretch; width: auto; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-imt.so-imt.so-imt { justify-self: stretch; align-self: stretch; width: auto; align-items: stretch !important; align-content: stretch; grid-template-columns: minmax(0, 1fr); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-imt > * { width: 100%; max-width: none; box-sizing: border-box; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off [data-ln~="nar"].so-imp .so-io .sa-io1.ln-io { gap: 3px; padding-top: 0; padding-bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off [data-ln~="nar"].so-imp .ln-io .sa-ib { width: 46px; height: 46px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off [data-ln~="nar"].so-imp .ln-io :is(.n, .ln-s) { line-height: 1.12; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .sa-rst .qm-pill { min-width: 84px; height: 44px; justify-content: center; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-tabs > .sa-rst .qm-pill .p { font-size: 25px; }
+  /* 2027-01-03 (fifth round). Several rule lines under one another (the Gauntlet's) show all their words: nothing to open, so nothing to tap.
+     A battle's goal line reaches up (its turns take no tap), its Undo a little up: what stands under each keeps its own. The panel of the
+     formation's sizes is one tap area (battle.js chipAt). */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .scorep:not(.cmp1) :is(.sc-twist ~ .sc-twist, .sc-twist:has(~ .sc-twist)) { pointer-events: none; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .sc-ob.ln-ob::before { top: auto; bottom: -6px; transform: none; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .sc-twist.ln-rule::before { bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .acts .abtn::after { top: calc(50% - 8px); }
+  /* Help: its Contents button and "More below" over the page they stand on; a sale among full seats; the eye of a chest forfeited */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-hd { position: relative; z-index: 3; pointer-events: none; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-hd > .h-tocb { pointer-events: auto; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-in > .h-mb { position: relative; left: 0; bottom: 0; z-index: 5; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .l1help .h-in > .h-mb::after { content: ''; position: absolute; inset: auto 0 0; height: var(--fg); }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .qm-seatsfull .qm-its { row-gap: 20px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .screen:has(> .top2 .rp-x) > .top2 { z-index: 47; }   /* (a battle watched again: its board took the lower half of Close) */
+  /* the improvements held: a line as high as a finger, twelve of them on the page */
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oim .im-l.two { gap: 4px 12px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oim .im-l.two .ln-im { min-height: calc(var(--fg) + 2px); box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oim .im-l.two .ln-im .im-h b { font-size: 22px; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one .so-oim .im-l.two .ln-im .im-t p { font-size: 21px; }
   /* what is bought: a ware's whole line, and a price with room over and under it */
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off :is(.so-qm .so-qws, .qm-srows) { gap: 0; }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .ln-off :is(.so-qm .so-qws > .so-ware, .qm-orow.qm-srow) { min-height: min(calc(var(--fg) + 2px), 100px); padding-top: 0; padding-bottom: 0; }
@@ -15971,9 +16040,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 480px) and (max-aspect-ratio: 19/10) {
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side :is(.mo-eb, .mo-go) { min-height: calc(var(--fg) * 1.28); }
-  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .store-lean .so-one > .so-offers { right: 88px; }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side .ln-why::after { height: calc(var(--fg) * 1.3); }
   :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side > :is(.ln-ebs, .mo-go) { margin-left: -26px; margin-right: -26px; width: auto; }
+  :root #stage.ttf-lean[data-small="2"]:not([data-portrait]) .mo-table .mo-side > .ln-ebs { gap: 4px; }
 }
 </style>
 <!-- shared painted art (figures, props, ground) -->
@@ -60888,6 +60957,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const look = (k) => { el.classList.remove('two', 'bare'); LOOKS[k][0].split(' ').filter(Boolean).forEach((c) => el.classList.add(c)); };
     el.classList.add('free');
     const sizes = LOOKS.map(([, cost], k) => { look(k); return { w: el.offsetWidth, h: el.offsetHeight, cost }; });
+    // (o.col, 2027-01-02: a column with a gap in it, the sideways phone's store: in that gap, as wide as the column's own things)
+    const col = on(o.col)[0], stack = col ? on(o.col + ' > *').sort((p, q) => p.y - q.y) : [];
+    if (stack.length) {
+      const t = stack[0], top = t.y + t.h, foot = stack[1] ? stack[1].y : col.y + col.h;
+      look(3); el.style.width = Math.floor(t.w) + 'px';
+      if (el.offsetHeight <= foot - top - 16) return { x: Math.round(t.x), y: Math.round((top + foot - el.offsetHeight) / 2), place: 'free' };
+      el.style.width = '';
+    }
     const row = on(o.row)[0], kids = row ? on(o.row + ' > *').sort((p, q) => p.x - q.x) : [];
     if (kids.length > 1) {   // (the widest gap of the row: its first look that fits, in the middle)
       const gap = kids.slice(1).map((q, i) => ({ x: kids[i].x + kids[i].w, r: q.x })).sort((p, q) => q.r - q.x - (p.r - p.x))[0], k = sizes.findIndex((z) => z.w <= gap.r - gap.x - 8 && z.h <= row.h + 2);
@@ -69509,14 +69586,27 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       }
       n.style.top = (Math.max(90, bot - tall()) / z) + 'px';
     }
+    /** The size's tile an event in the Formations panel is on. 2027-01-03: on a phone on its side the tiles are under a finger
+     *  wide, so the whole panel takes the tap, for the tile nearest to it (every tile opens the same card, at its size). */
+    function chipAt(e) {
+      const t = e.target, c = t && t.closest ? t.closest('.fchip[data-fid]') : null;
+      if (c) return el.ftab.contains(c) ? c : null;
+      if (!L.on || app.stage.dataset.small !== '2' || app.stage.dataset.portrait || !t || !el.ftab.contains(t) || (t.closest && t.closest('button, [role="button"]')) || typeof e.clientX !== 'number') return null;
+      let best = null, far = Infinity;
+      el.ftab.querySelectorAll('.fchip[data-fid]').forEach((n) => {
+        const q = n.getBoundingClientRect(), d = Math.hypot(Math.max(q.left - e.clientX, 0, e.clientX - q.right), Math.max(q.top - e.clientY, 0, e.clientY - q.bottom));
+        if (d < far) { far = d; best = n; }
+      });
+      return best;
+    }
     // the hold (touch and mouse), the right-click and the keys on the panel's chips
     {
       let hold = null;
-      const chipOf = (t) => { const c = t && t.closest ? t.closest('.fchip[data-fid]') : null; return c && el.ftab.contains(c) ? c : null; };
+      const chipOf = (e) => chipAt(e);
       const stop = () => { if (hold) clearTimeout(hold.t); hold = null; };
       el.ftab.addEventListener('pointerdown', (e) => {
         if (e.button > 0) return;
-        const c = chipOf(e.target);
+        const c = chipOf(e);
         if (!c) return;
         stop();
         const h = hold = { x: e.clientX, y: e.clientY, id: e.pointerId, fid: c.dataset.fid };
@@ -69531,9 +69621,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       el.ftab.addEventListener('pointermove', (e) => { if (hold && e.pointerId === hold.id && (Math.abs(e.clientX - hold.x) > 10 || Math.abs(e.clientY - hold.y) > 10)) stop(); });
       el.ftab.addEventListener('pointerup', stop);
       el.ftab.addEventListener('pointercancel', stop);
-      el.ftab.addEventListener('contextmenu', (e) => { const c = chipOf(e.target); if (!c) return; e.preventDefault(); stop(); formDetail(c.dataset.fid); });
+      el.ftab.addEventListener('contextmenu', (e) => { const c = chipOf(e); if (!c) return; e.preventDefault(); stop(); formDetail(c.dataset.fid); });
       el.ftab.addEventListener('keydown', (e) => {
-        const c = chipOf(e.target);
+        const c = chipOf(e);
         if (!c || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === 'ContextMenu' || (e.key === 'Enter' && e.shiftKey)) { e.preventDefault(); e.stopPropagation(); formDetail(c.dataset.fid); }
         else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); formTap(c.dataset.fid, c.dataset.size); }
@@ -71805,7 +71895,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         el.over.querySelectorAll('.prompt').forEach((n) => n.remove());
         sfx('target');
         commit(nx, { deal: handChanged(S.st, nx), land: land && land.length ? land : null, refill: true });
-        legendCall(d.name + ': ' + (k === 'exch' ? 'they change places' : k === 'turn' ? 'it faces another way' : eye ? 'the unit moves' : kitSaid(id, nx)));
+        if (!turnsSaid(id)) legendCall(d.name + ': ' + (k === 'exch' ? 'they change places' : k === 'turn' ? 'it faces another way' : eye ? 'the unit moves' : kitSaid(id, nx)));
         // uni001 rules 4 (Shift Ground): its moves are made one after the other - the next is aimed at once while one is left (Cancel ends it)
         if ((k === 'ground' || (d && d.moves)) && !S.destroyed && !C.moveWhy(S.st, 'ground')) kitGo('ground');
       });
@@ -71842,8 +71932,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (2027-01-02, The Voice of Command: the order he played as the battle started, off sheet c, said as any order played is)
     function voiceSaid(c, nx) {
       const u = c && c.kind === 'pre' && (c.asks || []).some((q) => q.key === 'voice') && (nx.kitUsed || [])[0];
-      if (u && u.free) legendCall(C.slotOrderDef(u.id).name + ': ' + kitSaid(u.id, nx));
+      if (u && u.free && !turnsSaid(u.id)) legendCall(C.slotOrderDef(u.id).name + ': ' + kitSaid(u.id, nx));
     }
+    // (2027-01-03: Night March's turns are said by the turn row itself, turnCue: no banner says them again)
+    const turnsSaid = (id) => id === 'night_march' && !!S.turnUp;
     /** What a used order did, in a few words (its toast). */
     function kitSaid(id, nx) {
       const n = (key) => C.slotOrderNum(T, id, key), c = nx.reserve && nx.reserve.card;
@@ -73701,7 +73793,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const oc = e.target.closest ? e.target.closest('.ochip[data-k]') : null;
       if (oc && el.gens.contains(oc)) { openOrderChip(+oc.dataset.k); return; }
       // after rules 15: a formation's chip in the Formations panel opens its view
-      const fc = e.target.closest ? e.target.closest('.fchip[data-fid]') : null;
+      const fc = chipAt(e);
       // var001 rules 6: a tap lights its groups on the board (formTap); the view is on a hold (a hold's own click swallowed).
       // 2026-12-04 (formation reference): the tap opens the reference card - a level tile's level, the chip's the level held
       if (fc && el.ftab.contains(fc)) {
@@ -74753,7 +74845,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function keyMap(bx, M, lay, rec, MV) {
     const s = bx.w / lay.W, u = (v) => r1(v / s);
     let g = '<g class="ch-inset">';
-    g += '<text class="ch-key" x="' + r1(bx.x + bx.w / 2) + '" y="' + r1(bx.y - MV.w * 0.012) + '" font-size="' + r1(MV.w * 0.022) + '">The war so far</text>';
+    g += '<text class="ch-key" x="' + r1(bx.x + bx.w / 2) + '" y="' + r1(bx.y - MV.w * 0.012) + '" font-size="' + r1(Math.min(MV.w * 0.022, bx.w * 0.094)) + '">The war so far</text>';
     g += '<g transform="translate(' + P(bx.x, bx.y) + ') scale(' + s.toFixed(5) + ')">';
     g += '<rect x="0" y="0" width="' + lay.W + '" height="' + lay.H + '" fill="#ecdab0" stroke="' + INK + '" stroke-width="' + u(MV.w * 0.003) + '"/>' +
       '<rect x="' + u(MV.w * 0.006) + '" y="' + u(MV.w * 0.006) + '" width="' + r1(lay.W - 2 * MV.w * 0.006 / s) + '" height="' + r1(lay.H - 2 * MV.w * 0.006 / s) + '" fill="none" stroke="' + INK + '" stroke-opacity=".6" stroke-width="' + u(MV.w * 0.0012) + '"/>';
@@ -80590,7 +80682,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       try {
         // (lean mode, 2027-01-01: over no label and no card: beside the tabs, upright on the free place nearest the price)
         const price = lean() ? w.querySelector('.qm-pill') : null;
-        if (price) { if (K.tip('s-arm', { anchor: price, text, icon: 'card', clear: { row: tall() || tabsAside() ? '' : '.so-tabs', bar: tabsAside(), boxes: '.so-offers .so-row > *' } })) tipUp = 's-arm'; return; }
+        if (price) { if (K.tip('s-arm', { anchor: price, text, icon: 'card', clear: { row: tall() || tabsAside() ? '' : '.so-tabs', col: tabsAside() ? '.so-tabs' : '', bar: tabsAside(), boxes: '.so-offers .so-row > *' } })) tipUp = 's-arm'; return; }
         if (!K.tip('s-arm', { anchor: cd, text, icon: 'card', place: 'right', avoid: TIP_AVOID })) return;
         tipUp = 's-arm';
         // (frm002 rules 3: the ring follows the card when its fit moves it after the tip went up: placed again)
@@ -80922,7 +81014,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // ---- 2026-11-24 (owner): layout A, three counters (Troops | Command | Deck over the Academy) ----
     const tall = () => stageW() < 1000;
     // (2027-01-02: a phone on its side has its tabs down the side of the stalls, css/fingers.css: no room beside them in a row)
-    const tabsAside = () => { const n = layer.querySelector('.so-tabs'); return !!n && n.offsetHeight < 10; };
+    const tabsAside = () => { const n = layer.querySelector('.so-tabs'); return !!n && n.offsetHeight > n.offsetWidth; };
     let stackAt = null;   // the Recruit stack's front stall (a slot index), chosen with its switch
     const ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
     /** A Troops cell: its head (name, note), its wares, its ribbon and stamp; a rotating stall wears "This visit". */
@@ -81618,7 +81710,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       return '<div class="so-own">' +
         '<section class="pnl so-oc so-ogs">' + head('', 'Your generals', c.g + ' seats', seatBuy) + '<div class="so-gg n' + gcells.length + '">' + gcells.join('') + '</div>' + orderRow + '</section>' +
         // (one001 rules 3: one formation, your Banner - its units of the cap, no slots)
-        '<section class="pnl so-oc so-ofs">' + (R.hasLine && R.hasLine(v) ? head(' f', C.lineNameOf ? C.lineNameOf(v) : 'Your formation', R.lineSize(v) + ' units of ' + R.lineCap(v), '') : head(' f', 'Your formations', c.f + ' slots', slotBuy)) + '<div class="so-fg n' + fcells.length + '">' + fcells.join('') + '</div></section></div>';
+        '<section class="pnl so-oc so-ofs">' + (R.hasLine && R.hasLine(v) ? head(' f', C.lineNameOf ? C.lineNameOf(v) : 'Your formation', R.lineSize(v) + ' units of ' + R.lineCap(v), '') : head(' f', 'Your formations', c.f + (String(c.f) === '1' ? ' slot' : ' slots'), slotBuy)) + '<div class="so-fg n' + fcells.length + '">' + fcells.join('') + '</div></section></div>';
     }
     /** A formation in its box on tab 2 (rowHtml redraws it): fix001 wave 3 (2026-12-05) - one formation, one shape: its shape
      *  drawn on a parchment tile, the shape's name ("Braced Wall"), "Lv 3 of 5" and its × at that level, its experience
@@ -83520,7 +83612,18 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         }
         const line = d.u1 ? ((rec.added || []).length ? 'Joined your deck' : d.drawn && d.pick.n === 0 ? (got.length === 1 ? 'This one rose a level' : 'These rose a level') : 'Now in your deck') : id === 'drill' ? (got.length === 1 ? 'This one rose a level' : 'These rose a level') : id === 'kings_gambit' ? (rec.removed || []).length + ' left your deck; these ' + got.length + ' rose ' + ((C.QM.tun(tunOf(run)).gambit || {}).steps || 2) + ' levels'
           : id === 'svc_patent' ? 'Your new hero' : id === 'svc_wagon' ? 'The covered wagon held' : 'Joined your deck';
-        return '<div class="qm-qdone"><div class="qm-qstep">' + esc(line) + '</div><div class="qm-qcs n' + Math.min(3, got.length) + '">' + got.map((c) => qmCard(c, { mark: 'pick' })).join('') + '</div></div>';
+        return '<div class="qm-qdone"><div class="qm-qstep">' + esc(line) + '</div><div class="qm-qcs n' + Math.min(3, got.length) + (got.length > 5 ? ' many' : '') + '">' + got.map((c) => qmCard(c, { mark: 'pick' })).join('') + '</div></div>';
+      }
+      /** 2027-01-03: a result of many cards (The King's Gambit: half the deck) in as many rows as it needs, the cards as large as
+       *  lets every one of them stand above the buttons. */
+      function fitMany() {
+        const q = el.querySelector('.qm-qcs.many'), b = el.querySelector('.qm-mbtns'), m = el.querySelector('.qm-modal');
+        if (!q || !b || !m || !q.getBoundingClientRect) return;
+        const one = (n) => n.getBoundingClientRect(), host = one(app.stage), last = q.lastElementChild;
+        for (let z = 0.9; z > 0.2; z -= 0.04) {
+          q.style.setProperty('--qz', z.toFixed(2));
+          if (one(last).bottom <= one(b).top - 4 && one(m).bottom <= host.bottom + 1 && one(m).top >= host.top - 1) return;
+        }
       }
       function paint() {
         if (!el.isConnected) return;
@@ -83537,6 +83640,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         el.innerHTML = '<div class="qm-scrim"' + (paid && !done ? '' : ' data-p="cancel"') + '></div><div class="pnl qm-modal qm-qpop' + (rar === 'legendary' ? ' lg' : '') + (done ? ' qdone' : '') + '" ' + mstyle(1120) + '>' + head + body + '<div class="qm-mbtns">' + btns + '</div></div>';
         const g1 = el.querySelector('[data-r="qg"]');
         if (g1 && top) g1.scrollTop = top;
+        if (done) fitMany();
       }
       pop = {
         el, busy: false, qm: id, ledger: !!src.ledger, fee: paid > 0,
@@ -89609,7 +89713,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // (the cue takes a row of its own only on a page that scrolls: css .scrolls)
         more.hidden = true;
         el.classList.toggle('scrolls', body.scrollHeight > body.clientHeight + 2);
-        const cue = () => { more.hidden = !(body.scrollTop + body.clientHeight < body.scrollHeight - 30); };
+        const cue = () => { more.hidden = !(body.scrollTop + body.clientHeight < body.scrollHeight - 30); el.classList.toggle('h-below', !more.hidden); };
         if (!body._cue) { body._cue = 1; body.addEventListener('scroll', cue, { passive: true }); }
         requestAnimationFrame(cue);
       }
