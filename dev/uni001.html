@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="0aea001265";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="c6e6ec2226";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25679,13 +25679,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   { base: 1, up: 0, levels: [1] });
 
   // frm002 rules 3 (2026-11-28, owner): The King's Own, the legendary Improvement - one tier, no seat. The player chooses one
-  // card of the deck (run.kingsOwn, its uid; Run.setKingsOwn, free, at any store visit): that card is in the opening hand of
+  // card of the deck (of six a visit shows; run.kingsOwn, its uid; Run.setKingsOwn, free, at any store visit): that card is in the opening hand of
   // every battle (rules.js createBattle, o.kingsOwn). A chosen card that leaves the deck leaves the choice empty until it is
   // chosen again; with no choice it does nothing. Never in the ordinary Improvement offer (no tun.improvements price: its
   // price is tun.legend.kingsOwn.price, the Improvements' rise applies); it comes as the legendaries do (legends.js).
   LIB.general({ id: 'kings_own', name: "The King's Own", rarity: 'legendary', legendary: true, step: 'run', maxLevel: 1, improvement: true, noDraft: true,
     // (2026-12-04, plain-language texts: was 'Chosen card dealt')
-    short: 'One chosen card in every opening hand', desc: 'Choose one card of your deck: it is in your opening hand every battle. You may change it for free at any store visit.' },
+    short: 'One chosen card in every opening hand', desc: 'Pick one of 6 cards from your deck: it is in your opening hand every battle. Each store visit shows 6 cards, and changing is free.' },
   { base: 1, up: 0, levels: [1] });
 
   // gnd001 rules 5 (2026-12-01, owner: "The value of units in a formation is the total value of the formation divided equally
@@ -36336,7 +36336,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (vg && C.ORDER_POOL) {
       let s = C.RNG.seedFrom(st.seed || 0, 'voice', st.part || 1), pool = C.ORDER_POOL.slice();
       const options = [];
-      for (let k = heldNum(st, 'voice'); k > 0 && pool.length; k--) { const r = C.RNG.next(s); s = r.s; const d = pool.splice(Math.floor(r.value * pool.length), 1)[0]; options.push({ v: d.id, label: d.name, text: d.text }); }
+      for (let k = heldNum(st, 'voice'); k > 0 && pool.length; k--) { const r = C.RNG.next(s); s = r.s; const d = pool.splice(Math.floor(r.value * pool.length), 1)[0]; options.push({ v: d.id, label: d.name, text: typeof d.text === 'function' ? C.slotOrderText(d.id, st.tun) : d.text }); }   // (2027-01-02: the order's words, not the function that writes them)
       if (options.length) out.push({ key: 'voice', src: 'general:' + vg.id, title: 'Choose your free order', options });
     }
     // uni001 stage D3: the Causeway Stones (def.openStones) - one blocked tile opened, or none (q.opt: it may stay unanswered)
@@ -41454,7 +41454,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['r4_marshal_of_the_long_career', 'Marshal of the Long Career', 'rare', 6, 'Your highest-level unit gains ×{N} for each of its levels.', [1.3, 1.4, 1.5], 'u1_marshal_of_old_soldiers'],
     ['r4_captain_of_the_common_crowd', 'Captain of the Common Crowd', 'common', 14, 'If four or more basic units are on the board, each gains ×{N}.', [3, 4.5, 7], 'u1_captain_of_matched_pairs'],
     ['r4_captain_of_plain_coats', 'Captain of Plain Coats', 'common', 14, 'Basic units without an officer gain ×{N}.', [2.5, 4, 6], 'u1_captain_of_the_common_soldier'],
-    ['r4_marshal_of_the_massed_commons', 'Marshal of the Massed Commons', 'rare', 14, 'Battle total ×{N} for each basic unit on the board.', [1.25, 1.3, 1.4], 'u1_master_of_the_rank_and_file'],
+    ['r4_marshal_of_the_massed_commons', 'Marshal of the Massed Commons', 'rare', 14, 'Battle total ×{N} for each basic unit on the board.', [1.15, 1.2, 1.25], 'u1_master_of_the_rank_and_file'],   // 2027-01-02, the owner: "Set ×1.15 / ×1.2 / ×1.25, no bump" (1.25^8 = 6.0; was 1.25/1.3/1.4, 14.8 with eight basic units)
     ['r4_captain_of_rival_champions', 'Captain of Rival Champions', 'common', 2, 'Heroes touching no other hero gain ×{N}.', [5, 7.5, 12], 'u1_captain_of_free_lances'],
     ['r4_marshal_of_the_first_champion', 'Marshal of the First Champion', 'rare', 2, 'Your strongest hero gains ×{N} for each other hero on the board.', [1.5, 1.75, 2], 'b2_hero_patron'],
     ['r4_captain_of_the_lower_slope', 'Captain of the Lower Slope', 'common', 7, 'Units touching a heightened tile gain ×{N}.', [3, 4.5, 7.5], 'u1_captain_of_the_high_places'],
@@ -43328,7 +43328,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_regimental_tailor', 'Regimental Tailor', 'uncommon', 'The first mark you buy at each store is free.', 'u1_gilders_bench', 'First mark free', { markFree: 1 }],
     ['u1_brothers_in_arms', 'Brothers in Arms', 'uncommon', 'The first basic unit you buy at each store brings a copy.', 'u1_recruiting_drum', 'First basic unit bought: two', { firstUnitTwin: 1 }],
     ['u1_exchange_office', 'Exchange Office', 'uncommon', 'Once each store visit, pick one of 6 heroes or officers: it becomes a random one of higher rarity.', 'u1_horse_fair', 'Trade a leader each store', { service: true }],
-    ['u1_honours_of_war', 'Honours of War', 'rare', 'Each boss you beat turns a basic unit you pick Silver.', 'u1_boss_honours', 'Each boss: a Silver unit', { bossSilver: 1 }],
+    ['u1_honours_of_war', 'Honours of War', 'rare', 'For each boss you beat, pick one of 6 basic units from your deck: it turns Silver.', 'u1_boss_honours', 'Each boss: a Silver unit', { bossSilver: 1 }],
     ['u1_seasoned_drafts', 'Seasoned Drafts', 'rare', 'New units join 2 levels higher.', 'u1_common_cause', 'New units: +2 levels', { joinUp: 2 }],
     ['u1_fencing_hall', 'Fencing Hall', 'rare', 'Once each store visit, pick one of 6 cards: it gains a level.', 'u1_regimental_school', 'A card +1 level each store', { service: true }],
     ['u1_grand_depot', 'The Grand Depot', 'legendary', 'Every card you buy gains 2 levels.', 'u1_open_purse', 'Cards bought: +2 levels', { buyUp: 2 }]
@@ -45289,6 +45289,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const opts = pickOptions(run), o = opts.find((x) => x.id === id || (x.kind === 'up' && typeof id === 'string' && id.split(':')[0] === x.id));
     if (!o) throw new Error('pick: ' + id + ' is not one of the choices');
     const out = clone(run);
+    // (a pick made once the visit has changed something: the free uses' sixes stay, as in every store action)
+    if (visitPin(run, 'r') !== undefined) pinVisit(out, run);
     out.picks = out.picks.slice(1);
     if (!out.picks.length) delete out.picks;
     // one001 rules 25: the army step (the deck screen) - nothing changes, nothing logged; on to battle 1 (or the next pick)
@@ -48043,21 +48045,23 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (!run || !impTier(run, 'kings_own') || typeof run.kingsOwn !== 'number') return null;
     return (run.deck || []).find((c) => c && c.uid === run.kingsOwn && !c.aid) || null;
   }
-  /** The deck uids The King's Own may choose (every card, deck order). */
-  const kingsOwnChoices = (run) => ((run && run.deck) || []).filter((c) => c && typeof c.uid === 'number' && !c.aid).map((c) => c.uid);
+  /** The deck uids The King's Own may choose: six of the deck's cards (2027-01-02, the owner: "no pick from whole deck effects are
+   *  allowed"; every card before), drawn and kept for the visit as a ware's are (C.QM.sixOf, store.pins.kingsOwn). */
+  const kingsOwnChoices = (run) => { const all = ((run && run.deck) || []).filter((c) => c && typeof c.uid === 'number' && !c.aid).map((c) => c.uid); return C.QM ? C.QM.sixOf(run, 'kings_own', all, visitPin(run, 'kingsOwn')) : all; };
   /** Can The King's Own's choice be set now? {ok} or {ok: false, why}: in the store, owned, no pack or chest open. */
   function canSetKingsOwn(run) {
     if (!run || run.phase !== 'store' || !run.store) return { ok: false, why: 'Only in the store' };
     if (!impTier(run, 'kings_own')) return { ok: false, why: 'Not owned' };
     if (run.store.open) return { ok: false, why: 'Close the open chest or pack first' };
+    if (pickNow(run)) return { ok: false, why: 'Make the waiting pick first' };
     return { ok: true };
   }
   /** Choose The King's Own's card (free; `uid` one of kingsOwnChoices, null: no choice). Logged {kind 'store', what
-   *  'kingsOwn', uid, gold 0} in run.log only (no store buy). Throws when it cannot be set or `uid` is no deck card. */
+   *  'kingsOwn', uid, gold 0} in run.log only (no store buy). Throws when it cannot be set or `uid` is not one of the six. */
   function setKingsOwn(run, uid) {
     const ck = canSetKingsOwn(run);
     if (!ck.ok) throw new Error("The King's Own: " + ck.why);
-    if (uid !== null && kingsOwnChoices(run).indexOf(uid) < 0) throw new Error("The King's Own: no deck card " + uid);
+    if (uid !== null && kingsOwnChoices(run).indexOf(uid) < 0) throw new Error("The King's Own: " + uid + ' is not one of the choices');
     const out = clone(run);
     if (uid === null) delete out.kingsOwn; else out.kingsOwn = uid;
     out.log.push({ battle: run.battle, kind: 'store', what: 'kingsOwn', uid, gold: 0 });
@@ -51415,6 +51419,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    * additive field) records what those offers showed on the store as it stood: pins.remove (Remove's uids) and
    * pins.qm[ware id] (C.QM.pinsFor). Read back by choicesFor and C.QM.targets / sides. pins.r: the visit's restock count
    * (a Restock draws again). A store saved before rules 4 draws as before until its first action, then pins what it showed.
+   * 2027-01-02 (the owner's ruling on picks from the deck): also what can be opened, left and opened again for nothing
+   * (freeUses, The King's Own). These pins are written again before every action, what shows now first: a card that took a
+   * gone one's place stays too, and a use gained during the visit is pinned from its next action on.
    */
   function visitPin(run, key) {
     const st = run && run.store, P = st && st.pins;
@@ -51425,12 +51432,26 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const st = run && run.store;
     if (!out || !out.store || !st || run.phase !== 'store') return out;
     const r = Math.floor(st.restocks || 0);
-    if (st.pins && st.pins.r === r) { out.store.pins = clone(st.pins); return out; }
-    const pins = { r, remove: choicesFor(run, 'remove') };
-    const q = (st.slots || []).find((x) => x && qmKind(x.kind) && x.qm && Array.isArray(x.qm.wares));
-    if (q && C.QM && C.QM.pinsFor) pins.qm = C.QM.pinsFor(run, q.qm.wares.map((w) => w.id));
+    const had = !!st.pins && st.pins.r === r, pins = had ? clone(st.pins) : { r, remove: choicesFor(run, 'remove') };
+    if (!had) {
+      const q = (st.slots || []).find((x) => x && qmKind(x.kind) && x.qm && Array.isArray(x.qm.wares));
+      if (q && C.QM && C.QM.pinsFor) pins.qm = C.QM.pinsFor(run, q.qm.wares.map((w) => w.id));
+    }
+    const still = (now, was) => now.concat((was || []).filter((u) => now.indexOf(u) < 0));
+    const free = C.QM && C.QM.pinsFor ? C.QM.pinsFor(run, freeUses(run)) : {};
+    for (const id of Object.keys(free)) if (Array.isArray(free[id])) pins.qm = Object.assign({}, pins.qm, { [id]: still(free[id], (pins.qm || {})[id]) });
+    if (impTier(run, 'kings_own')) pins.kingsOwn = still(kingsOwnChoices(run), pins.kingsOwn);
     out.store.pins = pins;
     return out;
+  }
+  /** The effects whose pick from the deck costs nothing to open and leave now [id]: the free uses not used this visit (the Exchange
+   *  Office, the Fencing Hall), the free ware an improvement gave (Honours of War's Silver) and a Royal Armoury ware at no price
+   *  (the Chandler's first buy). Whatever has a price is paid as it opens (payFee). */
+  function freeUses(run) {
+    const st = run.store, L = st.ledger, ids = Object.keys(SERVICES).filter((k) => SERVICES[k].free && impTier(run, SERVICES[k].imp) && !(st.used || {})[k]).map((k) => SERVICES[k].eff);
+    if (L && L.from && !L.taken) ids.push(L.id);
+    (st.slots || []).forEach((s, i) => { if (s && !s.spent && !s.chest) (s.items || []).forEach((it, j) => { if (it && it.kind === 'ware' && slotPrice(run, i, j) === 0) ids.push(it.id); }); });
+    return ids.filter((id, i) => ids.indexOf(id) === i);
   }
   const offered = (run, what, id) => { if (choicesFor(run, what).indexOf(id) < 0) throw new Error(what + ': ' + id + ' is not one of the choices'); };
   /** str001 rules 2: the slot and item index behind shelf view item (shelf, index) (store.recruits:
@@ -53090,7 +53111,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const spare = (H, run) => Math.max(0, run.deck.length - H.minDeck(run));
   const leaves = (H, out, uids, rec) => { out.deck = out.deck.filter((c) => uids.indexOf(c.uid) < 0); rec.removed = uids.slice(); };
   add('honourable_discharge', 'Honourable Discharge', 'uncommon', 0, 'purge', { gone: true, pick: { n: 1, what: 'a hero or officer' }, ok: (H, run, c) => H.isLeader(c) && spare(H, run) > 0,
-    short: 'A hero or officer leaves for its price', text: 'One hero or officer leaves your deck and pays back its price.',
+    short: 'A hero or officer leaves for its price', text: 'Pick one of 6 heroes or officers from your deck: it leaves and pays back its price.',
     apply: (H, out, p, rec) => { const g = C.Run.priceOf(H.T(out), H.card(out, p.uids[0])); leaves(H, out, p.uids, rec); H.earn(out, g, rec); }, done: (rec) => 'It left your deck: ' + (rec.back || 0) + ' gold back' });
   // one of a few cards drawn (`cards`), the choice of the pick
   const oneOf = (n, what, cards, more) => Object.assign({ pick: { n: 0, choice: 'card', what: what, of: n }, joins: true, cards, can: (H, run) => cards(H, run).length > 0,
@@ -53112,14 +53133,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   // ---- changing type ------------------------------------------------------------------------------------------------------
   add('cross_posting', 'Cross Posting', 'rare', 12, 'reassign', { pick: { n: 1, what: 'a hero', choice: 'type' }, ok: (H, run, c) => c.kind === 'hero' && !!C.heroTypeOf(c) && !(C.libDef('hero', c.id) || {}).allTypes && !(C.libDef('hero', c.id) || {}).gunHero && c.id !== 'dragoon',
-    types: (H, run, uids) => TYPES.filter((t) => t !== C.heroTypeOf(H.card(run, uids[0]))), short: 'A hero changes type', text: 'Pick a hero: he changes to the unit type you choose and keeps his rule.',
+    types: (H, run, uids) => TYPES.filter((t) => t !== C.heroTypeOf(H.card(run, uids[0]))), short: 'A hero changes type', text: 'Pick one of 6 heroes from your deck: he changes to the unit type you choose and keeps his rule.',
     apply: (H, out, p, rec) => { H.set(out, p.uids[0], H.remark(Object.assign({}, H.card(out, p.uids[0]), { type: p.type }), 'cross_posting', p.type)); rec.changed = p.uids.slice(); } });
 
   // ---- marks of place and time -----------------------------------------------------------------------------------------------
   const unit = (H, c) => H.isUnit(c), any = (H, c) => !!c && !c.aid && ['unit', 'hero', 'officer', 'engineer', 'gun', 'artillery'].indexOf(c.kind) >= 0;   // (never an order: the owner's ruling)
   const markW = (id, name, rarity, gold, icon, pick, markOk, short, text) => add(id, name, rarity, gold, icon, { mark: id, pick, markOk, short, text });
-  markW('smallholding', 'Smallholding', 'common', 4, 'homeland', { n: 1, what: 'a basic unit' }, unit, 'Mark: home ground ×3', 'Mark a basic unit: home ground gives it ×3 instead of ×2.');
-  markW('last_post', 'Last Post', 'uncommon', 7, 'seal', { n: 1, what: 'a card' }, any, 'Mark: in your last hand', 'Mark a card: it is always in your hand on the last turn.');
+  markW('smallholding', 'Smallholding', 'common', 4, 'homeland', { n: 1, what: 'a basic unit' }, unit, 'Mark: home ground ×3', 'Mark one of 6 basic units from your deck: home ground gives it ×3 instead of ×2.');
+  markW('last_post', 'Last Post', 'uncommon', 7, 'seal', { n: 1, what: 'a card' }, any, 'Mark: in your last hand', 'Mark one of 6 cards from your deck: it is always in your hand on the last turn.');
 
   // ---- the marks' names and words ---------------------------------------------------------------------------------------------------------
   const M = {};
@@ -53221,51 +53242,51 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // one001 rules 10 (2026-12-07, the owner's deck shaping): Purge removes basic units of any power (was power-1 cards: units,
     // heroes, officers); Conscription's units join at power 2 (tun.quartermaster.conscriptRank; was 1)
     { id: 'purge', name: 'Purge', rarity: 'common', pick: { n: 'purge', what: 'basic units' },
-      short: 'Remove up to {purge} basic units', text: 'Remove up to {purge} basic units of any level (no gold back). Never below the smallest deck.' },
+      short: 'Remove up to {purge} basic units', text: 'Remove up to {purge} of 6 basic units from your deck, any level (no gold back). Never below the smallest deck.' },
     { id: 'conscription', name: 'Conscription', rarity: 'common', pick: { n: 0, choice: 'type' },
       short: '{conscription} level-{conscriptRank} basic units join', text: 'Pick a unit type: {conscription} level-{conscriptRank} basic units of it join your deck, up to its limit.' },
     { id: 'merge', name: 'Merge', rarity: 'common', pick: { n: 2, what: 'two basic units of the same type and level' },
-      short: 'Two basic units merge, a level up', text: 'Two basic units of the same type and level become one, a level higher. It keeps the first card\'s marks.' },
+      short: 'Two basic units merge, a level up', text: 'Pick two basic units of the same type and level, each from a row of up to 6: they become one, a level higher. It keeps the first card\'s marks.' },
     { id: 'drill', name: 'Drill', rarity: 'common', pick: { n: 0, random: 'units' },
       short: '{drill} random basic units gain a level', text: '{drill} random basic units gain a level.' },
     { id: 'dup_unit', name: 'Duplicate (unit)', rarity: 'uncommon', plus: true, pick: { n: 1, what: 'a basic unit' },
-      short: 'Copy a basic unit', text: 'A second copy of one basic unit joins at the same level, with every mark it carries. At the deck limit it replaces a card, as any recruit.' },
+      short: 'Copy a basic unit', text: 'Pick one of 6 basic units from your deck: a second copy joins at the same level, with every mark it carries. At the deck limit it replaces a card, as any recruit.' },
     { id: 'reassign', name: 'Reassign', rarity: 'uncommon', pick: { n: 1, what: 'a basic unit', choice: 'type' },
-      short: 'A basic unit changes type', text: 'One basic unit changes to a unit type of your choice. It keeps its level and pips.' },
+      short: 'A basic unit changes type', text: 'Pick one of 6 basic units from your deck: it changes to the type you pick. It keeps its level and pips.' },
     { id: 'transfer', name: 'Transfer', rarity: 'uncommon', pick: { n: 2, what: 'a card, then one of its kind at a lower level' },
-      short: 'Move one card\'s levels to another', text: 'Pick two cards of the same kind (basic unit, hero or officer). The second, at a lower level, takes the first\'s level; the first goes back to its lowest.' },
+      short: 'Move one card\'s levels to another', text: 'Pick two cards of the same kind (basic unit, hero or officer), each from a row of up to 6. The second, at a lower level, takes the first\'s level; the first goes back to its lowest.' },
     { id: 'trade', name: 'Trade', rarity: 'uncommon', pick: { n: 1, what: 'a hero or officer', random: 'one a rarity up' },
-      short: 'A leader for a rarer one', text: 'Give up a hero or officer: a random one of the same kind and type, one rarity up, joins at the same level.' },
+      short: 'A leader for a rarer one', text: 'Pick one of 6 heroes or officers from your deck: it becomes a random one of the same kind and type, one rarity up, at the same level.' },
     { id: 'muster_roll', name: 'Muster roll', rarity: 'uncommon', pick: { n: 0, choice: 'type' },
       short: 'A type\'s basic units +1 pip', text: 'Pick a unit type: every basic unit of it gains one pip.' },
     { id: 'seal', name: "Veteran's seal", rarity: 'uncommon', mark: 'seal', pick: { n: 1, what: 'a basic unit, hero or officer' },
-      short: 'Mark: always in the opening hand', text: 'Mark a card: it is always in your opening hand (more seals than the hand holds: the first in deck order).' },
+      short: 'Mark: always in the opening hand', text: 'Mark one of 6 cards from your deck: it is always in your opening hand (more seals than the hand holds: the first in deck order).' },
     // one001 rules 6 (the approved sheet §4): retired from the roll - Gold Facings takes its place (the def stays: a marked card
     // keeps its mark, Regimental Colours still spreads it)
     { id: 'homeland', name: 'Homeland', rarity: 'uncommon', mark: 'homeland', retired: true, pick: { n: 1, what: 'a basic unit', choice: 'terrain' },
       short: 'Mark: a second home terrain', text: 'Mark a basic unit and pick a terrain: it is at home there as well as on its own.' },
     { id: 'dup_leader', name: 'Duplicate (leader)', rarity: 'rare', plus: true, pick: { n: 1, what: 'a hero or officer' },
-      short: 'Copy a hero or officer', text: 'A second copy of one hero or officer joins at the same level, with every mark it carries. At the deck limit it replaces a card.' },
+      short: 'Copy a hero or officer', text: 'Pick one of 6 heroes or officers from your deck: a second copy joins at the same level, with every mark it carries. At the deck limit it replaces a card.' },
     // 2026-12-28 (the owner: "we should change the commision quartermaster ware to create only sergeants, not heros"): always a
     // Sergeant, no choice (was: a Sergeant or a random hero of its type). An old `as` in a pick is not read
     { id: 'commission', name: 'Commission', rarity: 'rare', pick: { n: 1, what: 'a basic unit of level {commissionRank} or more' },
-      short: 'A veteran basic unit becomes a Sergeant', text: 'A basic unit of level {commissionRank} or more becomes a Sergeant of its type, at the same level (at most {TOP}). Marks only a basic unit can carry are lost.' },
+      short: 'A veteran basic unit becomes a Sergeant', text: 'Pick one of 6 basic units of level {commissionRank} or more from your deck: it becomes a Sergeant of its type, at the same level (at most {TOP}). Marks only a basic unit can carry are lost.' },
     // frm001 rules 13 (owner: "not sure the banner mark actually does much, certainly not to be a rare effect"): uncommon
     { id: 'banner', name: 'Banner', rarity: 'uncommon', mark: 'banner', pick: { n: 1, what: 'a basic unit' },
-      short: 'Mark: counts as two of its type', text: 'Mark a basic unit: it counts as two cards of its type wherever cards or units of a type are counted. It still takes one tile and scores once.' },
+      short: 'Mark: counts as two of its type', text: 'Mark one of 6 basic units from your deck: it counts as two cards of its type wherever cards or units of a type are counted. It still takes one tile and scores once.' },
     // one003 rules 3 (the host model: officers have no area): Wider reach becomes Seniority - a named officer's boost counts two
     // ranks higher (rules.js seniorityOf); the mark keeps its id 'reach' for saved runs
     { id: 'reach', name: 'Seniority', rarity: 'rare', mark: 'reach', pick: { n: 1, what: 'a named officer' },
-      short: 'Mark: an officer\'s boost two levels up', text: 'Mark a named officer: his boost counts two levels higher.' },
+      short: 'Mark: an officer\'s boost two levels up', text: 'Mark one of 6 named officers from your deck: his boost counts two levels higher.' },
     { id: 'double', name: 'Double effect', rarity: 'rare', mark: 'double', pick: { n: 1, what: 'a hero or officer whose rule is a plain factor or add' },
       // one001 rules 30 (grw001 rules 13, 2026-12-10, the owner: "i actually like 3 just fine"): a hero's × doubled (×3 becomes
       // ×6; was ×9)
-      short: 'Mark: a leader\'s number doubles', text: 'Mark a hero or officer: a hero\'s number doubles (×3 becomes ×6); an officer\'s boost is added again (×5 becomes ×9). Abilities cannot take it.' },
+      short: 'Mark: a leader\'s number doubles', text: 'Mark one of 6 heroes or officers from your deck: a hero\'s number doubles (×3 becomes ×6); an officer\'s boost is added again (×5 becomes ×9). Abilities cannot take it.' },
     // frm001 rules 13 (owner: "a few new rare effects"): two marks on a unit
     { id: 'hardened', name: 'Hardened', rarity: 'rare', mark: 'hardened', pick: { n: 1, what: 'a basic unit' },
-      short: 'Mark: a basic unit\'s power ×{hardened}', text: 'Mark a basic unit: its own power gains ×{hardened} at every level, before anything else multiplies it.' },
+      short: 'Mark: a basic unit\'s power ×{hardened}', text: 'Mark one of 6 basic units from your deck: its own power gains ×{hardened} at every level, before anything else multiplies it.' },
     { id: 'eagle', name: 'Eagle', rarity: 'rare', mark: 'eagle', pick: { n: 1, what: 'a basic unit' },
-      short: 'Mark: +{eagle} to its formation\'s ×', text: 'Mark a basic unit: its formation has +{eagle} to its ×. More Eagles in one formation add nothing.' },   // one001 rules 4: one Banner
+      short: 'Mark: +{eagle} to its formation\'s ×', text: 'Mark one of 6 basic units from your deck: its formation has +{eagle} to its ×. More Eagles in one formation add nothing.' },   // one001 rules 4: one Banner
     // frm002 rules 3 (2026-11-28, owner): Regimental Colours, the legendary ware. A unit carrying a unit mark (COLOUR_MARKS:
     // Veteran's seal, Homeland, Banner, Hardened, Eagle; never an officer's Wider reach or Double effect), and which of its
     // marks when it carries several (choice 'mark'): every unit of its type in the deck gains that mark (Homeland with the
@@ -53273,7 +53294,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // unit of the type would gain it. Never in the ordinary roll (rarity legendary: not in C.RARITIES); it comes as the
     // legendaries do (the luck roll on a ware, the Royal Armoury, the Legendary Pack; legends.js), once a run.
     { id: 'colours', name: 'Regimental Colours', rarity: 'legendary', legendary: true, pick: { n: 1, what: 'a basic unit that carries a mark', choice: 'mark' },
-      short: "A basic unit's mark to its whole type", text: 'Choose a marked basic unit and one of its marks: every basic unit of its type gains that mark (one that has it, unchanged).' },
+      short: "A basic unit's mark to its whole type", text: 'Pick one of 6 marked basic units from your deck and one of its marks: every basic unit of its type gains that mark (one that has it, unchanged).' },
     // ---- one001 rules 6 (2026-12-07, the owner's approved sheet §4): Gold and Silver (a pick of 6: tun offer) ----------------
     { id: 'silver', name: 'Silver Lace', rarity: 'uncommon', mark: 'silver', pick: { n: 1, what: 'a basic unit' },
       short: 'A basic unit turns Silver: scores double', text: 'Pick one of 6 basic units from your deck: it turns Silver. A Silver card scores double (30 becomes 60).' },
@@ -53283,7 +53304,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       short: 'A basic unit at home on every tile', text: 'Pick one of 6 basic units from your deck: it is at home on every tile.' },
     // the legendary ware (Regimental Colours' way: the Royal Armoury, the Legendary Pack; once a run)
     { id: 'colonel_lace', name: "Colonel's Lace", rarity: 'legendary', legendary: true, mark: 'colonel_lace', pick: { n: 1, what: 'a basic unit' },
-      short: 'Units touching it are Silver', text: 'Mark a basic unit: every unit touching it is Silver while it stands there, scoring double (30 becomes 60).' },
+      short: 'Units touching it are Silver', text: 'Mark one of 6 basic units from your deck: every unit touching it is Silver while it stands there, scoring double (30 becomes 60).' },
     // ---- one001 rules 10 (2026-12-07, the scout's proposals tasks/one001-mocks/scout/proposals.md, owner-approved) ----------
     // Crimp's Bargain (common): 2 random cards leave (a basic unit, hero, officer or Sappers card; never a legendary one), 2
     // basic units of the type picked join, each a power step stronger than the card it replaced. The Great Muster (the
@@ -53309,7 +53330,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // once each turn a placed unit moves free, rules.js eyeUse). `all` (the Improvements' uses below): the pick shows every legal
     // card, not 6 (a ware's pick stays 6).
     { id: 'paymaster', name: "Paymaster's Chest", rarity: 'uncommon', pick: { n: 1, what: 'a basic unit below level 7', choice: 'steps' },
-      short: 'A basic unit gains a level per {paymaster} gold', text: 'Pick a basic unit: it gains one level for each {paymaster} gold you pay, up to level {TOP}.' },
+      short: 'A basic unit gains a level per {paymaster} gold', text: 'Pick one of 6 basic units from your deck: it gains one level for each {paymaster} gold you pay, up to level {TOP}.' },
     { id: 'long_day', name: 'Long Day', rarity: 'uncommon', pick: { n: 0 },
       short: 'Your next battle: one more turn', text: 'Your next battle has one more turn (in each part of a two-part battle).' },
     // one003 rules 4 (tasks/one003-plan.md C, the cards that feed the formation's upgrades): the Drill Primer - experience for the
@@ -53334,7 +53355,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // the store's repeatable Improvements' uses (lib-generals.js def.service; Run.useService), drawn with the wares' pick: never
     // rolled, never on the Quartermaster's stall (`service`; no gold of their own: the Improvement's use is priced by Run)
     // (one001 rules 18, the owner: "copyist should be pick from 6 random like other pick effects" - the three uses offer 6
-    // cards drawn as the wares' picks are, pinned for the visit; rules 15-17: `all`, every legal card. The Re-Equip Depot and
+    // cards drawn as the wares' picks are (the free ones' pinned for the visit, Run.pinVisit: a paid one is final once opened); rules 15-17: `all`, every legal card. The Re-Equip Depot and
     // the Patent of Nobility follow the Copyist, the orchestrator's call for consistency)
     { id: 'svc_copy', name: "Copyist's Office", rarity: 'rare', service: true, pick: { n: 1, what: 'a card to copy' },
       short: 'Copy a card', text: 'Pick one of 6 cards from your deck: a copy of it joins your deck, at the same level, with its marks.' },
@@ -53346,7 +53367,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       short: 'A covered card', text: 'One random card of any rarity, a legendary one too: you see it once it is bought.' },
     // uni001 rules 4 (lib-r4-other.js): the free use a visit of the Exchange Office (Trade) and of the Fencing Hall
     { id: 'svc_exchange', name: 'Exchange Office', rarity: 'uncommon', service: true, pick: { n: 1, what: 'a hero or officer', random: 'one a rarity up' },
-      short: 'A leader for a rarer one', text: 'Give up a hero or officer: a random one of the same kind and type, one rarity up, joins at the same level.' },
+      short: 'A leader for a rarer one', text: 'Pick one of 6 heroes or officers from your deck: it becomes a random one of the same kind and type, one rarity up, at the same level.' },
     { id: 'svc_fence', name: 'Fencing Hall', rarity: 'rare', service: true, pick: { n: 1, what: 'a card' },
       short: 'A card gains a level', text: 'Pick one of 6 cards from your deck: it gains a level.' }
   ];
@@ -53503,6 +53524,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const st = run && run.store, P = st && st.pins;
     return P && P.qm && P.r === Math.floor(st.restocks || 0) && Object.prototype.hasOwnProperty.call(P.qm, id) ? P.qm[id] : undefined;
   };
+  /** The six a visit shows of deck cards `uids` for an improvement's own pick `key` (The King's Own), its pin `pin` kept. */
+  function sixOf(run, key, uids, pin) {
+    const T = tunOf(run), draw = (xs) => offerOf(run, key, xs.map((u) => card(run, u)), (c) => sigOf(T, c), 0).map((c) => c.uid);
+    return Array.isArray(pin) ? keepPinned(pin, uids, Math.floor(qmTun(T).offer || 0), draw) : draw(uids);
+  }
   /** `pinned` kept where still in `legal` (order kept), then the draw `draw(rest)` over the legal cards not kept, to `n`. */
   function keepPinned(pinned, legal, n, draw) {
     const keep = pinned.filter((u) => legal.indexOf(u) >= 0);
@@ -54145,7 +54171,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return out;
   }
   C.QM_H = H;
-  C.QM = { EFFECTS: E, isMany, mostOf: (run, id) => mostOf(run, def(id)), leastOf: (id) => leastOf(def(id)), choices2, choiceCards, choiceShapes, COLOUR_MARKS, colourMarks, def, tun: qmTun, due, rareDue, rareIn, roll: heldFor(roll), packRoll: heldFor(packRoll), targets, targetsAll, sides, pinsFor, choices, legal, check, price, leastRise, wareWeight, apply, desc, drillPool, needsLeave, heroLoses, sergeantLoses,
+  C.QM = { EFFECTS: E, isMany, mostOf: (run, id) => mostOf(run, def(id)), leastOf: (id) => leastOf(def(id)), choices2, choiceCards, choiceShapes, COLOUR_MARKS, colourMarks, def, tun: qmTun, due, rareDue, rareIn, roll: heldFor(roll), packRoll: heldFor(packRoll), targets, targetsAll, sides, pinsFor, sixOf, choices, legal, check, price, leastRise, wareWeight, apply, desc, drillPool, needsLeave, heroLoses, sergeantLoses,
     // rules 13: the mark readers (rules.js)
     marksOf: (c) => C.marksOf(c), hasMark: (c, m) => C.hasMark(c, m), markArg: (c, m) => C.markArgOf(c, m) };
   if (typeof module !== 'undefined') module.exports = C.QM;
@@ -67184,8 +67210,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** uni001 stage B: the orders of battle st - {has (its deck holds one, or one was played), used, max (how many a battle
    *  lets you play)}. Pure (tests, phone.js). */
   function ordersOf(st) {
-    const used = ((st && st.kitUsed) || []).length, max = st && C.orderMaxOf ? C.orderMaxOf(st) : 1;
-    const has = used > 0 || !!st && [].concat(st.offer || [], st.deck || [], st.discard || [], st.spent || [], st.late || []).some((c) => C.isSlotOrder && C.isSlotOrder(c));
+    // (2027-01-02, the owner: The Voice of Command's free order showed as the battle's one order spent - a free order is not counted, as rules.js ordersLeft)
+    const all = (st && st.kitUsed) || [], used = all.filter((u) => !u.free).length, max = st && C.orderMaxOf ? C.orderMaxOf(st) : 1;
+    const has = all.length > 0 || !!st && [].concat(st.offer || [], st.deck || [], st.discard || [], st.spent || [], st.late || []).some((c) => C.isSlotOrder && C.isSlotOrder(c));
     return { has, used, max };
   }
   /**
@@ -81128,7 +81155,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const koCard = (v) => (R.kingsOwnCard ? R.kingsOwnCard(v) : null);
     const koName = (v) => { const c = koCard(v); return c ? (Cards().info ? Cards().info(c, tunOf(v)).name : C.cardName(c)) : ''; };
     const koWords = (v) => (koCard(v) ? 'In every opening hand: ' + koName(v) + '.' : 'No card chosen yet: choose one.');
-    /** The King's Own's picker: every card of the deck (filters by group when they are many); Choose sets it, free
+    /** The King's Own's picker: the visit's six cards of the deck (Run.kingsOwnChoices); Choose sets it, free
      *  (Run.setKingsOwn), Cancel leaves it as it was. */
     function openKoPick() {
       if (dead || !R.setKingsOwn) return;
@@ -81141,28 +81168,18 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       root.appendChild(el);
       sfx('open');
       const byU = (u) => (run.deck || []).find((c) => c.uid === u) || null, ids = R.kingsOwnChoices(run);
-      let selU = koCard(run) ? koCard(run).uid : null, filter = 'all', first = true;
+      let selU = koCard(run) ? koCard(run).uid : null, first = true;
       function paint() {
-        const H = globalThis.L1Help, cs = ids.map(byU).filter(Boolean);
-        let chips = '', shown = cs;
-        if (H && H.groupDeck && cs.length > 8) {
-          const gs = H.groupDeck(cs);
-          if (gs.length > 1) {
-            if (filter !== 'all' && !gs.some((g) => g.key === filter)) filter = 'all';
-            const chip = (key, inner, n) => '<button class="h-chip' + (filter === key ? ' on' : '') + '" data-p="kf" data-f="' + esc(key) + '" data-sfx="none">' + inner + '<b>' + n + '</b></button>';
-            chips = '<div class="qm-qf">' + chip('all', '<span>All</span>', cs.length) + gs.map((g) => chip(g.key, icon(g.icon) + '<span>' + esc(g.label) + '</span>', g.cards.length)).join('') + '</div>';
-            if (filter !== 'all') shown = (gs.find((g) => g.key === filter) || { cards: cs }).cards;
-          }
-        }
+        const cs = ids.map(byU).filter(Boolean);
         const g0 = el.querySelector('[data-r="qg"]'), top = g0 ? g0.scrollTop : 0;
-        const grid = shown.map((c) => '<div class="qm-it qm-qc' + (c.uid === selU ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '" role="button" tabindex="0" aria-pressed="' + (c.uid === selU) + '">' + qmCard(c, { mark: c.uid === selU ? 'pick' : null }) + '</div>').join('');
+        const grid = cs.map((c) => '<div class="qm-it qm-qc' + (c.uid === selU ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '" role="button" tabindex="0" aria-pressed="' + (c.uid === selU) + '">' + qmCard(c, { mark: c.uid === selU ? 'pick' : null }) + '</div>').join('');
         const now = koCard(run), d = C.generalDef('kings_own') || {};
         if (!first) el.classList.remove('anim');
         first = false;
         el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-qpop ko-pop lg" ' + mstyle(1120) + '>' +
           '<div class="qm-qh"><span class="qe r-legendary">' + icon('crown') + '</span><div class="qm-qht"><div class="qm-mh">' + esc(d.name || "The King's Own") + '<span class="qm-qrar r-legendary">Legendary</span></div>' +
           '<div class="qm-ms">' + esc((now ? 'Now: ' + koName(run) + '. ' : '') + 'Choose the card that is in your opening hand every battle. Changing it is free.') + '</div></div></div>' +
-          '<div class="qm-qb ko"><div class="qm-qpick"><div class="qm-qstep">' + esc(cs.length + ' cards in your deck') + '</div>' + chips + '<div class="qm-qg" data-r="qg">' + grid + '</div></div></div>' +
+          '<div class="qm-qb ko"><div class="qm-qpick"><div class="qm-qstep">' + esc(cs.length + (cs.length === 1 ? ' card' : ' cards') + ' from your deck') + '</div><div class="qm-qg" data-r="qg">' + grid + '</div></div></div>' +
           '<div class="qm-mbtns"><button class="qm-mb cancel" data-p="cancel" data-sfx="none">Cancel</button><button class="qm-mb ok' + (selU !== null && (!now || now.uid !== selU) ? '' : ' off') + '" data-p="ok" data-sfx="none"><span class="v">Choose · free</span></button></div></div>';
         const g1 = el.querySelector('[data-r="qg"]');
         if (g1 && top) g1.scrollTop = top;
@@ -81170,7 +81187,6 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       pop = {
         el, busy: false, sel: () => selU, item: () => null,
         select(k) { const u = +k; if (u !== selU) sfx('pick'); selU = u; paint(); },
-        tap(n) { if (n.dataset.p === 'kf') { filter = n.dataset.f === filter ? 'all' : n.dataset.f; sfx('pick'); paint(); return true; } return false; },
         ok() {
           const now = koCard(run);
           if (selU === null || pop.busy || (now && now.uid === selU)) return;
