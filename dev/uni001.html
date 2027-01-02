@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="1bdc495c01";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="61bac53f9c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -54337,7 +54337,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * uni001/js/aid.js - Call for Aid (hlp001 rules 6, Wave 5; tasks/hlp001-plan.md "Wave 5: Call for Aid"). Pure and DOM-free.
  *
  * Once a battle, on one of the battle's last tun.aid.last turns (3; hlp001 rules 8: was any turn) of the draft phase while an
- * empty tile is left (never in a boss battle, any kind), the player may hire one of three mercenary captains. Each brings his company: a unit card of the type this
+ * empty tile is left (never in a boss battle, any kind, nor a bonus battle, The Gauntlet), the player may hire one of three mercenary captains. Each brings his company: a unit card of the type this
  * board rewards most, its power solved with the real scoring so that, placed on its best tile, it adds what the company
  * promises. The card joins the hand at once, is played free (rules.js place: the turn and the rest of the hand stay), may
  * be held over to a later turn, and is gone when the battle ends (no uid: no pips, never the deck, no gold back). A battle
@@ -54346,7 +54346,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *   C.AID_CAPTAINS            the three captains, cheapest first: {id, name, short, company, line, tier, fig}
  *   C.aidCaptain(id)          one of them, or null
  *   Run.aidTun(T)             tun.aid with its defaults {aims, cap, base, per, again, last}
- *   Run.aidState(run, st)     null (no button: no run, a boss battle, a finished battle) or {ok, why?, gap,
+ *   Run.aidState(run, st)     null (no button: no run, a boss or bonus battle, a finished battle) or {ok, why?, gap,
  *                             total, target, calls, need: the score is short of the target}
  *   Run.aidOffers(run, st)    the board's three offers (a solve, done once when the pop-up opens): {st, gap, total, target,
  *                             cap, type, slot, far (even the cheapest aim is past the cap), evals, offers: [{k, id, name,
@@ -54414,10 +54414,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** The hired companies so far this run. */
   const callsOf = (run) => (run && run.aidCalls > 0 ? Math.floor(run.aidCalls) : 0);
   /** Is battle `st` of run `run` one aid never comes to: a boss battle (any kind: a set piece, battle 20's
-   *  parts, the Siege, the Field of Kings, The Three Fields, the Rival), a state of another battle? */
+   *  parts, the Siege, the Field of Kings, The Three Fields, the Rival), a bonus battle (2027-01-03, the owner: The
+   *  Gauntlet, Run.bonusOf), a state of another battle? */
   function barred(run, st) {
     if (!run || !st || run.phase !== 'battle') return true;
     if (st.bossBattle || (R.bossKind && R.bossKind(run))) return true;
+    if (R.bonusOf && R.bonusOf(run)) return true;
     if (st.part || st.fields || st.siege || (st.scenario && (st.scenario.fronts || st.scenario.tiers))) return true;
     return false;
   }
