@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="10b194c7ef";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="a4da5ba1c0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3775,6 +3775,7 @@ button.sc-sum { cursor: pointer; }
 .prompt.pre .pcards .kcopt > .l1card { zoom: .76; pointer-events: none; }
 .prompt.pre .pcards .l1card .kitr .cap, .prompt.pre .pcards .l1card .kitr .cap.long { font-size: var(--fs-md, 17px); line-height: 1.08; }
 #stage[data-portrait] .prompt.pre .pcards .kcopt > .l1card { zoom: .9; }
+#stage[data-portrait="phone"] .prompt.pre:has(.pcards, .prows) .kcbtns .btn { flex: 1 1 auto; padding: 0 6px; letter-spacing: 0; white-space: nowrap; }
 .prompt.pre .pcards .kcopt:hover, .prompt.pre .pcards .kcopt:focus-visible { outline: 2px solid rgba(226,192,114,.6); outline-offset: 2px; }
 .prompt.pre .pcards .kcopt.on { outline: 3px solid #f3d58e; outline-offset: 2px; }
 
@@ -40445,13 +40446,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['b2_lean_column', 'Lean Column', 'uncommon', 10, 'If your deck holds eight or fewer heroes and officers, basic units gain ×{N}.', [4, 6, 10]],
     ['b2_hero_patron', 'Hero Patron', 'rare', 10, 'Heroes gain ×{N} for each different hero on the board.', [1.2, 1.25, 1.3]],
     ['b2_hero_king', 'The Hero-King', 'legendary', 10, 'Every hand holds a hero. Heroes gain ×{N}.', [5, 8, 12]],
-    ['b2_captain_of_dawn', 'Captain of Dawn', 'common', 11, 'Units gain ×{N} for each turn left when played.', [1.2, 1.25, 1.35]],
+    ['b2_captain_of_dawn', 'Captain of Dawn', 'common', 11, 'Units gain ×{N} for each turn left when played.', [1.2, 1.25, 1.3]],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.2, 1.25, 1.35])
     ['b2_captain_of_dusk', 'Captain of Dusk', 'common', 11, 'Units gain ×{N} for each unit played before them.', [1.2, 1.25, 1.3]],
     ['b2_vespers_captain', 'Vespers Captain', 'common', 11, 'On the last turn you place two cards.', [1, 1.5, 2]],
     ['b2_short_rations', 'Short Rations', 'uncommon', 11, 'Every hand has one card fewer. Battle total ×{N}.', [3, 4.5, 7]],
     ['b2_forced_marcher', 'Forced Marcher', 'rare', 11, 'Every battle is one turn shorter. Battle total ×{N}.', [2.5, 4, 6]],
     ['b2_undying_banner', 'The Undying Banner', 'legendary', 11, 'If you miss the target, you play one more unit, which gains ×{N}.', [12, 18, 30]],
-    ['b2_dispatch_rider', 'Dispatch Rider', 'common', 12, 'Battle total ×{N} for each order you play in the battle.', [3, 4, 6]],
+    ['b2_dispatch_rider', 'Dispatch Rider', 'common', 12, 'Battle total ×{N} for each order you play in the battle.', [2, 2.5, 3]],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [3, 4, 6])
     ['b2_master_mason', 'Master Mason', 'common', 12, 'Units touching a fort gain ×{N}.', [3, 4.5, 7.5]],
     ['b2_gun_captain', 'Gun Captain', 'uncommon', 12, 'Guns gain ×{N}.', [4, 6, 9]],
     ['b2_herald_of_dispatches', 'Herald of Dispatches', 'rare', 12, 'Every order you play works {W}.', [2, 3, 4], ['twice', 'three times', 'four times']],
@@ -40459,7 +40460,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // fort a work too, then squared by Sound the General Advance): ×1.4 / ×1.6 / ×2 -> ×1.15 / ×1.2 / ×1.3 a work
     ['b2_great_engineer', 'The Great Engineer', 'legendary', 12, 'You may play one extra Sappers card each turn. Battle total ×{N} for each one you play.', [1.15, 1.2, 1.3]],
     ['b2_company_of_peers', 'Company of Peers', 'common', 13, 'If all your generals share one rarity, battle total ×{N}.', [2.5, 4, 6]],
-    ['b2_war_council', 'War Council', 'common', 13, 'Battle total ×{N} for each general you hold.', [1.2, 1.3, 1.5]],
+    ['b2_war_council', 'War Council', 'common', 13, 'Battle total ×{N} for each general you hold.', [1.2, 1.25, 1.3]],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.2, 1.3, 1.5])
     ['b2_vacant_chair', 'The Vacant Chair', 'uncommon', 13, 'Battle total ×{N} for each empty general seat.', [2, 2.5, 3]],
     ['b2_marshal_of_veterans', 'Marshal of Veterans', 'rare', 13, 'Battle total ×{N} for each rare general you hold.', [1.3, 1.5, 1.8]],
     ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.4, 1.5, 1.6]],   // 2027-01-02, the owner, after a run where one Archers unit took every multiplier: "wind reader and second rank and grand council." (was ×1.6 / ×1.8 / ×2)
@@ -41009,9 +41010,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_marshal_of_many_fronts', 'The Marshal of Many Fronts', 'legendary', 5, 'Your {N} smallest formations score the × of your largest.', [1,2,3], 'b2_hydra_marshal'],
     ['u1_captain_of_sentries', 'Captain of Sentries', 'common', 6, 'Units touching at most one unit gain ×{N}.', [3,4.5,7], 'b2_master_of_the_gaps'],
     ['u1_duelling_master', 'Duelling Master', 'common', 6, 'Your strongest unit gains ×{N}.', [2.5,4,6], 'b2_champions_patron'],
-    ['u1_provost_of_stragglers', 'Provost of Stragglers', 'uncommon', 6, 'Battle total ×{N} for each unit in no formation.', [1.4,1.5,1.7], 'b2_quartermaster_general'],
+    ['u1_provost_of_stragglers', 'Provost of Stragglers', 'uncommon', 6, 'Battle total ×{N} for each unit in no formation.', [1.4,1.5,1.6], 'b2_quartermaster_general'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.4,1.5,1.7])
     ['u1_captain_of_the_common_champion', 'Captain of the Common Champion', 'uncommon', 6, 'If your strongest unit is a basic unit, it gains ×{N}.', [4,6,10], 'b2_herald'],
-    ['u1_master_of_the_lists', 'Master of the Lists', 'rare', 6, 'Your strongest unit gains ×{N} for each other unit on the board.', [1.2,1.25,1.35], 'b2_champions_patron'],
+    ['u1_master_of_the_lists', 'Master of the Lists', 'rare', 6, 'Your strongest unit gains ×{N} for each other unit on the board.', [1.2,1.25,1.3], 'b2_champions_patron'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.2,1.25,1.35])
     ['u1_lone_banneret', 'The Lone Banneret', 'legendary', 6, 'If exactly one of your units is in no formation, it gains ×{N}.', [10,12,15], 'b2_free_company'],
     ['u1_warden_of_the_woods', 'Warden of the Woods', 'common', 7, 'Units in forest gain ×{N}.', [3,4.5,7.5], 'b2_lord_of_the_hills'],
     ['u1_lord_of_the_open_plain', 'Lord of the Open Plain', 'common', 7, 'Units on plains gain ×{N}.', [3,4.5,7.5], 'b2_lord_of_the_hills'],
@@ -41048,14 +41049,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_adjutant_general', 'Adjutant-General', 'common', 10, 'Units with an officer gain ×{N}.', [4,6,10], 'b2_colonel'],
     ['u1_captain_of_free_lances', 'Captain of Free Lances', 'common', 10, 'Heroes without an officer gain ×{N}.', [5,7.5,12], 'b2_mercenary_general'],
     ['u1_marshal_of_ensigns', 'Marshal of Ensigns', 'uncommon', 10, 'Every officer counts {N} levels higher.', [3,4,6], 'b2_colonel'],
-    ['u1_recruiting_captain', 'Recruiting Captain', 'uncommon', 10, 'Heroes gain ×{N} for each basic unit in their formation.', [2.2,2.6,3.2], 'b2_squire_master'],
+    ['u1_recruiting_captain', 'Recruiting Captain', 'uncommon', 10, 'Heroes gain ×{N} for each basic unit in their formation.', [1.5,1.65,1.8], 'b2_squire_master'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [2.2,2.6,3.2])
     ['u1_marshal_of_errantry', 'Marshal of Errantry', 'rare', 10, 'Heroes in no formation gain ×{N}.', [5,8,12], 'b2_hero_patron'],
     ['u1_chief_of_riders', 'Chief of Riders', 'rare', 10, 'Battle total ×{N} for each officer riding a unit.', [1.3,1.4,1.6], 'b2_war_council'],
     ['u1_captain_of_captains', 'The Captain of Captains', 'legendary', 10, 'In each battle, {N} units may carry a second officer.', [1,2,3], 'b2_hero_king'],
     ['u1_company_of_four_swords', 'The Company of Four Swords', 'legendary', 10, 'Heroes gain ×{N} for each unit type among your heroes on the board.', [1.4,1.6,1.8], 'b2_hero_patron'],
     ['u1_captain_of_the_common_soldier', 'Captain of the Common Soldier', 'common', 11, 'Basic units gain ×{N}.', [2,2.5,3.5], 'b2_lean_column'],
     ['u1_captain_of_raw_levies', 'Captain of Raw Levies', 'common', 11, 'Basic units of level 3 or lower gain ×{N}.', [3,4.5,7], 'b2_levy_marshal'],
-    ['u1_marshal_of_numbers', 'Marshal of Numbers', 'common', 11, 'Battle total ×{N} for every 5 cards in your deck above 50.', [1.25,1.35,1.5], 'b2_war_council'],
+    ['u1_marshal_of_numbers', 'Marshal of Numbers', 'common', 11, 'Battle total ×{N} for every 5 cards in your deck above 50.', [1.2,1.3,1.4], 'b2_war_council'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.25,1.35,1.5])
     ['u1_captain_of_matched_pairs', 'Captain of Matched Pairs', 'common', 11, 'Basic units touching another basic unit gain ×{N}.', [2.5,4,6], 'b2_shield_sergeant'],
     ['u1_master_of_the_short_roll', 'Master of the Short Roll', 'uncommon', 11, 'If no officer is on the board, battle total ×{N}.', [2.5,3.75,6], 'b2_lean_column'],
     ['u1_marshal_of_the_whole_muster', 'Marshal of the Whole Muster', 'uncommon', 11, 'If your deck holds seven or more units of every type, battle total ×{N}.', [3,4.5,7], 'b2_company_of_peers'],
@@ -41079,7 +41080,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_master_general_of_guns', 'The Master-General of Guns', 'legendary', 13, 'Every gun also scores the next {N} strongest units in its formation.', [1,2,3], 'b2_siege_royal'],
     ['u1_captain_of_the_diggings', 'Captain of the Diggings', 'common', 13, 'Units on a tile your Sappers worked on gain ×{N}.', [4,6,10], 'b2_master_mason'],
     ['u1_captain_of_the_working_party', 'Captain of the Working Party', 'common', 13, 'After you play a Sappers card, your next hand holds {N} more cards.', [1,2,3], 'b2_master_mason'],
-    ['u1_fortress_marshal', 'Fortress Marshal', 'uncommon', 13, 'Battle total ×{N} for each fort with a unit on it.', [2.2,2.6,3.2], 'b2_siege_master'],
+    ['u1_fortress_marshal', 'Fortress Marshal', 'uncommon', 13, 'Battle total ×{N} for each fort with a unit on it.', [2,2.25,2.5], 'b2_siege_master'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [2.2,2.6,3.2])
     ['u1_warden_of_the_strong_places', 'Warden of the Strong Places', 'rare', 13, 'Before each battle, you build {N} forts on tiles you choose.', [1,2,3], 'b2_great_engineer'],
     ['u1_master_of_equipment', 'Master of Equipment', 'common', 13, 'A formation touching a gun gains ×{N}.', [2,3,5], 'b2_captain_of_honour'],
     ['u1_captain_of_the_stores_wagon', 'Captain of the Stores Wagon', 'uncommon', 13, 'Your first {N} restocks at each store are free.', [2,3,4], 'b3_chandler'],
@@ -41118,7 +41119,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_heir_apparent', 'The Heir Apparent', 'legendary', 18, 'Battle total ×1.5, plus {N} for every battle won with him.', [0.1,0.15,0.2], 'b2_hero_king'],
     ['u1_captain_of_the_double', 'Captain of the Double', 'common', 19, 'After a win with double the target, battle total ×{N}.', [2,3,4], 'b2_herald_of_the_wager'],
     ['u1_hard_pressed_captain', 'Hard-Pressed Captain', 'common', 19, 'After a win with less than double the target, battle total ×{N}.', [3,4.5,7], 'b2_undying_banner'],
-    ['u1_marshal_of_the_winning_streak', 'Marshal of the Winning Streak', 'uncommon', 19, 'Battle total ×{N} for each win in a row with double the target, up to 10.', [1.2,1.25,1.3], 'b2_marshal_of_the_gold_field'],
+    ['u1_marshal_of_the_winning_streak', 'Marshal of the Winning Streak', 'uncommon', 19, 'Battle total ×{N} for each win in a row with double the target, up to 10.', [1.15,1.2,1.25], 'b2_marshal_of_the_gold_field'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.2,1.25,1.3])
     ['u1_captain_of_the_pursuit_line', 'Captain of the Pursuit Line', 'uncommon', 19, 'Units played after you reach half the target gain ×{N}.', [3,4.5,7], 'b2_captain_of_the_charge'],
     ['u1_marshal_of_momentum', 'Marshal of Momentum', 'rare', 19, 'Battle total ×{N} for each full target you scored last battle, up to 5.', [1.3,1.4,1.5], 'b2_marshal_of_the_gold_field'],
     ['u1_conqueror', 'The Conqueror', 'legendary', 19, 'Battle total × your best win this campaign: three times the target gives ×3, up to ×{N}.', [8,11,15], 'b2_khan'],
@@ -41514,7 +41515,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['r4_captain_of_many_faces', 'Captain of Many Faces', 'uncommon', 12, 'Battle total ×{N} for each different hero in your deck.', [1.1, 1.15, 1.2], 'u1_marshal_of_the_whole_muster'],
     ['r4_captain_of_the_long_reserve', 'Captain of the Long Reserve', 'uncommon', 12, 'With 40 or more cards left in your draw pile, battle total ×{N}.', [3, 4.5, 7], 'u1_lord_of_the_endless_levy'],
     ['r4_marshal_of_the_great_encampment', 'Marshal of the Great Encampment', 'rare', 12, 'If your deck holds 60 or more cards, battle total ×{N}.', [4, 6, 10], 'u1_marshal_of_numbers'],
-    ['r4_numberless_host', 'The Numberless Host', 'legendary', 12, 'Basic units gain ×{N} for every 10 cards in your deck.', [1.3, 1.4, 1.5], 'u1_peoples_captain'],
+    ['r4_numberless_host', 'The Numberless Host', 'legendary', 12, 'Basic units gain ×{N} for every 10 cards in your deck.', [1.2, 1.25, 1.3], 'u1_peoples_captain'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.3, 1.4, 1.5])
     ['r4_captain_of_the_blessed_row', 'Captain of the Blessed Row', 'common', 1, 'Units in the same row as a Clergy officer gain ×{N}.', [2.5, 4, 6], 'u1_captain_of_pilgrims'],
     ['r4_captain_of_the_procession', 'Captain of the Procession', 'uncommon', 1, 'If a Clergy officer is on the board, battle total ×{N}.', [3, 4.5, 7], 'u1_vicar_general'],
     ['r4_marshal_of_the_open_chapel', 'Marshal of the Open Chapel', 'rare', 1, 'A unit a Clergy officer rides gains ×{N} for each unit touching it.', [1.5, 1.75, 2], 'u1_protector_of_the_chapel'],
@@ -41526,7 +41527,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['r4_captain_of_silent_drums', 'Captain of Silent Drums', 'common', 13, 'If you play no order, battle total ×{N}.', [2, 3, 4], 'b2_dispatch_rider'],
     ['r4_marshal_of_the_written_word', 'Marshal of the Written Word', 'uncommon', 13, 'Units placed after you play an order gain ×{N}.', [6, 9, 15], 'u1_secretary_at_war'],
     ['r4_marshal_of_the_late_dispatch', 'Marshal of the Late Dispatch', 'rare', 13, 'If you play an order on the last turn, battle total ×{N}.', [4, 6, 9], 'b2_herald_of_dispatches'],
-    ['r4_lord_of_the_great_seal', 'The Lord of the Great Seal', 'legendary', 13, 'You may play any number of orders, and each gives battle total ×{N}.', [2, 3, 4], 'u1_voice_of_command'],
+    ['r4_lord_of_the_great_seal', 'The Lord of the Great Seal', 'legendary', 13, 'You may play any number of orders, and each gives battle total ×{N}.', [2, 2.5, 3], 'u1_voice_of_command'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [2, 3, 4])
     ['r4_captain_of_spades', 'Captain of Spades', 'common', 8, 'If you play a Sappers card, battle total ×{N}.', [2, 3, 4], 'u1_captain_of_the_working_party'],
     ['r4_captain_of_the_outworks', 'Captain of the Outworks', 'common', 8, 'Units in the same row as a fort or a castle gain ×{N}.', [2.5, 4, 6], 'b2_master_mason'],
     ['r4_marshal_of_the_empty_redoubt', 'Marshal of the Empty Redoubt', 'rare', 8, 'Battle total ×{N} for each empty fort or castle.', [1.6, 1.8, 2.2], 'u1_fortress_marshal'],
@@ -41534,7 +41535,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['r4_captain_of_the_old_guard', 'Captain of the Old Guard', 'common', 6, 'Units of level 5 or higher gain ×{N}.', [4, 6, 10], 'u1_marshal_of_old_soldiers'],
     ['r4_captain_of_eager_hands', 'Captain of Eager Hands', 'common', 6, 'Units one pip short of a level gain ×{N}.', [5, 7.5, 12], 'u1_master_of_novices'],
     ['r4_marshal_of_mixed_years', 'Marshal of Mixed Years', 'uncommon', 6, 'With units of four different levels on the board, battle total ×{N}.', [3, 4.5, 7], 'u1_captain_of_the_waiting_list'],
-    ['r4_marshal_of_the_long_career', 'Marshal of the Long Career', 'rare', 6, 'Your highest-level unit gains ×{N} for each of its levels.', [1.3, 1.4, 1.5], 'u1_marshal_of_old_soldiers'],
+    ['r4_marshal_of_the_long_career', 'Marshal of the Long Career', 'rare', 6, 'Your highest-level unit gains ×{N} for each of its levels.', [1.2, 1.25, 1.3], 'u1_marshal_of_old_soldiers'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.3, 1.4, 1.5])
     ['r4_captain_of_the_common_crowd', 'Captain of the Common Crowd', 'common', 14, 'If four or more basic units are on the board, each gains ×{N}.', [3, 4.5, 7], 'u1_captain_of_matched_pairs'],
     ['r4_captain_of_plain_coats', 'Captain of Plain Coats', 'common', 14, 'Basic units without an officer gain ×{N}.', [2.5, 4, 6], 'u1_captain_of_the_common_soldier'],
     ['r4_marshal_of_the_massed_commons', 'Marshal of the Massed Commons', 'rare', 14, 'Battle total ×{N} for each basic unit on the board.', [1.15, 1.2, 1.25], 'u1_master_of_the_rank_and_file'],   // 2027-01-02, the owner: "Set ×1.15 / ×1.2 / ×1.25, no bump" (1.25^8 = 6.0; was 1.25/1.3/1.4, 14.8 with eight basic units)
@@ -88636,6 +88637,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (2027-01-02: over them, what changed since without a rules bump - NEWS, its heads and its lines)
     const lines = [], head = [], add = (h, ls) => { head.push(lines.length); lines.push(h, ...ls); };
     for (const p of (globalThis.L1BoardReset.NEWS || {}).parts || []) add(p.head, p.lines || [p.text]);
+    const W = (globalThis.L1BoardReset.NEWS || {}).was;
+    if (W) add(W.lead, W.lines);
     add(I.lead, I.lines);
     add(I.earlier.lead, I.earlier.lines);
     return [{ id: 'whatsnew', title: 'What is new', lines, head }];
@@ -92117,18 +92120,24 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   };
   // What's new, once a browser under a key of its own (NEWS_KEY holds the id closed last; a new id shows a new list once). 2027-01-02 (the
   // owner: "add a new 'patch notes' style message to the first time players play"): a list of changes without a rules bump; since rules 7
-  // it is the bump's own list and its board notice, one plate. A browser still due the introduction gets it under it; the help's "What is
+  // it was the bump's own list and its board notice, one plate (a browser whose board notice is still due gets its sentence here too). A browser still due the introduction gets it under it; the help's "What is
   // new" page reads it too. A later bump needs a new NEWS and NEWS_ID, or shows the plain board notice.
-  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = 'rules 7';
-  // (rules 7, 2027-01-02: this rules number's list and the board notice in one - its title says the board starts again)
+  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = 'rules 7 tuning';
+  // (2027-01-02, no bump, the owner: "the popup message users see next time they play should say things have been tuned, targets
+  // adjusted, board rescored"; then shorter: no Orders, no Store.) `was`: the list before it, shown under it only where it was never closed.
   const NEWS = {
-    title: 'Rules 7: the Run Board starts again',
+    title: 'Tuning update',
     parts: [
-      { head: 'Easier to win', lines: ['Every battle\'s target is lower.', 'Most common and uncommon generals are stronger.'] },
-      { head: 'Heroes and officers', lines: ['Stores show more heroes.', 'Many heroes and officers now simply gain ×N, with no condition. The ones that keep a condition pay much more.', 'Clergy are officers now: play one on any unit.'] },
-      { head: 'Simpler cards', lines: ['"Behind" and "in front" are gone from every card.'] },
-      { head: 'Guns', lines: ['Regimental Guns and Grand Battery score every unit in their formation.', 'Saluting Guns score the strongest hero on the board.', 'Field Battery and The Thunder of Kings are stronger.'] }
-    ]
+      { head: 'Targets', lines: ['Targets are lower from battle 11 on.'] },
+      { head: 'Generals', lines: ['General levels were tuned.', 'Your opening five generals always fit your formation.'] },
+      { head: 'Run Board', lines: ['Scores are recalculated with the new numbers.'] }
+    ],
+    was: { id: 'rules 7', lead: 'What was new in rules 7:', lines: [
+      'Every battle\'s target is lower.', 'Most common and uncommon generals are stronger.', 'Stores show more heroes.',
+      'Many heroes and officers now simply gain ×N, with no condition. The ones that keep a condition pay much more.', 'Clergy are officers now: play one on any unit.',
+      '"Behind" and "in front" are gone from every card.', 'Regimental Guns and Grand Battery score every unit in their formation.', 'Saluting Guns score the strongest hero on the board.',
+      'Field Battery and The Thunder of Kings are stronger.'
+    ] }
   };
   const title = () => (carried() ? TITLE_KEPT : TITLE_CLEAR), body = () => (carried() ? BODY_KEPT : BODY_CLEAR);
   // What changed, by rules number (2026-12-27, the owner: "add the quartermaster change as an explanation/patch notes to the
@@ -92175,7 +92184,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** The introduction's; `board`: this browser's board was cleared too, one sentence after the list. */
   const introHtml = (board) => plate(' br-intro', INTRO.title, INTRO.lead, list(INTRO.lines) + older() + boardLine(board), OK_INTRO);
   /** What's new; `intro`: this browser has not read the introduction yet, its lines under it. */
-  const newsHtml = (intro) => plate(' br-intro br-news', NEWS.title, '', '<div class="br-cols">' + NEWS.parts.map((p) => '<div class="br-sec"><b>' + esc(p.head) + '</b>' + (p.text ? '<p>' + esc(p.text) + '</p>' : list(p.lines)) + '</div>').join('') + '</div>' +
+  const newsHtml = (intro) => plate(' br-intro br-news', NEWS.title, '', '<div class="br-cols">' + NEWS.parts.map((p) => '<div class="br-sec"><b>' + esc(p.head) + '</b>' + (p.text ? '<p>' + esc(p.text) + '</p>' : list(p.lines)) + '</div>').join('') + '</div>' + boardLine(due()) +
+    (read(NEWS_KEY) !== NEWS.was.id ? '<b class="br-was">' + esc(NEWS.was.lead) + '</b>' + list(NEWS.was.lines) : '') +
     (intro ? '<b class="br-was">' + esc(INTRO.lead) + '</b>' + list(INTRO.lines) + older() : ''), OK_INTRO);
   /** The lean introduction (2026-12-30): the newest rules' lines; the older ones under a button. */
   function leanIntro(el, pnl) {
@@ -92199,7 +92209,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     open = el;
     const free = G.L1RunName && G.L1RunName.alone ? G.L1RunName.alone(host, el) : () => {};
     const pnl = el.querySelector('[data-r="pnl"]');
-    if (intro) leanIntro(el, pnl);
+    if (intro || news) leanIntro(el, pnl);
     if (pnl && pnl.style) pnl.style.top = Math.max(24, Math.round((820 - (pnl.offsetHeight || 260)) / 2)) + 'px';
     let onKey = null;
     const close = () => {
