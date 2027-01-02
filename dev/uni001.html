@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="edcd063d0d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="f2bd668d29";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21076,7 +21076,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // 4 -> 2 (The King's Own keeps its own price, tun.legend.kingsOwn, and takes the rise)
       prices: {
         // one001 rules 3 (2026-12-07): the Headmaster (a formation slot) is out of the offers - one Banner, no slots
-        mustering: [24, 36, 48], marshal_reserves: [48], chief_of_staff: [36], treasurer: [12, 7, 7],
+        mustering: [24, 36, 48], marshal_reserves: [48], chief_of_staff: [36], treasurer: [8, 4, 4],
         sutler: [10], scout_master: [10],
         // uni001 rules 1: Reinforcements in three levels (1, 2, 3 new hands a battle; was one level at 12)
         reinforcements: [12, 7, 7], rearguard_marshal: [14], master_train: [8],
@@ -21101,19 +21101,19 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // and the Signal Corps, its first two
         signal_corps: [12, 7],
         // uni001 rules 4 (lib-r4-other.js; The Grand Depot: tun.legend.prices)
-        u1_depot_sergeant: [14, 8, 8], u1_evening_school: [12, 7, 7], u1_heroes_welcome: [12], u1_commissary_clerk: [12], u1_sapper_apprentices: [10],
+        u1_depot_sergeant: [14, 8, 8], u1_evening_school: [12, 7, 7], u1_heroes_welcome: [12], u1_commissary_clerk: [4], u1_sapper_apprentices: [10],
         u1_standing_contract: [12], u1_cadet_nominations: [18], u1_royal_courier: [18], u1_regimental_tailor: [28], u1_brothers_in_arms: [22],
         u1_exchange_office: [24], u1_honours_of_war: [30], u1_seasoned_drafts: [36], u1_fencing_hall: [44],
         // uni001 stage D3 (lib-improve.js, tasks/uni001-card-designs.md B4): the 51 new ones, one level each (the 4 legendary ones:
         // tun.legend.prices)
         u1_camp_school: [12], u1_marching_drill: [14], u1_boss_honours: [12], u1_water_cart: [12], u1_last_muster: [10],
-        u1_barter_tent: [12], u1_carters_contract: [4], u1_chest_tithe: [14], u1_danger_money: [12], u1_horse_fair: [10],
+        u1_barter_tent: [4], u1_carters_contract: [4], u1_chest_tithe: [14], u1_danger_money: [12], u1_horse_fair: [10],
         u1_timber_store: [18], u1_swivel_carriages: [8], u1_heroes_gallery: [10], u1_recruiting_drum: [10],
-        u1_better_ground: [16], u1_causeway_stones: [14], u1_stakes_back: [10], u1_spy_network: [8], u1_alms_box: [10],
+        u1_better_ground: [16], u1_causeway_stones: [14], u1_stakes_back: [10], u1_spy_network: [8], u1_alms_box: [4],
         u1_school_of_heroes: [24], u1_school_of_officers: [18], u1_veterans_quarters: [24], u1_second_colours: [24], u1_card_table: [12],
         u1_order_book: [14], u1_clear_desk: [16], u1_sappers_wagon: [18],
         u1_powder_mill: [16], u1_third_gun_team: [20], u1_fire_drill: [14], u1_spare_pennants: [20], u1_drill_pattern_book: [14],
-        u1_farmsteads: [30], u1_broad_camp: [18], u1_war_college: [26], u1_gilders_bench: [16], u1_travelling_chapel: [14],
+        u1_farmsteads: [30], u1_broad_camp: [18], u1_war_college: [26], u1_gilders_bench: [10], u1_travelling_chapel: [14],
         u1_trophy_room: [22], u1_bootmakers: [22],
         u1_kit_bags: [36], u1_regimental_school: [36], u1_stone_quarry: [30], u1_deputies: [36], u1_champions_tent: [28],
         u1_parade_banners: [40], u1_common_cause: [40], u1_picked_company: [34], u1_vestry: [30]
@@ -21123,7 +21123,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       rise: 2,
       // 2027-01-02 (the owner, of Carter's Contract shown at 16: "make this way cheaper, having to buy 16 packs to break even is
       // useless"): its price was 10 + 2 for each level owned, past 5 gold with two owned whatever its base; so 4, and nothing on top
-      flat: ['u1_carters_contract'],
+      // 2027-01-03 (the owner: "address all the improvements"): the others that only save or pay a little gold, to pay back in about 4
+      // uses early and 6 late (up to 4 levels owned). The Commissary Clerk (1 gold a ware) and the Treasurer (his second and third
+      // levels pay 1 gold a win) cannot with the rise, so they are flat too; Alms Box, Barter Tent and Gilders' Bench keep it on a
+      // lower list price. The Royal Warrant adds its gold to every one, these three as well
+      flat: ['u1_carters_contract', 'u1_commissary_clerk', 'treasurer'],
       // one001 rules 15: what each owned repeatable Improvement charges once a visit (the Copyist's copy, the Re-Equip Depot's
       // change, the Patent of Nobility's hero); the Covered Wagon's card `wagon` + `wagonUp` a campaign (campaign I 8, VII 20);
       // the Day-Labour Captains' rent a share (`rent`) of the general's price, rounded up; the Royal Warrant adds `warrant` to
@@ -41639,7 +41643,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   // ==== the draft hint's rows [worth, ease], read by js/advice.js (def.ev) ====================================================
   // Measured before the rest of rules 4, those changed in rules 7 again then (tools/uni001-genpower.js, cells l5 / l25 / l45, 14 seeds, seed0 7000, level I; the formula: advice.js), ease
-  // held to 0..2. Under 10: 0, neutral - he asks for a gun, an order, Clergy or a deck the bot does not build. The paymasters: a rough 8.
+  // held to 0..2 (the Numberless Host, the Long Career and the Great Seal again on 2027-01-03, on their lower numbers). Under 10: 0, neutral - he asks for a gun, an order, Clergy or a deck the bot does not build. The paymasters: a rough 8.
   const EV = {
     captain_of_the_finished_drill: [37, 2], captain_of_the_long_files: [41, 0.45], captain_of_the_chapel_company: [15, 0],
     captain_of_the_champions_colours: [39, 0.65], captain_of_the_led_company: [73, 2], captain_of_the_corner_post: [70, 1.91],
@@ -41650,12 +41654,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     marshal_of_the_whole_regiment: [22, 0], marshal_of_old_companies: [42, 0.05], marshal_of_the_undivided_host: 0,
     marshal_of_equal_companies: [44, 1.97], marshal_of_the_royal_household: [29, 0.76], unending_parade: [5, 0.06], great_rally: [10, 0.53],
     captain_of_the_crowded_camp: [17, 0], paymaster_of_long_columns: [8, 0], captain_of_many_faces: [60, 1.33],
-    captain_of_the_long_reserve: [9, 0.04], marshal_of_the_great_encampment: 0, numberless_host: [109, 2], captain_of_the_blessed_row: [13, 0],
+    captain_of_the_long_reserve: [9, 0.04], marshal_of_the_great_encampment: 0, numberless_host: [72, 2], captain_of_the_blessed_row: [13, 0],
     captain_of_the_procession: 0, marshal_of_the_open_chapel: 0, prince_bishop: [20, 0], captain_of_the_powder_line: 0,
     captain_of_the_cleared_lane: 0, master_of_the_breach: 0, master_of_the_gun_crews: 0, captain_of_silent_drums: [46, 1.38],
-    marshal_of_the_written_word: 0, marshal_of_the_late_dispatch: 0, lord_of_the_great_seal: 0, captain_of_spades: [67, 2],
+    marshal_of_the_written_word: 0, marshal_of_the_late_dispatch: 0, lord_of_the_great_seal: [105, 0.85], captain_of_spades: [67, 2],
     captain_of_the_outworks: [16, 0.4], marshal_of_the_empty_redoubt: 0, raiser_of_castles: [84, 1.74], captain_of_the_old_guard: [75, 0.04],
-    captain_of_eager_hands: [34, 2], marshal_of_mixed_years: [51, 0.04], marshal_of_the_long_career: [75, 1.13],
+    captain_of_eager_hands: [34, 2], marshal_of_mixed_years: [51, 0.04], marshal_of_the_long_career: [49, 1.02],
     captain_of_the_common_crowd: [90, 2], captain_of_plain_coats: [73, 2], marshal_of_the_massed_commons: [144, 2],
     captain_of_rival_champions: [72, 1.74], marshal_of_the_first_champion: [25, 0.46], captain_of_the_lower_slope: [30, 0.04],
     marshal_of_the_common_ground: [46, 0.9], marshal_of_the_chosen_soil: [115, 2], captain_of_the_narrow_margin: 0
@@ -43116,7 +43120,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_boss_honours', 'Boss Honours', 'common', 12, 'Each boss you beat gives your formation 3 experience.', 'drum_fife'],
     ['u1_water_cart', 'Water Cart', 'common', 12, 'After a turn with no unit placed, your next hand holds 2 more cards.', 'mustering'],
     ['u1_last_muster', 'Last Muster', 'common', 10, 'Your hand on the last turn holds 2 more cards.', 'rearguard_marshal'],
-    ['u1_barter_tent', 'Barter Tent', 'common', 12, 'The first restock at each store is free.', 'sutler'],
+    ['u1_barter_tent', 'Barter Tent', 'common', 4, 'The first restock at each store is free.', 'sutler'],
     ['u1_carters_contract', 'Carter\u2019s Contract', 'common', 4, 'Packs and crates cost 1 gold less.', 'sutler'],
     ['u1_chest_tithe', 'Chest Tithe', 'common', 14, 'Every chest you win also holds 3 gold.', 'treasurer'],
     ['u1_danger_money', 'Danger Money', 'common', 12, 'A win against a twist pays 3 more gold.', 'treasurer'],
@@ -43129,7 +43133,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_causeway_stones', 'Causeway Stones', 'common', 14, 'Before each battle, you may open one blocked tile.', 'surveyors'],
     ['u1_stakes_back', 'Stakes Back', 'common', 10, 'If you lose The Gauntlet, you get your ante back.', 'covering_force'],
     ['u1_spy_network', 'Spy Network', 'common', 8, 'The map shows the twists of the whole campaign.', 'scout_master'],
-    ['u1_alms_box', 'Alms Box', 'common', 10, 'A win with a Clergy officer on the board pays 2 gold.', 'treasurer'],
+    ['u1_alms_box', 'Alms Box', 'common', 4, 'A win with a Clergy officer on the board pays 2 gold.', 'treasurer'],
     ['u1_school_of_heroes', 'School of Heroes', 'uncommon', 24, 'Heroes earn 1 more pip for each battle won.', 'vet_trainer'],
     ['u1_school_of_officers', 'School of Officers', 'uncommon', 18, 'Officers earn 1 more pip for each battle won.', 'vet_trainer'],
     ['u1_veterans_quarters', 'Veterans\u2019 Quarters', 'uncommon', 24, 'Basic units you buy join one level higher.', 'vet_trainer'],
@@ -43147,7 +43151,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_farmsteads', 'Farmsteads', 'uncommon', 30, 'Home ground gives your units \u00d72.5 instead of \u00d72.', 'surveyors'],
     ['u1_broad_camp', 'Broad Camp', 'uncommon', 18, 'If your deck holds 65 or more cards, your hands hold 1 more card.', 'mustering'],
     ['u1_war_college', 'War College', 'uncommon', 26, 'The first general you hire in each campaign joins at level II.', 'chief_of_staff'],
-    ['u1_gilders_bench', 'Gilders\u2019 Bench', 'uncommon', 16, 'Wares that put a mark on a card cost 3 gold less.', 'qm_ledger'],
+    ['u1_gilders_bench', 'Gilders\u2019 Bench', 'uncommon', 10, 'Wares that put a mark on a card cost 3 gold less.', 'qm_ledger'],
     ['u1_travelling_chapel', 'Travelling Chapel', 'uncommon', 14, 'Half of the officers on offer are Clergy officers.', 'patent_nobility'],
     ['u1_trophy_room', 'Trophy Room', 'uncommon', 22, 'A win at four times the target gives 1 random ware.', 'master_forager'],
     ['u1_bootmakers', 'Bootmakers', 'uncommon', 22, 'If you win with six or more basic units on the board, each earns 1 more pip.', 'vet_trainer'],
@@ -48062,9 +48066,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function improvementPrice(run, id) {
     const ps = impPrices(run, id), t = impTier(run, id);
     if (t >= ps.length) return null;
-    // (tun.improvements.flat: the price listed, whatever the run owns)
-    if (((C.TUN_DEFAULT.improvements || {}).flat || []).indexOf(id) >= 0) return ps[t];
-    const rise = typeof impTun(tunOf(run)).rise === 'number' ? impTun(tunOf(run)).rise : 0;
+    // (tun.improvements.flat: no rise, whatever the run owns; the Royal Warrant's gold is still added - its text says every one)
+    const flat = ((C.TUN_DEFAULT.improvements || {}).flat || []).indexOf(id) >= 0;
+    const rise = !flat && typeof impTun(tunOf(run)).rise === 'number' ? impTun(tunOf(run)).rise : 0;
     // one001 rules 15: the Royal Warrant (def warrant) owned - every Improvement tun.improvements.services.warrant more
     return ps[t] + rise * impOwned(run) + (heldWith(run, 'warrant') ? svcTun(run).warrant || 0 : 0);
   }
@@ -51550,8 +51554,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  Office, the Fencing Hall), the free ware an improvement gave (Honours of War's Silver) and a Royal Armoury ware at no price
    *  (the Chandler's first buy). Whatever has a price is paid as it opens (payFee). */
   function freeUses(run) {
-    const st = run.store, L = st.ledger, ids = Object.keys(SERVICES).filter((k) => SERVICES[k].free && impTier(run, SERVICES[k].imp) && !(st.used || {})[k]).map((k) => SERVICES[k].eff);
-    if (L && L.from && !L.taken) ids.push(L.id);
+    const st = run.store, ids = Object.keys(SERVICES).filter((k) => SERVICES[k].free && impTier(run, SERVICES[k].imp) && !(st.used || {})[k]).map((k) => SERVICES[k].eff);
+    for (const x of ledgerAll(st)) if (x.from) ids.push(x.id);
     (st.slots || []).forEach((s, i) => { if (s && !s.spent && !s.chest) (s.items || []).forEach((it, j) => { if (it && it.kind === 'ware' && slotPrice(run, i, j) === 0) ids.push(it.id); }); });
     return ids.filter((id, i) => ids.indexOf(id) === i);
   }
@@ -51965,7 +51969,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const qd = C.QM.def(it.id);
     if (heldWith(run, 'ledger') && !run.store.ledgerDone && qd && qd.pick && qd.pick.n === 1) {
       out.store.ledgerDone = true;
-      out.store.ledger = { k: null, id: it.id, first: ((picks || {}).uids || [])[0], shown: C.QM.targets(run, it.id, []) };
+      ledgerAdd(out, { k: null, id: it.id, first: ((picks || {}).uids || [])[0], shown: C.QM.targets(run, it.id, []) });
     }
     out.store.slots[slot].spent = true;
     syncViews(out.store);
@@ -52222,7 +52226,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         for (const key of ['added', 'removed', 'gained', 'left', 'lostMarks']) if (res.rec[key] !== undefined) ware[key] = clone(res.rec[key]);
         if (heldWith(run, 'ledger') && !run.store.ledgerDone && wd.pick && wd.pick.n === 1) {
           out.store.ledgerDone = true;
-          out.store.ledger = { k: null, id: it.id, first: (wp.uids || [])[0], shown: C.QM.targets(run, it.id, []) };
+          ledgerAdd(out, { k: null, id: it.id, first: (wp.uids || [])[0], shown: C.QM.targets(run, it.id, []) });
         }
       } else if (C.isLegendItem && C.isLegendItem(it)) {
         // frm002 rules 3: The King's Own owned (the pack's gold its price paid); Regimental Colours applied with its pick
@@ -52774,17 +52778,33 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (heldWith(run, 'ledger') && !run.store.ledgerDone && qd && qd.pick && qd.pick.n === 1) {
       out.store.ledgerDone = true;
       // (one001 rules 30, grw001 rules 9: + shown, the cards the first pick offered - the second pick is among them, C.QM.targets)
-      out.store.ledger = { k, id: w.id, first: (p.uids || [])[0], shown: C.QM.targets(run, w.id, []) };
+      ledgerAdd(out, { k, id: w.id, first: (p.uids || [])[0], shown: C.QM.targets(run, w.id, []) });
     }
     syncViews(out.store);
     return out;
   }
+  /** 2027-01-03: the Ledger's second pick L waits; a free pick already waiting (Honours of War's Silver) is kept behind it
+   *  (store.ledgerLater), not written over. */
+  function ledgerAdd(out, L) {
+    const was = out.store.ledger;
+    if (was && !was.taken) out.store.ledgerLater = [was].concat(out.store.ledgerLater || []);
+    out.store.ledger = L;
+  }
+  /** The free picks waiting, first to last. */
+  const ledgerAll = (st) => [st.ledger].concat(st.ledgerLater || []).filter((x) => x && !x.taken);
+  /** Free pick number i of ledgerAll is taken or let go: the others move up. */
+  function ledgerEnd(out, i) {
+    const rest = ledgerAll(out.store).filter((x, k) => k !== i);
+    out.store.ledger = rest.length ? rest[0] : Object.assign({}, out.store.ledger, { taken: true });
+    if (rest.length > 1) out.store.ledgerLater = rest.slice(1); else delete out.store.ledgerLater;
+  }
   /** one001 rules 6: the Ledger's second pick waiting in this visit ({k, id, first}), or null (none, taken, or no legal card). */
   function ledgerOf(run) {
-    const L = run && run.phase === 'store' && run.store && run.store.ledger;
-    if (!L || L.taken || !C.QM) return null;
-    if (L.dip || L.from) return C.QM.legal(run, L.id) ? L : null;   // (from: uni001 rules 4, the improvement that gives it - Honours of War)
-    return C.QM.targets(run, L.id, []).some((u) => u !== L.first) ? L : null;
+    if (!run || run.phase !== 'store' || !run.store || !C.QM) return null;
+    return ledgerAll(run.store).find((L) => {
+      if (L.dip || L.from) return !!C.QM.legal(run, L.id);   // (from: uni001 rules 4, the improvement that gives it - Honours of War)
+      return C.QM.targets(run, L.id, []).some((u) => u !== L.first);
+    }) || null;
   }
   /** one001 rules 6: the Ledger's second card - ware L.id applied again with `picks` (a card other than the first), free;
    *  logged as a Quartermaster purchase of 0 gold {ledger: true}. Throws on an illegal pick. */
@@ -52806,7 +52826,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     for (const key of ['added', 'removed', 'changed', 'back', 'gained', 'mark', 'left', 'lostMarks']) if (res.rec[key] !== undefined) { b[key] = res.rec[key]; e[key] = res.rec[key]; }
     if (L.id === 'accolade') kingsOwnAfter(out, L.id, p, res.rec);
     flushDebt(out);   // (one003 rules 15: what a debt took of its refund, on this row, not on the next purchase's)
-    out.store.ledger = Object.assign({}, out.store.ledger, { taken: true });
+    ledgerEnd(out, ledgerAll(run.store).indexOf(L));
     syncViews(out.store);
     return out;
   }
@@ -52814,7 +52834,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function ledgerSkip(run) {
     if (!run || !run.store || !run.store.ledger) return run;
     const out = clone(run);
-    out.store.ledger = Object.assign({}, out.store.ledger, { taken: true });
+    ledgerEnd(out, Math.max(0, ledgerAll(run.store).indexOf(ledgerOf(run))));
     return out;
   }
   /** "March on": leave the store for the next battle (str001 rules 2: not while a pack is open). */
@@ -56737,10 +56757,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     b2_lord_of_the_hills: [40, 2], b2_marshal_of_the_star: [39, 1.53], b2_siege_master: [6, 0.14], b2_master_of_bridges: [61, 0.84], b2_scorched_earth: [57, 1.85],
     b2_lord_of_the_marches: [60, 1.89], b2_marshal_of_the_border: [61, 1.98], b2_marshal_of_the_centre: [66, 2], b2_captain_of_the_van: [109, 2], b2_lord_of_the_wall: [72, 2],
     b2_marshal_of_the_chosen_ground: [129, 2], b2_moneylender: [17, 1.06], b2_mercenary_general: [102, 2], b2_sovereign_of_coin: [56, 1], b2_paymaster: [54, 1.43],
-    b2_squire_master: [60, 1.71], b2_colonel: [95, 2], b2_lean_column: [45, 2], b2_hero_patron: [11, 0.52], b2_hero_king: [165, 2], b2_captain_of_dawn: [85, 2],
+    b2_squire_master: [60, 1.71], b2_colonel: [95, 2], b2_lean_column: [45, 2], b2_hero_patron: [11, 0.52], b2_hero_king: [165, 2], b2_captain_of_dawn: [110, 2],
     b2_captain_of_dusk: [34, 1.49], b2_vespers_captain: [24, 0.9], b2_short_rations: [40, 2], b2_forced_marcher: [59, 1.98], b2_undying_banner: [54, 0],
-    b2_dispatch_rider: [5, 0.01], b2_master_mason: [34, 1.01], b2_gun_captain: [4, 0], b2_herald_of_dispatches: [4, 0], b2_great_engineer: [35, 1.2], b2_company_of_peers: [31, 2],
-    b2_war_council: [69, 1.15], b2_vacant_chair: [27, 1.3], b2_marshal_of_veterans: [75, 0.95], b2_grand_council: [32, 0], b2_strategist: [134, 1]
+    b2_dispatch_rider: [46, 0.85], b2_master_mason: [34, 1.01], b2_gun_captain: [4, 0], b2_herald_of_dispatches: [4, 0], b2_great_engineer: [35, 1.2], b2_company_of_peers: [31, 2],
+    b2_war_council: [103, 2], b2_vacant_chair: [27, 1.3], b2_marshal_of_veterans: [75, 0.95], b2_grand_council: [32, 0], b2_strategist: [134, 1]
   };
   /** The run-side generals (no battle score to measure): rough worths on the same scale. The Lombard Banker 1 gold a store
    *  for every 5 held (2026-12-21: on at most 40 gold held at level I, 8 a store; a usual hoard of 10-20 pays 2-4, so his
@@ -56777,7 +56797,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  not hire him, the player's hint stays neutral. The five who fade or leave (Old Warhorse, Dying King, Contract Captain, Homesick
    *  Captain, Weary Sergeant-Major) at half their first battle's. The run-side ones keep a rough worth, 12 at most.
    *  2027-01-03 (the mixed-type generals: Backing Rank, Neighbours, Three Arms, Escorts, Detachments, Posts, Whole Muster here, Colour Sergeant and
-   *  Combined Arms in B2_EV): measured anew on their new rules, the same way. */
+   *  Combined Arms in B2_EV): measured anew on their new rules, the same way. So were the twelve per-count generals whose numbers came down on
+   *  2027-01-02 (Recruiting Captain, Numbers, Winning Streak, Fortress Marshal, Lists, Stragglers here; War Council, Dispatch Rider, Dawn in
+   *  B2_EV; Numberless Host, Long Career, Great Seal in lib-r4-generals.js). The Winning Streak stays 0: a measured battle has no wins before it. */
   const U1_EV = {
     gate_sergeant: [14, 0.12], garrison_captain: [3, 0.29], hold_fast_captain: [35, 1.13], marshal_of_the_files: [33, 0.73], captain_of_the_first_line: [52, 1.81], iron_wall: [26, 1.08],
     master_of_the_butts: [46, 1.72], captain_of_crossed_volleys: [31, 0.65], captain_of_the_second_rank: [51, 2], master_of_marksmen: [53, 0.04], captain_of_the_long_watch: [18, 0.83],
@@ -56786,19 +56808,19 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     captain_of_escorts: [48, 2], master_of_the_engine_yard: [13, 0.3], lord_of_engines: [22, 0.67], captain_of_the_unbroken_line: [14, 0.32], master_of_the_long_drill: [50, 1.39],
     colonel_in_chief: [92, 2], captain_of_the_second_wave: [91, 2], captain_general_of_arms: [5, 0.04], marshal_of_the_even_line: [30, 0.41], great_captain: [26, 0.9], lord_of_the_host: [11, 0],
     captain_of_pairs: [99, 2], corporal_of_pickets: [56, 1.34], captain_of_the_first_stand: [84, 2], captain_of_detachments: [60, 1.59], master_of_echelons: [23, 2], marshal_of_posts: [123, 2],
-    captain_of_close_support: [73, 2], marshal_of_many_fronts: [3, 0.17], captain_of_sentries: [52, 2], duelling_master: [71, 2], provost_of_stragglers: [116, 2],
-    captain_of_the_common_champion: [68, 2], master_of_the_lists: [81, 2], lone_banneret: [0, 0.32], warden_of_the_woods: [44, 1.68], lord_of_the_open_plain: [44, 1.92],
+    captain_of_close_support: [73, 2], marshal_of_many_fronts: [3, 0.17], captain_of_sentries: [52, 2], duelling_master: [71, 2], provost_of_stragglers: [154, 2],
+    captain_of_the_common_champion: [68, 2], master_of_the_lists: [95, 2], lone_banneret: [0, 0.32], warden_of_the_woods: [44, 1.68], lord_of_the_open_plain: [44, 1.92],
     reeve_of_the_furrows: [47, 2], captain_of_strangers: [35, 1.68], captain_of_the_high_places: [45, 0.04], master_of_the_four_soils: [99, 2], marshal_of_the_homelands: [79, 2],
     lord_of_the_homesteads: [39, 1.66], captain_of_elbow_room: [31, 1.63], captain_of_the_back_line: [70, 2], captain_of_the_backing_rank: [97, 2], captain_of_neighbours: [87, 2],
     master_of_broken_ground: [49, 2], master_of_the_full_front: [36, 0.79], master_of_the_empty_row: [48, 2], captain_of_the_narrow_way: [62, 1.39], lord_of_the_deep_file: [89, 2],
     marshal_of_the_chosen_file: [96, 2], master_of_the_four_winds: [52, 1.87], lord_of_rows_and_files: [88, 2], marshal_of_the_deep_column: [19, 1.08], marshal_of_the_full_field: [73, 2],
     gilded_marshal: [8, 0], captain_of_companions: [36, 0.51], master_of_introductions: [38, 0.82], adjutant_general: [60, 1.94], captain_of_free_lances: [55, 1.26], marshal_of_ensigns: [18, 0.57],
-    recruiting_captain: [37, 0.35], marshal_of_errantry: [0, 0.64], chief_of_riders: [25, 0.64], captain_of_captains: 0, company_of_four_swords: [20, 0.41], captain_of_the_common_soldier: [40, 1.84],
-    captain_of_raw_levies: [45, 2], marshal_of_numbers: [6, 0], captain_of_matched_pairs: [75, 2], master_of_the_short_roll: [46, 1.85], marshal_of_the_whole_muster: [76, 2], master_of_the_rank_and_file: [70, 2],
+    recruiting_captain: [15, 0.39], marshal_of_errantry: [0, 0.64], chief_of_riders: [25, 0.64], captain_of_captains: 0, company_of_four_swords: [20, 0.41], captain_of_the_common_soldier: [40, 1.84],
+    captain_of_raw_levies: [45, 2], marshal_of_numbers: [13, 0.04], captain_of_matched_pairs: [75, 2], master_of_the_short_roll: [46, 1.85], marshal_of_the_whole_muster: [76, 2], master_of_the_rank_and_file: [70, 2],
     peoples_captain: [86, 2], lord_of_the_endless_levy: [68, 2], captain_of_the_last_word: [17, 1.23], captain_of_even_hours: [35, 1.83], captain_of_the_full_hand: 0, master_of_discards: 0,
     captain_of_patience: [50, 2], marshal_of_choices: [8, 0.1], master_of_second_hands: [5, 0.05], captain_of_changing_drums: [51, 1.65], marshal_of_double_ranks: [0, 0.06],
     far_sighted_marshal: [19, 0.13], captain_of_the_gun_line: 0, master_of_long_fire: 0, captain_of_the_two_batteries: 0, master_of_short_lanes: 0, master_general_of_guns: 0,
-    captain_of_the_diggings: [49, 1.96], captain_of_the_working_party: 0, fortress_marshal: [4, 0.25], warden_of_the_strong_places: [58, 1.28], master_of_equipment: 0, captain_of_the_stores_wagon: 0,
+    captain_of_the_diggings: [49, 1.96], captain_of_the_working_party: 0, fortress_marshal: [13, 0.68], warden_of_the_strong_places: [58, 1.28], master_of_equipment: 0, captain_of_the_stores_wagon: 0,
     marshal_of_the_kit: 0, royal_armourer: 0, aide_with_the_satchel: 0, secretary_at_war: 0, master_of_standing_orders: 0, voice_of_command: [31, 0.76], captain_of_the_waiting_list: [40, 2],
     marshal_of_old_soldiers: [32, 0.5], captain_of_exchanges: 0, captain_of_firm_footing: [23, 1.4], captain_of_second_thoughts: 0, pathfinder_captain: [2, 0], captain_of_shifting_camps: 0,
     master_of_mixed_files: [17, 0.35], master_of_close_quarters: [16, 0.74], great_surveyor: 0,
@@ -83487,6 +83509,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           let r;
           try { r = src.buy(f.picks); } catch (err) { pop.busy = false; sfx('refuse'); app.toast('That cannot be done now'); return; }
           sfx('buy');
+          // (2027-01-03: a free pick put by, Honours of War's Silver, does not keep the Ledger's new second pick from opening)
+          if (!src.ledger && r.store && r.store.ledgerDone && !(run.store || {}).ledgerDone) ledgerBy = false;
           set(r, { goldFrom: g0 });
           backToast(r);
           const rec = (r.log || [])[r.log.length - 1] || {};
