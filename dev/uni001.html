@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="f2bd668d29";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="effc41ff64";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14114,7 +14114,7 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 <!-- 2026-12-30 (trial): the lean screens (L1App.lean): the shared bar under .ttf-lean, the store under .store-lean -->
 <style>
 /*
- * uni001/css/lean.css - 2026-12-30: the lean screens, a trial (L1App.lean; the menu's "Lean screens (trial)"). #stage wears
+ * uni001/css/lean.css - 2026-12-30: the lean screens (L1App.lean; the menu's "Lean screens"). #stage wears
  * .ttf-lean while they are on (app.js applyPrefs). Every selector here holds .ttf-lean, so with the switch off nothing here
  * applies (test/uni001-lean-store.test.js). What every screen shares lives here (the top bar); the store has its own sheet.
  */
@@ -14174,9 +14174,9 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 </style>
 <style>
 /*
- * uni001/css/store-lean.css - 2026-12-30: the lean store, a trial (L1App.lean: the menu's "Lean screens (trial)"; on by default on
- * FFL only). Every rule stands under .store-lean (the store's layer, set by s-store.js drawOne) or on a part only the lean store
- * draws (.ln-*): with the switch off nothing here applies. What leaves the screen here is in the thing's own view (a click on it)
+ * uni001/css/store-lean.css - 2026-12-30: the lean store (L1App.lean: the menu's "Lean screens"; on by default). Every
+ * rule stands under .store-lean (the store's layer, set by s-store.js drawOne) or on a part only the lean store draws
+ * (.ln-*): with the switch off nothing here applies. What leaves the screen here is in the thing's own view (a click on it)
  * and in the help's "The stalls" page.
  */
 /* ---- the notes, the repeated labels, the verbs beside a price ---- */
@@ -89103,8 +89103,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // polish wave 3 (2026-12-11): the end count's pace (settings field 'countSpeed': 'fast' | 'normal'; missing: Normal)
         countSpeedHtml(app.setting('countSpeed') === 'fast') +
         confirmBuysHtml(app.setting('confirmBuys'), ln) +
-        // 2026-12-30 (trial): the lean screens (L1App.lean: on by default on FFL only)
-        (app.lean ? tg('lean', 'Lean screens (trial)', app.lean(), 'Fewer words: click a thing to read it') : '') +
+        // 2026-12-30: the lean screens (L1App.lean: on by default since 2027-01-03)
+        (app.lean ? tg('lean', 'Lean screens', app.lean(), 'Fewer words: click a thing to read it') : '') +
         // (2026-12-12 the Flat board row, portrait only; board pass 2, 2026-12-13, the owner: "drop the flat panel" - the row
         // is gone, the portrait board always tilted; its stored key, L1Phone.FLAT_KEY, is left as it is)
         // 2026-12-12 (owner: "have post fight being able to stay on the board and examine scores as a setting, off by
@@ -93472,6 +93472,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         if (v === undefined) delete o[k]; else o[k] = v;
         wr(own, o);
         if (v === undefined) delete mem[k]; else mem[k] = v;
+      },
+      /** 2027-01-03 (the owner: "make lean UI on by default, set everyone's to on. If they turn it off after, leave it"): once a
+       *  browser (and site), a stored "off" turns on; `leanOn` marks it done, so every choice after it stands. Nothing is switched
+       *  where the mark cannot be kept: it would switch again at every visit. */
+      leanOnce() {
+        const k = 'ttf-uni001:' + (site || '') + 'leanOn';
+        let done = true;
+        try { done = ls.getItem(k) !== null; } catch (e) { /* storage blocked */ }
+        if (!done && wr(k, 1) && mem.leanStore === false) P.set('leanStore', true);
       }
     };
     return P;
@@ -93900,10 +93909,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     applyPrefs();
   };
   /** 2026-12-30 (trial, a playtester: "very dense UI"): the lean screens. THE one question every screen asks: L1App.lean().
-   *  The player's own choice (settings field 'leanStore', its name from when only the store was lean: kept) wins; missing: on
-   *  where the page's address holds /ffl/, off everywhere else. The stage wears .ttf-lean while it is on (show, applyPrefs) and hears
+   *  The player's own choice (settings field 'leanStore', its name from when only the store was lean: kept) wins; missing: on, on every
+   *  page (2027-01-03; was FFL's only, a trial; those who had it off were switched once, makePrefs leanOnce; no page, in node's tests: off). The stage wears .ttf-lean while it is on (show, applyPrefs) and hears
    *  'l1:lean' when it turns: a screen that builds other markup in lean mode redraws itself then. css: css/lean.css. */
-  A.leanDefault = (pathname) => /\/ffl\//.test(String(pathname || ''));
+  A.leanDefault = (pathname) => !!pathname;
   A.lean = () => { const v = pref('leanStore'); return typeof v === 'boolean' ? v : A.leanDefault(typeof location !== 'undefined' && location ? location.pathname : ''); };
   /** The settings' effect on the stage now (reduced motion; the sound's volume and switch). */
   function applyPrefs() {
@@ -94776,6 +94785,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (F && F.ensureDefs) { try { F.ensureDefs(document); } catch (e) { /* presentation only */ } }
     try { prefs = makePrefs(localStorage, SITE); } catch (e) { prefs = makePrefs({ getItem: () => null, setItem() {} }, SITE); }
     prefs.load();
+    prefs.leanOnce();   // (before the first screen: nothing of the full screens shows)
     addEventListener('storage', onStorage);
     ui = store.get(KEY.ui) || {};
     dailyUi = store.get(KEY.dailyUi) || {};
