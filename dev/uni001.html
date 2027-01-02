@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="d85b954561";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="07edc4b955";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21150,9 +21150,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     guns: {
       cards: {
         // uni001 rules 4 (first guesses by size and rarity): the 4-tile Royal Siege Gun up (was 15 / 20 / 30 at three tiles)
-        // (2027-01-02, pass A2: Field was 3 / 4 / 6; Regimental 2 / 3 / 4 and Grand 5 / 7 / 10 of the units touching them, now of every unit in
-        // the formation. One unit holds about 70% of a formation's points, two about 90%: every unit ×3 is worth the strongest ×4.)
-        gg_field: [4, 5, 7], gg_regimental: [3, 4, 5], gg_long: [1, 1, 1], gg_grand: [4, 5, 7], gg_royal: [18, 25, 36]
+        gg_field: [3, 4, 6], gg_regimental: [2, 3, 4], gg_long: [1, 1, 1], gg_grand: [5, 7, 10], gg_royal: [18, 25, 36]
       },
       plus: { gg_long: [0, 1, 2] },
       // pips: the won battles in which it scores to reach level II, then level III (rules 4, the owner: "make guns level
@@ -28499,7 +28497,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  * It is never moved, swapped or copied.
  *
  * At the count (rules.js greatOf, after every unit's final number) it joins one scoring formation it touches and scores its
- * multiple x what it measures (def.of): 'top' the strongest unit in its formation, 'all' every unit in its formation; `run`: once for each empty tile in its lane. No unit's
+ * multiple x what it measures (def.of): 'top' the strongest unit in its formation, 'touch' the units touching it; `run`: once for each empty tile in its lane. No unit's
  * number ever reads a gun. With a card in its lane, or no scoring formation touching it, it scores nothing.
  *
  * Numbers: tun.guns.cards[id], a list by level (I, II, III). Levels: the cards' own pips; a won
@@ -28513,11 +28511,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const L1 = 'Needs a lane of 1 empty tile', L2 = 'Needs a lane of 2 empty tiles';
   C.GREAT_GUNS = Object.freeze([
     D('gg_field', 'Field Battery', 'uncommon', 2, 2, 'top', L2 + '.', 'Scores the strongest unit in its formation, ×{N}.', 'Strongest unit in its formation ×{N}'),
-    D('gg_regimental', 'Regimental Guns', 'uncommon', 2, 2, 'all', L2 + '.', 'Scores every unit in its formation, ×{N}.', 'Every unit in its formation ×{N}'),
+    D('gg_regimental', 'Regimental Guns', 'uncommon', 2, 2, 'touch', L2 + '.', 'Scores the units touching it, ×{N}.', 'Units touching it ×{N}'),
     D('gg_long', 'Long Guns', 'uncommon', 2, 1, 'top', 'Needs a lane of at least 1 empty tile.', 'Scores the strongest unit in its formation, once for each empty tile in its lane{P}.', 'Strongest unit, per empty lane tile{Q}', { run: true }),
     // uni001 rules 4 (2026-12-30, the owner: nine guns, three a rarity, a gun's size its rarity's: 2, 3 and 4 tiles; the other four: lib-guns2.js).
     // The 3 and 4-tile guns need a lane of 1 (were 2): 4 tiles in a line fit every board, 5 the boards from battle 31 on
-    D('gg_grand', 'Grand Battery', 'rare', 3, 1, 'all', L1 + '.', 'Scores every unit in its formation, ×{N}.', 'Every unit in its formation ×{N}'),
+    D('gg_grand', 'Grand Battery', 'rare', 3, 1, 'touch', L1 + '.', 'Scores the units touching it, ×{N}.', 'Units touching it ×{N}'),
     D('gg_royal', 'The Royal Siege Gun', 'legendary', 4, 1, 'top', L1 + '.', 'Scores the strongest unit in its formation, ×{N}.', 'Strongest unit in its formation ×{N}', { legendary: true })
   ]);
   const BY = {};
@@ -28528,7 +28526,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   C.greatGunAdd = (ds) => { C.GREAT_GUNS = Object.freeze(C.GREAT_GUNS.concat(ds.map((d) => (BY[d.id] = Object.freeze(d))))); C.GREAT_GUN_IDS = Object.freeze(C.GREAT_GUNS.map((d) => d.id)); };
   C.isGreatGun = (x) => !!x && x.kind === 'gun';
   /** The one line that explains a lane (the card's detail, Help). */
-  C.GUN_LANE_HELP = 'Its lane is the row of tiles straight ahead of the end it fires from. The tiles it needs must be on the board, not blocked and hold none of your cards.';
+  C.GUN_LANE_HELP = 'Its lane is the row of tiles straight ahead of its front end. The tiles it needs must be on the board, not blocked and hold none of your cards.';
 
   const gunsTun = (T) => (T && T.guns) || (C.TUN_DEFAULT || {}).guns || {};
   C.greatGunTun = gunsTun;
@@ -28686,7 +28684,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (!x.any) return 'Needs a complete formation to join';
     if (slot !== undefined && slot !== null) {
       const i = +slot;
-      if (P[i]) return 'The end it fires from needs an empty tile';
+      if (P[i]) return 'Its front end needs an empty tile';
       if (x.bl.indexOf(i) >= 0) return 'This tile is blocked';
       const ws = DIRS.map((d) => C.gunWhyAt(st, def, i, d, x));
       return ws.some((w) => !w) ? '' : ws.sort((a, b) => depth(b) - depth(a))[0];
@@ -28734,9 +28732,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     T.guns.cards['u1g_' + id] = nums;
     defs.push(Object.assign({ id: 'u1g_' + id, name, rarity, len, lane: 1, of: 'u1', needs: 'Needs a lane of 1 empty tile.', score, short, pick, what, art, u1: true }, rarity === 'legendary' ? { legendary: true } : {}, x || {}));
   };
-  add('saluting_guns', 'Saluting Guns', 'rare', 3, 'gg_regimental', [10, 15, 20], 'Scores the strongest hero on the board, ×{N}.', 'Strongest hero on the board ×{N}', (H) => H.top(Object.keys(H.st.pieces).map(Number).filter((i) => (H.st.pieces[i] || {}).kind === 'hero'), 1), 'The strongest hero on the board', { deckNeeds: 'hero', none: 'No hero stands on the board' });
+  add('saluting_guns', 'Saluting Guns', 'rare', 3, 'gg_regimental', [4, 6, 8], 'Scores the heroes in its formation, ×{N}.', 'Heroes in its formation ×{N}', (H) => H.slots.filter((i) => (H.st.pieces[i] || {}).kind === 'hero'), 'The heroes in its formation', { deckNeeds: 'hero', none: 'Its formation has no hero' });
   add('twin_battery', 'Twin Battery', 'rare', 3, 'gg_grand', [4, 6, 8], 'Scores the two strongest units in its formation, ×{N}.', 'Two strongest units in its formation ×{N}', (H) => H.top(H.slots, 2), 'The two strongest units in its formation');
-  add('thunder_of_kings', 'The Thunder of Kings', 'legendary', 4, 'gg_royal', [9, 12, 17], 'Scores every unit in its formation, ×{N}.', 'Every unit in its formation ×{N}', (H) => H.slots, 'The units in its formation');
+  add('thunder_of_kings', 'The Thunder of Kings', 'legendary', 4, 'gg_royal', [6, 8, 11], 'Scores every unit in its formation, ×{N}.', 'Every unit in its formation ×{N}', (H) => H.slots, 'The units in its formation');
   add('four_sisters', 'The Four Sisters', 'legendary', 4, 'gg_royal', [10, 14, 20], 'Scores the strongest unit of every formation, ×{N}.', 'Strongest unit of every formation ×{N}', (H) => H.all.reduce((a, s) => a.concat(H.top(s, 1)), []), 'The strongest unit of each formation');
 
   C.U1_GUN_IDS = Object.freeze(defs.map((d) => d.id));
@@ -34173,7 +34171,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       for (let k = 0; k < chosen.length; k++) {
         const sl = chosen[k].slots;
         if (!sl.some((s) => g.touch.indexOf(s) >= 0)) continue;
-        let from = (d.u1 ? Array.from(new Set(d.pick(gunHelp(sl, k), g))).sort((a, b) => a - b) : sl).filter(unit);   // (uni001 stage D3: lib-guns2.js, a def's own pick)
+        let from = (d.u1 ? Array.from(new Set(d.pick(gunHelp(sl, k), g))).sort((a, b) => a - b) : d.of === 'touch' ? g.touch : sl).filter(unit);   // (uni001 stage D3: lib-guns2.js, a def's own pick)
         if (d.of === 'top' && from.length > 1) from = [from.reduce((a, b) => (fin[b] > fin[a] ? b : a))];
         if (gunMore > 0) from = from.concat(sl.filter((i) => unit(i) && from.indexOf(i) < 0).sort((a, b) => fin[b] - fin[a] || a - b).slice(0, gunMore));
         if (also.length) from = from.concat(also);
@@ -40432,7 +40430,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   /** one003 rules 15 (2026-12-26): typesIn for the generals that count a type (The Iron King, the Master of Combined Arms) - a
    *  unit that is all four types at once in its formation (The Fourfold Knight: C.allTypesHero; The Juggernaut, every type in
    *  formations: def.everyType) reads OMNI too, as the officers read the Knight. (2027-01-03: the Colour Sergeant
-   *  too, now that he asks for two types or more.) */
+   *  too: each such unit one type more, four at most.) */
   const everyType = (L, s) => { const p = L.piece(s); return !!p && (C.allTypesHero(p) || !!(p.kind === 'unit' && p.legend && (LIB.libUnit(p.legend) || {}).everyType)); };
   const typesAll = (L, x) => typesIn(L, x).map((t, k) => (everyType(L, typed(L, x)[k]) ? OMNI : t));
   /** A hook's answer as one factor (a number, {v} or a list of them; anything else ×1), as rules.js mulParts reads it. */
@@ -40530,10 +40528,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['b2_siege_royal', 'The Siege Royal', 'legendary', 3, 'Units in a row with War Machines gain ×{N}.', [4, 6, 10]],
     ['b2_captain_of_honour', 'Captain of Honour', 'common', 4, 'Your largest formation gains ×{N}.', [2, 3, 4.5]],
     ['b2_drum_major', 'Drum-Major', 'common', 4, 'When you complete a formation, your next hand has {N} more cards.', [2, 3, 4]],
-    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation of two or more unit types gains ×{N}.', [3.5, 5, 8]],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: of only two)
+    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation gains ×{N} for each unit type in it beyond the first.', [1.6, 1.9, 2.3]],   // (2027-01-03, the owner: "add mult per additional unit type beyond 1, and start lower"; was two or more types, ×3.5 / 5 / 8)
       // (uni001 rules 2, 2026-12-29, the owner: was 6 / 9 / 15)
     ['b2_brigadier', 'Brigadier', 'rare', 4, 'A formation of five or more units gains ×{N}.', [6, 9, 15]],
-    ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest formation gains ×{N} for each different unit type in it.', [1.5, 1.7, 1.9]],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was 1.3 / 1.5 / 1.8)
+    ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest formation gains ×{N} for each unit type in it beyond the first.', [1.7, 2, 2.4]],   // (2027-01-03, the owner: "add mult per additional unit type beyond 1, and start lower"; was each type, the first too, ×1.5 / 1.7 / 1.9)
     ['b2_field_marshal', 'The Field Marshal', 'legendary', 4, 'Units in your largest formation are every unit type, and gain ×{N}. Any officer may join a unit in it.', [2, 3, 4]],
     // one003 rules 4 (tasks/one003-plan.md C, the cards that feed the formation's upgrades past 8 units; tasks/generals89/cats.js):
     // experience for the formation (Run.topGroupsOf 'gen:banner', a won battle's)
@@ -40688,10 +40686,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // one002 rules 4: a group that stands for the first time after a play (rules.js endPlay drumNew: a scoring group of tiles not
     // seen yet this battle) - the next hand holds N more cards (once a play, 6 at most as every hand); no score rule
     b2_drum_major: { short: 'Formation: next hand +{N}', art: 'mustering', step: 'turns', drumMajor: true },
-    b2_colour_sergeant: { short: 'Mixed formations ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesAll(L, x); return new Set(ts.filter((t) => t !== OMNI)).size + ts.filter((t) => t === OMNI).length >= 2; }, me.N) } },
+    b2_colour_sergeant: { short: 'Mixed, per extra type ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => { const x = groupOf(L, i); if (!x) return 1; const ts = typesAll(L, x); return pow(me.N, Math.min(C.TYPES.length, new Set(ts.filter((t) => t >= 0)).size + ts.filter((t) => t === OMNI).length) - 1); } } },
     b2_brigadier: { short: 'Formations of 5 or more ×{N}', art: 'parade_marshal', r: { memb: (L, me, i) => groupX(L, i, (x) => x.slots.length >= 5, me.N) } },
-    b2_master_of_combined_arms: { short: 'Formation, per type ×{N}', art: 'mixed_ranks',
-      r: { memb: (L, me, i) => { const x = (L.instances || []).find((g) => g.slots.indexOf(i) >= 0 || (g.guns && g.guns.indexOf(i) >= 0)); if (!x) return 1; const ts = typesAll(L, x); return pow(me.N, ts.indexOf(OMNI) >= 0 ? C.TYPES.length : new Set(ts.filter((t) => t >= 0)).size); } } },
+    b2_master_of_combined_arms: { short: 'Largest, per extra type ×{N}', art: 'mixed_ranks',
+      r: { memb: (L, me, i) => { const x = (L.instances || []).find((g) => g.slots.indexOf(i) >= 0 || (g.guns && g.guns.indexOf(i) >= 0)); if (!x) return 1; const ts = typesAll(L, x); return pow(me.N, (ts.indexOf(OMNI) >= 0 ? C.TYPES.length : new Set(ts.filter((t) => t >= 0)).size) - 1); } } },
     // every type: the units of the largest group (L.instances, decided on their real types first) count as every type for
     // everything read after the groups (rules.js fmOmni: L.omniX - L.is, the memb, battle and final rules, the type objectives);
     // the other generals' `mult` rules (worked out before the groups) are read again for them here, as the type they suit best:
@@ -41145,7 +41143,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_captain_of_the_first_stand', 'Captain of the First Stand', 'common', 5, 'Your largest formation gains ×{N}.', [2.5,4,6], 'b2_rolling_thunder'],
     ['u1_captain_of_detachments', 'Captain of Detachments', 'uncommon', 8, 'If all four unit types are on the board, battle total ×{N}.', [4,6,9], 'b2_living_line'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: two or more formations, each ×3 / 4.5 / 7)
     ['u1_master_of_echelons', 'Master of Echelons', 'uncommon', 5, 'If every unit is in a formation, each formation gains ×{N}.', [4,6,9], 'b2_disciplinarian'],
-    ['u1_marshal_of_posts', 'Marshal of Posts', 'rare', 8, 'Battle total ×{N} for each unit type on the board.', [1.4,1.5,1.7], 'b2_living_line'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: the largest formation, ×1.5 / 1.75 / 2 for each other one)
+    ['u1_marshal_of_posts', 'Marshal of Posts', 'rare', 8, 'Battle total ×{N} for each unit type on the board beyond the first.', [1.6,1.8,2.1], 'b2_living_line'],   // (2027-01-03, the owner: "add mult per additional unit type beyond 1, and start lower"; was each type, the first too, ×1.4 / 1.5 / 1.7)
     ['u1_captain_of_close_support', 'Captain of Close Support', 'rare', 5, 'A formation that touches another formation gains ×{N}.', [4,6,9], 'b2_captain_of_supports'],
     ['u1_marshal_of_many_fronts', 'The Marshal of Many Fronts', 'legendary', 5, 'Your {N} smallest formations score the × of your largest.', [1,2,3], 'b2_hydra_marshal'],
     ['u1_captain_of_sentries', 'Captain of Sentries', 'common', 6, 'Units touching at most one unit gain ×{N}.', [3,4.5,7], 'b2_master_of_the_gaps'],
@@ -41345,7 +41343,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_captain_of_the_first_stand: { short: 'Your largest formation ×{N}', like: 'b2_captain_of_honour', hint: ['form'], r: mainPer(() => 1) },
     u1_captain_of_detachments: { short: 'All four types: ×{N}', like: 'b2_company_of_peers', hint: ['place', 'all four unit types on the board'], r: totalIf((L) => typesOn(L) >= C.TYPES.length) },
     u1_master_of_echelons: { short: 'All in formation: each ×{N}', like: 'b2_captain_of_supports', hint: ['place', 'every unit in a formation'], r: formIf((L) => units(L).every((i) => !!groupOf(L, i))) },
-    u1_marshal_of_posts: { short: 'Total, per unit type ×{N}', like: 'b2_company_of_peers', hint: ['place', 'several unit types on the board'], r: totalPer(typesOn) },
+    u1_marshal_of_posts: { short: 'Total, per extra type ×{N}', like: 'b2_company_of_peers', hint: ['place', 'several unit types on the board'], r: totalPer((L) => typesOn(L) - 1) },
     u1_captain_of_close_support: { short: 'Formations touching ×{N}', hint: ['place', 'formations touching each other'], r: formIf((L, x) => groups(L).some((y) => y !== x && meet(L, x, y))) },
     u1_marshal_of_many_fronts: { short: 'Smallest score as largest: {N}', desc: 'Your {W} the × of your largest.', words: ['smallest formation scores', 'two smallest formations score', 'three smallest formations score'], hint: ['place', 'formations of different sizes'],
       r: { memb: (L, me, i) => {
@@ -42314,72 +42312,74 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // count (5 units, 4 of his type, 2 heroes, all four types); heightened ground and the strict conditions a tier up; the
   // legendaries as the owner's brief (the Lord of the Arsenal ×2.5 his old number); the two experience officers unchanged.
   // Old numbers: git show HEAD~:uni001/js/lib-officers3.js (rules 9).
+  // (uni001, 2027-01-03, no bump, the owner: "individual officers ... need a down-tuning in general for their growth steps": every step
+  // halved, to two decimals, level 1 as it was; the three hero officers ×1.5 / ×2 / ×2, +0.15. tasks/2027-01-03-officer-steps.md)
   // [id, name, type, rarity, fam, k, base, up, art, short, text, badge]
   const SET = [
-    ['o3_lance_sergeant', 'Lance-Sergeant', 'inf', 'common', 'own', null, 2, 0.5, 'gate_captain', 'Infantry in his formation ×{N}', 'Infantry in his formation gain ×{N}.', null],
-    ['o3_colour_bearer', 'Colour-Bearer', 'inf', 'common', 'basic', null, 2.5, 0.6, 'ensign', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
-    ['o3_file_closer', 'File Closer', 'inf', 'common', 'host', null, 3, 0.7, 'rear_officer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
-    ['o3_captain_of_pikes', 'Captain of Pikes', 'inf', 'common', 'bigOwn', 6, 4, 1, 'provost', 'Infantry, if 6 units or more ×{N}', 'If his formation has 6 or more units, its Infantry gain ×{N}.', null],
-    ['o3_verderer', 'Verderer', 'inf', 'common', 'home', null, 2.5, 0.6, 'quarter_sgt', 'Infantry on home ground ×{N}', 'Infantry on home ground in his formation gain ×{N}.', null],
-    ['o3_ridge_sergeant', 'Ridge Sergeant', 'inf', 'common', 'high', null, 4, 1, 'drummer', 'Infantry on heightened ground ×{N}', 'Infantry on heightened ground in his formation gain ×{N}.', null],
-    ['o3_muster_master', 'Muster-Master', 'inf', 'uncommon', 'perUnitX', null, 1.12, 0.02, 'recruiting_officer', 'His formation\'s ×, per unit ×{N}', 'His formation gains ×{N} for each unit in it.', null],
-    ['o3_town_major', 'Town Major', 'inf', 'uncommon', 'formX', null, 1.8, 0.2, 'drill_corporal', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_lance_sergeant', 'Lance-Sergeant', 'inf', 'common', 'own', null, 2, 0.25, 'gate_captain', 'Infantry in his formation ×{N}', 'Infantry in his formation gain ×{N}.', null],
+    ['o3_colour_bearer', 'Colour-Bearer', 'inf', 'common', 'basic', null, 2.5, 0.3, 'ensign', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
+    ['o3_file_closer', 'File Closer', 'inf', 'common', 'host', null, 3, 0.35, 'rear_officer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
+    ['o3_captain_of_pikes', 'Captain of Pikes', 'inf', 'common', 'bigOwn', 6, 4, 0.5, 'provost', 'Infantry, if 6 units or more ×{N}', 'If his formation has 6 or more units, its Infantry gain ×{N}.', null],
+    ['o3_verderer', 'Verderer', 'inf', 'common', 'home', null, 2.5, 0.3, 'quarter_sgt', 'Infantry on home ground ×{N}', 'Infantry on home ground in his formation gain ×{N}.', null],
+    ['o3_ridge_sergeant', 'Ridge Sergeant', 'inf', 'common', 'high', null, 4, 0.5, 'drummer', 'Infantry on heightened ground ×{N}', 'Infantry on heightened ground in his formation gain ×{N}.', null],
+    ['o3_muster_master', 'Muster-Master', 'inf', 'uncommon', 'perUnitX', null, 1.12, 0.01, 'recruiting_officer', 'His formation\'s ×, per unit ×{N}', 'His formation gains ×{N} for each unit in it.', null],
+    ['o3_town_major', 'Town Major', 'inf', 'uncommon', 'formX', null, 1.8, 0.1, 'drill_corporal', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
     ['o3_drill_corporal', 'Drill Corporal', 'inf', 'uncommon', 'xp', null, 1, 0, 'iron_sgt', 'Win: formation experience', 'When you win, his formation gains 1 more experience.', '+1'],
-    ['o3_captain_of_halberds', 'Captain of Halberds', 'inf', 'uncommon', 'pure', null, 3.5, 0.8, 'rival_officer', 'A mostly-Infantry formation ×{N}', 'If most of his formation is Infantry, it gains ×{N}.', null],
-    ['o3_officer_of_the_day', 'Officer of the Day', 'inf', 'uncommon', 'firstOwn', null, 5.5, 1.1, 'chaplain', 'His unit on turn 1: Infantry ×{N}', 'If his unit was played on the first turn, his formation\'s Infantry gain ×{N}.', null],
-    ['o3_corporal_of_the_guard', 'Corporal of the Guard', 'inf', 'rare', 'perOwn', null, 0.7, 0.2, 'rallying_officer', 'Infantry, per Infantry unit +{N}', 'Infantry in his formation gain +{N} to their × for each Infantry unit in it.', '+{N}'],
-    ['o3_knight_banneret', 'Knight Banneret', 'inf', 'rare', 'host', null, 5, 1.2, 'kingsguard_cpt', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
-    ['o3_major_of_foot', 'Major of Foot', 'inf', 'rare', 'bigOwn', 8, 7, 1.6, 'siege_officer', 'Infantry, if 8 units or more ×{N}', 'If his formation has 8 or more units, its Infantry gain ×{N}.', null],
-    ['o3_captain_of_the_square', 'Captain of the Square', 'inf', 'rare', 'formX', null, 2, 0.3, 'lean_cpt', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
-    ['o3_constable_of_the_realm', 'The Constable of the Realm', 'inf', 'legendary', 'legInf', null, 1.2, 0.03, 'leg_lord_protector', 'His formation, per unit in it ×{N}', 'His formation gains ×{N} for each unit in it.', null],
-    ['o3_centenar_of_archers', 'Centenar of Archers', 'arc', 'common', 'own', null, 2, 0.5, 'watch_officer', 'Archers in his formation ×{N}', 'Archers in his formation gain ×{N}.', null],
-    ['o3_equerry', 'Equerry', 'arc', 'common', 'heroes', null, 4, 1, 'mentor', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
-    ['o3_yeoman_of_the_guard', 'Yeoman of the Guard', 'arc', 'common', 'heroHost', null, 6, 1.4, 'pair_sgt', 'The hero he rides ×{N}', 'A hero he rides gains ×{N}.', null],
-    ['o3_hill_captain', 'Hill Captain', 'arc', 'common', 'home', null, 4, 1, 'woodward', 'Archers on home ground ×{N}', 'Archers on home ground in his formation gain ×{N}.', null],
-    ['o3_lookout_captain', 'Lookout Captain', 'arc', 'common', 'high', null, 4, 1, 'tower_officer', 'Archers on heightened ground ×{N}', 'Archers on heightened ground in his formation gain ×{N}.', null],
-    ['o3_keeper_of_the_arrows', 'Keeper of the Arrows', 'arc', 'common', 'marked', null, 6, 1.5, 'picket_officer', 'Marked units in his formation ×{N}', 'Marked units in his formation gain ×{N}.', null],
-    ['o3_gentleman_at_arms', 'Gentleman-at-Arms', 'arc', 'uncommon', 'perHeroOwn', null, 2, 0.25, 'signal_officer', 'Archers, per hero in formation +{N}', 'Archers in his formation gain +{N} to their × for each hero in it.', '+{N}'],
-    ['o3_captain_of_the_last_volley', 'Captain of the Last Volley', 'arc', 'uncommon', 'lastOwn', null, 5.5, 1.1, 'conductor', 'His unit on last turn: Archers ×{N}', 'If his unit was played on the last turn, his formation\'s Archers gain ×{N}.', null],
-    ['o3_sergeant_of_bowmen', 'Sergeant of Bowmen', 'arc', 'uncommon', 'basic', null, 5.5, 1.1, 'clerk', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
-    ['o3_staff_captain', 'Staff Captain', 'arc', 'uncommon', 'perType', null, 1.3, 0.05, 'corps_captain', 'His formation, per type in it ×{N}', 'His formation gains ×{N} for each unit type in it.', null],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was 1.16, +0.03 a level)
+    ['o3_captain_of_halberds', 'Captain of Halberds', 'inf', 'uncommon', 'pure', null, 3.5, 0.4, 'rival_officer', 'A mostly-Infantry formation ×{N}', 'If most of his formation is Infantry, it gains ×{N}.', null],
+    ['o3_officer_of_the_day', 'Officer of the Day', 'inf', 'uncommon', 'firstOwn', null, 5.5, 0.55, 'chaplain', 'His unit on turn 1: Infantry ×{N}', 'If his unit was played on the first turn, his formation\'s Infantry gain ×{N}.', null],
+    ['o3_corporal_of_the_guard', 'Corporal of the Guard', 'inf', 'rare', 'perOwn', null, 0.7, 0.1, 'rallying_officer', 'Infantry, per Infantry unit +{N}', 'Infantry in his formation gain +{N} to their × for each Infantry unit in it.', '+{N}'],
+    ['o3_knight_banneret', 'Knight Banneret', 'inf', 'rare', 'host', null, 5, 0.6, 'kingsguard_cpt', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
+    ['o3_major_of_foot', 'Major of Foot', 'inf', 'rare', 'bigOwn', 8, 7, 0.8, 'siege_officer', 'Infantry, if 8 units or more ×{N}', 'If his formation has 8 or more units, its Infantry gain ×{N}.', null],
+    ['o3_captain_of_the_square', 'Captain of the Square', 'inf', 'rare', 'formX', null, 2, 0.15, 'lean_cpt', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_constable_of_the_realm', 'The Constable of the Realm', 'inf', 'legendary', 'legInf', null, 1.2, 0.02, 'leg_lord_protector', 'His formation, per unit in it ×{N}', 'His formation gains ×{N} for each unit in it.', null],
+    ['o3_centenar_of_archers', 'Centenar of Archers', 'arc', 'common', 'own', null, 2, 0.25, 'watch_officer', 'Archers in his formation ×{N}', 'Archers in his formation gain ×{N}.', null],
+    ['o3_equerry', 'Equerry', 'arc', 'common', 'heroes', null, 1.5, 0.15, 'mentor', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
+    ['o3_yeoman_of_the_guard', 'Yeoman of the Guard', 'arc', 'common', 'heroHost', null, 6, 0.7, 'pair_sgt', 'The hero he rides ×{N}', 'A hero he rides gains ×{N}.', null],
+    ['o3_hill_captain', 'Hill Captain', 'arc', 'common', 'home', null, 4, 0.5, 'woodward', 'Archers on home ground ×{N}', 'Archers on home ground in his formation gain ×{N}.', null],
+    ['o3_lookout_captain', 'Lookout Captain', 'arc', 'common', 'high', null, 4, 0.5, 'tower_officer', 'Archers on heightened ground ×{N}', 'Archers on heightened ground in his formation gain ×{N}.', null],
+    ['o3_keeper_of_the_arrows', 'Keeper of the Arrows', 'arc', 'common', 'marked', null, 6, 0.75, 'picket_officer', 'Marked units in his formation ×{N}', 'Marked units in his formation gain ×{N}.', null],
+    ['o3_gentleman_at_arms', 'Gentleman-at-Arms', 'arc', 'uncommon', 'perHeroOwn', null, 2, 0.12, 'signal_officer', 'Archers, per hero in formation +{N}', 'Archers in his formation gain +{N} to their × for each hero in it.', '+{N}'],
+    ['o3_captain_of_the_last_volley', 'Captain of the Last Volley', 'arc', 'uncommon', 'lastOwn', null, 5.5, 0.55, 'conductor', 'His unit on last turn: Archers ×{N}', 'If his unit was played on the last turn, his formation\'s Archers gain ×{N}.', null],
+    ['o3_sergeant_of_bowmen', 'Sergeant of Bowmen', 'arc', 'uncommon', 'basic', null, 5.5, 0.55, 'clerk', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
+    ['o3_staff_captain', 'Staff Captain', 'arc', 'uncommon', 'perType', null, 1.45, 0.05, 'corps_captain', 'His formation, per extra type ×{N}', 'His formation gains ×{N} for each unit type in it beyond the first.', null],   // (2027-01-03, the owner: "add mult per additional unit type beyond 1, and start lower"; was each type, the first too, ×1.3)
     ['o3_master_of_exercises', 'Master of Exercises', 'arc', 'uncommon', 'xp', null, 1, 0, 'commissary', 'Win: formation experience', 'When you win, his formation gains 1 more experience.', '+1'],
-    ['o3_captain_of_the_household', 'Captain of the Household', 'arc', 'rare', 'heroes', null, 7, 1.6, 'bannerman', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
-    ['o3_master_bowman', 'Master Bowman', 'arc', 'rare', 'host', null, 5, 1.2, 'hard_bowmaster', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
-    ['o3_captain_of_the_escort', 'Captain of the Escort', 'arc', 'rare', 'hostPerHero', null, 3.5, 0.3, 'master_of_few', 'His unit, per formation hero +{N}', 'The unit he rides gains +{N} to its × for each hero in his formation.', '+{N}'],
-    ['o3_captain_of_longbows', 'Captain of Longbows', 'arc', 'rare', 'formX', null, 2, 0.3, 'aide_de_camp', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
-    ['o3_master_of_the_kings_bows', 'The Master of the King\'s Bows', 'arc', 'legendary', 'legArc', null, 1.8, 0.13, 'bowmaster_royal', 'Heroes, per hero in formation +{N}', 'Every hero in his formation gains +{N} to its × for each hero in it.', '+{N}'],
-    ['o3_cornet', 'Cornet', 'cav', 'common', 'own', null, 2, 0.5, 'bugler', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
-    ['o3_trumpeter', 'Trumpeter', 'cav', 'common', 'formX', null, 1.5, 0.2, 'supply_sgt', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
-    ['o3_captain_of_light_horse', 'Captain of Light Horse', 'cav', 'common', 'own', null, 2.2, 0.5, 'forager', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
-    ['o3_riding_master', 'Riding-Master', 'cav', 'common', 'home', null, 2.5, 0.6, 'lieutenant', 'Cavalry on home ground ×{N}', 'Cavalry on home ground in his formation gain ×{N}.', null],
-    ['o3_scout_of_the_heights', 'Scout of the Heights', 'cav', 'common', 'high', null, 4, 1, 'ranger_officer', 'Cavalry on heightened ground ×{N}', 'Cavalry on heightened ground in his formation gain ×{N}.', null],
-    ['o3_vedette', 'Vedette', 'cav', 'common', 'lastHost', null, 6, 1.4, 'point_officer', 'His unit, if played last turn ×{N}', 'If his unit was played on the last turn, it gains ×{N}.', null],
-    ['o3_sergeant_of_dragoons', 'Sergeant of Dragoons', 'cav', 'uncommon', 'basic', null, 3, 0.7, 'inspector', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
-    ['o3_captain_of_hobelars', 'Captain of Hobelars', 'cav', 'uncommon', 'perOtherType', null, 1.44, 0.08, 'reserve_cpt', 'Cavalry, per other type ×{N}', 'Cavalry in his formation gain ×{N} for each other type in it.', null],
-    ['o3_guidon', 'Guidon', 'cav', 'uncommon', 'host', null, 4, 0.8, 'diagonal_lancer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
-    ['o3_captain_of_the_light_troop', 'Captain of the Light Troop', 'cav', 'uncommon', 'smallX', 5, 2, 0.3, 'advance_cpt', 'Formation\'s ×, if 5 or fewer ×{N}', 'If his formation has 5 units or fewer, it gains ×{N}.', null],
-    ['o3_captain_of_the_advance_guard', 'Captain of the Advance Guard', 'cav', 'uncommon', 'own', null, 2.75, 0.55, 'remount_officer', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
-    ['o3_knight_captain', 'Knight-Captain', 'cav', 'rare', 'own', null, 3.5, 0.8, 'horse_marshal', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
-    ['o3_captain_of_cuirassiers', 'Captain of Cuirassiers', 'cav', 'rare', 'perOwn', null, 0.7, 0.2, 'spymaster', 'Cavalry, per Cavalry unit +{N}', 'Cavalry in his formation gain +{N} to their × for each Cavalry unit in it.', '+{N}'],
-    ['o3_captain_of_all_arms', 'Captain of All Arms', 'cav', 'rare', 'allFour', null, 4, 0.6, 'captain_general', 'A formation of all four types ×{N}', 'If his formation holds all four unit types, it gains ×{N}.', null],
-    ['o3_captain_of_the_pursuit', 'Captain of the Pursuit', 'cav', 'rare', 'lastOwn', null, 7, 1.6, 'field_commander', 'His unit on last turn: Cavalry ×{N}', 'If his unit was played on the last turn, his formation\'s Cavalry gain ×{N}.', null],
-    ['o3_grand_equerry', 'The Grand Equerry', 'cav', 'legendary', 'legCav', null, 2, 0.3, 'grand_constable', 'Other officers twice; formation ×{N}', 'His formation gains ×{N}, and other officers in it count twice.', null],
-    ['o3_engine_sergeant', 'Engine Sergeant', 'mac', 'common', 'own', null, 2, 0.5, 'battery_cpt', 'War Machines in his formation ×{N}', 'War Machines in his formation gain ×{N}.', null],
-    ['o3_ram_master', 'Ram Master', 'mac', 'common', 'host', null, 3, 0.7, 'master_gunner', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
-    ['o3_clerk_of_the_ordnance', 'Clerk of the Ordnance', 'mac', 'common', 'formX', null, 1.5, 0.2, 'ranging_officer', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
-    ['o3_captain_of_pioneers', 'Captain of Pioneers', 'mac', 'common', 'home', null, 4, 1, 'spotter', 'War Machines on home ground ×{N}', 'War Machines on home ground in his formation gain ×{N}.', null],
-    ['o3_captain_of_the_mound', 'Captain of the Mound', 'mac', 'common', 'high', null, 4, 1, 'crew_sgt', 'Machines on heightened ground ×{N}', 'War Machines on heightened ground in his formation gain ×{N}.', null],
-    ['o3_sergeant_of_carpenters', 'Sergeant of Carpenters', 'mac', 'common', 'basic', null, 4, 1, 'wagon_master', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
-    ['o3_petardier', 'Petardier', 'mac', 'uncommon', 'basicHost', null, 8, 1.6, 'engine_cpt', 'The basic unit he rides ×{N}', 'A basic unit he rides gains ×{N}.', null],
-    ['o3_captain_of_trebuchets', 'Captain of Trebuchets', 'mac', 'uncommon', 'formX', null, 1.8, 0.2, 'master_artificer', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
-    ['o3_captain_of_the_park', 'Captain of the Park', 'mac', 'uncommon', 'pure', null, 3.5, 0.8, 'provisioner', 'A mostly-War Machines formation ×{N}', 'If most of his formation is War Machines, it gains ×{N}.', null],
-    ['o3_master_of_the_siege_train', 'Master of the Siege Train', 'mac', 'uncommon', 'own', null, 2.75, 0.55, 'trapper_cpt', 'War Machines in his formation ×{N}', 'War Machines in his formation gain ×{N}.', null],
-    ['o3_firemaster', 'Firemaster', 'mac', 'uncommon', 'loneHost', null, 5, 1.2, 'grand_bombardier', 'His unit, the only War Machine ×{N}', 'If he rides the only War Machines unit in his formation, it gains ×{N}.', null],
-    ['o3_master_wright', 'Master Wright', 'mac', 'rare', 'host', null, 5, 1.2, 'chief_artificer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
-    ['o3_comptroller_of_engines', 'Comptroller of Engines', 'mac', 'rare', 'formX', null, 2, 0.3, 'master_engines', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
-    ['o3_keeper_of_the_great_engines', 'Keeper of the Great Engines', 'mac', 'rare', 'hostPerUnit', null, 0.7, 0.2, 'grand_bombardier', 'His unit, per formation unit +{N}', 'The unit he rides gains +{N} to its × for each unit in his formation.', '+{N}'],
-    ['o3_captain_of_siegeworks', 'Captain of Siegeworks', 'mac', 'rare', 'heroes', null, 7, 1.6, 'engine_cpt', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
-    ['o3_lord_of_the_arsenal', 'The Lord of the Arsenal', 'mac', 'legendary', 'legMac', null, 3.8, 0.4, 'engineer_general', 'All at his unit\'s power; his unit ×{N}', 'His formation fights at the power of the unit he rides, which gains ×{N}.', null]
+    ['o3_captain_of_the_household', 'Captain of the Household', 'arc', 'rare', 'heroes', null, 2, 0.15, 'bannerman', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
+    ['o3_master_bowman', 'Master Bowman', 'arc', 'rare', 'host', null, 5, 0.6, 'hard_bowmaster', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
+    ['o3_captain_of_the_escort', 'Captain of the Escort', 'arc', 'rare', 'hostPerHero', null, 3.5, 0.15, 'master_of_few', 'His unit, per formation hero +{N}', 'The unit he rides gains +{N} to its × for each hero in his formation.', '+{N}'],
+    ['o3_captain_of_longbows', 'Captain of Longbows', 'arc', 'rare', 'formX', null, 2, 0.15, 'aide_de_camp', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_master_of_the_kings_bows', 'The Master of the King\'s Bows', 'arc', 'legendary', 'legArc', null, 1.8, 0.06, 'bowmaster_royal', 'Heroes, per hero in formation +{N}', 'Every hero in his formation gains +{N} to its × for each hero in it.', '+{N}'],
+    ['o3_cornet', 'Cornet', 'cav', 'common', 'own', null, 2, 0.25, 'bugler', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
+    ['o3_trumpeter', 'Trumpeter', 'cav', 'common', 'formX', null, 1.5, 0.1, 'supply_sgt', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_captain_of_light_horse', 'Captain of Light Horse', 'cav', 'common', 'own', null, 2.2, 0.25, 'forager', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
+    ['o3_riding_master', 'Riding-Master', 'cav', 'common', 'home', null, 2.5, 0.3, 'lieutenant', 'Cavalry on home ground ×{N}', 'Cavalry on home ground in his formation gain ×{N}.', null],
+    ['o3_scout_of_the_heights', 'Scout of the Heights', 'cav', 'common', 'high', null, 4, 0.5, 'ranger_officer', 'Cavalry on heightened ground ×{N}', 'Cavalry on heightened ground in his formation gain ×{N}.', null],
+    ['o3_vedette', 'Vedette', 'cav', 'common', 'lastHost', null, 6, 0.7, 'point_officer', 'His unit, if played last turn ×{N}', 'If his unit was played on the last turn, it gains ×{N}.', null],
+    ['o3_sergeant_of_dragoons', 'Sergeant of Dragoons', 'cav', 'uncommon', 'basic', null, 3, 0.35, 'inspector', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
+    ['o3_captain_of_hobelars', 'Captain of Hobelars', 'cav', 'uncommon', 'perOtherType', null, 1.44, 0.04, 'reserve_cpt', 'Cavalry, per other type ×{N}', 'Cavalry in his formation gain ×{N} for each other type in it.', null],
+    ['o3_guidon', 'Guidon', 'cav', 'uncommon', 'host', null, 4, 0.4, 'diagonal_lancer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
+    ['o3_captain_of_the_light_troop', 'Captain of the Light Troop', 'cav', 'uncommon', 'smallX', 5, 2, 0.15, 'advance_cpt', 'Formation\'s ×, if 5 or fewer ×{N}', 'If his formation has 5 units or fewer, it gains ×{N}.', null],
+    ['o3_captain_of_the_advance_guard', 'Captain of the Advance Guard', 'cav', 'uncommon', 'own', null, 2.75, 0.25, 'remount_officer', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
+    ['o3_knight_captain', 'Knight-Captain', 'cav', 'rare', 'own', null, 3.5, 0.4, 'horse_marshal', 'Cavalry in his formation ×{N}', 'Cavalry in his formation gain ×{N}.', null],
+    ['o3_captain_of_cuirassiers', 'Captain of Cuirassiers', 'cav', 'rare', 'perOwn', null, 0.7, 0.1, 'spymaster', 'Cavalry, per Cavalry unit +{N}', 'Cavalry in his formation gain +{N} to their × for each Cavalry unit in it.', '+{N}'],
+    ['o3_captain_of_all_arms', 'Captain of All Arms', 'cav', 'rare', 'allFour', null, 4, 0.3, 'captain_general', 'A formation of all four types ×{N}', 'If his formation holds all four unit types, it gains ×{N}.', null],
+    ['o3_captain_of_the_pursuit', 'Captain of the Pursuit', 'cav', 'rare', 'lastOwn', null, 7, 0.8, 'field_commander', 'His unit on last turn: Cavalry ×{N}', 'If his unit was played on the last turn, his formation\'s Cavalry gain ×{N}.', null],
+    ['o3_grand_equerry', 'The Grand Equerry', 'cav', 'legendary', 'legCav', null, 2, 0.15, 'grand_constable', 'Other officers twice; formation ×{N}', 'His formation gains ×{N}, and other officers in it count twice.', null],
+    ['o3_engine_sergeant', 'Engine Sergeant', 'mac', 'common', 'own', null, 2, 0.25, 'battery_cpt', 'War Machines in his formation ×{N}', 'War Machines in his formation gain ×{N}.', null],
+    ['o3_ram_master', 'Ram Master', 'mac', 'common', 'host', null, 3, 0.35, 'master_gunner', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
+    ['o3_clerk_of_the_ordnance', 'Clerk of the Ordnance', 'mac', 'common', 'formX', null, 1.5, 0.1, 'ranging_officer', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_captain_of_pioneers', 'Captain of Pioneers', 'mac', 'common', 'home', null, 4, 0.5, 'spotter', 'War Machines on home ground ×{N}', 'War Machines on home ground in his formation gain ×{N}.', null],
+    ['o3_captain_of_the_mound', 'Captain of the Mound', 'mac', 'common', 'high', null, 4, 0.5, 'crew_sgt', 'Machines on heightened ground ×{N}', 'War Machines on heightened ground in his formation gain ×{N}.', null],
+    ['o3_sergeant_of_carpenters', 'Sergeant of Carpenters', 'mac', 'common', 'basic', null, 4, 0.5, 'wagon_master', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
+    ['o3_petardier', 'Petardier', 'mac', 'uncommon', 'basicHost', null, 8, 0.8, 'engine_cpt', 'The basic unit he rides ×{N}', 'A basic unit he rides gains ×{N}.', null],
+    ['o3_captain_of_trebuchets', 'Captain of Trebuchets', 'mac', 'uncommon', 'formX', null, 1.8, 0.1, 'master_artificer', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_captain_of_the_park', 'Captain of the Park', 'mac', 'uncommon', 'pure', null, 3.5, 0.4, 'provisioner', 'A mostly-War Machines formation ×{N}', 'If most of his formation is War Machines, it gains ×{N}.', null],
+    ['o3_master_of_the_siege_train', 'Master of the Siege Train', 'mac', 'uncommon', 'own', null, 2.75, 0.25, 'trapper_cpt', 'War Machines in his formation ×{N}', 'War Machines in his formation gain ×{N}.', null],
+    ['o3_firemaster', 'Firemaster', 'mac', 'uncommon', 'loneHost', null, 5, 0.6, 'grand_bombardier', 'His unit, the only War Machine ×{N}', 'If he rides the only War Machines unit in his formation, it gains ×{N}.', null],
+    ['o3_master_wright', 'Master Wright', 'mac', 'rare', 'host', null, 5, 0.6, 'chief_artificer', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
+    ['o3_comptroller_of_engines', 'Comptroller of Engines', 'mac', 'rare', 'formX', null, 2, 0.15, 'master_engines', 'His formation\'s × ×{N}', 'His formation gains ×{N}.', null],
+    ['o3_keeper_of_the_great_engines', 'Keeper of the Great Engines', 'mac', 'rare', 'hostPerUnit', null, 0.7, 0.1, 'grand_bombardier', 'His unit, per formation unit +{N}', 'The unit he rides gains +{N} to its × for each unit in his formation.', '+{N}'],
+    ['o3_captain_of_siegeworks', 'Captain of Siegeworks', 'mac', 'rare', 'heroes', null, 2, 0.15, 'engine_cpt', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
+    ['o3_lord_of_the_arsenal', 'The Lord of the Arsenal', 'mac', 'legendary', 'legMac', null, 3.8, 0.2, 'engineer_general', 'All at his unit\'s power; his unit ×{N}', 'His formation fights at the power of the unit he rides, which gains ×{N}.', null]
   ];
   // one003 rules 6 (owner, plan F: officers are strictly boosters of their formation): the four gold officers left the 64 for
   // four boosters of the same type and rarity (the Trumpeter, the Sergeant of Dragoons, the Captain of Cuirassiers, the Sergeant
@@ -42452,7 +42452,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (2026-12-25, the owner on the Colour Sergeant: "this isn't possible"; "re-rule them": no formation is of one type - more than half)
     pure: () => ({ form: (L, me, i, g) => (g.slots.filter((s) => isT(L, s, me.def.type)).length * 2 > g.slots.length ? me.N : 1) }),
     allFour: () => ({ form: (L, me, i, g) => (typesIn(L, g) >= 4 ? me.N : 1) }),
-    perType: () => ({ form: (L, me, i, g) => lifted(me, pw(me.N, typesIn(L, g))) }),
+    perType: () => ({ form: (L, me, i, g) => lifted(me, pw(me.N, typesIn(L, g) - 1)) }),
     perOtherType: () => ({ form: (L, me, i, g) => (own(L, me, i) ? lifted(me, pw(me.N, TYPES.filter((t) => t !== me.def.type && g.slots.some((s) => isT(L, s, t))).length)) : 1) }),
     // one003 rules 14 (2026-12-26, the owner: "fix the corporal and cuirassiers like the others"): adds for each (1 + N x the count;
     // was N to its power), N 0.7 to 1.9 (x20 of ten at level 7, was x169)
@@ -42720,72 +42720,72 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 
   const B = {
     // ---- Infantry
-    u1_sergeant_of_the_locked_shields: { short: 'Infantry in his formation ×{N}', up: 0.5, r: ownIf(always) },
-    u1_sergeant_of_the_hedge: { short: 'Infantry in his formation ×{N}', up: 0.5, r: ownIf(always) },
-    u1_pike_corporal: { short: 'His unit, per unit touching +{N}', up: 1, badge: '+{N}', r: { fin: true, form: (L, me, i) => (ridden(L, me, i) ? lifted(me, plus(L, i, me.N * nearUnits(L, i).length)) : 1) } },
-    u1_sergeant_of_recruits: { short: 'His unit at level 3 or lower ×{N}', up: 1.4, r: hostIf((L, me, i) => levelOf(L, i) <= 3) },
-    u1_provost_sergeant: { short: 'Infantry, touching an officer ×{N}', up: 1, r: ownIf((L, me) => near(L, me.slot).some((j) => officersAt(L).indexOf(j) >= 0)) },
-    u1_wall_sergeant: { short: 'Infantry in his formation ×{N}', up: 0.5, r: ownIf(always) },
-    u1_baggage_corporal: { short: 'Infantry, 10 or more gold ×{N}', up: 1, r: ownIf((L) => goldNow(L.st) >= 10) },
+    u1_sergeant_of_the_locked_shields: { short: 'Infantry in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_sergeant_of_the_hedge: { short: 'Infantry in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_pike_corporal: { short: 'His unit, per unit touching +{N}', up: 0.5, badge: '+{N}', r: { fin: true, form: (L, me, i) => (ridden(L, me, i) ? lifted(me, plus(L, i, me.N * nearUnits(L, i).length)) : 1) } },
+    u1_sergeant_of_recruits: { short: 'His unit at level 3 or lower ×{N}', up: 0.7, r: hostIf((L, me, i) => levelOf(L, i) <= 3) },
+    u1_provost_sergeant: { short: 'Infantry, touching an officer ×{N}', up: 0.5, r: ownIf((L, me) => near(L, me.slot).some((j) => officersAt(L).indexOf(j) >= 0)) },
+    u1_wall_sergeant: { short: 'Infantry in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_baggage_corporal: { short: 'Infantry, 10 or more gold ×{N}', up: 0.5, r: ownIf((L) => goldNow(L.st) >= 10) },
     u1_billet_officer: { short: 'Win: gold by units; his unit ×{N}', r: ride(goldOf((S, me) => nearUnits(S, me.slot).length)) },
     u1_drill_usher: { short: 'Win: pips by units; his unit ×{N}', r: ride(pipsOn((S, me) => (typed(S, me, me.slot) ? at(me.slot, nearUnits(S, me.slot).length) : {}))) },
-    u1_sergeant_of_linked_arms: { short: 'Infantry, by another formation ×{N}', up: 1, r: ownIf((L, me, i, g) => others(L, g).some((x) => meet(L, g, x))) },
-    u1_sergeant_of_the_hour: { short: 'His unit, played turns 1 to 3 ×{N}', up: 1.4, stamp: 'turn', r: hostIf((L, me) => turnIn(me, 1, 3)) },
-    u1_captain_of_the_breastwork: { short: 'His unit, no empty tile by it ×{N}', up: 1.6, r: hostIf((L, me, i) => !near(L, i).some((j) => L.isEmpty(j))) },
+    u1_sergeant_of_linked_arms: { short: 'Infantry, by another formation ×{N}', up: 0.5, r: ownIf((L, me, i, g) => others(L, g).some((x) => meet(L, g, x))) },
+    u1_sergeant_of_the_hour: { short: 'His unit, played turns 1 to 3 ×{N}', up: 0.7, stamp: 'turn', r: hostIf((L, me) => turnIn(me, 1, 3)) },
+    u1_captain_of_the_breastwork: { short: 'His unit, no empty tile by it ×{N}', up: 0.8, r: hostIf((L, me, i) => !near(L, i).some((j) => L.isEmpty(j))) },
     u1_captain_of_mixed_foot: { short: 'His unit, per type touching ×{N}', r: hostPer((L, me, i) => typesNear(L, i)) },
     u1_captain_of_the_chosen_few: { short: 'Infantry, touching a hero ×{N}', r: ownIf((L, me) => near(L, me.slot).some((j) => hero(L, j))) },
     u1_officer_of_the_rolls: { short: 'Infantry, 60 or more cards ×{N}', r: ownIf((L) => deckSize(L) >= 60) },
-    u1_captain_of_the_main_body: { short: 'Infantry, his column filled ×{N}', up: 1.1, r: ownIf((L, me) => fullLine(L, geo(L).colLine(me.slot))) },
-    u1_officer_of_fatigues: { short: 'The unit he rides ×{N}', up: 0.8, r: hostIf(always) },
+    u1_captain_of_the_main_body: { short: 'Infantry, his column filled ×{N}', up: 0.55, r: ownIf((L, me) => fullLine(L, geo(L).colLine(me.slot))) },
+    u1_officer_of_fatigues: { short: 'The unit he rides ×{N}', up: 0.4, r: hostIf(always) },
     u1_captain_of_the_sworn_band: { short: 'His unit, per formation unit +{N}', badge: '+{N}', r: hostAdd((L, me, i, g) => g.slots.length) },
-    u1_captain_of_the_gun_guard: { short: 'Infantry, touching a gun ×{N}', up: 1.6, deckNeeds: 'gun', r: ownIf((L, me, i, g) => gunsOf(L).some((x) => x.touch.some((j) => g.slots.indexOf(j) >= 0))) },
+    u1_captain_of_the_gun_guard: { short: 'Infantry, touching a gun ×{N}', up: 0.8, deckNeeds: 'gun', r: ownIf((L, me, i, g) => gunsOf(L).some((x) => x.touch.some((j) => g.slots.indexOf(j) >= 0))) },
     u1_officer_of_the_watch_fires: { short: 'Win: Infantry pips; his unit ×{N}', r: ride(pipsOn((S, me, g) => { const o = {}; for (const s of g.slots) if (typed(S, me, s)) o[s] = 1; return o; })) },
-    u1_captain_of_steady_foot: { short: 'Infantry in his formation ×{N}', up: 0.55, r: ownIf(always) },
-    u1_officer_of_the_chapel_guard: { short: 'Infantry, touching Clergy ×{N}', up: 1.6, deckNeeds: 'clergy', r: ownIf((L, me) => near(L, me.slot).some((j) => clergy(L, j))) },
+    u1_captain_of_steady_foot: { short: 'Infantry in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_officer_of_the_chapel_guard: { short: 'Infantry, touching Clergy ×{N}', up: 0.8, deckNeeds: 'clergy', r: ownIf((L, me) => near(L, me.slot).some((j) => clergy(L, j))) },
     u1_major_of_the_stand: { short: 'Infantry, per unit touching ×{N}', r: ownPer((L, me, i) => nearUnits(L, i).length) },
     u1_captain_of_the_deep_square: { short: 'Power of units touching; then ×{N}', r: { fin: true, form: (L, me, i) => (ridden(L, me, i) ? lifted(me, me.N * plus(L, i, nearUnits(L, i).reduce((a, j) => a + L.powOf[j], 0))) : 1) } },
     u1_colonel_of_the_old_foot: { short: 'His unit, per level of it +{N}', badge: '+{N}', r: hostAdd((L, me, i) => levelOf(L, i)) },
-    u1_major_of_detachments: { short: 'Infantry, per other formation ×{N}', up: 0.12, r: ownPer((L, me, i, g) => others(L, g).length) },
+    u1_major_of_detachments: { short: 'Infantry, per other formation ×{N}', up: 0.06, r: ownPer((L, me, i, g) => others(L, g).length) },
     u1_captain_of_orders: { short: 'Infantry, an order played ×{N}', deckNeeds: 'order', r: ownIf((L) => ((L.st || {}).kitUsed || []).length > 0) },
     u1_captain_of_the_long_stand: { short: 'Infantry, per turn left ×{N}', stamp: 'left', r: ownPer((L, me) => fix(me) || 0) },
     u1_captain_of_the_common_stand: { short: 'Basic units touching his ×{N}', r: anyIf((L, me, i) => basic(L, i) && near(L, me.slot).indexOf(i) >= 0) },
     u1_colonel_of_the_kings_foot: { short: 'Formation × twice; his unit ×{N}', r: ride({ formFinal: (L, me, g) => g.slots.filter((s) => own(L, me, s)).map((s) => ({ slot: s, factor: 1 + (g.pct || 0) })) }) },
     // ---- Archers
-    u1_sergeant_of_the_rear_rank: { short: 'Archers in his formation ×{N}', up: 0.5, r: ownIf(always) },
-    u1_sergeant_of_the_loose_line: { short: 'Archers in his formation ×{N}', up: 0.5, r: ownIf(always) },
-    u1_sergeant_of_the_long_file: { short: 'His unit, per unit in column ×{N}', up: 0.1, r: hostPer((L, me, i) => colOf(L, i).filter((j) => L.isScored(j)).length) },
+    u1_sergeant_of_the_rear_rank: { short: 'Archers in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_sergeant_of_the_loose_line: { short: 'Archers in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_sergeant_of_the_long_file: { short: 'His unit, per unit in column ×{N}', up: 0.05, r: hostPer((L, me, i) => colOf(L, i).filter((j) => L.isScored(j)).length) },
     u1_fletcher_sergeant: { short: 'His unit, per turn left ×{N}', stamp: 'left', r: hostPer((L, me) => fix(me) || 0) },
-    u1_watch_sergeant_of_the_tower: { short: 'The unit he rides ×{N}', up: 0.7, r: hostIf(always) },
+    u1_watch_sergeant_of_the_tower: { short: 'The unit he rides ×{N}', up: 0.35, r: hostIf(always) },
     u1_purser_of_the_bows: { short: 'Win: gold, empty row tiles; ×{N}', r: ride(goldOf((S, me) => rowOf(S, me.slot).filter((j) => S.isEmpty(j)).length)) },
     u1_usher_of_the_butts: { short: 'Win: pips to his unit +{N}', up: 1, badge: '+{N} pips', r: pipsOn((S, me) => (typed(S, me, me.slot) ? at(me.slot, me.N) : {})) },
-    u1_sergeant_of_snipers_row: { short: 'His unit, only Archers in row ×{N}', up: 1.4, r: hostIf((L, me, i) => !rowOf(L, i).some((j) => L.isScored(j) && isT(L, j, 'arc'))) },
-    u1_sergeant_of_the_parting_shot: { short: 'Archers, played from turn 5 ×{N}', up: 1, stamp: 'turn', r: ownIf((L, me) => turnIn(me, 5, 99)) },
-    u1_sergeant_of_few_bows: { short: 'The unit he rides ×{N}', up: 0.7, r: hostIf(always) },
-    u1_sergeant_of_the_alarm: { short: 'Archers, played under half ×{N}', up: 1, stamp: 'half', r: ownIf((L, me) => fix(me) === 1) },
-    u1_captain_of_the_high_tower: { short: 'His unit, per fort in lines ×{N}', up: 0.22, deckNeeds: 'fort', r: hostPer((L, me, i) => [i].concat(lines(L, i)).filter((j) => L.fort(j)).length) },
-    u1_captain_of_the_bow_pairs: { short: 'Archers in his formation ×{N}', up: 0.55, r: ownIf(always) },
-    u1_captain_of_the_cross_shot: { short: 'Archers in his formation ×{N}', up: 0.55, r: ownIf(always) },
+    u1_sergeant_of_snipers_row: { short: 'His unit, only Archers in row ×{N}', up: 0.7, r: hostIf((L, me, i) => !rowOf(L, i).some((j) => L.isScored(j) && isT(L, j, 'arc'))) },
+    u1_sergeant_of_the_parting_shot: { short: 'Archers, played from turn 5 ×{N}', up: 0.5, stamp: 'turn', r: ownIf((L, me) => turnIn(me, 5, 99)) },
+    u1_sergeant_of_few_bows: { short: 'The unit he rides ×{N}', up: 0.35, r: hostIf(always) },
+    u1_sergeant_of_the_alarm: { short: 'Archers, played under half ×{N}', up: 0.5, stamp: 'half', r: ownIf((L, me) => fix(me) === 1) },
+    u1_captain_of_the_high_tower: { short: 'His unit, per fort in lines ×{N}', up: 0.11, deckNeeds: 'fort', r: hostPer((L, me, i) => [i].concat(lines(L, i)).filter((j) => L.fort(j)).length) },
+    u1_captain_of_the_bow_pairs: { short: 'Archers in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_captain_of_the_cross_shot: { short: 'Archers in his formation ×{N}', up: 0.25, r: ownIf(always) },
     u1_captain_of_the_bow_staff: { short: 'Archers, per officer in his row +{N}', badge: '+{N}', r: ownAdd((L, me) => { const xs = [me.slot].concat(rowOf(L, me.slot)); return officersAt(L).filter((j) => xs.indexOf(j) >= 0).length; }) },
-    u1_captain_of_marked_arrows: { short: 'Archers, per mark in his row ×{N}', up: 0.12, r: ownPer((L, me) => [me.slot].concat(rowOf(L, me.slot)).filter((j) => L.isScored(j) && marked(L, j)).length) },
-    u1_captain_of_the_small_watch: { short: 'Archers, a formation of 2 or 3 ×{N}', up: 1.1, r: ownIf((L, me, i, g) => g.slots.length <= 3) },
+    u1_captain_of_marked_arrows: { short: 'Archers, per mark in his row ×{N}', up: 0.06, r: ownPer((L, me) => [me.slot].concat(rowOf(L, me.slot)).filter((j) => L.isScored(j) && marked(L, j)).length) },
+    u1_captain_of_the_small_watch: { short: 'Archers, a formation of 2 or 3 ×{N}', up: 0.55, r: ownIf((L, me, i, g) => g.slots.length <= 3) },
     u1_officer_of_signals: { short: 'Next hand 2 more; his unit ×{N}', r: ride({ place: () => ({ draw: 2 }) }) },
-    u1_captain_of_the_gun_marksmen: { short: 'Archers, a gun in his lines ×{N}', up: 1.6, deckNeeds: 'gun', r: ownIf((L, me) => { const xs = lines(L, me.slot); return gunTiles(L).some((j) => xs.indexOf(j) >= 0); }) },
-    u1_captain_of_the_far_hill: { short: 'The unit he rides ×{N}', up: 0.8, r: hostIf(always) },
+    u1_captain_of_the_gun_marksmen: { short: 'Archers, a gun in his lines ×{N}', up: 0.8, deckNeeds: 'gun', r: ownIf((L, me) => { const xs = lines(L, me.slot); return gunTiles(L).some((j) => xs.indexOf(j) >= 0); }) },
+    u1_captain_of_the_far_hill: { short: 'The unit he rides ×{N}', up: 0.4, r: hostIf(always) },
     u1_officer_of_the_bow_school: { short: 'Win: experience; his unit ×{N}', r: ride({ formXp: (S, me, f) => (new Set(f.slots.map((s) => geo(S).rowOf(s))).size >= 3 ? 1 : 0) }) },
-    u1_captain_of_the_pilgrim_bows: { short: 'His unit, Clergy in row ×{N}', up: 2.4, deckNeeds: 'clergy', r: hostIf((L, me, i) => rowOf(L, i).concat(i).some((j) => clergy(L, j))) },
+    u1_captain_of_the_pilgrim_bows: { short: 'His unit, Clergy in row ×{N}', up: 1.2, deckNeeds: 'clergy', r: hostIf((L, me, i) => rowOf(L, i).concat(i).some((j) => clergy(L, j))) },
     u1_captain_of_the_arrow_cloud: { short: 'Archers, per unit in their row ×{N}', r: ownPer((L, me, i) => rowOf(L, i).filter((j) => L.isScored(j)).length) },
     u1_master_of_the_long_watch: { short: 'Archers, per unit in his row ×{N}', r: ownPer((L, me) => [me.slot].concat(rowOf(L, me.slot)).filter((j) => L.isScored(j)).length) },
     u1_captain_of_the_bow_sergeants: { short: 'His unit, per basic in lines ×{N}', r: hostPer((L, me, i) => lines(L, i).filter((j) => basic(L, j)).length) },
     u1_captain_of_the_second_volley: { short: 'Archers, per order in deck ×{N}', deckNeeds: 'order', r: ownPer((L) => Math.min(4, orders(L))) },
     u1_captain_of_the_bow_champions: { short: 'His Archers hero ×{N}', r: hostIf((L, me, i) => hero(L, i)) },
     u1_captain_of_the_rich_tents: { short: 'Archers, per 5 gold held ×{N}', r: ownPer((L) => Math.min(5, Math.floor(Math.max(0, goldNow(L.st)) / 5))) },
-    u1_captain_of_the_whole_line: { short: 'Every unit in his row ×{N}', up: 0.25, r: anyIf((L, me, i) => i === me.slot || rowOf(L, me.slot).indexOf(i) >= 0) },
+    u1_captain_of_the_whole_line: { short: 'Every unit in his row ×{N}', up: 0.12, r: anyIf((L, me, i) => i === me.slot || rowOf(L, me.slot).indexOf(i) >= 0) },
     u1_warden_of_the_bows: { short: 'All Archers officers; his unit ×{N}', warden: true, r: ride({}) },
     // ---- Cavalry
     u1_sergeant_of_the_wing: { short: 'His unit on the edge ×{N}', r: hostIf((L, me, i) => edge(L, i)) },
     u1_sergeant_of_the_open_flank: { short: 'His unit, per empty tile ×{N}', r: hostPer((L, me, i) => near(L, i).filter((j) => L.isEmpty(j)).length) },
-    u1_sergeant_of_remounts: { short: 'His unit, played turn 1 or 2 ×{N}', up: 1.4, stamp: 'turn', r: hostIf((L, me) => turnIn(me, 1, 2)) },
-    u1_sergeant_of_the_front_rank: { short: 'The unit he rides ×{N}', up: 0.7, r: hostIf(always) },
+    u1_sergeant_of_remounts: { short: 'His unit, played turn 1 or 2 ×{N}', up: 0.7, stamp: 'turn', r: hostIf((L, me) => turnIn(me, 1, 2)) },
+    u1_sergeant_of_the_front_rank: { short: 'The unit he rides ×{N}', up: 0.35, r: hostIf(always) },
     u1_forage_corporal: { short: 'Win on the edge: gold +{N}', up: 1, badge: '+{N} gold', r: goldOf((S, me) => (edge(S, me.slot) ? me.N : 0)) },
     u1_groom_sergeant: { short: 'Win on the edge: pips +{N}', up: 1, badge: '+{N} pips', r: pipsOn((S, me) => (edge(S, me.slot) && typed(S, me, me.slot) ? at(me.slot, me.N) : {})) },
     u1_sergeant_of_scouts: { short: 'Swaps two grounds; his unit ×{N}', r: ride({ ask: (S, me) => ({ kind: 'terrain', tiles: geo(S).real.slice(), anchor: me.slot }) }) },
@@ -42794,55 +42794,55 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_horse_sergeant: { short: 'His basic Cavalry unit ×{N}', r: hostIf((L, me, i) => basic(L, i)) },
     u1_sergeant_of_the_hot_pursuit: { short: 'His unit, played past target ×{N}', stamp: 'past', r: hostIf((L, me) => fix(me) === 1) },
     u1_captain_of_the_relay: { short: 'Costs no turn; his unit ×{N}', quickOn: true, r: ride({}) },
-    u1_captain_of_the_far_wing: { short: 'The unit he rides ×{N}', up: 0.8, r: hostIf(always) },
+    u1_captain_of_the_far_wing: { short: 'The unit he rides ×{N}', up: 0.4, r: hostIf(always) },
     u1_captain_of_the_border_horse: { short: 'Cavalry on the edge ×{N}', r: ownIf((L, me, i) => edge(L, i)) },
     u1_captain_of_couriers: { short: 'Fetches an order; his unit ×{N}', deckNeeds: 'order', r: ride({ place: () => ({ pull: 'order' }) }) },
     u1_captain_of_the_gun_teams: { short: 'Turns one gun; his unit ×{N}', deckNeeds: 'gun', r: ride({ choice: (S) => turnGuns(S.st) }) },
     u1_captain_of_the_duel: { short: 'His Cavalry hero ×{N}', r: hostIf((L, me, i) => hero(L, i)) },
     u1_captain_of_the_lean_horse: { short: 'His unit, no other officer ×{N}', r: hostIf((L) => L.officers().length === 1) },
-    u1_captain_of_the_supply_horse: { short: 'His unit, per 5 cards in pile ×{N}', up: 0.03, stamp: 'pile', r: hostPer((L, me) => Math.floor((fix(me) || 0) / 5)) },
-    u1_captain_of_the_new_horse: { short: 'His unit at level 3 or lower ×{N}', up: 1.6, r: hostIf((L, me, i) => levelOf(L, i) <= 3) },
+    u1_captain_of_the_supply_horse: { short: 'His unit, per 5 cards in pile ×{N}', up: 0.02, stamp: 'pile', r: hostPer((L, me) => Math.floor((fix(me) || 0) / 5)) },
+    u1_captain_of_the_new_horse: { short: 'His unit at level 3 or lower ×{N}', up: 0.8, r: hostIf((L, me, i) => levelOf(L, i) <= 3) },
     u1_captain_of_the_two_troops: { short: 'His unit, per officer in row ×{N}', r: hostPer((L, me) => { const xs = [me.slot].concat(rowOf(L, me.slot)); return officersAt(L).filter((j) => xs.indexOf(j) >= 0).length; }) },
-    u1_captain_of_the_pilgrim_escort: { short: 'His unit, Clergy on the edge ×{N}', up: 2.4, deckNeeds: 'clergy', r: hostIf((L) => edges(L).some((j) => clergy(L, j))) },
+    u1_captain_of_the_pilgrim_escort: { short: 'His unit, Clergy on the edge ×{N}', up: 1.2, deckNeeds: 'clergy', r: hostIf((L) => edges(L).some((j) => clergy(L, j))) },
     u1_captain_of_the_charge_home: { short: 'Cavalry, a formation apart ×{N}', r: ownIf((L, me, i, g) => !others(L, g).some((x) => meet(L, g, x))) },
     u1_captain_of_the_wide_sweep: { short: 'His unit, per kind of ground ×{N}', r: hostPer((L, me, i, g) => kinds(L, g.slots)) },
     u1_captain_of_the_racing_line: { short: 'His unit, per unit on the edge ×{N}', r: hostPer((L) => edges(L).filter((j) => L.isScored(j)).length) },
     u1_captain_of_ransoms: { short: 'Win at double: gold +{N}', up: 1, badge: '+{N} gold', r: goldOf((S, me) => (C.total(S.st) >= 2 * C.target(S.st) ? me.N : 0)) },
-    u1_captain_of_three_squadrons: { short: 'Cavalry, 3 or more formations ×{N}', up: 1.6, r: ownIf((L) => groups(L).length >= 3) },
+    u1_captain_of_three_squadrons: { short: 'Cavalry, 3 or more formations ×{N}', up: 0.8, r: ownIf((L) => groups(L).length >= 3) },
     u1_captain_of_the_loose_rein: { short: 'Moves his unit; it gains ×{N}', r: ride({ ask: (S, me) => (typed(S, me, me.slot) ? { kind: 'move', from: [me.slot], to: geo(S).real.filter((j) => S.isEmpty(j)) } : null) }) },
-    u1_captain_of_the_heroes_horse: { short: 'Every hero on the edge ×{N}', up: 0.3, r: anyIf((L, me, i) => hero(L, i) && edge(L, i)) },
-    u1_lord_of_the_charge: { short: 'His unit, first or last turn ×{N}', up: 1.5, stamp: 'ends', r: hostIf((L, me) => fix(me) === 1) },
+    u1_captain_of_the_heroes_horse: { short: 'Every hero on the edge ×{N}', up: 0.15, r: anyIf((L, me, i) => hero(L, i) && edge(L, i)) },
+    u1_lord_of_the_charge: { short: 'His unit, first or last turn ×{N}', up: 0.75, stamp: 'ends', r: hostIf((L, me) => fix(me) === 1) },
     // ---- War Machines
-    u1_sergeant_of_the_screened_engine: { short: 'The unit he rides ×{N}', up: 0.7, r: hostIf(always) },
-    u1_sergeant_of_the_prepared_site: { short: 'The unit he rides ×{N}', up: 0.7, r: hostIf(always) },
-    u1_sergeant_of_the_yard_gate: { short: 'War Machines in his formation ×{N}', up: 0.5, r: ownIf(always) },
-    u1_sergeant_of_the_earth_walls: { short: 'The unit he rides ×{N}', up: 0.7, r: hostIf(always) },
-    u1_sergeant_of_gunners: { short: 'Guns in his formation ×{N}', up: 1.5, deckNeeds: 'gun', r: { plain: true, formGun: (L, me) => me.N } },
-    u1_sergeant_of_stores: { short: 'His unit, 5 gold or less ×{N}', up: 1.4, r: hostIf((L) => goldNow(L.st) <= 5) },
+    u1_sergeant_of_the_screened_engine: { short: 'The unit he rides ×{N}', up: 0.35, r: hostIf(always) },
+    u1_sergeant_of_the_prepared_site: { short: 'The unit he rides ×{N}', up: 0.35, r: hostIf(always) },
+    u1_sergeant_of_the_yard_gate: { short: 'War Machines in his formation ×{N}', up: 0.25, r: ownIf(always) },
+    u1_sergeant_of_the_earth_walls: { short: 'The unit he rides ×{N}', up: 0.35, r: hostIf(always) },
+    u1_sergeant_of_gunners: { short: 'Guns in his formation ×{N}', up: 0.75, deckNeeds: 'gun', r: { plain: true, formGun: (L, me) => me.N } },
+    u1_sergeant_of_stores: { short: 'His unit, 5 gold or less ×{N}', up: 0.7, r: hostIf((L) => goldNow(L.st) <= 5) },
     u1_prentice_master: { short: 'Win: pips to strongest near +{N}', up: 1, badge: '+{N} pips', r: pipsOn((S, me) => at(C.strongestOf(S, nearUnits(S, me.slot)), me.N)) },
-    u1_sergeant_of_the_late_shift: { short: 'His unit, played from turn 5 ×{N}', up: 1.4, stamp: 'turn', r: hostIf((L, me) => turnIn(me, 5, 99)) },
-    u1_sergeant_of_the_great_work: { short: 'His unit, the strongest there ×{N}', up: 1.4, r: hostIf((L, me, i, g) => g.slots.every((s) => !L.isScored(s) || L.powOf[s] <= L.powOf[i])) },
-    u1_sergeant_of_tool_carts: { short: 'His unit, after a Sappers card ×{N}', up: 1.4, deckNeeds: 'engineer', r: hostIf((L) => C.worksOn(L.st) > 0) },
-    u1_sergeant_of_the_mixed_yard: { short: 'His unit, per type touching ×{N}', up: 0.15, r: hostPer((L, me, i) => typesNear(L, i)) },
-    u1_captain_of_infantry_guns: { short: 'His unit, touching a gun ×{N}', up: 2.4, deckNeeds: 'gun', r: hostIf((L, me, i) => gunsOf(L).some((x) => x.touch.indexOf(i) >= 0)) },
-    u1_captain_of_the_counterweight: { short: 'His unit, per Infantry touching +{N}', up: 0.75, badge: '+{N}', r: hostAdd((L, me, i) => nearUnits(L, i).filter((j) => isT(L, j, 'inf')).length) },
-    u1_captain_of_the_mixed_crew: { short: 'His unit, by a basic and a hero ×{N}', up: 1.6, r: hostIf((L, me, i) => { const xs = nearUnits(L, i); return xs.some((j) => basic(L, j)) && xs.some((j) => hero(L, j)); }) },
-    u1_captain_of_ditches: { short: 'The unit he rides ×{N}', up: 0.8, r: hostIf(always) },
+    u1_sergeant_of_the_late_shift: { short: 'His unit, played from turn 5 ×{N}', up: 0.7, stamp: 'turn', r: hostIf((L, me) => turnIn(me, 5, 99)) },
+    u1_sergeant_of_the_great_work: { short: 'His unit, the strongest there ×{N}', up: 0.7, r: hostIf((L, me, i, g) => g.slots.every((s) => !L.isScored(s) || L.powOf[s] <= L.powOf[i])) },
+    u1_sergeant_of_tool_carts: { short: 'His unit, after a Sappers card ×{N}', up: 0.7, deckNeeds: 'engineer', r: hostIf((L) => C.worksOn(L.st) > 0) },
+    u1_sergeant_of_the_mixed_yard: { short: 'His unit, per type touching ×{N}', up: 0.07, r: hostPer((L, me, i) => typesNear(L, i)) },
+    u1_captain_of_infantry_guns: { short: 'His unit, touching a gun ×{N}', up: 1.2, deckNeeds: 'gun', r: hostIf((L, me, i) => gunsOf(L).some((x) => x.touch.indexOf(i) >= 0)) },
+    u1_captain_of_the_counterweight: { short: 'His unit, per Infantry touching +{N}', up: 0.35, badge: '+{N}', r: hostAdd((L, me, i) => nearUnits(L, i).filter((j) => isT(L, j, 'inf')).length) },
+    u1_captain_of_the_mixed_crew: { short: 'His unit, by a basic and a hero ×{N}', up: 0.8, r: hostIf((L, me, i) => { const xs = nearUnits(L, i); return xs.some((j) => basic(L, j)) && xs.some((j) => hero(L, j)); }) },
+    u1_captain_of_ditches: { short: 'The unit he rides ×{N}', up: 0.4, r: hostIf(always) },
     u1_captain_of_the_engine_purse: { short: 'Win: gold per level, +{N}', up: 1, badge: '+{N} gold', r: goldOf((S, me) => (S.piece(me.slot) ? me.N + C.cardRank(S.T || C.TUN_DEFAULT, S.piece(me.slot)) : 0)) },   // (rules 4: every level pays 1 more; his old ceiling of 7 gave levels 3 to 7 nothing)
     u1_captain_of_the_reserve_engines: { short: 'His unit, per 10 cards in deck ×{N}', r: hostPer((L) => Math.floor(deckSize(L) / 10)) },
-    u1_captain_of_plain_engines: { short: 'His unit, per basic touching ×{N}', up: 0.15, r: hostPer((L, me, i) => nearUnits(L, i).filter((j) => basic(L, j)).length) },
-    u1_captain_of_the_patient_siege: { short: 'The unit he rides ×{N}', up: 0.8, r: hostIf(always) },
-    u1_captain_of_the_engine_staff: { short: 'His unit, per officer touching ×{N}', up: 0.15, r: hostPer((L, me, i) => { const xs = near(L, i); return officersAt(L).filter((j) => xs.indexOf(j) >= 0).length; }) },
-    u1_captain_of_the_field_chapel: { short: 'His unit, Clergy on board ×{N}', up: 2.4, deckNeeds: 'clergy', r: hostIf((L) => units(L).some((j) => clergy(L, j))) },
-    u1_captain_of_the_old_engines: { short: 'His unit at level 5 or more ×{N}', up: 1.6, r: hostIf((L, me, i) => levelOf(L, i) >= 5) },
+    u1_captain_of_plain_engines: { short: 'His unit, per basic touching ×{N}', up: 0.07, r: hostPer((L, me, i) => nearUnits(L, i).filter((j) => basic(L, j)).length) },
+    u1_captain_of_the_patient_siege: { short: 'The unit he rides ×{N}', up: 0.4, r: hostIf(always) },
+    u1_captain_of_the_engine_staff: { short: 'His unit, per officer touching ×{N}', up: 0.07, r: hostPer((L, me, i) => { const xs = near(L, i); return officersAt(L).filter((j) => xs.indexOf(j) >= 0).length; }) },
+    u1_captain_of_the_field_chapel: { short: 'His unit, Clergy on board ×{N}', up: 1.2, deckNeeds: 'clergy', r: hostIf((L) => units(L).some((j) => clergy(L, j))) },
+    u1_captain_of_the_old_engines: { short: 'His unit at level 5 or more ×{N}', up: 0.8, r: hostIf((L, me, i) => levelOf(L, i) >= 5) },
     u1_captain_of_the_last_stone: { short: 'His unit, per other unit ×{N}', r: hostPer((L, me, i) => units(L).filter((j) => j !== i).length) },
-    u1_captain_of_the_battering_line: { short: 'His unit, per unit in column ×{N}', up: 0.15, r: hostPer((L, me, i) => colOf(L, i).filter((j) => L.isScored(j)).length) },
+    u1_captain_of_the_battering_line: { short: 'His unit, per unit in column ×{N}', up: 0.07, r: hostPer((L, me, i) => colOf(L, i).filter((j) => L.isScored(j)).length) },
     u1_captain_of_the_hard_bargain: { short: 'Raise the target: his unit ×{N}', r: Object.assign(hostIf((L, me) => (me.o || {}).ch === 'raise'), {
       choice: (S, me) => ({ q: 'Raise the target ×1.3? The War Machines unit he rides gains ×' + C.fmtX(me.N) + '.', no: 'Keep the target', options: [{ v: 'raise', label: 'Raise it ×1.3', raise: 1.3, bot: 'win' }] }) }) },
-    u1_captain_of_hero_engines: { short: 'His War Machines hero ×{N}', up: 2.4, r: hostIf((L, me, i) => hero(L, i)) },
+    u1_captain_of_hero_engines: { short: 'His War Machines hero ×{N}', up: 1.2, r: hostIf((L, me, i) => hero(L, i)) },
     u1_captain_of_the_ordnance_desk: { short: 'His unit, per order in deck ×{N}', deckNeeds: 'order', r: hostPer((L) => Math.min(4, orders(L))) },
-    u1_captain_of_siege_lines: { short: 'Formations touching his ×{N}', up: 0.6, r: anyIf((L, me, i, g) => { const x = groups(L).find((y) => y.slots.indexOf(i) >= 0); return !!x && x !== g && meet(L, g, x); }) },
-    u1_captain_of_the_rampart_engines: { short: 'His unit, per fort touching ×{N}', up: 0.22, deckNeeds: 'fort', r: hostPer((L, me, i) => near(L, i).filter((j) => L.fort(j)).length) },
+    u1_captain_of_siege_lines: { short: 'Formations touching his ×{N}', up: 0.3, r: anyIf((L, me, i, g) => { const x = groups(L).find((y) => y.slots.indexOf(i) >= 0); return !!x && x !== g && meet(L, g, x); }) },
+    u1_captain_of_the_rampart_engines: { short: 'His unit, per fort touching ×{N}', up: 0.11, deckNeeds: 'fort', r: hostPer((L, me, i) => near(L, i).filter((j) => L.fort(j)).length) },
     u1_grand_master_of_engines: { short: 'His unit, per kind of ground ×{N}', r: hostPer((L, me, i) => kinds(L, near(L, i))) }
   };
   /** The factor that adds v power to unit i before its factors (as lib-heroes3.js toLevel). */
@@ -42857,8 +42857,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     }
     return out.length ? { q: 'Turn one gun to face another way?', no: 'Turn no gun', options: out } : null;
   }
-  /** What a level adds to his N when his entry does not say: a × about a quarter of the base, a "for each" × so four of them stay near it. */
-  const stepUp = (r, n, add) => (r.fin && !add ? (n >= 2 ? 0.15 : n >= 1.7 ? 0.12 : n >= 1.5 ? 0.08 : n >= 1.4 ? 0.06 : n >= 1.3 ? 0.05 : 0.04) : n >= 8 ? 1.5 : n >= 5 ? 1.2 : n >= 4 ? 0.9 : n >= 3 ? 0.7 : n >= 2.5 ? 0.6 : n >= 2 ? 0.5 : n >= 1.5 ? 0.3 : 0.2);
+  /** What a level adds to his N when his entry does not say: a × about an eighth of the base (2027-01-03: every step halved; whole gold and pips stay +1), a "for each" × so four of them stay near it. */
+  const stepUp = (r, n, add) => (r.fin && !add ? (n >= 2 ? 0.07 : n >= 1.7 ? 0.06 : n >= 1.5 ? 0.04 : n >= 1.4 ? 0.03 : n >= 1.3 ? 0.03 : 0.02) : n >= 8 ? 0.75 : n >= 5 ? 0.6 : n >= 4 ? 0.45 : n >= 3 ? 0.35 : n >= 2.5 ? 0.3 : n >= 2 ? 0.25 : n >= 1.5 ? 0.15 : 0.1);
 
   C.U1_OFFICER_IDS = [];
   const PL = [], FN = [];
@@ -42936,32 +42936,33 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
 
   // [id, name, rarity, [N at level 1, a level more], short, text, the portrait he wears, hooks, flags]. fin: a "for each" factor (the
-  // lifts of every officer's × go on the finished one: me.lift); flat: N is gold or pips, no factor
+  // lifts of every officer's × go on the finished one: me.lift); flat: N is gold or pips, no factor.
+  // (2027-01-03, no bump: every factor's step halved, as every officer's; gold and pips stay +1)
   const ROWS = [
-    ['u1_camp_chaplain', 'Camp Chaplain', 'common', [1.6, 0.2], 'Touching in his row ×{N}', 'Units touching his in the same row gain ×{N}.', 'local_guide', on((L, me, i) => L.geo.BESIDE[me.slot].indexOf(i) >= 0)],
+    ['u1_camp_chaplain', 'Camp Chaplain', 'common', [1.6, 0.1], 'Touching in his row ×{N}', 'Units touching his in the same row gain ×{N}.', 'local_guide', on((L, me, i) => L.geo.BESIDE[me.slot].indexOf(i) >= 0)],
     ['u1_barber_surgeon', 'Barber-Surgeon', 'common', [2, 1], 'Win: pips to strongest near +{N}', 'When you win, the strongest unit touching his earns {N} pips.', 'fencing_master',
       { formPips: (S, me) => { const b = C.strongestOf(S, S.geo.ORTH[me.slot]); return b >= 0 ? { [b]: me.N - 1 } : {}; } }, { badge: '{N} pips', flat: true }],
     ['u1_almoner', 'Almoner', 'common', [2, 1], 'Win, in a formation: gold +{N}', 'When you win with him in a formation, you gain {N} gold.', 'herald_victory', { formGold: (S, me) => me.N }, { badge: '+{N} gold', flat: true }],
-    ['u1_bell_ringer', 'Bell Ringer', 'common', [2, 0.3], 'Strongest unit touching ×{N}', 'The strongest unit touching his gains ×{N}.', 'local_guide',
+    ['u1_bell_ringer', 'Bell Ringer', 'common', [2, 0.15], 'Strongest unit touching ×{N}', 'The strongest unit touching his gains ×{N}.', 'local_guide',
       { boardFinal: (L, me) => { const b = near(L, me).reduce((a, j) => (a < 0 || L.fin[j] > L.fin[a] ? j : a), -1); return b < 0 ? [] : [{ slot: b, factor: me.N }]; } }],
-    ['u1_lay_brother', 'Lay Brother', 'common', [1.5, 0.08], 'His unit, per unit touching ×{N}', 'The unit he rides gains ×{N} for each unit touching it.', 'fencing_master',
+    ['u1_lay_brother', 'Lay Brother', 'common', [1.5, 0.04], 'His unit, per unit touching ×{N}', 'The unit he rides gains ×{N} for each unit touching it.', 'fencing_master',
       { board: (L, me, i) => (his(me, i) ? lifted(me, Math.pow(me.N, near(L, me).length)) : 1) }, { fin: true }],
-    ['u1_hedge_priest', 'Hedge Priest', 'uncommon', [1.5, 0.3], 'His row is home; his unit ×{N}', 'His row is home ground for every unit. The unit he rides gains ×{N}.', 'local_guide', self({ home: (L, me, i) => L.geo.rowOf(i) === L.geo.rowOf(me.slot) })],
-    ['u1_preaching_friar', 'Preaching Friar', 'uncommon', [2, 0.3], 'Basic units touching his ×{N}', 'Basic units touching his gain ×{N}.', 'banner_saint', on((L, me, i) => touches(L, me, i) && isBasic(L.piece(i)))],
-    ['u1_confessor', 'Confessor', 'uncommon', [2, 0.3], 'Heroes touching his ×{N}', 'Heroes touching his gain ×{N}.', 'banner_saint', on((L, me, i) => touches(L, me, i) && kind(L, i) === 'hero')],
-    ['u1_field_healer', 'Field Healer', 'uncommon', [1.5, 0.3], 'Shorter rests; his unit ×{N}', 'Resting heroes come back one battle sooner. The unit he rides gains ×{N}.', 'arrow_gatherer', self(), { healer: 1 }],
-    ['u1_choirmaster', 'Choirmaster', 'uncommon', [2.5, 0.4], 'Units other Clergy ride ×{N}', 'Units other Clergy ride gain ×{N}.', 'banner_saint',
+    ['u1_hedge_priest', 'Hedge Priest', 'uncommon', [1.5, 0.15], 'His row is home; his unit ×{N}', 'His row is home ground for every unit. The unit he rides gains ×{N}.', 'local_guide', self({ home: (L, me, i) => L.geo.rowOf(i) === L.geo.rowOf(me.slot) })],
+    ['u1_preaching_friar', 'Preaching Friar', 'uncommon', [2, 0.15], 'Basic units touching his ×{N}', 'Basic units touching his gain ×{N}.', 'banner_saint', on((L, me, i) => touches(L, me, i) && isBasic(L.piece(i)))],
+    ['u1_confessor', 'Confessor', 'uncommon', [2, 0.15], 'Heroes touching his ×{N}', 'Heroes touching his gain ×{N}.', 'banner_saint', on((L, me, i) => touches(L, me, i) && kind(L, i) === 'hero')],
+    ['u1_field_healer', 'Field Healer', 'uncommon', [1.5, 0.15], 'Shorter rests; his unit ×{N}', 'Resting heroes come back one battle sooner. The unit he rides gains ×{N}.', 'arrow_gatherer', self(), { healer: 1 }],
+    ['u1_choirmaster', 'Choirmaster', 'uncommon', [2.5, 0.2], 'Units other Clergy ride ×{N}', 'Units other Clergy ride gain ×{N}.', 'banner_saint',
       on((L, me, i) => (L.riders || []).some((rd) => rd.slot === i && rd.o !== me.o && C.isClergy(rd.o.id)))],
-    ['u1_processional_preacher', 'Processional Preacher', 'uncommon', [1.75, 0.2], 'Units in his column ×{N}', 'Units in his column gain ×{N}.', 'local_guide', on((L, me, i) => L.geo.colOf(i) === L.geo.colOf(me.slot))],
-    ['u1_physician_of_the_host', 'Physician of the Host', 'rare', [2, 0.4], 'Formation +1 pip; his unit ×{N}', 'His formation earns 1 more pip a win. The unit he rides gains ×{N}.', 'fencing_master', self({ formPips: (S, me, f) => (f ? all(f.slots, 1) : {}) })],
-    ['u1_father_militant', 'Father Militant', 'rare', [2, 0.4], 'No twist harm; his unit ×{N}', 'Twists and champions do not harm his formation. The unit he rides gains ×{N}.', 'banner_saint', self({ harm: true }), { shield: true }],
-    ['u1_canon_of_the_cathedral', 'Canon of the Cathedral', 'rare', [2, 0.4], 'Officers +2 levels; his unit ×{N}', 'Other officers in his formation count two levels higher. The unit he rides gains ×{N}.', 'lord_protector', self(), { canon: 2 }],
-    ['u1_keeper_of_the_relics', 'Keeper of the Relics', 'rare', [2, 0.3], 'His formation ×{N}', 'His formation gains ×{N}.', 'lord_protector', { form: (L, me) => me.N }],
-    ['u1_cardinal_legate', 'The Cardinal Legate', 'legendary', [1.8, 0.4], 'Any tile near him; his unit ×{N}', 'The unit he rides and units touching it fit any tile of your formation. It gains ×{N}.', 'fourfold',
+    ['u1_processional_preacher', 'Processional Preacher', 'uncommon', [1.75, 0.1], 'Units in his column ×{N}', 'Units in his column gain ×{N}.', 'local_guide', on((L, me, i) => L.geo.colOf(i) === L.geo.colOf(me.slot))],
+    ['u1_physician_of_the_host', 'Physician of the Host', 'rare', [2, 0.2], 'Formation +1 pip; his unit ×{N}', 'His formation earns 1 more pip a win. The unit he rides gains ×{N}.', 'fencing_master', self({ formPips: (S, me, f) => (f ? all(f.slots, 1) : {}) })],
+    ['u1_father_militant', 'Father Militant', 'rare', [2, 0.2], 'No twist harm; his unit ×{N}', 'Twists and champions do not harm his formation. The unit he rides gains ×{N}.', 'banner_saint', self({ harm: true }), { shield: true }],
+    ['u1_canon_of_the_cathedral', 'Canon of the Cathedral', 'rare', [2, 0.2], 'Officers +2 levels; his unit ×{N}', 'Other officers in his formation count two levels higher. The unit he rides gains ×{N}.', 'lord_protector', self(), { canon: 2 }],
+    ['u1_keeper_of_the_relics', 'Keeper of the Relics', 'rare', [2, 0.15], 'His formation ×{N}', 'His formation gains ×{N}.', 'lord_protector', { form: (L, me) => me.N }],
+    ['u1_cardinal_legate', 'The Cardinal Legate', 'legendary', [1.8, 0.2], 'Any tile near him; his unit ×{N}', 'The unit he rides and units touching it fit any tile of your formation. It gains ×{N}.', 'fourfold',
       self({ hostCty: (L, me) => { const over = {}; for (const s of L.geo.ORTH[me.slot].concat([me.slot])) if (L.isScored(s)) over[s] = C.TYPES.length; return { over }; } })],
-    ['u1_saint_of_the_roads', 'The Saint of the Roads', 'legendary', [1.18, 0.04], 'Formation, per unit type ×{N}', 'Units in his formation gain ×{N} for each unit type in it.', 'banner_saint',
+    ['u1_saint_of_the_roads', 'The Saint of the Roads', 'legendary', [1.18, 0.02], 'Formation, per unit type ×{N}', 'Units in his formation gain ×{N} for each unit type in it.', 'banner_saint',
       { form: (L, me, i, g) => lifted(me, Math.pow(me.N, typesOf(L, g))) }, { fin: true }],
-    ['u1_mitred_abbot', 'The Mitred Abbot', 'legendary', [1.75, 0.25], 'His row and column ×{N}', 'Units in his row and column gain ×{N}.', 'banner_saint',
+    ['u1_mitred_abbot', 'The Mitred Abbot', 'legendary', [1.75, 0.12], 'His row and column ×{N}', 'Units in his row and column gain ×{N}.', 'banner_saint',
       on((L, me, i) => L.geo.rowOf(i) === L.geo.rowOf(me.slot) || L.geo.colOf(i) === L.geo.colOf(me.slot))]
   ];
   const PL = [], FN = [];
@@ -56880,7 +56881,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     b2_lady_of_arrows: [38, 1.77], b2_warden_of_the_flanks: [21, 1.41], b2_lancer_captain: [21, 1.26], b2_master_of_the_stables: [59, 1.69], b2_outriders: [45, 1.89],
     b2_captain_of_the_charge: [3, 0.03], b2_khan: [42, 1.25], b2_siege_marshal: [57, 1.55], b2_master_of_ordnance: [8, 0.49], b2_black_powder_captain: [47, 1.47],
     b2_master_of_the_siege_park: [18, 1.4], b2_laager_of_wagons: [104, 2], b2_siege_royal: [128, 2], b2_captain_of_honour: [62, 1.97], b2_drum_major: [16, 0.35],
-    b2_colour_sergeant: [117, 2], b2_brigadier: [47, 0], b2_master_of_combined_arms: [80, 2], b2_field_marshal: [79, 2], b2_sergeant_of_skirmishers: [71, 2],
+    b2_colour_sergeant: [44, 1.58], b2_brigadier: [47, 0], b2_master_of_combined_arms: [52, 1.61], b2_field_marshal: [79, 2], b2_sergeant_of_skirmishers: [71, 2],
     b2_captain_of_supports: [28, 1.69], b2_disciplinarian: [54, 2], b2_rolling_thunder: [136, 2], b2_living_line: [81, 2], b2_hydra_marshal: [58, 1.95], b2_herald: [97, 2],
     b2_quartermaster_general: [28, 1.19], b2_master_of_the_gaps: [48, 2], b2_champions_patron: [37, 1.3], b2_turnabout: [61, 2], b2_free_company: [49, 2],
     b2_lord_of_the_hills: [40, 2], b2_marshal_of_the_star: [39, 1.53], b2_siege_master: [6, 0.14], b2_master_of_bridges: [61, 0.84], b2_scorched_earth: [57, 1.85],
@@ -56888,7 +56889,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     b2_marshal_of_the_chosen_ground: [129, 2], b2_moneylender: [17, 1.06], b2_mercenary_general: [102, 2], b2_sovereign_of_coin: [56, 1], b2_paymaster: [54, 1.43],
     b2_squire_master: [60, 1.71], b2_colonel: [95, 2], b2_lean_column: [45, 2], b2_hero_patron: [11, 0.52], b2_hero_king: [165, 2], b2_captain_of_dawn: [110, 2],
     b2_captain_of_dusk: [34, 1.49], b2_vespers_captain: [24, 0.9], b2_short_rations: [40, 2], b2_forced_marcher: [59, 1.98], b2_undying_banner: [54, 0],
-    b2_dispatch_rider: [46, 0.85], b2_master_mason: [34, 1.01], b2_gun_captain: [4, 0], b2_herald_of_dispatches: [4, 0], b2_great_engineer: [35, 1.2], b2_company_of_peers: [31, 2],
+    b2_dispatch_rider: [46, 0.85], b2_master_mason: [34, 1.01], b2_gun_captain: [12, 0.04], b2_herald_of_dispatches: [4, 0], b2_great_engineer: [35, 1.2], b2_company_of_peers: [31, 2],
     b2_war_council: [103, 2], b2_vacant_chair: [27, 1.3], b2_marshal_of_veterans: [75, 0.95], b2_grand_council: [32, 0], b2_strategist: [134, 1]
   };
   /** The run-side generals (no battle score to measure): rough worths on the same scale. The Lombard Banker 1 gold a store
@@ -56901,10 +56902,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const B2_RUN = { b2_lombard_banker: 12, b2_harvest_captain: 12, b2_herald_of_the_wager: 10, b3_drillmaster_of_the_line: 10,
     b2_marshal_of_the_gold_field: 10, b3_master_of_the_purse: 10, b3_captain_of_the_ransom: 8, b3_chandler: 8 };
   const b2Med = (() => { const xs = Object.keys(B2_EV).filter((id) => genDef(id).rarity === 'common').map((id) => B2_EV[id][0]).sort((a, b) => a - b); return xs.length ? xs[xs.length >> 1] : 0; })();
-  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a formation of two types or more, the
+  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant and Combined Arms one of two types or more, the
    *  Brigadier one of five units or more. */
   const lineTypes = (f, run) => { const n = needs(f, run); return n ? TYPES.filter((t) => n[t] > 0).length : 0; };
-  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) >= 2, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
+  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) >= 2, b2_master_of_combined_arms: (f, run) => lineTypes(f, run) >= 2, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
   // the opening (openRate): the Captain of Honour, Rolling Thunder, the Colour Sergeant, Combined Arms
   // and the Field Marshal lift it every battle it is completed; the Brigadier needs it grown to five
   Object.assign(EASY_FORM, { b2_captain_of_honour: 1, b2_rolling_thunder: 1, b2_colour_sergeant: 1, b2_master_of_combined_arms: 1, b2_field_marshal: 1 });
@@ -56928,7 +56929,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  2027-01-03 (the mixed-type generals: Backing Rank, Neighbours, Three Arms, Escorts, Detachments, Posts, Whole Muster here, Colour Sergeant and
    *  Combined Arms in B2_EV): measured anew on their new rules, the same way. So were the twelve per-count generals whose numbers came down on
    *  2027-01-02 (Recruiting Captain, Numbers, Winning Streak, Fortress Marshal, Lists, Stragglers here; War Council, Dispatch Rider, Dawn in
-   *  B2_EV; Numberless Host, Long Career, Great Seal in lib-r4-generals.js). The Winning Streak stays 0: a measured battle has no wins before it. */
+   *  B2_EV; Numberless Host, Long Career, Great Seal in lib-r4-generals.js). The Winning Streak stays 0: a measured battle has no wins before it.
+   *  2027-01-03, later: Colour Sergeant, Combined Arms and Posts once more, on ×N for each type beyond the first;
+   *  then the Gun Captain and Marshal of Ensigns, on the guns' earlier numbers and the officers' halved steps. */
   const U1_EV = {
     gate_sergeant: [14, 0.12], garrison_captain: [3, 0.29], hold_fast_captain: [35, 1.13], marshal_of_the_files: [33, 0.73], captain_of_the_first_line: [52, 1.81], iron_wall: [26, 1.08],
     master_of_the_butts: [46, 1.72], captain_of_crossed_volleys: [31, 0.65], captain_of_the_second_rank: [51, 2], master_of_marksmen: [53, 0.04], captain_of_the_long_watch: [18, 0.83],
@@ -56936,14 +56939,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     master_of_the_pincers: [28, 1.09], thunder_of_hooves: [16, 0.28], captain_of_the_rear_wagons: [39, 1.71], master_founder: [26, 1.35], captain_of_the_covering_shot: [63, 2],
     captain_of_escorts: [48, 2], master_of_the_engine_yard: [13, 0.3], lord_of_engines: [22, 0.67], captain_of_the_unbroken_line: [14, 0.32], master_of_the_long_drill: [50, 1.39],
     colonel_in_chief: [92, 2], captain_of_the_second_wave: [91, 2], captain_general_of_arms: [5, 0.04], marshal_of_the_even_line: [30, 0.41], great_captain: [26, 0.9], lord_of_the_host: [11, 0],
-    captain_of_pairs: [99, 2], corporal_of_pickets: [56, 1.34], captain_of_the_first_stand: [84, 2], captain_of_detachments: [60, 1.59], master_of_echelons: [23, 2], marshal_of_posts: [123, 2],
+    captain_of_pairs: [99, 2], corporal_of_pickets: [56, 1.34], captain_of_the_first_stand: [84, 2], captain_of_detachments: [60, 1.59], master_of_echelons: [23, 2], marshal_of_posts: [125, 2],
     captain_of_close_support: [73, 2], marshal_of_many_fronts: [3, 0.17], captain_of_sentries: [52, 2], duelling_master: [71, 2], provost_of_stragglers: [154, 2],
     captain_of_the_common_champion: [68, 2], master_of_the_lists: [95, 2], lone_banneret: [0, 0.32], warden_of_the_woods: [44, 1.68], lord_of_the_open_plain: [44, 1.92],
     reeve_of_the_furrows: [47, 2], captain_of_strangers: [35, 1.68], captain_of_the_high_places: [45, 0.04], master_of_the_four_soils: [99, 2], marshal_of_the_homelands: [79, 2],
     lord_of_the_homesteads: [39, 1.66], captain_of_elbow_room: [31, 1.63], captain_of_the_back_line: [70, 2], captain_of_the_backing_rank: [97, 2], captain_of_neighbours: [87, 2],
     master_of_broken_ground: [49, 2], master_of_the_full_front: [36, 0.79], master_of_the_empty_row: [48, 2], captain_of_the_narrow_way: [62, 1.39], lord_of_the_deep_file: [89, 2],
     marshal_of_the_chosen_file: [96, 2], master_of_the_four_winds: [52, 1.87], lord_of_rows_and_files: [88, 2], marshal_of_the_deep_column: [19, 1.08], marshal_of_the_full_field: [73, 2],
-    gilded_marshal: [8, 0], captain_of_companions: [36, 0.51], master_of_introductions: [38, 0.82], adjutant_general: [60, 1.94], captain_of_free_lances: [55, 1.26], marshal_of_ensigns: [18, 0.57],
+    gilded_marshal: [8, 0], captain_of_companions: [36, 0.51], master_of_introductions: [38, 0.82], adjutant_general: [60, 1.94], captain_of_free_lances: [55, 1.26], marshal_of_ensigns: [10, 0.16],
     recruiting_captain: [15, 0.39], marshal_of_errantry: [0, 0.64], chief_of_riders: [25, 0.64], captain_of_captains: 0, company_of_four_swords: [20, 0.41], captain_of_the_common_soldier: [40, 1.84],
     captain_of_raw_levies: [45, 2], marshal_of_numbers: [13, 0.04], captain_of_matched_pairs: [75, 2], master_of_the_short_roll: [46, 1.85], marshal_of_the_whole_muster: [76, 2], master_of_the_rank_and_file: [70, 2],
     peoples_captain: [86, 2], lord_of_the_endless_levy: [68, 2], captain_of_the_last_word: [17, 1.23], captain_of_even_hours: [35, 1.83], captain_of_the_full_hand: 0, master_of_discards: 0,
@@ -56993,8 +56996,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  Sergeant 3 + his rank. Under tun.officer.host false: null (the caller keeps its own rule). */
   // one003 rules 10 (2026-12-22): officers' numbers rescaled about ×2.5 (lib-officers3.js); their worth doubled (was 4 / 5 / 6.5 / 9;
   // a Sergeant 3 + his rank, now 2 x that)
+  // (uni001, 2027-01-03: the steps halved, +15% a rank -> +8%; the hero officers cut to ×1.5 / ×2, 0.6 -> 0.4)
   const OFF_RAR = { common: 8, uncommon: 10, rare: 13, legendary: 18 };
-  const OFF_FAM = { own: 1, formX: 1, perUnitX: 1, perType: 0.9, host: 0.9, basic: 1, heroes: 0.6, high: 0.5, gold: 0.8, xp: 0.9,
+  const OFF_FAM = { own: 1, formX: 1, perUnitX: 1, perType: 0.9, host: 0.9, basic: 1, heroes: 0.4, high: 0.5, gold: 0.8, xp: 0.9,
     heroHost: 0.6, basicHost: 0.8, loneHost: 0.6, hostPerUnit: 1, hostPerHero: 0.5, lastHost: 0.6, smallX: 0.6, bigOwn: 0.7,
     pure: 0.7, allFour: 0.6, perOtherType: 0.8, perOwn: 1, perHeroOwn: 0.5, home: 0.8, marked: 0.4, firstOwn: 0.6,
     // (uni001 stage D2, lib-officers4.js: his formation's units of his type under a condition, one unit, a count, gold or pips, any units)
@@ -57006,7 +57010,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (!c.id) return 2 * (3 + r);
     const d = C.officerDef(c.id);
     if (!d || d.retired) return 2;
-    return (OFF_RAR[d.rarity] || 4) * (OFF_FAM[d.fam] !== undefined ? OFF_FAM[d.fam] : 0.8) * (1 + 0.15 * (r - 1));
+    return (OFF_RAR[d.rarity] || 4) * (OFF_FAM[d.fam] !== undefined ? OFF_FAM[d.fam] : 0.8) * (1 + 0.08 * (r - 1));
   }
   C.Advice = { promoteChoice, shapeChance, evolvePick, expectTurns, shapeTurns, REGION_TERR, regionTypes, mapNode, mapAdvice, runFormOf, REWARD_FORM, BUILDER_EV, BUILDER_EV_R9, DRAFT_WORTH, KIND, EASE, EASE_BY, PACT_FIT, ev, worth, affinity, needs, meter, rate, assembleChance, SEEN, FIT_MIN, WORTH_W, VETO,
     // wmp001 rules 10: the formations' ease and words, the formation lifters, the store's notes
@@ -62745,7 +62749,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     var d = C.greatGunDef(u.id) || {};
     if (d.u1) return u.why === 'none' || !(u.final > 0) ? (d.none || 'It has no unit to score') + '. It scores nothing.' : d.what + ': ' + grpN(u.base) + '. This gun scores ' + grpN(u.final) + '.';   // (uni001 stage D3)
     if (u.why === 'none' || !(u.final > 0)) return (d.of === 'cav' ? 'Its formation has no Cavalry' : d.of === 'hills' ? 'No unit of its formation stands on a hill' : 'It has no unit to score') + '. It scores nothing.';
-    var n = (u.from || []).length, what = d.of === 'top' ? 'The strongest unit in its formation scores ' : d.of === 'all' ? 'The ' + n + ' units it scores make ' : d.of === 'cav' ? 'The Cavalry in its formation scores ' : n === 1 ? 'The unit on a hill scores ' : 'The ' + n + ' units on hills score ';
+    var n = (u.from || []).length, what = d.of === 'top' ? 'The strongest unit in its formation scores ' : d.of === 'touch' ? (n === 1 ? 'The unit touching it scores ' : 'The ' + n + ' units touching it score ') : d.of === 'cav' ? 'The Cavalry in its formation scores ' : n === 1 ? 'The unit on a hill scores ' : 'The ' + n + ' units on hills score ';
     return what + grpN(u.base) + '. This gun scores ' + grpN(u.final) + '.';
   }
   /** The rule of a card as html parts: {glyph, chip, conn, cap, kind}. cap is plain text. */
@@ -88729,7 +88733,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         'They come wherever officers do: about one officer in five is a Clergy officer.'] },
       // gne001 rules 2: the great guns (js/lib-guns.js), as a list (gunRows); the lane's two sentences C.GUN_LANE_HELP
       { id: 'guns', title: 'Artillery', lines: ['A gun is one piece on 2, 3 or 4 tiles in a line. It is no unit: it fills no tile of a formation.',
-        'Tap the tile for the end it fires from, then the way. One of its tiles must touch a formation.']
+        'Tap the tile for its front end, then the way it fires. One of its tiles must touch a formation.']
         .concat((C.GUN_LANE_HELP || '').split(/(?<=\.) /), ['It scores from your units. With a card in its lane, or no scoring formation touching it: nothing.',
           'It cannot be moved. It levels up in won battles in which it scores. Numbers here: level I.']) },
       // frm001 rules 7: the Sappers category, its cards as a list (worksRows; gne001 rules 2: the seventeen, twenty since 2026-12-28)
@@ -92318,18 +92322,19 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // owner: "add a new 'patch notes' style message to the first time players play"): a list of changes without a rules bump; since rules 7
   // it was the bump's own list and its board notice, one plate (a browser whose board notice is still due gets its sentence here too). A browser still due the introduction gets it under it; the help's "What is
   // new" page reads it too. A later bump needs a new NEWS and NEWS_ID, or shows the plain board notice.
-  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = 'rules 7 mixed';
+  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = 'rules 7 officers';
   // (2027-01-02, no bump, the owner: "the popup message users see next time they play should say things have been tuned, targets
-  // adjusted, board rescored"; then shorter: no Orders, no Store; 2027-01-03, "add a line to the pop-up": Mixed armies, a new id so that it shows once more.) `was`: the list before it, shown under it only where it was never closed.
+  // adjusted, board rescored"; then shorter: no Orders, no Store; 2027-01-03, "add a line to the pop-up": Mixed armies, a new id so that it shows once more; later that day: Officers and guns, the same.) `was`: the list before it, shown under it only where it was never closed.
   const NEWS = {
     title: 'Tuning update',
     parts: [
       { head: 'Targets', lines: ['Targets are lower from battle 11 on.'] },
       { head: 'Generals', lines: ['General levels were tuned.', 'Your opening five generals always fit your formation.'] },
       { head: 'Mixed armies', lines: ['Several generals now reward mixing unit types.'] },
+      { head: 'Officers and guns', lines: ['Officers grow less with each level.', 'Guns are back to their earlier numbers.'] },
       { head: 'Run Board', lines: ['Scores are recalculated with the new numbers.'] }
     ],
-    was: { ids: ['rules 7', 'rules 7 tuning'], lead: 'What was new in rules 7:', lines: [
+    was: { ids: ['rules 7', 'rules 7 tuning', 'rules 7 mixed'], lead: 'What was new in rules 7:', lines: [
       'Every battle\'s target is lower.', 'Most common and uncommon generals are stronger.', 'Stores show more heroes.',
       'Many heroes and officers now simply gain ×N, with no condition. The ones that keep a condition pay much more.', 'Clergy are officers now: play one on any unit.',
       '"Behind" and "in front" are gone from every card.', 'Regimental Guns and Grand Battery score every unit in their formation.', 'Saluting Guns score the strongest hero on the board.',
