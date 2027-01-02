@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="6f4f57c092";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="10b194c7ef";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3773,7 +3773,7 @@ button.sc-sum { cursor: pointer; }
 .prompt.pre .pre-q .pcards { justify-content: center; gap: 12px; padding: 16px 0 4px; }
 .prompt.pre .pcards .kcopt { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; text-align: left; }
 .prompt.pre .pcards .kcopt > .l1card { zoom: .76; pointer-events: none; }
-.prompt.pre .pcards .l1card .kitr .cap, .prompt.pre .pcards .l1card .kitr .cap.long { font-size: 17.5px; line-height: 1.08; }
+.prompt.pre .pcards .l1card .kitr .cap, .prompt.pre .pcards .l1card .kitr .cap.long { font-size: var(--fs-md, 17px); line-height: 1.08; }
 #stage[data-portrait] .prompt.pre .pcards .kcopt > .l1card { zoom: .9; }
 .prompt.pre .pcards .kcopt:hover, .prompt.pre .pcards .kcopt:focus-visible { outline: 2px solid rgba(226,192,114,.6); outline-offset: 2px; }
 .prompt.pre .pcards .kcopt.on { outline: 3px solid #f3d58e; outline-offset: 2px; }
@@ -8154,7 +8154,6 @@ button.sc-sum { cursor: pointer; }
 .chx-swap { flex: none; font-size: var(--fs-2xl, 30px); color: var(--ochre); }
 .chx-its { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; max-height: 470px; overflow-y: auto; padding: 14px 4px 4px; flex: 1; min-width: 0; }
 .chx-it { position: relative; cursor: pointer; }
-.chx-modal.cards .chx-it .l1card { zoom: .62; }
 .chx-modal.gens .chx-it .l1plaque { zoom: .78; }
 /* one002 rules 9: the Promotion's pick centres its generals (one alone sat at the left of the wide pop-up) */
 .chx-modal.pro .chx-its { justify-content: center; }
@@ -8162,6 +8161,35 @@ button.sc-sum { cursor: pointer; }
 .chx-lvstep { display: block; margin-top: 6px; text-align: center; font-size: var(--fs-sm, 15px); color: inherit; white-space: nowrap; }
 .chx-lvstep b { font-family: var(--label, 'Cinzel', serif); font-weight: 700; font-size: var(--fs-md, 17px); color: inherit; }
 .chx-refund { position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); white-space: nowrap; padding: 1px 7px; border-radius: 8px; font-size: var(--fs-xs, 13px); font-weight: 700; color: #f4ecd5; background: var(--ink-forest, #254a24); }
+/* 2027-01-02 (the owner's picture of a PC: the three candidates in a strip with the system's scrollbar, the third cut off, "+N gold
+   back" over a card's words): who leaves, the plate as wide as its cards, all of them in view at every size, each one's gold on a
+   line of its own under it, as "joins" is under the card arriving. (#stage twice: the one answer over every screen's own zooms) */
+#stage#stage .chx-modal.cards { min-width: 0; }
+#stage#stage .chx-modal.cards .chx-mrow { justify-content: center; align-items: center; gap: 24px; margin-top: 14px; }
+#stage#stage .chx-modal.cards .chx-its { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: center; align-items: start; gap: 26px; flex: none; max-height: none; overflow: visible; padding: 14px 4px 4px 12px; }
+#stage#stage .chx-modal.cards .chx-it { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#stage#stage .chx-modal.cards .chx-it .l1card { zoom: 1; }
+#stage#stage :is(.chx-modal.cards .chx-it, .qm-who .qm-it, .qm-qpop .qm-it) .l1card.m-leave { box-shadow: 0 0 0 5px #e0625a, 0 0 26px rgba(224,98,90,.6); }
+#stage#stage .chx-modal.cards .chx-in { gap: 8px; }
+#stage#stage .chx-modal.cards .chx-in .l1card { zoom: .8; }
+#stage#stage .chx-modal.cards .chx-refund { position: static; transform: none; padding: 0; border-radius: 0; background: none; color: inherit; font-size: var(--fs-sm, 15px); }
+#stage#stage.ttf-lean[data-small="2"]:not([data-portrait]) .chx-modal.cards :is(.chx-refund, .chx-in > span) { font-size: var(--fs-lg, 20px); }
+/* the store's own (s-store.js .qm-who): the three stand level whether one pays gold or not */
+#stage .qm-who .qm-its { align-items: flex-start; }
+.qm-qg.few:has(.qm-fpay) > .qm-it:not(:has(.qm-fpay))::after { content: '\00a0'; font-size: var(--fs-xs, 13px); }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .qm-who { scale: 1.4; transform-origin: 50% 0; top: 24px; }
+#stage.ttf-lean[data-small="2"]:not([data-portrait]) .qm-who :is(.qm-fpay, .qm-in .sub) { font-size: var(--fs-lg, 20px); }
+/* an upright screen: the card arriving over the three */
+#stage#stage[data-portrait] .pnl.chx-modal.cards { top: 0; bottom: 0; height: max-content; margin: auto 0; text-align: center; gap: 12px; }
+#stage#stage[data-portrait] .chx-modal.cards .chx-mrow { flex-direction: column; gap: 14px; margin: 8px 0; }
+#stage#stage[data-portrait] .chx-modal.cards .chx-its { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; justify-items: center; gap: 14px 8px; width: 100%; padding: 8px 0 0; }
+#stage#stage[data-portrait] .chx-modal.cards :is(.chx-it, .chx-in) .l1card { zoom: .62; }
+#stage#stage[data-portrait="tablet"] .chx-modal.cards :is(.chx-it, .chx-in) .l1card { zoom: .94; }
+#stage#stage[data-portrait] .qm-pop > .qm-who { top: 0; bottom: 0; height: max-content; margin: auto 0; border-radius: 14px; }
+#stage#stage[data-portrait] .qm-pop > .qm-who .qm-mrow { margin: 14px 0; }
+#stage#stage[data-portrait="tablet"] .qm-pop > .qm-who .qm-its { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#stage#stage[data-portrait="tablet"] .qm-pop > .qm-who :is(.qm-its, .qm-in) .l1card { zoom: .82; }
+#stage#stage[data-portrait="tablet"] .qm-pop > .qm-qpop .qm-qg.few { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .chx-mbtns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
 .pnl .chx-mbtns .btn.chx-b { width: auto; min-width: 160px; }
 
@@ -13290,6 +13318,8 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 #stage[data-portrait] .chx-modal.cards .chx-it .l1card, #stage[data-portrait] .chx-in .l1card { zoom: .56; }
 #stage[data-portrait] .chx-modal.gens .chx-it .l1plaque, #stage[data-portrait] .chx-in .l1plaque { zoom: .68; }
 #stage[data-portrait] .chx-refund { font-size: var(--pf-xs); }
+#stage[data-portrait]#stage .chx-modal.cards .chx-refund { font-size: var(--pf-xs); }
+#stage[data-portrait="tablet"]#stage .chx-modal.cards .chx-refund { font-size: var(--fs-md, 17px); }
 #stage[data-portrait] .chx-mbtns { gap: 8px; }
 #stage[data-portrait] .pnl .chx-mbtns .btn.chx-b { flex: 1 1 0; min-width: 0; min-height: 48px; font-size: var(--pf-md); }
 
@@ -13857,9 +13887,6 @@ html[data-portrait], html[data-portrait] body { height: 100dvh; overscroll-behav
 @media (max-aspect-ratio: 1181/820), (pointer: coarse) and (max-aspect-ratio: 8/5) {
   /* the opening's three formations: whole, a margin at either edge */
   #stage.ttf-lean:not([data-portrait]):not([data-shape="tall"]) .mo-pick.k-line.k-variant .mo-opts.vp-opts.vp-opts:not(.n4) { zoom: calc(1.16 * clamp(1, var(--rk, 1), 1.24)); }
-
-  /* who leaves: three cards on one line, a pixel too wide for their list before */
-  #stage.ttf-lean:not([data-portrait]) .chx-modal.cards .chx-its:not(:has(> :nth-child(4))) { gap: 8px; overflow: visible; }
 }
 
 /* A PC window and an iPad on its side alike (2026-12-31): the same 820 px of stage, whatever the window is wide. A phone on its side,
@@ -21079,7 +21106,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // uni001 stage D3 (lib-improve.js, tasks/uni001-card-designs.md B4): the 51 new ones, one level each (the 4 legendary ones:
         // tun.legend.prices)
         u1_camp_school: [12], u1_marching_drill: [14], u1_boss_honours: [12], u1_water_cart: [12], u1_last_muster: [10],
-        u1_barter_tent: [12], u1_carters_contract: [10], u1_chest_tithe: [14], u1_danger_money: [12], u1_horse_fair: [10],
+        u1_barter_tent: [12], u1_carters_contract: [4], u1_chest_tithe: [14], u1_danger_money: [12], u1_horse_fair: [10],
         u1_timber_store: [18], u1_swivel_carriages: [8], u1_heroes_gallery: [10], u1_recruiting_drum: [10],
         u1_better_ground: [16], u1_causeway_stones: [14], u1_stakes_back: [10], u1_spy_network: [8], u1_alms_box: [10],
         u1_school_of_heroes: [24], u1_school_of_officers: [18], u1_veterans_quarters: [24], u1_second_colours: [24], u1_card_table: [12],
@@ -21093,6 +21120,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // (uni001 rules 1: the Copyist's Office and the Covered Wagon are never offered - offerRetired, lib-generals.js; their prices
       // kept for a run that holds one)
       rise: 2,
+      // 2027-01-02 (the owner, of Carter's Contract shown at 16: "make this way cheaper, having to buy 16 packs to break even is
+      // useless"): its price was 10 + 2 for each level owned, past 5 gold with two owned whatever its base; so 4, and nothing on top
+      flat: ['u1_carters_contract'],
       // one001 rules 15: what each owned repeatable Improvement charges once a visit (the Copyist's copy, the Re-Equip Depot's
       // change, the Patent of Nobility's hero); the Covered Wagon's card `wagon` + `wagonUp` a campaign (campaign I 8, VII 20);
       // the Day-Labour Captains' rent a share (`rent`) of the general's price, rounded up; the Royal Warrant adds `warrant` to
@@ -43077,7 +43107,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_water_cart', 'Water Cart', 'common', 12, 'After a turn with no unit placed, your next hand holds 2 more cards.', 'mustering'],
     ['u1_last_muster', 'Last Muster', 'common', 10, 'Your hand on the last turn holds 2 more cards.', 'rearguard_marshal'],
     ['u1_barter_tent', 'Barter Tent', 'common', 12, 'The first restock at each store is free.', 'sutler'],
-    ['u1_carters_contract', 'Carter\u2019s Contract', 'common', 10, 'Packs and crates cost 1 gold less.', 'sutler'],
+    ['u1_carters_contract', 'Carter\u2019s Contract', 'common', 4, 'Packs and crates cost 1 gold less.', 'sutler'],
     ['u1_chest_tithe', 'Chest Tithe', 'common', 14, 'Every chest you win also holds 3 gold.', 'treasurer'],
     ['u1_danger_money', 'Danger Money', 'common', 12, 'A win against a twist pays 3 more gold.', 'treasurer'],
     ['u1_horse_fair', 'Horse Fair', 'common', 10, 'Generals you sell pay 5 gold more.', 'sutler'],
@@ -48015,6 +48045,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function improvementPrice(run, id) {
     const ps = impPrices(run, id), t = impTier(run, id);
     if (t >= ps.length) return null;
+    // (tun.improvements.flat: the price listed, whatever the run owns)
+    if (((C.TUN_DEFAULT.improvements || {}).flat || []).indexOf(id) >= 0) return ps[t];
     const rise = typeof impTun(tunOf(run)).rise === 'number' ? impTun(tunOf(run)).rise : 0;
     // one001 rules 15: the Royal Warrant (def warrant) owned - every Improvement tun.improvements.services.warrant more
     return ps[t] + rise * impOwned(run) + (heldWith(run, 'warrant') ? svcTun(run).warrant || 0 : 0);
@@ -51588,6 +51620,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (s.kind !== 'pack') { const it = (s.items || [])[itemIx(pick)]; if (!it || heldItem(run, it)) return false; }
     // str001 rules 6: each of the Messenger Corps' orders is bought on its own (slot.sold: the indices taken)
     if ((s.kind === 'messenger' || s.kind === 'sappers') && (s.sold || []).indexOf(pick || 0) >= 0) return false;
+    if (paidBuy(run, slot, pick) !== null) return true;
     const p = slotPrice(run, slot, pick);
     return typeof p === 'number' && purse(run) >= p;
   }
@@ -51825,7 +51858,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    * cannot be bought.
    */
   // wmp001 rules 15: withIds - what leaves with a Chief of Staff or Headmaster who is replaced (leavesWith(run, leaveId, true))
-  function buySlot(run, slot, leaveId, pick, withIds) {
+  function buySlot(run0, slot, leaveId, pick, withIds) {
+    const fee = paidBuy(run0, slot, pick), run = unfee(run0, buyKey(slot, pick));
     noPack(run);
     const s = (run.store.slots || [])[slot], j = itemIx(pick);
     // wmp001 rules 6: the Military Academy and the General seat stalls
@@ -51837,7 +51871,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const it = (s.items || [])[j];
     if (!it) throw new Error('no item ' + j + ' in slot ' + slot);
     if ((s.kind === 'messenger' || s.kind === 'sappers') && (s.sold || []).indexOf(j) >= 0) throw new Error('item ' + j + ' in slot ' + slot + ' is already bought');
-    const price = slotPrice(run, slot, j);
+    // (paid as it was pressed: that is all it costs, whoever was sold since)
+    const price = fee !== null ? fee : slotPrice(run, slot, j);
     let out;
     // frm002 rules 3: Regimental Colours is bought with its pick (buyLegendWare); The King's Own is owned at once
     if (it.kind === 'ware') throw new Error('a ware is bought with its pick: buyLegendWare(run, slot, picks)');
@@ -52582,9 +52617,16 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // of the open bought pack, a legendary ware (takeFromPack): the pack is its price, so opening the pick only makes it final
   // (fee.take: the take it belongs to). A ware with nothing to pick (The King's Gambit, Eye of the Marshal) shows all it does
   // before it is bought: no fee, its Confirm pays.
-  const feeKey = (k) => (typeof k === 'string' ? /^(svc|leg|pack):(\w+)(?::(\d+))?$/.exec(k) : null);
+  // 2027-01-02 (the owner: "when you press recruit, you should pay the money and then you can still back out, but, the money is
+  // paid. thats the rule everywhere else"): 'buy:<slot>:<pick>' a card bought at the deck cap, or a general hired with every seat
+  // filled (buySlot) - who leaves is chosen once it is paid. Backing out spends the offer.
+  const feeKey = (k) => (typeof k === 'string' ? /^(svc|leg|pack|buy):(\w+)(?::(\d+))?$/.exec(k) : null);
   /** Does ware or use `id` open a pick (cards of your deck, or a choice)? */
-  const opensPick = (id) => { const d = C.QM && C.QM.def(id); return !!(d && d.pick && (d.pick.n || d.pick.choice)); };
+  // (the Covered Wagon at the deck cap: who leaves)
+  const opensPick = (id, run) => { const d = C.QM && C.QM.def(id); return !!(d && d.pick && (d.pick.n || d.pick.choice || (run && C.QM.needsLeave(run, id)))); };
+  const buyKey = (slot, pick) => 'buy:' + slot + ':' + itemIx(pick);
+  /** What was paid for buySlot's item as it was pressed (store.fee), or null. */
+  const paidBuy = (run, slot, pick) => { const F = run && run.store && run.store.fee; return F && F.k === buyKey(slot, pick) ? F.paid : null; };
   /** The parts of what (a ware's k, or 'remove') costs now: {id, base, rise (the least above the base)}, or null. */
   function feeOf(run, k) {
     if (!run || run.phase !== 'store' || !run.store) return null;
@@ -52595,7 +52637,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     const m = feeKey(k);
     if (m) {
       const S = m[1] === 'svc' ? SERVICES[m[2]] : null, sl = m[1] === 'leg' ? (run.store.slots || [])[+m[2]] : null, O = m[1] === 'pack' ? run.store.open : null;
-      if (S) { const ck = S.eff && opensPick(S.eff) ? serviceOf(run, m[2]) : {}; return (ck.ok || ck.why === 'Not enough gold') && ck.price > 0 ? { id: S.eff, base: ck.price, rise: 0 } : null; }
+      if (S) { const ck = S.eff && opensPick(S.eff, run) ? serviceOf(run, m[2]) : {}; return (ck.ok || ck.why === 'Not enough gold') && ck.price > 0 ? { id: S.eff, base: ck.price, rise: 0 } : null; }
+      if (m[1] === 'buy') {
+        const j = +m[3] || 0, bs = (run.store.slots || [])[+m[2]], c = bs && !bs.spent && (bs.sold || []).indexOf(j) < 0 && PRICED.indexOf(bs.kind) >= 0 ? (bs.items || [])[j] : null;
+        if (!c || c.kind === 'ware' || c.kind === 'improvement' || heldItem(run, c)) return null;
+        if (!(c.kind === 'general' ? seats(c) && needsLeave(run, c.id) : swapsOf(run))) return null;
+        const p = slotPrice(run, +m[2], j);
+        return p > 0 ? { id: c.id || c.type, base: p, rise: 0 } : null;
+      }
       const it = sl && !sl.spent ? (sl.items || [])[+m[3] || 0] : O ? O.cards[+m[2]] : null;
       if (!it || it.kind !== 'ware' || !opensPick(it.id) || !C.QM.legal(run, it.id)) return null;
       const b = O && (run.store.bought || []).filter((e) => e.what === 'pack' && e.slot === O.slot).pop(), base = O ? (b && b.gold) || 0 : slotPrice(run, +m[2], +m[3] || 0);
@@ -52643,6 +52692,18 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (F.k === 'remove') { out.store.removeSpent = true; return out; }
     const m = feeKey(F.k);
     if (m && m[1] === 'svc') { out.store.used = Object.assign({}, out.store.used || {}, { [m[2]]: true }); return out; }
+    if (m && m[1] === 'buy') {
+      const s = out.store.slots[+m[2]];
+      // (the Sappers' Camp and the Messenger Corps sell each item on its own; `lost`: the ones paid for and let go)
+      if (s.kind === 'messenger' || s.kind === 'sappers') {
+        s.sold = (s.sold || []).concat([+m[3]]).sort((a, c) => a - c);
+        s.lost = (s.lost || []).concat([+m[3]]);
+        if (s.sold.length >= (s.items || []).length) s.spent = true;
+      } else Object.assign(s, { spent: true, left: true });
+      out.store.slotBought = true;
+      syncViews(out.store);
+      return out;
+    }
     if (m && m[1] === 'leg') { Object.assign(out.store.slots[+m[2]], { spent: true, left: true }); out.store.slotBought = true; syncViews(out.store); return out; }
     if (m) {
       // (the pack's other picks stay; none left: the pack closes)
@@ -79665,7 +79726,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       muster: s.kind === 'hire' && (!!s.muster || s.up > 0),
       price: priceShow(run, i, 0),
       items: s.kind === 'pack' ? [] : items.map((it, j) => Object.assign({ item: it, pick: j, shelf: s.kind === 'hire' || (s.kind === 'armoury' && it.kind === 'general') ? 'hire' : s.kind === 'messenger' ? 'messenger' : 'recruits', vi: viewIndex(st, i, j), price: priceShow(run, i, j) },
-        sold.indexOf(j) >= 0 ? { sold: true } : {})),
+        sold.indexOf(j) >= 0 ? { sold: true, lost: (s.lost || []).indexOf(j) >= 0 } : {})),
       pack: row ? packInfo(row) : null
     };
   }
@@ -80682,7 +80743,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
      *  (a bought one stays in place, dimmed, "Taken"). */
     function messengerHtml(v, x, dl) {
       const cards = x.items.map((it) => {
-        if (it.sold || x.spent) return '<div class="qm-ware gone' + (it.sold ? ' sold' : '') + '"><div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + (it.sold ? '<span class="qm-sold">Taken</span>' : '') + '</div></div>';
+        if (it.sold || x.spent) return '<div class="qm-ware gone' + (it.sold ? ' sold' : '') + '"><div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + (it.sold ? '<span class="qm-sold">' + (it.lost ? 'Spent' : 'Taken') + '</span>' : '') + '</div></div>';
         const ok = R.canBuySlot(v, x.i, it.pick);
         return '<div class="qm-ware' + (ok ? '' : ' no') + dl + '" data-a="ware" data-shelf="messenger" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0" aria-label="' + esc(wareSay(it.item, T)) + '">' +
           '<div class="qm-med">' + card(it.item, { T, run }) + '</div><div class="qm-pr">' + pill(wareVerb('messenger'), it.price, ok) + '</div></div>';
@@ -80702,7 +80763,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // (store.css: four drawn stalls or more) shows it with a Rule button (the card's full view), the full rule otherwise
         const short = gu ? C.greatGunText(T, c.id, C.greatGunLevel(c), true) : C.fillDesc && d.short ? C.fillDesc(d.short, T) : '';
         const ok = !gone && R.canBuySlot(v, x.i, it.pick);
-        const foot = gone ? (it.sold ? '<span class="qm-sold">Taken</span>' : '') : pill(wareVerb('recruits'), it.price, ok);
+        const foot = gone ? (it.sold ? '<span class="qm-sold">' + (it.lost ? 'Spent' : 'Taken') + '</span>' : '') : pill(wareVerb('recruits'), it.price, ok);
         return '<div class="qm-orow qm-srow r-' + esc(rar) + (gone ? ' gone' + (it.sold ? ' sold' : '') : ok ? '' : ' no') + (gone ? '' : dl) + '"' +
           (gone ? '' : ' data-a="ware" data-shelf="recruits" data-slot="' + x.i + '" data-pick="' + it.pick + '" role="button" tabindex="0"') +
           ' aria-label="' + esc(d.name + ', ' + rar + (gu ? ' gun' : '') + ': ' + text + (it.sold ? ', taken' : gone ? '' : ', ' + (it.price && typeof it.price === 'object' ? it.price.now : it.price) + ' gold')) + '">' +
@@ -80944,7 +81005,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const el = document.createElement('div');
       el.className = 'qm-pop' + (calm() ? '' : ' anim');
       el.innerHTML = genPopHtml(g, f, '<button class="qm-mb ok' + (ok ? '' : ' off') + '" data-p="hire" data-sfx="none" aria-label="' + esc('Hire ' + f.name + ' for ' + price + ' gold') + '"><span class="v">Hire</span><span class="qm-mp">' + icon('gold') + price + '</span></button>',
-        (s.muster ? 'The Royal Muster' : 'General for hire') + (full ? ' · your seats are full: hiring asks who makes room' : ''));
+        (s.muster ? 'The Royal Muster' : 'General for hire') + (full ? ' · your seats are full: you pay, then choose who makes room' : ''));
       root.appendChild(el);
       sfx('open');
       pop = {
@@ -80953,7 +81014,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           if (n.dataset.p !== 'hire') return false;
           if (!R.canBuySlot(run, slot, pick)) { refuse(wareWhy(run, slot, pick), n.querySelector('.qm-mp') || n); return true; }
           closePop(true);
-          if (R.needsLeave(run, g.id) && (!R.seats || R.seats(g))) { openGens(false, { slot, pick }); return true; }
+          if (R.needsLeave(run, g.id) && (!R.seats || R.seats(g))) { buyThenPick(slot, pick, n); return true; }
           gate({ name: gName(g), price }, () => hireGeneral(slot, pick, null));
           return true;
         }
@@ -81326,7 +81387,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     }
     /** A line under the rule: the Covered Wagon's card is covered ("a covered card waits"), a rented general's name. */
     function svcLine(v, x) {
-      if (x.id === 'covered_wagon') { const w = v.store && v.store.wagon; return w ? (w.sold ? ' <span class="kc">Bought this visit.</span>' : ' <span class="kc">A covered card waits for ' + w.price + ' gold.</span>') : ' <span class="kc">Its first wagon comes at your next store visit.</span>'; }
+      if (x.id === 'covered_wagon') { const w = v.store && v.store.wagon; return w ? (!w.sold && svcNow(v, 'wagon').used ? ' <span class="kc">Spent this visit.</span>' : w.sold ? ' <span class="kc">Bought this visit.</span>' : ' <span class="kc">A covered card waits for ' + w.price + ' gold.</span>') : ' <span class="kc">Its first wagon comes at your next store visit.</span>'; }
       if (x.id === 'day_labour' && v.rented) return ' <span class="kc">Rented: ' + esc((C.generalDef(v.rented.id) || {}).name || v.rented.id) + ', for your next battle.</span>';
       return '';
     }
@@ -82015,8 +82076,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         if (!it || it.kind === 'ware') return null;
         if (sh === 'hire' && R.needsLeave(run, it.id) && (!R.seats || R.seats(it))) return null;
         if ((sh === 'recruits' || sh === 'messenger') && it.kind !== 'improvement' && swaps()) return null;
-        const name = it.kind === 'general' ? gName(it) : C.isSlotOrder && C.isSlotOrder(it) ? (C.slotOrderDef(it.id) || {}).name || 'the order' : wareSay(it, T);
-        return { name, price: R.slotPrice(run, slot, pick) };
+        return { name: buyName(it), price: R.slotPrice(run, slot, pick) };
       }
       if (a === 'seat') return R.canBuyGenSlot(run) ? { name: 'a general seat', price: R.genSlotPrice(run) } : null;
       if (a === 'fslot') return R.canBuyFormSlot(run) ? { name: 'a formation slot', price: R.formSlotPrice(run) } : null;
@@ -82126,13 +82186,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         }
         if (onPrice) return false;
         const buy = { price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) };
-        if (it.kind === 'general') { leanSheet(Object.assign(leanGen(it), { note: R.needsLeave(run, it.id) && (!R.seats || R.seats(it)) ? 'Your seats are full: you choose who makes room.' : '', verb: 'Hire' }, buy)); return true; }
+        if (it.kind === 'general') { leanSheet(Object.assign(leanGen(it), { note: R.needsLeave(run, it.id) && (!R.seats || R.seats(it)) ? 'Your seats are full: you choose who makes room. ' + FINAL_LINE : '', verb: 'Hire' }, buy)); return true; }
         if (it.kind === 'improvement') {
           const x = impView(T, it.id, 1);
           leanSheet({ ic: x.glyph, name: x.name, rar: (C.generalDef(it.id) || {}).rarity, text: x.desc, verb: 'Buy', price, ok: can, why: wareWhy(run, slot, pick), go: () => tapWare(now(sel)) });
           return true;
         }
-        leanSheet(Object.assign(leanCard(it), { verb: 'Buy' }, buy));
+        leanSheet(Object.assign(leanCard(it), { note: swaps() ? 'Your deck is full: you choose who leaves. ' + FINAL_LINE : '', verb: 'Buy' }, buy));
         return true;
       }
       if (a === 'gpop') { const h = n.querySelector('.sa-hb'); return h ? leanTap('ware', h, n) : false; }
@@ -82206,7 +82266,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const shelf = n.dataset.shelf, slot = +n.dataset.slot, pick = +n.dataset.pick || 0;
       if (!R.canBuySlot(run, slot, pick)) { refuse(wareWhy(run, slot, pick), n.querySelector('.qm-pill')); return; }
       // wmp001 rules 10 (2026-11-19, user): every seat filled - sell one of yours or buy a seat (a swap stays offered)
-      if (shelf === 'hire' && R.needsLeave(run, (itemAt(slot, pick) || {}).id) && (!R.seats || R.seats(itemAt(slot, pick)))) { openGens(false, { slot, pick }); return; }
+      if (shelf === 'hire' && R.needsLeave(run, (itemAt(slot, pick) || {}).id) && (!R.seats || R.seats(itemAt(slot, pick)))) { buyThenPick(slot, pick, n); return; }
       tipDone('s-arm');
       if (shelf === 'pack') openPackAt(slot, n);
       // frm002 rules 3: a legendary that is no card - Regimental Colours opens its pick (bought on Confirm), The King's Own
@@ -82215,8 +82275,29 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       else if (R.canPayFee(run, 'leg:' + slot + ':' + pick)) { const id = itemAt(slot, pick).id; openPaid('leg:' + slot + ':' + pick, n, { name: (C.QM.def(id) || {}).name, price: R.slotPrice(run, slot, pick) }); }
       else if ((itemAt(slot, pick) || {}).kind === 'ware') openWare({ id: itemAt(slot, pick).id, price: R.slotPrice(run, slot, pick), buy: (p) => R.buyLegendWare(run, slot, p, pick) });
       else if ((itemAt(slot, pick) || {}).kind === 'improvement') buyRecruit(slot, pick, n);
-      else if (shelf === 'recruits' || shelf === 'messenger') { if (swaps()) openSwap(slot, pick, n); else buyRecruit(slot, pick, n); } else hireGeneral(slot, pick, n);
+      else if (shelf === 'recruits' || shelf === 'messenger') { if (swaps()) buyThenPick(slot, pick, n); else buyRecruit(slot, pick, n); } else hireGeneral(slot, pick, n);
     }
+    /** What slot `slot`'s item is called in a question. */
+    const buyName = (it) => (it.kind === 'general' ? gName(it) : C.isSlotOrder && C.isSlotOrder(it) ? (C.slotOrderDef(it.id) || {}).name || 'the order' : wareSay(it, T));
+    /** 2027-01-02 (the owner: "when you press recruit, you should pay the money and then you can still back out, but, the money is
+     *  paid"): a buy that asks who leaves (a full deck, full seats) is paid first (openPaid), then asks; Cancel loses the gold and
+     *  the offer. A free one (the store's first buy free) is paid by nothing: Cancel keeps it. */
+    function buyThenPick(slot, pick, n) {
+      const k = 'buy:' + slot + ':' + pick;
+      if (R.canPayFee(run, k)) openPaid(k, n, { name: buyName(itemAt(slot, pick)), price: R.slotPrice(run, slot, pick) });
+      else pickLeaver(slot, pick, n);
+    }
+    /** The pick after it: the seats-full view for a general, who leaves for a card. */
+    function pickLeaver(slot, pick, n) {
+      const it = itemAt(slot, pick) || {}, at = n && n.isConnected ? n : layer.querySelector('[data-a="ware"][data-slot="' + slot + '"][data-pick="' + pick + '"]') || document.createElement('div');
+      if (it.kind !== 'general') { openSwap(slot, pick, at); return; }
+      // (a seat freed and the game closed before he sat: he is hired now)
+      if (R.needsLeave(run, it.id)) openGens(false, { slot, pick }); else hireGeneral(slot, pick, null, undefined, true);
+    }
+    /** Is slot `slot`'s item `pick` paid for and waiting for who leaves (run r)? */
+    const isPaid = (slot, pick, r) => { const F = ((r || run).store || {}).fee; return !!F && F.k === 'buy:' + slot + ':' + pick; };
+    /** The pop-up showing makes way for the next step of the same paid buy: closing it does not back out. */
+    const keepFee = () => { if (pop) pop.fee = false; };
     /** Buy the card of slot `slot` (ware n). At the cap `leave` is the deck card it replaces and `p` the
      *  swap pop-up (its confirm already flew the coins). */
     /** The pick a buy names: the item index (var001 rules 6: no Recruit type any more). */
@@ -82290,26 +82371,31 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const o = wg ? { line: gv.locked ? 'Sell one of yours (half his price per level) or buy a seat, then hire him.' : 'Sell one of yours (half his price per level), then hire him.' } : null;
       // wmp001 rules 15 (task D): with the Sutler, his full price (one002 rules 16)
       if (o && fullSale(run)) o.line = o.line.replace('half his price per level', paidWords(run));
-      el.innerHTML = '<div class="qm-scrim" data-p="cancel"></div><div class="pnl qm-modal qm-full qm-gview' + (wg ? ' qm-seatsfull' : '') + (!wg && n > 6 ? ' many' : '') + '" ' + mstyle(w) + '>' +
-        head + (wg ? '<div class="qm-want">' + chipOf(wg) + '<span class="sub">wants a seat</span></div>' : '') + gensViewHtml(run, (x) => (wg ? chipOf(x) : plaque(x, { T, run, size: 'm' })) + sellHtml(x), o) +
+      const paid = !!wg && isPaid(want.slot, want.pick), fl = paid ? feeLine() : '';
+      if (fl) o.line += ' ' + fl;
+      el.innerHTML = '<div class="qm-scrim"' + (paid ? '' : ' data-p="cancel"') + '></div><div class="pnl qm-modal qm-full qm-gview' + (wg ? ' qm-seatsfull' : '') + (!wg && n > 6 ? ' many' : '') + '" ' + mstyle(w) + '>' +
+        head + (wg ? '<div class="qm-want">' + chipOf(wg) + '<span class="sub">' + (paid ? 'paid, wants a seat' : 'wants a seat') + '</span></div>' : '') + gensViewHtml(run, (x) => (wg ? chipOf(x) : plaque(x, { T, run, size: 'm' })) + sellHtml(x), o) +
         '<div class="qm-mbtns">' + (wg ? '<button class="qm-mb cancel" data-p="swap" data-sfx="none">Swap one instead</button><button class="qm-mb ' + (lean() ? 'cancel' : 'ok') + '" data-p="cancel" data-sfx="none">Cancel</button>'
           : '<button class="qm-mb ok" data-p="cancel" data-sfx="none">Close</button>') + '</div></div>';
       root.appendChild(el);
-      pop = { el, busy: false, sellAt: 0, sellId: null, want: wg ? want : null };
+      pop = { el, busy: false, fee: paid, sellAt: 0, sellId: null, want: wg ? want : null };
       if (!again) sfx('open');
     }
     /** wmp001 rules 5: Sell (var001 rules 8: one press) sells him (Run.sellGeneral); the view opens again. */
     function sellTap(n) {
       const id = n.dataset.k;
       // wmp001 rules 15 (task D): a Chief of Staff or Headmaster whose extra is in use: first, who leaves with him
-      const want = pop.want;
-      partnerPick(id, null, (w) => { if (sellGen(id, w)) { if (want) seatFreed(want); else openGens(true); } else if (!want) openGens(true); });
+      const want = pop.want, paid = !!want && isPaid(want.slot, want.pick);
+      partnerPick(id, null, (w) => { keepFee(); if (sellGen(id, w)) { if (want) seatFreed(want); else openGens(true); } else if (!want || paid) openGens(true, want || undefined); }, paid ? () => openGens(true, want) : null);
     }
     /** wmp001 rules 10: a seat freed (a sale or a seat bought) for the general for hire waiting: the pop-up closes and
      *  (var001 rules 8: one press) he is hired at once - the Hire pressed already said so. */
     function seatFreed(want) {
+      const paid = isPaid(want.slot, want.pick);
+      keepFee();
       closePop(true);
-      if (R.needsLeave(run, (itemAt(want.slot, want.pick) || {}).id)) return;
+      if (R.needsLeave(run, (itemAt(want.slot, want.pick) || {}).id)) { if (paid) openGens(true, want); return; }
+      if (paid) { hireGeneral(want.slot, want.pick, null, undefined, true); return; }
       if (!R.canBuySlot(run, want.slot, want.pick)) { const why = wareWhy(run, want.slot, want.pick); app.toast('A seat is free. ' + (why === 'Not enough gold' ? 'Not enough gold to hire him now.' : why + '.')); return; }
       gate({ name: gName(itemAt(want.slot, want.pick)), price: R.slotPrice(run, want.slot, want.pick) }, () => hireGeneral(want.slot, want.pick, layer.querySelector('[data-a="ware"][data-shelf="hire"][data-slot="' + want.slot + '"][data-pick="' + want.pick + '"]')));
     }
@@ -82446,12 +82532,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     function openSwap(slot, pick, n) {
       const c = itemAt(slot, pick), ids = R.choicesFor(run, 'swap');
       if (!c || !ids.length) return;
+      const paid = isPaid(slot, pick);
       openPop({
-        w: Math.max(640, 60 + 122 + 26 + 34 + 26 + ids.length * 170 + (ids.length - 1) * 26 + 20),
+        fee: paid, paid, cls: 'qm-who', w: Math.max(640, 60 + 122 + 26 + 34 + 26 + ids.length * 170 + (ids.length - 1) * 26 + 20),
         title: 'Who leaves?', plain: true, line: 'Choose the card that makes room for ' + (C.cardName ? C.cardName(c) : 'the recruit') + '.',
         pre: '<div class="qm-in card">' + card(c, { T, run, size: 's' }) + '<span class="sub">joins</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: ids.map((uid) => ({ key: uid, html: (sel) => leaveCard(uid, sel) })),
-        verb: () => 'Swap', price: R.slotPrice(run, slot, pick),
+        verb: () => 'Swap', price: paid ? null : R.slotPrice(run, slot, pick),
         ok: (k, p) => buyRecruit(slot, pick, n, +k, p)
       });
     }
@@ -82467,7 +82554,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       set(r, { goldFrom: g0 });
       if (!moment) slideToGens(html, from);   // (a legendary flies there from his own moment)
       // wmp001 rules 15 (task D): who left with a replaced Chief of Staff or Headmaster
-      if (withIds !== undefined && withIds !== null) afterMoment(() => app.toast(partnerNames(was, [leaveId].concat(withIds)) + ' sold for ' + ((r.gold || 0) - g0 + (was.store ? R.slotPrice(was, slot, pick) : 0)) + ' gold'));
+      if (withIds !== undefined && withIds !== null) afterMoment(() => app.toast(partnerNames(was, [leaveId].concat(withIds)) + ' sold for ' + ((r.gold || 0) - g0 + (was.store && !isPaid(slot, pick, was) ? R.slotPrice(was, slot, pick) : 0)) + ' gold'));
     }
     /** A plaque slides toward Your generals with a brass flash. */
     function slideToGens(html, from) {
@@ -82909,7 +82996,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const op = run.store.open, ids = R.choicesFor(run, 'swap');
       const joins = picks.map((i) => op.cards[i]).filter((c) => c.kind !== 'general' && (c.kind !== 'order' || C.isSlotOrder(c)) && c.kind !== 'gold');
       openPop({
-        multi: k, w: Math.max(700, 60 + joins.length * 148 + 60 + ids.length * 196 + 40),
+        multi: k, cls: 'qm-who', w: Math.max(700, 60 + joins.length * 148 + 60 + ids.length * 196 + 40),
         title: 'Who leaves?', plain: k < 2, line: k > 1 ? 'Your deck is full. Choose the ' + k + ' cards that make room.' : 'Your deck is full. Choose the card that makes room.',
         pre: '<div class="qm-in card"><div class="qm-ins">' + joins.map((c) => card(c, { T, run, size: 's' })).join('') + '</div><span class="sub">join' + (joins.length > 1 ? '' : 's') + '</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: ids.map((uid) => ({ key: uid, html: (sel) => leaveCard(uid, sel) })),
@@ -83012,6 +83099,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     function openFee() {
       const F = run.store && run.store.fee;
       if (!F || dead) return;
+      const b = /^buy:(\d+):(\d+)$/.exec(F.k);
+      if (b) { pickLeaver(+b[1], +b[2]); return; }
       const m = /^(svc|leg|pack):(\w+)(?::(\d+))?$/.exec(F.k), t = F.take;
       // (uni001 stage C3: a Sutler's Pack's ware shows what rises alone: its base price was the pack's)
       if (m) openWare({ ...(m[1] === 'pack' && !(C.QM.def(F.id) || {}).legendary ? { id: F.id, paid: C.QM.price(run, F.id), pack: true } : { id: F.id, price: F.paid, paid: F.paid }), buy: (p) => (m[1] === 'svc' ? R.useService(run, m[2], p) : m[1] === 'leg' ? R.buyLegendWare(run, +m[2], p, +m[3]) : R.takeFromPack(run, t.picks, t.leaves && t.leaves.length ? t.leaves : undefined, t.withIds, p)) });
@@ -83021,7 +83110,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     /**
      * A pick over the dimmed store (over the pack pop-up too): {w, title, line, pre, items: [{key,
      * html(sel)}], verb(sel), price (a number, price(sel), or null: none shown), danger, refuse(key),
-     * multi (n: choose n, the oldest giving way), ok(sel (a key, or the n keys), pop), cls (the modal's own class)}.
+     * multi (n: choose n, the oldest giving way), fee (paid as it opened: Cancel loses it), paid (its button reads Paid), back() (its
+     * Cancel is Back: a step of a paid buy), ok(sel (a key, or the n keys), pop), cls (the modal's own class)}.
      */
     function openPop(o) {
       closePop(true);
@@ -83036,18 +83126,19 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // over the pack pop-up, the pack steps back until this pick closes
       if (pk) pk.el.classList.add('under');
       const items = () => o.items.map((it) => '<div class="qm-it" data-p="sel" data-k="' + esc(it.key) + '" role="button" tabindex="0" aria-pressed="' + has(String(it.key)) + '">' + it.html(has(String(it.key))) + '</div>').join('');
-      const mp = (k) => (priceAt(k) == null ? '' : '<span class="qm-mp">' + icon('gold') + priceAt(k) + '</span>');
+      const fl = o.paid ? feeLine() : '', words = [o.plain && app.lean && app.lean() ? '' : o.line, fl].filter(Boolean).join(' ');   // (plain: the title and the cards say it all, so the lean pop-up drops the line)
+      const mp = (k) => (o.paid ? '<span class="qm-mp">Paid</span>' : priceAt(k) == null ? '' : '<span class="qm-mp">' + icon('gold') + priceAt(k) + '</span>');
       // (uni001 rules 1: a press beside a paid pick does nothing - it would lose the fee; Cancel lets it go)
       el.innerHTML = '<div class="qm-scrim"' + (o.fee ? '' : ' data-p="cancel"') + '></div><div class="pnl qm-modal' + (o.cls ? ' ' + o.cls : '') + '" ' + mstyle(o.w) + '>' +
-        '<div class="qm-mh">' + esc(o.title) + '</div>' + (o.plain && app.lean && app.lean() ? '' : '<div class="qm-ms">' + esc(o.line) + '</div>') +   // (plain: the title and the cards say it all, so the lean pop-up drops the line)
+        '<div class="qm-mh">' + esc(o.title) + '</div>' + (words ? '<div class="qm-ms">' + esc(words) + '</div>' : '') +
         '<div class="qm-mrow">' + (o.pre || '') + '<div class="qm-its"' + (o.itsStyle ? ' style="' + o.itsStyle + '"' : '') + '>' + items() + '</div></div>' +
-        '<div class="qm-mbtns">' + (o.extra || '') + '<button class="qm-mb cancel" data-p="cancel" data-sfx="none">Cancel</button><button class="qm-mb ' + (o.danger ? 'red' : 'ok') + ' off" data-p="ok" data-sfx="none">' +
+        '<div class="qm-mbtns">' + (o.extra || '') + '<button class="qm-mb cancel" data-p="cancel" data-sfx="none">' + (o.back ? 'Back' : 'Cancel') + '</button><button class="qm-mb ' + (o.danger ? 'red' : 'ok') + ' off" data-p="ok" data-sfx="none">' +
         '<span class="v">' + esc(o.verb(null)) + '</span>' + mp(null) + '</button></div></div>';
       root.appendChild(el);
       if (!o.again) sfx('open');
       const okB = el.querySelector('[data-p="ok"]');
       pop = {
-        el, busy: false, fee: !!o.fee,
+        el, busy: false, fee: !!o.fee, back: o.back || null,
         sel: () => sel,
         select(k) {
           const why = o.refuse ? o.refuse(k) : '';
@@ -83061,7 +83152,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           okB.classList.toggle('off', !ready());
           okB.querySelector('.v').textContent = o.verb(multi ? null : sel);
           const m = okB.querySelector('.qm-mp');
-          if (m) m.innerHTML = icon('gold') + priceAt(multi ? null : sel);
+          if (m && !o.paid) m.innerHTML = icon('gold') + priceAt(multi ? null : sel);
         },
         item: (k) => el.querySelector('.qm-it[data-k="' + (globalThis.CSS && CSS.escape ? CSS.escape(k) : k) + '"]'),
         ok() {
@@ -83076,7 +83167,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     /** Close the pick showing: `close` (v: its strength) unless quiet; then s-arm may point again. */
     function closePop(quiet, v) {
       if (!pop) return;
-      const fee = pop.fee;
+      const back = !quiet && run.store && run.store.fee ? pop.back : null, fee = pop.fee && !back;
       if (pop.ledger && !quiet && R.ledgerOf(run)) { ledgerBy = true; app.toast((R.ledgerOf(run).from ? 'Your free pick' : 'Your free second pick') + ' is kept for this visit: open another tab to see it again'); }
       const after = pop.after;
       pop.el.remove();
@@ -83084,6 +83175,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (pk) pk.el.classList.remove('under');
       // uni001 rules 1: a paid pick let go - the fee stays paid, the ware is spent for the visit
       if (fee && !dead && run.store && run.store.fee) set(R.leaveFee(run), {});
+      if (back) { sfx('close'); back(); return; }
       if (!quiet) { sfx('close', v ? { v } : undefined); wait(60, () => { deckFull(); armTip(); }); }
       if (after) after();   // (2026-12-11: the Ledger's second pick after a ware that shows its result first)
       else ledgerNext();
@@ -83282,7 +83374,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           return '<div class="qm-it qm-qc' + (on ? ' on' : '') + '" data-p="sel" data-k="' + c.uid + '" role="button" tabindex="0" aria-pressed="' + !!on + '">' + qmCard(c, { mark: on ? (leave || purge ? 'leave' : 'pick') : null }) +
             (back > 0 ? '<span class="qm-fpay qm-refund">+' + back + ' gold back</span>' : '') + '</div>';
         }).join('');
-        return line + ch.html + '<div class="qm-qg' + (!leave && ch.cards.length <= 3 ? ' few' : '') + '" data-r="qg">' + (its || '<div class="qm-none">No card</div>') + '</div>';
+        return line + ch.html + '<div class="qm-qg' + (ch.cards.length <= 3 ? ' few' : '') + '" data-r="qg">' + (its || '<div class="qm-none">No card</div>') + '</div>';
       }
       /** The card(s) before -> after: the after from C.QM.apply on the pick (pure; nothing bought), or what is drawn. */
       function prevHtml(f) {
@@ -83475,7 +83567,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
      *  use (Run.leavesWith): sold (`joining` null), or replaced by general option `joining` (the newcomer needs a seat too,
      *  so a Chief may take two). The pick of the general(s) or formation leaving with him, each over its sell price;
      *  then(withIds: the id, or the n ids). Nothing to pick: then(undefined) at once. */
-    function partnerPick(id, joining, then) {
+    function partnerPick(id, joining, then, back) {
       const lw = R.leavesWith ? R.leavesWith(run, id, !!joining) : null;
       if (!lw || !(lw.choices || []).length) { then(undefined); return; }
       const K = Cards(), gen = lw.kind === 'general', me = (run.generals || []).find((x) => x.id === id) || { id };
@@ -83484,10 +83576,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const fp = (k, sel) => (gen ? plaque((run.generals || []).find((x) => x.id === k) || { id: k }, { T, run, size: 'm', mark: sel ? 'leave' : null })
         : (K.formPlaque ? K.formPlaque(k, { T, size: 'm', run, mark: sel ? 'leave' : null }) : esc(formName(k))));
       const many = lw.n > 1;
+      if (back) keepFee();
       const goes = gen ? (many ? 'His extra seat goes with him, and ' + gName(joining) + ' needs one.' : 'His extra seat goes with him.') : 'His formation slot goes with him.';
       const pickW = gen ? (many ? 'Choose the ' + lw.n + ' generals who leave too' : 'Choose the general who leaves too') : 'Choose the formation that leaves too';
       openPop({
-        multi: many ? lw.n : 0, cls: 'qm-rview qm-partner' + (gen ? '' : ' qm-fview'),
+        fee: !!back, back, multi: many ? lw.n : 0, cls: 'qm-rview qm-partner' + (gen ? '' : ' qm-fview'),
         w: Math.min(1120, 360 + Math.min(3, lw.choices.length) * 222 - 26),
         title: gen ? 'Who leaves with him?' : 'Which formation leaves?',
         line: goes + ' ' + pickW + ': ' + (many ? 'they are' : gen ? 'he is' : 'it is') + ' sold as well.',
@@ -83514,8 +83607,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     function openReplace(slot, pick) {
       const g = itemAt(slot, pick);
       if (!g) return;
-      const name = gName(g), price = R.slotPrice(run, slot, pick);
+      const name = gName(g), paid = isPaid(slot, pick), price = paid ? null : R.slotPrice(run, slot, pick);
+      keepFee();
       openPop({
+        fee: paid, paid, back: paid ? () => openGens(true, { slot, pick }) : null,
         // wmp001 rules 5: up to six held, three a row (.qm-rview)
         w: Math.min(1120, 360 + Math.min(3, run.generals.length) * 222 - 26), cls: 'qm-rview',
         title: 'Your generals are full', line: name + ' joins. Choose the general who leaves: you are paid his sell price.',
@@ -83525,7 +83620,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         verb: (sel) => (sel === null ? 'Replace' : 'Replace ' + leaveName(sel, g.id)), price,
         ok: (id, p) => {
           // wmp001 rules 15 (task D): a Chief of Staff or Headmaster leaving with his extra in use: who leaves with him
-          if (R.leavesWith && R.leavesWith(run, id, true)) { partnerPick(id, g, (w) => { closePop(true); hireGeneral(slot, pick, null, id, true, w); }); return; }
+          if (R.leavesWith && R.leavesWith(run, id, true)) { partnerPick(id, g, (w) => { keepFee(); closePop(true); hireGeneral(slot, pick, null, id, true, w); }, paid ? () => openReplace(slot, pick) : null); return; }
           hireGeneral(slot, pick, p.el.querySelector('.qm-in'), id, true);
           settle(p, 'qm-out', 420);
         }
