@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="a4da5ba1c0";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="edcd063d0d";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -22218,7 +22218,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       // on to battle 1; the deck is shaped as it opens: Run.shapeDeck); `genSkew` - the general pick draws a general who favours
       // one of the formation's types at genSkew times the weight (never a dead one; at least one of the five from outside).
       // A run stamped before 25 keeps rules 24's opening (Run.OPEN_RULES; its waiting picks are saved in run.picks).
-      opening: { plain: true, deck: 'start', units: { inf: [2, 1, 1], arc: [2, 1, 1], cav: [2, 1, 1], mac: [2, 1, 1] }, picks: { 0: ['line', 'general', 'army'] }, curated: false, genSkew: 3,
+      opening: { plain: true, deck: 'start', units: { inf: [2, 1, 1], arc: [2, 1, 1], cav: [2, 1, 1], mac: [2, 1, 1] }, picks: { 0: ['line', 'general', 'army'] }, curated: false, genSkew: 2,   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals: genSkew was 3)
+       
         // var001 rules 6 (2026-12-03, the owner): `deckCap` - the free company is given only while the whole deck holds fewer
         // than deckCap cards when the battle ends (Run.volunteersStop: "you are no longer accepting volunteers"); a deck
         // back under it took companies again until rules 19: once stopped they stay stopped (run.volunteersOff). Not a maximum deck size: chests, the store and packs still add past it.
@@ -22226,7 +22227,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
           // 2027-01-02 (the owner: "we should curate opening general offerings to have 2 directly related to the units of the formation
           // chosen, one economy, one utility and a random 5th"): what each of the opening's five is (Run.seatedGens); an offer of
           // fewer (the Daily's Short Shelves, 4) takes the first ones, so it drops the random one
-          seats: ['formation', 'formation', 'economy', 'utility', 'any'] } },
+          // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals: the second 'formation' seat is 'mix', a general who rewards mixing unit types)
+          seats: ['formation', 'mix', 'economy', 'utility', 'any'] } },
       // tri001 rules 10 (2026-11-29, owner: more room late): from battle `from` the ordinary battles, the clashes and the
       // skirmishes play on board `geo` with `turns` plays (Run.phaseAt; the bosses and the scenarios keep their own boards
       // and plays; a +play effect adds on top; tun.cardTurns still caps the plays at the cards). Absent: rules 9 (4x4, 7).
@@ -40298,8 +40300,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const typesIn = (L, x) => typed(L, x).map((s) => (L.omniX && L.omniX[s] ? OMNI : L.cty ? formT(L, s) : TI(L.typeOf(s))));
   /** one003 rules 15 (2026-12-26): typesIn for the generals that count a type (The Iron King, the Master of Combined Arms) - a
    *  unit that is all four types at once in its formation (The Fourfold Knight: C.allTypesHero; The Juggernaut, every type in
-   *  formations: def.everyType) reads OMNI too, as the officers read the Knight. The Colour Sergeant keeps typesIn: a unit
-   *  in a formation of two types stands there as one of them. */
+   *  formations: def.everyType) reads OMNI too, as the officers read the Knight. (2027-01-03: the Colour Sergeant
+   *  too, now that he asks for two types or more.) */
   const everyType = (L, s) => { const p = L.piece(s); return !!p && (C.allTypesHero(p) || !!(p.kind === 'unit' && p.legend && (LIB.libUnit(p.legend) || {}).everyType)); };
   const typesAll = (L, x) => typesIn(L, x).map((t, k) => (everyType(L, typed(L, x)[k]) ? OMNI : t));
   /** A hook's answer as one factor (a number, {v} or a list of them; anything else ×1), as rules.js mulParts reads it. */
@@ -40397,9 +40399,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['b2_siege_royal', 'The Siege Royal', 'legendary', 3, 'Units in a row with War Machines gain ×{N}.', [4, 6, 10]],
     ['b2_captain_of_honour', 'Captain of Honour', 'common', 4, 'Your largest formation gains ×{N}.', [2, 3, 4.5]],
     ['b2_drum_major', 'Drum-Major', 'common', 4, 'When you complete a formation, your next hand has {N} more cards.', [2, 3, 4]],
-    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation of only two unit types gains ×{N}.', [3.5, 5, 8]],   // (uni001 rules 2, 2026-12-29, the owner: was 6 / 9 / 15)
+    ['b2_colour_sergeant', 'Colour Sergeant', 'uncommon', 4, 'A formation of two or more unit types gains ×{N}.', [3.5, 5, 8]],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: of only two)
+      // (uni001 rules 2, 2026-12-29, the owner: was 6 / 9 / 15)
     ['b2_brigadier', 'Brigadier', 'rare', 4, 'A formation of five or more units gains ×{N}.', [6, 9, 15]],
-    ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest formation gains ×{N} for each different unit type in it.', [1.3, 1.5, 1.8]],
+    ['b2_master_of_combined_arms', 'Master of Combined Arms', 'rare', 4, 'Your largest formation gains ×{N} for each different unit type in it.', [1.5, 1.7, 1.9]],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was 1.3 / 1.5 / 1.8)
     ['b2_field_marshal', 'The Field Marshal', 'legendary', 4, 'Units in your largest formation are every unit type, and gain ×{N}. Any officer may join a unit in it.', [2, 3, 4]],
     // one003 rules 4 (tasks/one003-plan.md C, the cards that feed the formation's upgrades past 8 units; tasks/generals89/cats.js):
     // experience for the formation (Run.topGroupsOf 'gen:banner', a won battle's)
@@ -40554,7 +40557,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // one002 rules 4: a group that stands for the first time after a play (rules.js endPlay drumNew: a scoring group of tiles not
     // seen yet this battle) - the next hand holds N more cards (once a play, 6 at most as every hand); no score rule
     b2_drum_major: { short: 'Formation: next hand +{N}', art: 'mustering', step: 'turns', drumMajor: true },
-    b2_colour_sergeant: { short: 'Two-type formations ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesIn(L, x); const n = new Set(ts.filter((t) => t !== OMNI)).size; return n === 2 || (n < 2 && ts.filter((t) => t === OMNI).length >= 2 - n); }, me.N) } },
+    b2_colour_sergeant: { short: 'Mixed formations ×{N}', art: 'inst_foot', r: { memb: (L, me, i) => groupX(L, i, (x) => { const ts = typesAll(L, x); return new Set(ts.filter((t) => t !== OMNI)).size + ts.filter((t) => t === OMNI).length >= 2; }, me.N) } },
     b2_brigadier: { short: 'Formations of 5 or more ×{N}', art: 'parade_marshal', r: { memb: (L, me, i) => groupX(L, i, (x) => x.slots.length >= 5, me.N) } },
     b2_master_of_combined_arms: { short: 'Formation, per type ×{N}', art: 'mixed_ranks',
       r: { memb: (L, me, i) => { const x = (L.instances || []).find((g) => g.slots.indexOf(i) >= 0 || (g.guns && g.guns.indexOf(i) >= 0)); if (!x) return 1; const ts = typesAll(L, x); return pow(me.N, ts.indexOf(OMNI) >= 0 ? C.TYPES.length : new Set(ts.filter((t) => t >= 0)).size); } } },
@@ -40905,6 +40908,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const levelOf = (S, p) => C.cardRank(S.st.tun || C.TUN_DEFAULT, p);
   /** The four types formation x holds, a unit of every type filling one missing. */
   const typesHeld = (L, x) => { const ts = typesAll(L, x); return Math.min(C.TYPES.length, new Set(ts.filter((t) => t >= 0)).size + ts.filter((t) => t === OMNI).length); };
+  /** 2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals: the unit types on the whole board, counted as a formation's (typesHeld): basic units and
+   *  heroes by the type they stand as, a unit of every type filling one missing; guns, forts and officers are none. */
+  const typesOn = (L) => typesHeld(L, { slots: units(L) });
+  /** Do the units on i and j differ in type (a unit of every type differs from any other)? */
+  const typeSet = (L, i) => (L.isScored(i) ? C.TYPES.filter((t) => isT(L, i, t)) : []);
+  const otherType = (L, i, j) => { const a = typeSet(L, i), b = typeSet(L, j); return a.length > 0 && b.length > 0 && (a.length > 1 || b.length > 1 || a[0] !== b[0]); };
   /** Your formation's x at n units on this battle's path (past the largest drawn, 10, each size keeps the last one's growth). */
   function sizeX(L, n) {
     const T = L.T, start = C.lineStartOf ? C.lineStartOf(L.st || {}) : null, MAX = C.FV.LINE_MAX || 10;
@@ -40989,7 +40998,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_captain_of_the_rear_wagons', 'Captain of the Rear Wagons', 'common', 3, 'War Machines touching another unit gain ×{N}.', [4,6,10], 'b2_siege_marshal'],
     ['u1_master_founder', 'Master Founder', 'common', 3, 'War Machines touching no other War Machines gain ×{N}.', [4,6,10], 'b2_black_powder_captain'],
     ['u1_captain_of_the_covering_shot', 'Captain of the Covering Shot', 'common', 3, 'Units touching a War Machines unit gain ×{N}.', [3,4.5,7], 'b2_laager_of_wagons'],
-    ['u1_captain_of_escorts', 'Captain of Escorts', 'common', 3, 'War Machines touching Infantry gain ×{N}.', [4,6,10], 'b2_master_of_the_siege_park'],
+    ['u1_captain_of_escorts', 'Captain of Escorts', 'common', 8, 'War Machines and Infantry touching each other gain ×{N}.', [4,6,10], 'b2_master_of_the_siege_park'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: War Machines touching Infantry)
     ['u1_master_of_the_engine_yard', 'Master of the Engine Yard', 'rare', 3, 'Your strongest War Machines unit gains ×{N} for each other War Machines unit on the board.', [1.4,1.6,1.8], 'b2_master_of_ordnance'],
     ['u1_lord_of_engines', 'The Lord of Engines', 'legendary', 3, 'Units gain ×{N} for each War Machines unit touching them.', [1.4,1.6,1.8], 'b2_siege_royal'],
     ['u1_captain_of_the_unbroken_line', 'Captain of the Unbroken Line', 'common', 4, 'A formation that fills a whole row or column gains ×{N}.', [4,6,10], 'b2_lord_of_the_wall'],
@@ -41003,9 +41012,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_captain_of_pairs', 'Captain of Pairs', 'common', 5, 'A formation of exactly two units gains ×{N}.', [6,9,15], 'b2_sergeant_of_skirmishers'],
     ['u1_corporal_of_pickets', 'Corporal of Pickets', 'common', 5, 'A formation that touches no other formation gains ×{N}.', [2,3,5], 'b2_disciplinarian'],
     ['u1_captain_of_the_first_stand', 'Captain of the First Stand', 'common', 5, 'Your largest formation gains ×{N}.', [2.5,4,6], 'b2_rolling_thunder'],
-    ['u1_captain_of_detachments', 'Captain of Detachments', 'uncommon', 5, 'If you have two or more formations, each gains ×{N}.', [3,4.5,7], 'b2_living_line'],
+    ['u1_captain_of_detachments', 'Captain of Detachments', 'uncommon', 8, 'If all four unit types are on the board, battle total ×{N}.', [4,6,9], 'b2_living_line'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: two or more formations, each ×3 / 4.5 / 7)
     ['u1_master_of_echelons', 'Master of Echelons', 'uncommon', 5, 'If every unit is in a formation, each formation gains ×{N}.', [4,6,9], 'b2_disciplinarian'],
-    ['u1_marshal_of_posts', 'Marshal of Posts', 'rare', 5, 'Your largest formation gains ×{N} for each other formation on the board.', [1.5,1.75,2], 'b2_living_line'],
+    ['u1_marshal_of_posts', 'Marshal of Posts', 'rare', 8, 'Battle total ×{N} for each unit type on the board.', [1.4,1.5,1.7], 'b2_living_line'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: the largest formation, ×1.5 / 1.75 / 2 for each other one)
     ['u1_captain_of_close_support', 'Captain of Close Support', 'rare', 5, 'A formation that touches another formation gains ×{N}.', [4,6,9], 'b2_captain_of_supports'],
     ['u1_marshal_of_many_fronts', 'The Marshal of Many Fronts', 'legendary', 5, 'Your {N} smallest formations score the × of your largest.', [1,2,3], 'b2_hydra_marshal'],
     ['u1_captain_of_sentries', 'Captain of Sentries', 'common', 6, 'Units touching at most one unit gain ×{N}.', [3,4.5,7], 'b2_master_of_the_gaps'],
@@ -41024,12 +41033,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_lord_of_the_homesteads', 'The Lord of the Homesteads', 'legendary', 7, 'Each unit on home ground gives the units touching it ×{N}.', [1.5,1.7,1.9], 'b2_lord_of_the_marches'],
     ['u1_captain_of_elbow_room', 'Captain of Elbow Room', 'common', 8, 'Units with an empty tile to their left or right gain ×{N}.', [2,3,5], 'b2_warden_of_the_flanks'],
     ['u1_captain_of_the_back_line', 'Captain of the Back Line', 'common', 8, 'All units gain ×{N}.', [2,3,4.5], 'b2_marshal_of_the_border'],
-    ['u1_captain_of_the_backing_rank', 'Captain of the Backing Rank', 'common', 8, 'Units touching another unit gain ×{N}.', [2,3,5], 'b2_marshal_of_the_centre'],
-    ['u1_captain_of_neighbours', 'Captain of Neighbours', 'common', 8, 'Units touching exactly two units gain ×{N}.', [2,3,5], 'b2_lord_of_the_wall'],
+    ['u1_captain_of_the_backing_rank', 'Captain of the Backing Rank', 'common', 8, 'Units touching a unit of another type gain ×{N}.', [3,4.5,7], 'b2_marshal_of_the_centre'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: touching another unit, ×2 / 3 / 5)
+    ['u1_captain_of_neighbours', 'Captain of Neighbours', 'common', 8, 'Units in a row with another unit type gain ×{N}.', [2.5,4,6], 'b2_lord_of_the_wall'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: touching exactly two units, ×2 / 3 / 5)
     ['u1_master_of_broken_ground', 'Master of Broken Ground', 'uncommon', 8, 'Units next to a blocked tile gain ×{N}.', [5,7.5,12], 'b2_marshal_of_the_chosen_ground'],
     ['u1_master_of_the_full_front', 'Master of the Full Front', 'uncommon', 8, 'If a row is full, battle total ×{N}.', [2.5,4,6], 'b2_company_of_peers'],
     ['u1_master_of_the_empty_row', 'Master of the Empty Row', 'common', 8, 'If a whole row is empty, battle total ×{N}.', [2,3,4], 'b2_outriders'],
-    ['u1_captain_of_the_narrow_way', 'Captain of the Narrow Way', 'common', 8, 'If your units stand in three columns or fewer, battle total ×{N}.', [2,3,4], 'b2_wind_reader'],
+    ['u1_captain_of_the_narrow_way', 'Captain of Three Arms', 'common', 8, 'If three or more unit types are on the board, battle total ×{N}.', [2,3,4], 'b2_wind_reader'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: Captain of the Narrow Way, three columns or fewer; an officer is the Captain of All Arms)
     ['u1_lord_of_the_deep_file', 'Lord of the Deep File', 'rare', 8, 'Units in a full column gain ×{N}.', [5,8,12], 'b2_lord_of_the_wall'],
     ['u1_marshal_of_the_chosen_file', 'Marshal of the Chosen File', 'rare', 8, 'Choose a column before each battle: its units gain ×{N}.', [4,6,9], 'b2_marshal_of_the_chosen_ground'],
     ['u1_master_of_the_four_winds', 'Master of the Four Winds', 'rare', 8, 'If every row and every column holds a unit, battle total ×{N}.', [3,4.5,7], 'b2_marshal_of_the_border'],
@@ -41059,7 +41068,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_marshal_of_numbers', 'Marshal of Numbers', 'common', 11, 'Battle total ×{N} for every 5 cards in your deck above 50.', [1.2,1.3,1.4], 'b2_war_council'],   // (2027-01-02, the owner, per-count family review: go with your suggestions; was [1.25,1.35,1.5])
     ['u1_captain_of_matched_pairs', 'Captain of Matched Pairs', 'common', 11, 'Basic units touching another basic unit gain ×{N}.', [2.5,4,6], 'b2_shield_sergeant'],
     ['u1_master_of_the_short_roll', 'Master of the Short Roll', 'uncommon', 11, 'If no officer is on the board, battle total ×{N}.', [2.5,3.75,6], 'b2_lean_column'],
-    ['u1_marshal_of_the_whole_muster', 'Marshal of the Whole Muster', 'uncommon', 11, 'If your deck holds seven or more units of every type, battle total ×{N}.', [3,4.5,7], 'b2_company_of_peers'],
+    ['u1_marshal_of_the_whole_muster', 'Marshal of the Whole Muster', 'uncommon', 11, 'If your deck holds five or more units of every type, battle total ×{N}.', [3,4.5,7], 'b2_company_of_peers'],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was: seven)
     ['u1_master_of_the_rank_and_file', 'Master of the Rank and File', 'rare', 11, 'If every unit on the board is a basic unit, battle total ×{N}.', [4,6,9], 'b2_lean_column'],
     ['u1_peoples_captain', 'The People\'s Captain', 'legendary', 11, 'Basic units gain ×{N} for each basic unit on the board.', [1.2,1.25,1.3], 'b2_squire_master'],
     ['u1_lord_of_the_endless_levy', 'The Lord of the Endless Levy', 'legendary', 11, 'Battle total ×{N} for every 5 cards left in your draw pile.', [1.15,1.2,1.25], 'twin_command'],
@@ -41175,7 +41184,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_captain_of_the_rear_wagons: { short: 'Machines by a unit ×{N}', hint: ['place', 'War Machines touching another unit'], r: unitIf((L, i) => isT(L, i, 'mac') && nearUnits(L, i).length > 0) },
     u1_master_founder: { short: 'Machines apart ×{N}', hint: ['place', 'War Machines touching no other'], r: unitIf((L, i) => isT(L, i, 'mac') && !nearType(L, i, 'mac').length) },
     u1_captain_of_the_covering_shot: { short: 'Touching a machine ×{N}', hint: ['place', 'units touching War Machines'], r: unitIf((L, i) => nearType(L, i, 'mac').length > 0) },
-    u1_captain_of_escorts: { favours: 'mac', short: 'Machines escorted ×{N}', hint: ['place', 'War Machines touching Infantry'], r: unitIf((L, i) => isT(L, i, 'mac') && nearType(L, i, 'inf').length > 0) },
+    u1_captain_of_escorts: { favours: null, short: 'Machines by Infantry ×{N}', hint: ['place', 'War Machines touching Infantry'], r: unitIf((L, i) => (isT(L, i, 'mac') && nearType(L, i, 'inf').length > 0) || (isT(L, i, 'inf') && nearType(L, i, 'mac').length > 0)) },
     u1_master_of_the_engine_yard: { short: 'Best machine ×{N}',
       r: bestPer((L, b) => units(L).filter((j) => j !== b && isT(L, j, 'mac')).length, (L) => { let b = -1; for (const i of units(L)) if (isT(L, i, 'mac') && (b < 0 || L.fin[i] > L.fin[b])) b = i; return b; }) },
     u1_lord_of_engines: { short: 'By a machine ×{N}', type: 'mac', r: unitPer((L, i) => nearType(L, i, 'mac').length) },
@@ -41203,9 +41212,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_captain_of_pairs: { short: 'Formations of two ×{N}', hint: ['place', 'formations of two units'], r: formIf((L, x) => x.slots.length === 2) },
     u1_corporal_of_pickets: { short: 'Formations kept apart ×{N}', like: 'b2_colour_sergeant', hint: ['form'], r: formIf((L, x) => !groups(L).some((y) => y !== x && meet(L, x, y))) },
     u1_captain_of_the_first_stand: { short: 'Your largest formation ×{N}', like: 'b2_captain_of_honour', hint: ['form'], r: mainPer(() => 1) },
-    u1_captain_of_detachments: { short: 'Two formations: each ×{N}', like: 'b2_captain_of_supports', hint: ['place', 'two or more formations'], r: formIf((L) => groups(L).length >= 2) },
+    u1_captain_of_detachments: { short: 'All four types: ×{N}', like: 'b2_company_of_peers', hint: ['place', 'all four unit types on the board'], r: totalIf((L) => typesOn(L) >= C.TYPES.length) },
     u1_master_of_echelons: { short: 'All in formation: each ×{N}', like: 'b2_captain_of_supports', hint: ['place', 'every unit in a formation'], r: formIf((L) => units(L).every((i) => !!groupOf(L, i))) },
-    u1_marshal_of_posts: { short: 'Largest, per other one ×{N}', hint: ['place', 'two or more formations'], r: mainPer((L) => groups(L).length - 1) },
+    u1_marshal_of_posts: { short: 'Total, per unit type ×{N}', like: 'b2_company_of_peers', hint: ['place', 'several unit types on the board'], r: totalPer(typesOn) },
     u1_captain_of_close_support: { short: 'Formations touching ×{N}', hint: ['place', 'formations touching each other'], r: formIf((L, x) => groups(L).some((y) => y !== x && meet(L, x, y))) },
     u1_marshal_of_many_fronts: { short: 'Smallest score as largest: {N}', desc: 'Your {W} the × of your largest.', words: ['smallest formation scores', 'two smallest formations score', 'three smallest formations score'], hint: ['place', 'formations of different sizes'],
       r: { memb: (L, me, i) => {
@@ -41236,12 +41245,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // ---- Position and board geometry
     u1_captain_of_elbow_room: { short: 'An empty tile at a side ×{N}', like: 'b2_marshal_of_the_border', hint: ['auto'], r: unitIf((L, i) => beside(L, i).some((j) => L.isEmpty(j))) },
     u1_captain_of_the_back_line: { short: 'All units ×{N}', hint: ['auto'], r: unitIf(() => true) },
-    u1_captain_of_the_backing_rank: { short: 'Touching another unit ×{N}', hint: ['auto'], r: unitIf((L, i) => nearUnits(L, i).length > 0) },
-    u1_captain_of_neighbours: { short: 'Touching just two units ×{N}', like: 'b2_marshal_of_the_centre', hint: ['auto'], r: unitIf((L, i) => nearUnits(L, i).length === 2) },
+    u1_captain_of_the_backing_rank: { short: 'Touching another type ×{N}', hint: ['auto'], r: unitIf((L, i) => nearUnits(L, i).some((j) => otherType(L, i, j))) },
+    u1_captain_of_neighbours: { short: 'Rows of mixed types ×{N}', like: 'b2_marshal_of_the_centre', hint: ['auto'], r: unitIf((L, i) => geo(L).rowLine(i).some((j) => j !== i && otherType(L, i, j))) },
     u1_master_of_broken_ground: { short: 'By a blocked tile ×{N}', like: 'b2_marshal_of_the_border', hint: ['place', 'blocked tiles'], r: unitIf((L, i) => near(L, i).some((j) => L.blocked(j))) },
     u1_master_of_the_full_front: { short: 'A row filled: total ×{N}', like: 'b2_marshal_of_the_border', hint: ['place', 'a full row'], r: totalIf((L) => fullRows(L).length > 0) },
     u1_master_of_the_empty_row: { short: 'A row left empty: total ×{N}', like: 'b2_company_of_peers', hint: ['place', 'a row left empty'], r: totalIf((L) => geo(L).ROWS.some((xs) => { const r = xs.filter((j) => geo(L).isReal(j)); return r.length > 0 && r.every((j) => !L.piece(j)); })) },
-    u1_captain_of_the_narrow_way: { short: '3 columns or fewer ×{N}', like: 'b2_company_of_peers', hint: ['place', 'three columns or fewer'], r: totalIf((L) => { const n = new Set(units(L).map((i) => geo(L).colOf(i))).size; return n > 0 && n <= 3; }) },
+    u1_captain_of_the_narrow_way: { short: 'Three types or more: ×{N}', like: 'b2_company_of_peers', hint: ['place', 'three unit types on the board'], r: totalIf((L) => typesOn(L) >= 3) },
     u1_lord_of_the_deep_file: { short: 'Units in a full column ×{N}', hint: ['place', 'columns with every tile filled'], r: unitIf((L, i) => fullLine(L, geo(L).colLine(i))) },
     u1_marshal_of_the_chosen_file: { short: 'Your chosen column ×{N}', chooseCol: true, hint: ['auto'], r: unitIf((L, i) => !!L.st && typeof L.st.chosenCol === 'number' && geo(L).colOf(i) === L.st.chosenCol) },
     u1_master_of_the_four_winds: { short: 'Rows, columns held ×{N}', hint: ['place', 'a unit in every row and column'],
@@ -41283,7 +41292,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_marshal_of_numbers: { short: 'Per 5 cards over 50 ×{N}', late: true, hint: ['auto'], r: totalPer((L) => Math.max(0, Math.floor((deckSize(L) - 50) / 5))) },
     u1_captain_of_matched_pairs: { short: 'Basics touching ×{N}', hint: ['cards', 'basic'], r: unitIf((L, i) => kindAt(L, i, 'unit') && nearUnits(L, i).some((j) => kindAt(L, j, 'unit'))) },
     u1_master_of_the_short_roll: { short: 'No officers ×{N}', hint: ['auto'], r: totalIf((L) => !L.officers().length) },
-    u1_marshal_of_the_whole_muster: { short: 'Seven of every type: ×{N}', late: true, hint: ['auto'], r: totalIf((L) => { const m = C.armyOfSt(L.st).men || {}; return C.TYPES.every((t) => m[t] >= 7); }) },
+    u1_marshal_of_the_whole_muster: { short: 'Five of every type: ×{N}', late: true, hint: ['auto'], r: totalIf((L) => { const m = C.armyOfSt(L.st).men || {}; return C.TYPES.every((t) => m[t] >= 5); }) },
     u1_master_of_the_rank_and_file: { short: 'Only basic units: ×{N}', hint: ['cards', 'basic'], r: totalIf((L) => { const us = units(L); return us.length > 0 && us.every((i) => kindAt(L, i, 'unit')); }) },
     u1_peoples_captain: { short: 'Basics, per basic ×{N}', hint: ['cards', 'basic'], r: unitPer((L, i) => (kindAt(L, i, 'unit') ? units(L).filter((j) => kindAt(L, j, 'unit')).length : 0)) },
     u1_lord_of_the_endless_levy: { short: 'Per 5 cards in pile ×{N}', hint: ['auto'], r: totalPer((L) => Math.floor(C.pileCount(L.st) / 5)) },
@@ -42201,7 +42210,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['o3_gentleman_at_arms', 'Gentleman-at-Arms', 'arc', 'uncommon', 'perHeroOwn', null, 2, 0.25, 'signal_officer', 'Archers, per hero in formation +{N}', 'Archers in his formation gain +{N} to their × for each hero in it.', '+{N}'],
     ['o3_captain_of_the_last_volley', 'Captain of the Last Volley', 'arc', 'uncommon', 'lastOwn', null, 5.5, 1.1, 'conductor', 'His unit on last turn: Archers ×{N}', 'If his unit was played on the last turn, his formation\'s Archers gain ×{N}.', null],
     ['o3_sergeant_of_bowmen', 'Sergeant of Bowmen', 'arc', 'uncommon', 'basic', null, 5.5, 1.1, 'clerk', 'Basic units in his formation ×{N}', 'Basic units in his formation gain ×{N}.', null],
-    ['o3_staff_captain', 'Staff Captain', 'arc', 'uncommon', 'perType', null, 1.16, 0.03, 'corps_captain', 'His formation, per type in it ×{N}', 'His formation gains ×{N} for each unit type in it.', null],
+    ['o3_staff_captain', 'Staff Captain', 'arc', 'uncommon', 'perType', null, 1.3, 0.05, 'corps_captain', 'His formation, per type in it ×{N}', 'His formation gains ×{N} for each unit type in it.', null],   // (2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals; was 1.16, +0.03 a level)
     ['o3_master_of_exercises', 'Master of Exercises', 'arc', 'uncommon', 'xp', null, 1, 0, 'commissary', 'Win: formation experience', 'When you win, his formation gains 1 more experience.', '+1'],
     ['o3_captain_of_the_household', 'Captain of the Household', 'arc', 'rare', 'heroes', null, 7, 1.6, 'bannerman', 'Heroes in his formation ×{N}', 'Heroes in his formation gain ×{N}.', null],
     ['o3_master_bowman', 'Master Bowman', 'arc', 'rare', 'host', null, 5, 1.2, 'hard_bowmaster', 'The unit he rides ×{N}', 'The unit he rides gains ×{N}.', null],
@@ -45310,11 +45319,17 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     r4_captain_of_the_crowded_camp: true, r4_captain_of_the_lower_slope: true, u1_marshal_of_numbers: true, u1_captain_of_the_unbroken_line: true, r4_captain_of_the_long_files: true };
   /** A general who gives cards, plays or undos though his rule is counted with the boosts. */
   const OPEN_UTILITY = { b2_vespers_captain: true };
+  /** 2027-01-03, the owner: foment mixed-type strategies, all proposals including optionals: the seat 'mix', one general who rewards
+   *  mixing unit types. Every start formation holds two types. The Colour Sergeant is no common and the Captain of Three Arms scores the total: this seat alone
+   *  offers them (three types stood on 65 to 90% of a bot's boards in battles 1-5). */
+  const OPEN_MIX = ['u1_captain_of_the_backing_rank', 'u1_captain_of_neighbours', 'u1_captain_of_escorts', 'b2_colour_sergeant', 'u1_captain_of_the_narrow_way'];
   /** What opening seat general `id` can fill: a unit type ('inf' ...) whose units his rule boosts, needing no card the army lacks;
+   *  'mix' (OPEN_MIX);
    *  'economy' (def.step 'run': gold or experience); 'utility' (def.step 'turns': the hand, swaps, undo); null: the random seat alone. */
   function openSeat(id) {
     const d = GEN(id);
     if (!d) return null;
+    if (OPEN_MIX.indexOf(id) >= 0) return 'mix';
     if (OPEN_UTILITY[id] || d.step === 'turns') return 'utility';
     if (d.step === 'run') return 'economy';
     const t = C.Advice && C.Advice.favType ? C.Advice.favType(id) : null;
@@ -45322,7 +45337,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return t && !d.deckNeeds && (d.desc || '').indexOf(C.TYPE_NAMES[t]) === 0 ? t : null;
   }
   /** `n` of `ids` for the opening's general pick, one for each of `seats` in turn: 'formation' (a general of each of the formation's
-   *  types in turn), 'economy', 'utility', 'any' (one of all that are left, a general of the formation's types at genSkew times the
+   *  types in turn, from a drawn one), 'mix' (one who rewards mixing types), 'economy', 'utility', 'any' (one of all that are left, a general of the formation's types at genSkew times the
    *  weight, as skewedGens); each evenly among those who fit, a seat nobody fits filled as 'any'. Never an idle one, nor one who cannot work with
    *  the formation. Then shuffled, so a place says nothing of its seat. The same seed and formation give the same five. */
   /** Does general `id`'s rule name a unit type the formation lacks ("War Machines touching Infantry" with an Archers and War
@@ -45333,12 +45348,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     return types.length > 0 && Object.keys(OPEN_STEMS).some((t) => types.indexOf(t) < 0 && desc.indexOf(OPEN_STEMS[t]) >= 0);
   }
   function seatedGens(run, ids, n, seed, seats) {
-    const on = ids.filter((id) => !OPEN_IDLE[id]), { live, fav, w } = genFit(run, on.length >= n ? on : ids, n), types = formTypes(LINE, run), R = stream(seed), out = [];
-    const take = (from, ws) => { const id = from[R.index(ws)]; live.splice(live.indexOf(id), 1); out.push(id); };
-    let f = 0;
+    const on = ids.filter((id) => !OPEN_IDLE[id]), { live, fav, w } = genFit(run, on.length >= n ? on : ids, n), types = formTypes(LINE, run), R = stream(seed), out = [], extra = [];
+    const take = (from, ws) => { const id = from[R.index(ws)]; if (live.indexOf(id) >= 0) live.splice(live.indexOf(id), 1); out.push(id); };
+    for (const id of seats.indexOf('mix') >= 0 && !run.starter ? OPEN_MIX : []) if (live.indexOf(id) < 0 && ids.indexOf(id) < 0 && C.deckFits(GEN(id), run.deck) && !(run.generals || []).some((g) => g.id === id)) extra.push(id);
+    let f = types.length > 1 ? R.index(types.map(() => 1)) : 0;
     for (let k = 0; k < n && live.length; k++) {
       const s = seats[k] || 'any', want = s === 'formation' ? types[f++ % types.length] : s;
-      const fits = s === 'any' ? [] : live.filter((id) => openSeat(id) === want);
+      const fits = s === 'any' ? [] : (s === 'mix' ? live.concat(extra) : live).filter((id) => openSeat(id) === want);
       const own = (list) => { const o = list.filter((id) => !openForeign(id, types)); return o.length ? o : list; };   // (nobody left who fits: any of them)
       const seatFits = fits.filter((id) => !openForeign(id, types)), rest = own(live);
       if (seatFits.length) take(seatFits, seatFits.map(() => 1)); else take(rest, rest.map((id) => (fav(id) ? w : 1)));
@@ -56065,7 +56081,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  the four type lords (Levy Marshal, Bowyer General, Master of the Stables, Siege Marshal) and the four Instructors. */
   function favType(id) {
     const df = genDef(id);
-    if (df && df.favours) return df.favours;   // (uni001 stage D1: a text that names two types says which he is for)
+    if (df && df.favours !== undefined) return df.favours;   // (uni001 stage D1: a text that names two types says which he is for)
     const a = affinity(id), t = TYPES.find((x) => a[x] >= 0.5);
     return t || null;
   }
@@ -56715,7 +56731,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     b2_lady_of_arrows: [38, 1.77], b2_warden_of_the_flanks: [21, 1.41], b2_lancer_captain: [21, 1.26], b2_master_of_the_stables: [59, 1.69], b2_outriders: [45, 1.89],
     b2_captain_of_the_charge: [3, 0.03], b2_khan: [42, 1.25], b2_siege_marshal: [57, 1.55], b2_master_of_ordnance: [8, 0.49], b2_black_powder_captain: [47, 1.47],
     b2_master_of_the_siege_park: [18, 1.4], b2_laager_of_wagons: [104, 2], b2_siege_royal: [128, 2], b2_captain_of_honour: [62, 1.97], b2_drum_major: [16, 0.35],
-    b2_colour_sergeant: [107, 2], b2_brigadier: [47, 0], b2_master_of_combined_arms: [52, 1.54], b2_field_marshal: [79, 2], b2_sergeant_of_skirmishers: [71, 2],
+    b2_colour_sergeant: [117, 2], b2_brigadier: [47, 0], b2_master_of_combined_arms: [80, 2], b2_field_marshal: [79, 2], b2_sergeant_of_skirmishers: [71, 2],
     b2_captain_of_supports: [28, 1.69], b2_disciplinarian: [54, 2], b2_rolling_thunder: [136, 2], b2_living_line: [81, 2], b2_hydra_marshal: [58, 1.95], b2_herald: [97, 2],
     b2_quartermaster_general: [28, 1.19], b2_master_of_the_gaps: [48, 2], b2_champions_patron: [37, 1.3], b2_turnabout: [61, 2], b2_free_company: [49, 2],
     b2_lord_of_the_hills: [40, 2], b2_marshal_of_the_star: [39, 1.53], b2_siege_master: [6, 0.14], b2_master_of_bridges: [61, 0.84], b2_scorched_earth: [57, 1.85],
@@ -56736,10 +56752,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const B2_RUN = { b2_lombard_banker: 12, b2_harvest_captain: 12, b2_herald_of_the_wager: 10, b3_drillmaster_of_the_line: 10,
     b2_marshal_of_the_gold_field: 10, b3_master_of_the_purse: 10, b3_captain_of_the_ransom: 8, b3_chandler: 8 };
   const b2Med = (() => { const xs = Object.keys(B2_EV).filter((id) => genDef(id).rarity === 'common').map((id) => B2_EV[id][0]).sort((a, b) => a - b); return xs.length ? xs[xs.length >> 1] : 0; })();
-  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a formation of exactly two types, the
+  /** The b2 formation lifters' test (LIFTS; the rest lift every formation): the Colour Sergeant a formation of two types or more, the
    *  Brigadier one of five units or more. */
   const lineTypes = (f, run) => { const n = needs(f, run); return n ? TYPES.filter((t) => n[t] > 0).length : 0; };
-  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) === 2, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
+  const B2_LIFTS = { b2_colour_sergeant: (f, run) => lineTypes(f, run) >= 2, b2_brigadier: (f, run) => ((needs(f, run) || {}).size || 0) >= 5 };
   // the opening (openRate): the Captain of Honour, Rolling Thunder, the Colour Sergeant, Combined Arms
   // and the Field Marshal lift it every battle it is completed; the Brigadier needs it grown to five
   Object.assign(EASY_FORM, { b2_captain_of_honour: 1, b2_rolling_thunder: 1, b2_colour_sergeant: 1, b2_master_of_combined_arms: 1, b2_field_marshal: 1 });
@@ -56759,24 +56775,26 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  level I, the header's formula). Stage D1 had copied the nearest relative's: far too high for many, and the bots hired those first.
    *  0: the bot's battle was no better with him - he asks for a choice, a deck, growth or a hand a bot does not play for (idle): a bot does
    *  not hire him, the player's hint stays neutral. The five who fade or leave (Old Warhorse, Dying King, Contract Captain, Homesick
-   *  Captain, Weary Sergeant-Major) at half their first battle's. The run-side ones keep a rough worth, 12 at most. */
+   *  Captain, Weary Sergeant-Major) at half their first battle's. The run-side ones keep a rough worth, 12 at most.
+   *  2027-01-03 (the mixed-type generals: Backing Rank, Neighbours, Three Arms, Escorts, Detachments, Posts, Whole Muster here, Colour Sergeant and
+   *  Combined Arms in B2_EV): measured anew on their new rules, the same way. */
   const U1_EV = {
     gate_sergeant: [14, 0.12], garrison_captain: [3, 0.29], hold_fast_captain: [35, 1.13], marshal_of_the_files: [33, 0.73], captain_of_the_first_line: [52, 1.81], iron_wall: [26, 1.08],
     master_of_the_butts: [46, 1.72], captain_of_crossed_volleys: [31, 0.65], captain_of_the_second_rank: [51, 2], master_of_marksmen: [53, 0.04], captain_of_the_long_watch: [18, 0.83],
     cloud_of_arrows: [36, 1.58], captain_of_the_screen: [42, 1.44], reveille_captain: [33, 1.27], captain_of_the_breakthrough: [36, 1.42], captain_of_rough_riders: [42, 1.82],
     master_of_the_pincers: [28, 1.09], thunder_of_hooves: [16, 0.28], captain_of_the_rear_wagons: [39, 1.71], master_founder: [26, 1.35], captain_of_the_covering_shot: [63, 2],
-    captain_of_escorts: [27, 0.72], master_of_the_engine_yard: [13, 0.3], lord_of_engines: [22, 0.67], captain_of_the_unbroken_line: [14, 0.32], master_of_the_long_drill: [50, 1.39],
+    captain_of_escorts: [48, 2], master_of_the_engine_yard: [13, 0.3], lord_of_engines: [22, 0.67], captain_of_the_unbroken_line: [14, 0.32], master_of_the_long_drill: [50, 1.39],
     colonel_in_chief: [92, 2], captain_of_the_second_wave: [91, 2], captain_general_of_arms: [5, 0.04], marshal_of_the_even_line: [30, 0.41], great_captain: [26, 0.9], lord_of_the_host: [11, 0],
-    captain_of_pairs: [99, 2], corporal_of_pickets: [56, 1.34], captain_of_the_first_stand: [84, 2], captain_of_detachments: [3, 0], master_of_echelons: [23, 2], marshal_of_posts: [27, 0.94],
+    captain_of_pairs: [99, 2], corporal_of_pickets: [56, 1.34], captain_of_the_first_stand: [84, 2], captain_of_detachments: [60, 1.59], master_of_echelons: [23, 2], marshal_of_posts: [123, 2],
     captain_of_close_support: [73, 2], marshal_of_many_fronts: [3, 0.17], captain_of_sentries: [52, 2], duelling_master: [71, 2], provost_of_stragglers: [116, 2],
     captain_of_the_common_champion: [68, 2], master_of_the_lists: [81, 2], lone_banneret: [0, 0.32], warden_of_the_woods: [44, 1.68], lord_of_the_open_plain: [44, 1.92],
     reeve_of_the_furrows: [47, 2], captain_of_strangers: [35, 1.68], captain_of_the_high_places: [45, 0.04], master_of_the_four_soils: [99, 2], marshal_of_the_homelands: [79, 2],
-    lord_of_the_homesteads: [39, 1.66], captain_of_elbow_room: [31, 1.63], captain_of_the_back_line: [70, 2], captain_of_the_backing_rank: [67, 2], captain_of_neighbours: [31, 1.52],
-    master_of_broken_ground: [49, 2], master_of_the_full_front: [36, 0.79], master_of_the_empty_row: [48, 2], captain_of_the_narrow_way: [57, 2], lord_of_the_deep_file: [89, 2],
+    lord_of_the_homesteads: [39, 1.66], captain_of_elbow_room: [31, 1.63], captain_of_the_back_line: [70, 2], captain_of_the_backing_rank: [97, 2], captain_of_neighbours: [87, 2],
+    master_of_broken_ground: [49, 2], master_of_the_full_front: [36, 0.79], master_of_the_empty_row: [48, 2], captain_of_the_narrow_way: [62, 1.39], lord_of_the_deep_file: [89, 2],
     marshal_of_the_chosen_file: [96, 2], master_of_the_four_winds: [52, 1.87], lord_of_rows_and_files: [88, 2], marshal_of_the_deep_column: [19, 1.08], marshal_of_the_full_field: [73, 2],
     gilded_marshal: [8, 0], captain_of_companions: [36, 0.51], master_of_introductions: [38, 0.82], adjutant_general: [60, 1.94], captain_of_free_lances: [55, 1.26], marshal_of_ensigns: [18, 0.57],
     recruiting_captain: [37, 0.35], marshal_of_errantry: [0, 0.64], chief_of_riders: [25, 0.64], captain_of_captains: 0, company_of_four_swords: [20, 0.41], captain_of_the_common_soldier: [40, 1.84],
-    captain_of_raw_levies: [45, 2], marshal_of_numbers: [6, 0], captain_of_matched_pairs: [75, 2], master_of_the_short_roll: [46, 1.85], marshal_of_the_whole_muster: [13, 0.32], master_of_the_rank_and_file: [70, 2],
+    captain_of_raw_levies: [45, 2], marshal_of_numbers: [6, 0], captain_of_matched_pairs: [75, 2], master_of_the_short_roll: [46, 1.85], marshal_of_the_whole_muster: [76, 2], master_of_the_rank_and_file: [70, 2],
     peoples_captain: [86, 2], lord_of_the_endless_levy: [68, 2], captain_of_the_last_word: [17, 1.23], captain_of_even_hours: [35, 1.83], captain_of_the_full_hand: 0, master_of_discards: 0,
     captain_of_patience: [50, 2], marshal_of_choices: [8, 0.1], master_of_second_hands: [5, 0.05], captain_of_changing_drums: [51, 1.65], marshal_of_double_ranks: [0, 0.06],
     far_sighted_marshal: [19, 0.13], captain_of_the_gun_line: 0, master_of_long_fire: 0, captain_of_the_two_batteries: 0, master_of_short_lanes: 0, master_general_of_guns: 0,
@@ -92101,7 +92119,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     lead: 'What was new in rules 6:',
     lines: [
       'The bonus gold for beating a target by a wide margin comes at ×2, ×5 and ×20 the target.',
-      'Your first five generals include two for your formation\'s units, one for gold or experience and one utility general.',
+      'Your first five generals: one for your formation\'s units, one for mixed types, one for gold or experience, one utility.',
       'Remove a card shows one full price: 2 gold, then 5, then 8 in the same visit.',
       'Six generals also pick a skill when hired.',
       'Pick up a gun and every tile it can go on lights up.'
@@ -92122,17 +92140,18 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   // owner: "add a new 'patch notes' style message to the first time players play"): a list of changes without a rules bump; since rules 7
   // it was the bump's own list and its board notice, one plate (a browser whose board notice is still due gets its sentence here too). A browser still due the introduction gets it under it; the help's "What is
   // new" page reads it too. A later bump needs a new NEWS and NEWS_ID, or shows the plain board notice.
-  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = 'rules 7 tuning';
+  const NEWS_KEY = 'ttf-uni001:note:news', NEWS_ID = 'rules 7 mixed';
   // (2027-01-02, no bump, the owner: "the popup message users see next time they play should say things have been tuned, targets
-  // adjusted, board rescored"; then shorter: no Orders, no Store.) `was`: the list before it, shown under it only where it was never closed.
+  // adjusted, board rescored"; then shorter: no Orders, no Store; 2027-01-03, "add a line to the pop-up": Mixed armies, a new id so that it shows once more.) `was`: the list before it, shown under it only where it was never closed.
   const NEWS = {
     title: 'Tuning update',
     parts: [
       { head: 'Targets', lines: ['Targets are lower from battle 11 on.'] },
       { head: 'Generals', lines: ['General levels were tuned.', 'Your opening five generals always fit your formation.'] },
+      { head: 'Mixed armies', lines: ['Several generals now reward mixing unit types.'] },
       { head: 'Run Board', lines: ['Scores are recalculated with the new numbers.'] }
     ],
-    was: { id: 'rules 7', lead: 'What was new in rules 7:', lines: [
+    was: { ids: ['rules 7', 'rules 7 tuning'], lead: 'What was new in rules 7:', lines: [
       'Every battle\'s target is lower.', 'Most common and uncommon generals are stronger.', 'Stores show more heroes.',
       'Many heroes and officers now simply gain ×N, with no condition. The ones that keep a condition pay much more.', 'Clergy are officers now: play one on any unit.',
       '"Behind" and "in front" are gone from every card.', 'Regimental Guns and Grand Battery score every unit in their formation.', 'Saluting Guns score the strongest hero on the board.',
@@ -92185,7 +92204,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   const introHtml = (board) => plate(' br-intro', INTRO.title, INTRO.lead, list(INTRO.lines) + older() + boardLine(board), OK_INTRO);
   /** What's new; `intro`: this browser has not read the introduction yet, its lines under it. */
   const newsHtml = (intro) => plate(' br-intro br-news', NEWS.title, '', '<div class="br-cols">' + NEWS.parts.map((p) => '<div class="br-sec"><b>' + esc(p.head) + '</b>' + (p.text ? '<p>' + esc(p.text) + '</p>' : list(p.lines)) + '</div>').join('') + '</div>' + boardLine(due()) +
-    (read(NEWS_KEY) !== NEWS.was.id ? '<b class="br-was">' + esc(NEWS.was.lead) + '</b>' + list(NEWS.was.lines) : '') +
+    (NEWS.was.ids.indexOf(read(NEWS_KEY)) < 0 ? '<b class="br-was">' + esc(NEWS.was.lead) + '</b>' + list(NEWS.was.lines) : '') +
     (intro ? '<b class="br-was">' + esc(INTRO.lead) + '</b>' + list(INTRO.lines) + older() : ''), OK_INTRO);
   /** The lean introduction (2026-12-30): the newest rules' lines; the older ones under a button. */
   function leanIntro(el, pnl) {
