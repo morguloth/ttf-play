@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="61bac53f9c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="f124f013ee";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3763,6 +3763,11 @@ button.sc-sum { cursor: pointer; }
 .prompt.pre .kcbtns { display: flex; justify-content: flex-end; gap: 8px; }
 .prompt.pre .kcbtns .btn { min-height: 44px; }
 .prompt.pre .kcbtns .btn.off { opacity: .45; }
+.prompt.pre .pre-q:has(.pre-hint):not(:has(.ktype)) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }   /* (a question the board answers: one line, the tiles in reach) */
+.prompt.pre .pre-q:has(.pre-hint):not(:has(.ktype)) > b { margin: 0; }
+.prompt.pre .kcbtns:has(> .btn:only-child) { justify-content: center; }   /* (2027-01-03: Begin the battle alone: in the middle, a phone's whole width) */
+.prompt.pre .kcbtns > .btn:only-child { min-width: 240px; }
+#stage[data-portrait] .prompt.pre .kcbtns > .btn:only-child { flex: 1 1 auto; }
 
 /* 2027-01-02, The Voice of Command: the orders he offers as their own cards in one row, the one picked ringed in gold */
 .prompt.pre:has(.pcards, .prows) { max-height: none; }
@@ -14956,6 +14961,20 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 /* an iPad upright: the Victory plate whole, nothing under its foot */
 #stage.ttf-lean[data-portrait="tablet"] > .screen.pb-on > [data-r="over"] > .pnl.endplate.vic-plate { top: 440px; max-height: 676px; }
 #stage.ttf-lean[data-portrait="tablet"] > .screen.pb-on > [data-r="over"] > .pnl.endplate.vic-plate.crest > .pp-scr { padding-top: 28px; }
+/* 2027-01-03 (the owner: "this formation upgrade section ain't great"): the formation's growth, a way on like the sheet's Continue
+   (a tap anywhere on the sheet goes on to the pick) - a light row with one thin edge, its shape, "2 → 3 units" over the prompt as one
+   block beside it, and a chevron at its right */
+.ttf-lean .endplate .efx .efi.up.next { grid-template-columns: auto minmax(0, 1fr) 20px; grid-template-rows: auto auto; align-content: center; column-gap: 12px; row-gap: 2px; margin: 4px 0 2px; padding: 9px 14px 8px 12px; min-height: 62px;
+  border-radius: 12px; background: rgba(255,250,236,.62); box-shadow: inset 0 0 0 1.5px rgba(74,22,82,.5), 0 1px 3px rgba(60,34,10,.25); cursor: pointer; }
+.ttf-lean .endplate .efx .efi.up.next:active { background: rgba(255,250,236,.9); }
+.ttf-lean .endplate .efx .efi.up.next .eri { grid-row: 1 / 3; align-self: center; width: auto; min-height: 0; }
+.ttf-lean .endplate .efx .efi.up.next .efg { background: none; box-shadow: none; border-radius: 0; overflow: visible; width: 42px; height: 42px; }
+.ttf-lean .endplate .efx .efi.up.next .efg .l1fex { --fc: 11px; }
+.ttf-lean .endplate .efx .efi.up.next .efg .l1fex:has(> i:nth-child(10)) { --fc: 8.5px; }
+.ttf-lean .endplate .efx .efi.up.next .erl > b { grid-column: 2; grid-row: 1; align-self: end; line-height: 1.1; }
+.ttf-lean .endplate .efx .efi.up.next .erl > small { grid-column: 2; grid-row: 2; align-self: start; margin: 0; padding: 0; font-size: max(1em, var(--fs-sm, 15px)); line-height: 1.2; }
+.ttf-lean .endplate .efx .efi.up.next::after { content: ''; grid-column: 3; grid-row: 1 / 3; align-self: center; justify-self: end; width: 10px; height: 10px; margin-right: 3px; border: solid var(--ink-violet); border-width: 2.5px 2.5px 0 0; rotate: 45deg; }
+#stage.ttf-lean .endplate .pp-scr[data-tight] .efx.efx .efi.up.next.next.next { padding-top: 7px; padding-bottom: 6px; min-height: 48px; }   /* (the fit's steps take the sheet's rows to 1 px: this one keeps its edge off its words, 44 px and more) */
 </style>
 <style>
 /*
@@ -15582,11 +15601,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"]:has(.qm-q2 .qm-qg:is(.n4, .n5, .n6)) > .qm-mbtns { margin-top: auto; }
 #stage.ttf-lean[data-portrait="phone"] .qm-pop > .qm-modal.qm-qpop[data-tight="3"]:has(.qm-q2 .qm-qg:is(.n4, .n5, .n6)) .qm-qb { gap: 16px; }
 
-/* (2027-01-01, lean) the most a run can hold. Seven or eight generals to choose among: three a row at the last step, not two */
-#stage.ttf-lean[data-portrait="phone"] .qm-pop > .qm-modal.qm-rview[data-tight="3"]:has(.qm-its > :nth-child(7)) .qm-its { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 4px; }
-#stage.ttf-lean[data-portrait="phone"] .qm-pop > .qm-modal.qm-rview[data-tight="3"]:has(.qm-its > :nth-child(7)) .qm-its .l1plaque.l1plaque { zoom: .59; }
-#stage.ttf-lean[data-portrait="phone"] .qm-pop > .qm-modal.qm-rview[data-tight="3"]:has(.qm-its > :nth-child(7)) .qm-in { margin-top: 8px; }
-#stage.ttf-lean[data-portrait="phone"] .qm-pop > .qm-modal.qm-rview[data-tight="3"]:has(.qm-its > :nth-child(7)) .qm-mrow { margin-top: 0; gap: 6px; }
+/* (2027-01-01, lean) the most a run can hold */
 /* seven improvements or more, opened in battle: a sheet the window high at most; only its list scrolls, its button in view */
 #stage.ttf-lean[data-portrait] .l1-modal > .modal:has(.b-imps > :nth-child(7)) { top: 12px !important; display: flex; flex-direction: column; padding: 14px 18px 12px 16px; }
 #stage.ttf-lean[data-portrait] .l1-modal > .modal:has(.b-imps > :nth-child(7)) .mh { font-size: 23px; }
@@ -15675,6 +15690,45 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
 #stage.ttf-lean[data-portrait="tablet"] .qm-pop > .qm-modal.qm-rview[data-tight]:has(.qm-its > :nth-child(7)) .qm-its .l1plaque.l1plaque { zoom: .6; }
 #stage.ttf-lean[data-portrait="tablet"] .b-imps:has(> :nth-child(10)) { gap: 6px; }
 #stage.ttf-lean[data-portrait="tablet"] > .l1menu > .h-menu.h-main[data-tight] :is(.h-col, .h-g) { gap: 16px; }
+/* 2027-01-03 (the owner's picture of the sheet with every seat full): who leaves for a new general. Every plate the same inside, whatever
+   its name: the picture, two lines kept for the name, two for what he does; the last of an odd count in the middle. An upright phone has
+   them as rows, as the opening's five: up to seven and the one who joins on one screen. */
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 60px 34px 42px; row-gap: 5px; justify-items: center; align-items: center; align-content: start; padding: 9px 10px 6px; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .gp { width: 60px; height: 60px; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .gn { margin: 0; max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.15; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .ge { margin: 0; display: block; max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.3; overflow: visible; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .ge > * { display: inline-flex; vertical-align: middle; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .ge > .gw { display: inline; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .ge > .l1gi { margin-right: 5px; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .ge > .l1fx { margin-left: 6px; }
+#stage.ttf-lean :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) :is(.qm-its, .chx-its) { display: flex; flex-wrap: wrap; justify-content: center; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) :is(.qm-its, .chx-its) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; width: 100%; max-width: none; padding: 4px; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) :is(.qm-mrow, .chx-mrow) { flex-direction: column; align-items: stretch; gap: 6px; margin: 10px 0 8px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) :is(.qm-in, .chx-in) { padding: 0 4px; box-sizing: border-box; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) :is(.qm-it, .chx-it, .qm-in, .chx-in) { width: 100%; gap: 3px; margin: 0; align-items: stretch; text-align: center; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) { zoom: 1; width: 100%; height: 62px; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 9px; row-gap: 2px; align-content: center; justify-items: start; padding: 4px 9px 4px 9px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .gp { grid-column: 1; grid-row: 1 / 3; width: 46px; height: 46px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .gn { grid-column: 2; grid-row: 1; white-space: nowrap; text-align: left; font-size: 14px; letter-spacing: 0; line-height: 1.2; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .ge { grid-column: 2 / 4; grid-row: 2; display: flex; align-items: center; white-space: nowrap; text-align: left; font-size: var(--fs-sm, 15px); }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .gn.n3 { font-size: var(--fs-xs, 13px); }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .gn.n4 { font-size: 12px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .lgpc { left: 32px; }   /* (the crown over his picture, not over his name) */
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) .l1plaque.l1plaque.s-m:not(.form) .lvl { position: static; grid-column: 3; grid-row: 1; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw) :is(.qm-swap, .chx-swap) { font-size: 20px; line-height: 1; align-self: center; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw):has(:is(.qm-its, .chx-its) > :nth-child(6)) .l1plaque.l1plaque.s-m:not(.form), #stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw)[data-tight] .l1plaque.l1plaque.s-m:not(.form) { height: 54px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw):has(:is(.qm-its, .chx-its) > :nth-child(6)) .l1plaque.l1plaque.s-m:not(.form) .gp, #stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw)[data-tight] .l1plaque.l1plaque.s-m:not(.form) .gp { width: 40px; height: 40px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw)[data-tight] :is(.qm-swap, .chx-swap) { display: none; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw)[data-tight] :is(.qm-its, .chx-its) { gap: 5px; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw)[data-tight] :is(.qm-mrow, .chx-mrow) { gap: 5px; margin: 4px 0; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw):is([data-tight="2"], [data-tight="3"]):not(#a) .l1plaque.l1plaque.s-m:not(.form) { height: 46px; padding-top: 2px; padding-bottom: 2px; row-gap: 0; }
+#stage.ttf-lean[data-portrait="phone"] :is(.qm-pop > .qm-modal.qm-rview, .pnl.chx-modal.gsw):is([data-tight="2"], [data-tight="3"]):not(#a) .l1plaque.l1plaque.s-m:not(.form) .gp { width: 36px; height: 36px; }
+/* (Buy a seat: a second way, never as loud as the sheet's own answer; not affordable, only a quiet line) */
+#stage.ttf-lean :is(.qm-mbtns .qm-mb.qm-seatx, .chx-mbtns .btn.chx-b.chx-seatx) { background: none; color: var(--ink-mid, #c9b48a); text-shadow: none; box-shadow: inset 0 0 0 1.5px var(--edge, rgba(201,163,92,.55)); }
+#stage.ttf-lean .pnl :is(.qm-mbtns .qm-mb.qm-seatx, .chx-mbtns .btn.chx-b.chx-seatx).off { opacity: .6; box-shadow: none; min-height: 44px; height: 44px; font-size: var(--fs-sm, 15px); }
+#stage.ttf-lean[data-portrait="tablet"] .pnl.chx-modal.gsw:has(.chx-its > :nth-child(5)) :is(.chx-it, .chx-in) .l1plaque.l1plaque.l1plaque { zoom: .78; }
+#stage.ttf-lean[data-portrait="tablet"] .pnl.chx-modal.gsw:has(.chx-its > :nth-child(7)) :is(.chx-it, .chx-in) .l1plaque.l1plaque.l1plaque { zoom: .68; }
+#stage.ttf-lean .pnl.chx-modal .chx-mbtns .btn.chx-b.chx-seatx { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(42,26,12,.6); }
+#stage.ttf-lean .pnl.chx-modal .chx-mbtns .btn.chx-b.chx-seatx.off { box-shadow: none; }
 </style>
 <style>
 /*
@@ -68246,15 +68300,15 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   function skipLabel(c) {
     const k = c && c.kind, a = c && c.act;
     if (c && c.no) return c.no;   // (uni001 stage D2: the choice's own words)
-    if (k === 'pre') return (c.asks || []).every((q) => q.key === 'survey' || q.opt) ? 'Leave the ground' : 'Decide for me';
+    if (k === 'pre') return (c.asks || []).every((q) => q.key === 'survey' || q.opt) ? 'Leave the ground' : '';   // (2027-01-03, the owner: no "Decide for me": '' = no button, the sheet is answered)
     if (k === 'order') return 'Take no order';
-    if (k === 'put') return a === 'twin' ? 'Place it for me' : 'Place nothing';
+    if (k === 'put') return a === 'twin' ? '' : 'Place nothing';
     if (k === 'tile') return a === 'blockhouse' ? 'Build nothing' : a === 'dir' ? 'Pick no direction' : a === 'field' ? 'Leave him off the board' : 'Pick no tile';
     if (k === 'pick') return a === 'line' ? 'Leave the ground' : a === 'pay' || a === 'sovereign' ? 'Keep your gold' : 'Keep the target';
     return k === 'terrain' ? 'Leave the ground' : k === 'move' ? 'Move nothing' : 'Swap nothing';
   }
   /** one002 rules 4 (pure; tests): the pre-battle sheet's markup for choice c with picks `pk` ({key: v}): a block a question (its
-   *  title, the general who asks, its options as buttons, the picked one lit), then "Decide for me" (skipLabel: the bots' choice) and Begin the
+   *  title, the general who asks, its options as buttons, the picked one lit), then Leave the ground when nothing has to be answered (skipLabel) and Begin the
    *  battle (off until every question has its answer). */
   /** uni001 stage D1: has pre-battle question q its whole answer in picks p (a tile question: q.n tiles; the Surveyors' may stay open)? */
   // (uni001 stage D3: q.opt - the Causeway Stones' question may stay open too)
@@ -68279,7 +68333,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // (wave 5 UI: the question its own line, who asks it after; the options as light chips that wrap, the one picked gold)
     const qs = (c.asks || []).map((q) => '<div class="pre-q"><b>' + esc(q.title) + (C.libName && C.libName(q.src) && q.title.indexOf(C.libName(q.src)) < 0 ? '<i>' + esc(C.libName(q.src)) + '</i>' : '') + '</b><div class="ktypes' + (q.options.some((o) => o.card) ? (board ? ' prows' : ' pcards') : '') + '">' +
       opts(q) + '</div></div>').join('');
-    return '<div class="pre-qs">' + qs + '</div><div class="kcbtns"><button class="btn ghost" data-a="skip" data-sfx="none">' + skipLabel(c) + '</button><button class="btn' + (all ? '' : ' off') + '" data-a="prego"' + (all ? '' : ' aria-disabled="true"') + '>Begin the battle</button></div>';
+    return '<div class="pre-qs">' + qs + '</div><div class="kcbtns">' + (skipLabel(c) ? '<button class="btn ghost" data-a="skip" data-sfx="none">' + skipLabel(c) + '</button>' : '') + '<button class="btn' + (all ? '' : ' off') + '" data-a="prego"' + (all ? '' : ' aria-disabled="true"') + '>Begin the battle</button></div>';
   }
   /** PC keys: '1'..'6' {hold: k}, Enter / Space 'go', 'z' 'undo', Escape 'esc'; else null. */
   function keyAct(key) {
@@ -68705,8 +68759,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (isLine(r.id)) {
         if (r.ready) {
           const carry = r.xp > 0 ? fm(r.xp) + ' experience carries over' : '';
-          return ledgerRow({ cls: 'efi up', attrs: ' data-fid="' + esc(r.id) + '" aria-label="' + esc(ln + ' grows from ' + r.size + ' to ' + (r.size + 1) + ' units: pick its next shape after this battle' + (carry ? '; ' + carry : '')) + '"', ic: glyph(r.id, 1),
-            name: ln0 ? r.size + ' → ' + (r.size + 1) + ' units' : esc(ln + ' grows to ' + (r.size + 1) + ' units'), sub: esc((ln0 ? 'Pick its next shape' : 'Next: pick its next shape') + (carry ? ' · ' + carry : '')), val: ln0 ? '' : '<span class="l1fx form">Grows</span>' });
+          return ledgerRow({ cls: 'efi up' + (ln0 ? ' next' : ''), attrs: ' data-fid="' + esc(r.id) + '"' + (ln0 ? ' role="button"' : '') + ' aria-label="' + esc(ln + ' grows from ' + r.size + ' to ' + (r.size + 1) + ' units: pick its next shape after this battle' + (carry ? '; ' + carry : '')) + '"', ic: glyph(r.id, 1),
+            name: ln0 ? r.size + ' → ' + (r.size + 1) + ' units' : esc(ln + ' grows to ' + (r.size + 1) + ' units'), sub: esc(ln0 ? 'Pick its next shape' : 'Next: pick its next shape' + (carry ? ' · ' + carry : '')), val: ln0 ? '' : '<span class="l1fx form">Grows</span>' });
         }
         const need = r.need || null, left = need ? Math.max(0, need - r.xp) : 0;
         const xv = { top: 2, max: false, xp: r.xp, need, frac: need ? Math.min(1, r.xp / need) : 0 };
@@ -71386,7 +71440,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       return ((S.st.choice && S.st.choice.asks) || []).some((q) => q.key === 'survey') ? null : qs.find((q) => q.key === pk.last) || qs[qs.length - 1] || null;
     }
     /** The option of board question q that tile i answers, and the tiles it lights: the answer's when it has one, else every one's. */
-    const askOpt = (q, i) => { const G = C.geoOf(S.st), v = q.key === 'row' ? G.rowOf(i) : q.key === 'col' ? G.colOf(i) : i; return q.options.find((o) => o.v === v); };
+    // (2027-01-03: a tile stands in one answer only - one picked for another question is not offered)
+    const preHas = (q, i) => q.on === 'tile' && (((S.mode && S.mode.pre) || {})[q.key] || []).indexOf(i) >= 0;
+    const askOpt = (q, i) => { if (q.on === 'tile' && S.st.choice.asks.some((r) => r !== q && preHas(r, i))) return undefined; const G = C.geoOf(S.st), v = q.key === 'row' ? G.rowOf(i) : q.key === 'col' ? G.colOf(i) : i; return q.options.find((o) => o.v === v); };
     const askTiles = (q) => { const pk = ((S.mode && S.mode.pre) || {})[q.key]; return C.geoOf(S.st).real.filter((i) => { const o = askOpt(q, i); return o && (q.on === 'tile' ? ((pk || []).length >= q.n) === ((pk || []).indexOf(o.v) >= 0) : pk === undefined || o.v === pk); }); };
     /** one002 rules 4: the pre-battle sheet's row tiles to light - the row picked so far (S.mode.pre.row), else every row offered. */
     function preRowTiles() {
@@ -71966,8 +72022,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // one002 rules 4: the choices before turn 1, on one sheet (The Marshal of the Chosen Ground's row, the Surveyors' tile)
         title = 'Before the battle';
         // (one002 rules 16: the Surveyors' change is optional)
-        const qa = S.st.choice.asks || [], need = qa.filter((q) => q.key !== 'survey').length;
-        line = need > 1 ? 'Make both choices, then begin' : need === 1 ? 'Make your choice, then begin' : 'Change a tile if you like, then begin';
+        const qa = S.st.choice.asks || [], need = qa.filter((q) => q.key !== 'survey' && !q.opt).length;
+        line = need > 2 ? 'Make your choices, then begin' : need > 1 ? 'Make both choices, then begin' : need === 1 ? 'Make your choice, then begin' : 'Change a tile if you like, then begin';
         btns = preSheet(S.st.choice, S.mode.pre);
       } else if (S.st.choice && S.st.choice.kind === 'pick' && (S.st.choice.act === 'opt' || S.st.choice.act === 'ground' || S.st.choice.act === 'gun')) {
         // (gne001 rules 2: a big Sappers card's question - the kind of ground, the row, the unit type - the same way)
@@ -72022,7 +72078,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
             : (S.mode.first === null ? 'Swap two pieces: tap one, then the other' : 'Now tap the piece to swap with');
         line = tapSay(line);
         // (uni001 stage D3: a Sappers card's second tile is always chosen: nothing to skip)
-        btns = (C.canUndo(S.st) ? '<button class="btn ghost" data-a="undo" data-sfx="none">Undo</button>' : '') + (S.st.choice && S.st.choice.act === 'ground' ? '' : '<button class="btn" data-a="skip">' + skipLabel(S.st.choice) + '</button>');
+        btns = (C.canUndo(S.st) ? '<button class="btn ghost" data-a="undo" data-sfx="none">Undo</button>' : '') + (S.st.choice && S.st.choice.act === 'ground' || !skipLabel(S.st.choice) ? '' : '<button class="btn" data-a="skip">' + skipLabel(S.st.choice) + '</button>');
         // one001 rules 6: a pick's options as buttons (the Pay Chest's gold, the Challenge Herald's raise)
         if (ck === 'pick') btns = '<div class="ktypes">' + (S.st.choice.options || []).map((o, k) => '<button class="btn ktype" data-a="cpick" data-i="' + k + '">' + esc(o.label || String(o.v)) + '</button>').join('') + '</div>' + btns;
       }
@@ -72054,6 +72110,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (m.kind === 'choose' && S.st.choice && S.st.choice.kind === 'pre') {
         // uni001 stage D1: a row, a column or a tile, tapped on the board (boardAsk: the first question with no answer yet)
         const bq = boardAsk(), bo = bq ? askOpt(bq, slot) : null;
+        // (a tile another question holds: tapped, that answer gives it back)
+        const other = bq && !bo ? S.st.choice.asks.find((q) => q !== bq && preHas(q, slot)) : null;
+        if (other) { m.pre = Object.assign({}, m.pre, { [other.key]: m.pre[other.key].filter((x) => x !== slot), last: other.key }); renderPrompt(); markMode(); return; }
         if (bq) { if (bo) { const v0 = (m.pre || {})[bq.key] || []; m.pre = Object.assign({}, m.pre, { [bq.key]: bq.on !== 'tile' ? bo.v : v0.indexOf(bo.v) >= 0 ? v0.filter((x) => x !== bo.v) : v0.slice(v0.length >= bq.n ? 1 : 0).concat([bo.v]), last: bq.key }); renderPrompt(); markMode(); } return; }
         const sa = (S.st.choice.asks || []).find((q) => q.key === 'survey');
         if (sa) {
@@ -73622,14 +73681,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // Second Wave's too (every order is free)
         // (frm002 rules 4: the Second Wave took the turn again: its skipped copy ends the turn, a new deal)
         const kc = S.st.choice && S.st.choice.kind === 'order', nx = C.skipChoice(S.st);
-        // (one001 rules 37, pending: The Twin Blades' copy skipped takes the tile that scores best - it lands there)
-        const twB = S.st.choice && S.st.choice.act === 'twin' ? S.st.choice : null, c0 = S.st.choice;
         // (2026-11-29: a skip that ends the battle lost while another play wins asks first: guardLoss)
-        guardLoss(nx, 'Skip anyway', () => {
-          commit(nx, Object.assign({ deal: !kc || handChanged(S.st, nx), refill: true }, twB ? { land: [twB.best] } : null));
-          if (twB) legendCall((C.libName ? C.libName(twB.src) : 'The Twin Blades') + ': their copy takes the tile that scores best');
-          voiceSaid(c0, nx);
-        }, { obj: false });
+        guardLoss(nx, 'Skip anyway', () => commit(nx, { deal: !kc || handChanged(S.st, nx), refill: true }), { obj: false });
         return;
       }
       if (act === 'twist') { const k = a.dataset.k === 'rule' ? 'rule' : +a.dataset.k; S.twOpen[k] = !S.twOpen[k]; renderScore(); return; }
@@ -82493,7 +82546,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         title: 'Your formations are full', line: a.name + ' joins. Choose the formation that leaves: it is sold, and you are paid its sell price.' + (extra ? ' Or buy a third slot.' : ''),
         pre: '<div class="qm-in">' + fp(a.id) + '<span class="sub">joins</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: ch.map((x) => ({ key: x.id, html: (sel) => fp(x.id, { mark: sel ? 'leave' : null }) + '<span class="qm-fpay">Sold for ' + icon('gold') + x.price + '</span>' })),
-        verb: (sel) => (sel === null ? 'Replace' : 'Replace ' + formName(sel)), price: a.price, extra,
+        verb: () => 'Replace', price: a.price, extra,
         ok: (id) => { closePop(true); learnNow(i, id); }
       });
     }
@@ -83065,7 +83118,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         extra: seatExtra(),
         pre: '<div class="qm-in">' + plaque(g, { T, run, size: 'm' }) + '<span class="sub">joins</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: run.generals.filter((x) => left.indexOf(x.id) < 0).map((x) => ({ key: x.id, html: (sel) => plaque(x, { T, run, size: 'm', mark: sel ? 'leave' : null }) })),
-        verb: (sel) => (sel === null ? 'Replace' : 'Replace ' + leaveName(sel, g.id)), price: null,
+        verb: () => 'Replace', price: null,
         // wmp001 rules 15 (task D): a Chief of Staff or Headmaster leaving with his extra in use: who leaves with him
         ok: (id) => { closePop(true); if (R.leavesWith && R.leavesWith(run, id, true)) partnerPick(id, g, (w) => { closePop(true); next(id, w); }); else next(id); }
       });
@@ -83605,13 +83658,6 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         }
       });
     }
-    /** The leaving general's name for the Replace button: short, unless shared with another. */
-    function leaveName(id, joiner) {
-      const held = (o) => run.generals.find((x) => x.id === o) || { id: o };
-      const full = gName(held(id)), s = shortName(full);
-      const clash = [joiner].concat(run.generals.map((x) => x.id)).some((o) => o !== id && shortName(gName(held(o))) === s);
-      return clash ? full : s;
-    }
     /** wmp001 rules 15 (task D, 2026-11-19, owner): what leaves with a Chief of Staff or Headmaster `id` whose extra is in
      *  use (Run.leavesWith): sold (`joining` null), or replaced by general option `joining` (the newcomer needs a seat too,
      *  so a Chief may take two). The pick of the general(s) or formation leaving with him, each over its sell price;
@@ -83666,7 +83712,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         extra: seatExtra(),
         pre: '<div class="qm-in">' + plaque(g, { T, run, size: 'm' }) + '<span class="sub">joins</span></div><span class="qm-swap">' + icon('swap') + '</span>',
         items: run.generals.map((x) => ({ key: x.id, html: (sel) => plaque(x, { T, run, size: 'm', mark: sel ? 'leave' : null }) })),
-        verb: (sel) => (sel === null ? 'Replace' : 'Replace ' + leaveName(sel, g.id)), price,
+        verb: () => 'Replace', price,
         ok: (id, p) => {
           // wmp001 rules 15 (task D): a Chief of Staff or Headmaster leaving with his extra in use: who leaves with him
           if (R.leavesWith && R.leavesWith(run, id, true)) { partnerPick(id, g, (w) => { keepFee(); closePop(true); hireGeneral(slot, pick, null, id, true, w); }, paid ? () => openReplace(slot, pick) : null); return; }
@@ -84463,13 +84509,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       if (!ids.length) return;
       const best = C.Advice && C.Advice.promoteChoice ? C.Advice.promoteChoice(run, ids) : null, order = best ? [best].concat(ids.filter((x) => x !== best)) : ids;
       const gen = (id) => run.generals.find((g) => g.id === id) || { id };
-      const shortN = (id) => { const S = Store(), full = gName(gen(id)); return S.shortName ? S.shortName(full) : full; };
       openPick({
         cls: 'gens pro',   // (one002 rules 9: the generals centred, as the store's Promotion pick)
         title: 'Promotion', line: 'Choose the general who rises one level. It is free.',
         // (wave 5 UI: under each plaque the step he takes, "Level I → II"; the plaque's chip shows his number now → then)
         items: order.map((id) => ({ key: id, html: (sel) => plaque(gen(id), { T, run, size: 'm', mark: sel ? 'pick' : null, next: true }) + proStep(gen(id)) })),
-        verb: (sel) => (sel === null ? 'Raise' : 'Raise ' + shortN(sel)),
+        verb: () => 'Raise',
         ok: (id) => {
           let r;
           const g0 = gen(id), itp = pop ? [...pop.el.querySelectorAll('.chx-it')].find((x) => x.dataset.k === id) : null, at = itp && Fl() && Fl().spot ? Fl().spot(host(), itp.querySelector('.l1plaque')) : null;
@@ -84856,14 +84901,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const left = out.concat(w0 === undefined || w0 === null ? [] : w0);
       const next = (id, w) => { const w1 = w === undefined ? w0 : w; if (out.length + 1 < n) replacePick(picks, n, then, out.concat(id), w1); else then(out.concat(id), w1); };
       const sp = R.genSlotPrice ? R.genSlotPrice(run) : null;
-      const shortN = (id) => { const S = Store(), full = gName(run.generals.find((x) => x.id === id) || { id }); return S.shortName ? S.shortName(full) : full; };
       openPick({
-        cls: 'gens',
+        cls: 'gens gsw',
         title: 'Your generals are full', line: gName(g) + ' joins. Choose the general who leaves: you are paid his sell price.' + (n > 1 ? ' ' + Store().leaverOf(out.length, n) : ''),
         extra: typeof sp === 'number' ? '<button class="btn chx-b chx-seatx' + (R.canBuyGenSlot && R.canBuyGenSlot(run) ? '' : ' off') + '" data-p="seat" data-sfx="none">Buy a seat · ' + icon('gold') + sp + '</button>' : '',
         pre: '<div class="chx-in">' + plaque(g, { T, run, size: 'm' }) + '<span>joins</span></div><span class="chx-swap">' + icon('swap') + '</span>',
         items: run.generals.filter((x) => left.indexOf(x.id) < 0).map((x) => ({ key: x.id, html: (sel) => plaque(x, { T, run, size: 'm', mark: sel ? 'leave' : null }) })),
-        verb: (sel) => (sel === null ? 'Replace' : 'Replace ' + shortN(sel)),
+        verb: () => 'Replace',
         seat: () => {
           let r;
           try { r = R.buyGenSlot(run); } catch (e) { sfx('refuse'); app.toast('Not enough gold for a seat'); return; }
@@ -84886,7 +84930,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const fp = (k, sel) => (gen ? plaque((run.generals || []).find((x) => x.id === k) || { id: k }, { T, run, size: 'm', mark: sel ? 'leave' : null })
         : (Cards().formPlaque ? Cards().formPlaque(k, { T, size: 'm', run, mark: sel ? 'leave' : null }) : esc(formName(k))));
       openPick({
-        multi: many ? lw.n : 0, cls: 'gens',
+        multi: many ? lw.n : 0, cls: 'gens gsw',
         title: gen ? 'Who leaves with him?' : 'Which formation leaves?',
         line: (gen ? (many ? 'His extra seat goes with him, and ' + gName(joining) + ' needs one.' : 'His extra seat goes with him.') : 'His formation slot goes with him.') + ' ' +
           (gen ? (many ? 'Choose the ' + lw.n + ' generals who leave too' : 'Choose the general who leaves too') : 'Choose the formation that leaves too') + ': ' + (many ? 'they are' : gen ? 'he is' : 'it is') + ' sold as well.',
