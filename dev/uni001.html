@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="8fa630358c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="6b9348836c";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45238,6 +45238,13 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
    *  types in turn), 'economy', 'utility', 'any' (one of all that are left, a general of the formation's types at genSkew times the
    *  weight, as skewedGens); each evenly among those who fit, a seat nobody fits filled as 'any'. Never an idle one, nor one who cannot work with
    *  the formation. Then shuffled, so a place says nothing of its seat. The same seed and formation give the same five. */
+  /** Does general `id`'s rule name a unit type the formation lacks ("War Machines touching Infantry" with an Archers and War
+   *  Machines formation)? 2027-01-02, the owner: such a general is no pick for the opening's five, whatever his seat. */
+  const OPEN_STEMS = { inf: 'infantry', arc: 'archer', cav: 'cavalry', mac: 'war machine' };
+  function openForeign(id, types) {
+    const desc = String((GEN(id) || {}).desc || '').toLowerCase();
+    return types.length > 0 && Object.keys(OPEN_STEMS).some((t) => types.indexOf(t) < 0 && desc.indexOf(OPEN_STEMS[t]) >= 0);
+  }
   function seatedGens(run, ids, n, seed, seats) {
     const on = ids.filter((id) => !OPEN_IDLE[id]), { live, fav, w } = genFit(run, on.length >= n ? on : ids, n), types = formTypes(LINE, run), R = stream(seed), out = [];
     const take = (from, ws) => { const id = from[R.index(ws)]; live.splice(live.indexOf(id), 1); out.push(id); };
@@ -45245,7 +45252,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     for (let k = 0; k < n && live.length; k++) {
       const s = seats[k] || 'any', want = s === 'formation' ? types[f++ % types.length] : s;
       const fits = s === 'any' ? [] : live.filter((id) => openSeat(id) === want);
-      if (fits.length) take(fits, fits.map(() => 1)); else take(live, live.map((id) => (fav(id) ? w : 1)));
+      const own = (list) => { const o = list.filter((id) => !openForeign(id, types)); return o.length ? o : list; };   // (nobody left who fits: any of them)
+      const seatFits = fits.filter((id) => !openForeign(id, types)), rest = own(live);
+      if (seatFits.length) take(seatFits, seatFits.map(() => 1)); else take(rest, rest.map((id) => (fav(id) ? w : 1)));
     }
     return RNG().shuffle(RNG().seedFrom(seed, 'seats'), out).value;
   }
