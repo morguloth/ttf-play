@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="ttf-rules" content="7">
-<script>(function(){var B="0bcf63c00b";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
+<script>(function(){var B="6f4f57c092";window.TTF_L1_BUILD=B;window.TTF_L1_RULES=7;if(location.protocol==="file:")return;var next=0,fails=0,want=null,obs=null,timer=typeof setTimeout==="function";function stage(){return document.getElementById("stage")}function name(){var s=stage();return(s&&s.dataset.screen)||""}function held(){var s=stage(),A=window.L1App;return /^(battle|won|lost|daily)$/.test(name())||!!(s&&s.querySelector&&s.querySelector(".dy-ask"))||!!(A&&A.saved&&!A.saved())}function go(b){var u=new URL(location.href),k="ttf-uni001:upd";if(u.searchParams.get("v")===b)return;try{if(sessionStorage.getItem(k)===b)return;sessionStorage.setItem(k,b)}catch(e){return}u.searchParams.set("v",b);location.replace(u.toString())}function watch(){var s=stage();if(obs||!s||typeof MutationObserver!=="function")return;obs=new MutationObserver(function(){if(want&&!held())go(want);chk()});obs.observe(s,{attributes:true,attributeFilter:["data-screen"]})}function found(b,now){want=b;watch();if(!held()&&(now||name()==="home"))go(b)}function failed(){var d=Math.min(300000,15000*Math.pow(2,fails++));next=Date.now()+d;if(timer)setTimeout(chk,d+50)}function chk(now){if(Date.now()<next&&!(now&&fails))return;next=Date.now()+60000;try{fetch("uni001-version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build)return failed();fails=0;if(v.build!==B)found(v.build,now===true)}).catch(failed)}catch(e){failed()}}chk(true);watch();document.addEventListener("DOMContentLoaded",watch);document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(want&&!held())go(want);chk(true)});if(typeof setInterval==="function")setInterval(function(){chk()},300000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3763,6 +3763,20 @@ button.sc-sum { cursor: pointer; }
 .prompt.pre .kcbtns { display: flex; justify-content: flex-end; gap: 8px; }
 .prompt.pre .kcbtns .btn { min-height: 44px; }
 .prompt.pre .kcbtns .btn.off { opacity: .45; }
+
+/* 2027-01-02, The Voice of Command: the orders he offers as their own cards in one row, the one picked ringed in gold */
+.prompt.pre:has(.pcards, .prows) { max-height: none; }
+.prompt.pre .pre-q .prows { display: grid; grid-template-columns: 1fr 1fr; }
+.prompt.pre .prow { min-height: 44px; padding: 4px 10px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; font: inherit; font-size: var(--fs-xs, 13px); line-height: 1.15; color: var(--ink-hi, #f1dfb2); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1.5px rgba(214,177,104,.45); }
+.prompt.pre .prow b { display: block; color: #f3d58e; }
+.prompt.pre .prow.on { background: rgba(243,213,142,.2); box-shadow: inset 0 0 0 2.5px #f3d58e; }
+.prompt.pre .pre-q .pcards { justify-content: center; gap: 12px; padding: 16px 0 4px; }
+.prompt.pre .pcards .kcopt { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; text-align: left; }
+.prompt.pre .pcards .kcopt > .l1card { zoom: .76; pointer-events: none; }
+.prompt.pre .pcards .l1card .kitr .cap, .prompt.pre .pcards .l1card .kitr .cap.long { font-size: 17.5px; line-height: 1.08; }
+#stage[data-portrait] .prompt.pre .pcards .kcopt > .l1card { zoom: .9; }
+.prompt.pre .pcards .kcopt:hover, .prompt.pre .pcards .kcopt:focus-visible { outline: 2px solid rgba(226,192,114,.6); outline-offset: 2px; }
+.prompt.pre .pcards .kcopt.on { outline: 3px solid #f3d58e; outline-offset: 2px; }
 
 /* ---- upright phones, 2026-12-31 (kept out of css/phone-battle.css: its rules are plain ones) ---- */
 /* 2026-12-31: a long question at the screen's foot (the hand's place), the score and the whole board in sight */
@@ -36263,10 +36277,45 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (Array.isArray(ans.castles) && ans.castles.length) { const sap = sapFrom(st); sap.castle = withSlots(sap.castle, ans.castles); out.sap = sap; out.forts = withSlots(out.forts || st.forts, ans.castles); }
     if (ans.soil) out.chosenSoil = ans.soil;
     if (Array.isArray(ans.open) && ans.open.length) openTiles(st, out, ans.open);
-    if (ans.voice) out.offer = (st.offer || []).concat([{ kind: 'order', id: ans.voice, uid: VOICE_UID, freeOrder: true }]);
+    // (a sheet saved before 2027-01-02 names an order by its id: it waits in the hand, as it did; now the card's uid, voicePlay)
+    if (typeof ans.voice === 'string') out.offer = (st.offer || []).concat([{ kind: 'order', id: ans.voice, uid: VOICE_UID, freeOrder: true }]);
     return out;
   }
   const VOICE_UID = 990000001;
+  /** The Voice of Command: st at its first turn with order card `uid` of its hand or pile in the hand, free (a copy of the card). */
+  function voiceHand(st, uid) {
+    const c = (st.offer || []).concat(st.deck || []).find((x) => x && x.uid === uid), not = (x) => x !== c, out = Object.assign({}, st, { phase: 'draft' });
+    delete out.choice;
+    return !c ? null : Object.assign(out, { offer: (st.offer || []).filter(not).concat([Object.assign({}, c, { freeOrder: true })]), deck: (st.deck || []).filter(not) });
+  }
+  /** The orders he may offer on st: the cards of its hand and its pile that ask for no choice and can be played now (kitWhy), one of
+   *  each order, by uid (the order of the pile is never read). */
+  function voicePool(st) {
+    const seen = {};
+    return (st.offer || []).concat(st.deck || []).filter((c) => handOrder(c) && typeof c.uid === 'number').sort((a, b) => a.uid - b.uid).filter((c) => {
+      const d = seen[c.id] ? null : C.slotOrderDef(c.id);
+      if (!d || d.ask || kitWhy(voiceHand(st, c.uid), c.uid)) return false;
+      seen[c.id] = true;
+      return true;
+    });
+  }
+  /** His order (card `uid`) played as the battle starts: kitUse, as from the hand, and free (st.kitUsed `free`); the card itself is then
+   *  spent like any order played. The hand keeps its other cards (one short when the card was in it). */
+  function voicePlay(st, uid) {
+    const s = voiceHand(st, uid), plain = (xs) => (xs || []).map((c) => (c && c.uid === uid && c.freeOrder ? ((x) => { delete x.freeOrder; return x; })(Object.assign({}, c)) : c));
+    const nx = kitUse(s, uid);
+    return Object.assign(nx, { spent: plain(nx.spent), deck: plain(nx.deck) });
+  }
+  /** Can order `id` be played with no choice to make at the start of a plain battle (no rubble, no fog; an officer in the deck and 10
+   *  gold held)? The offer rule of a general who plays one (def.deckNeeds 'openingOrder'). */
+  const OPENS = {};
+  C.opensBattle = (id) => {
+    if (OPENS[id] === undefined) {
+      const cards = Array.from({ length: 12 }, (_, i) => ({ uid: i + 1, kind: 'unit', type: C.TYPES[0], rank: 1 })).concat([{ uid: 13, kind: 'officer', id: (C.U1_OFFICER_IDS || [])[0] }, { uid: 14, kind: 'order', id }]);
+      OPENS[id] = voicePool(Object.assign(createBattle({ seed: 1, cards, generals: [], formations: [], orderMax: 1 }), { gold0: 10, generals: [{ id: 'u1_voice_of_command', level: 1 }] })).length > 0;
+    }
+    return OPENS[id];
+  };
   const colLabel = (G, c) => (c === 0 ? 'Left column' : c === G.cols - 1 ? 'Right column' : 'Column ' + (c + 1));
   C.colLabel = colLabel;
   /** The options of copier `id` (The Strategist) on generals map `gens` ({id: {level}}): the other held boost generals that
@@ -36331,13 +36380,14 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
       const bl = blockedOf(st), tiles = G.real.filter((i) => openTile(st, i, bl));
       if (tiles.length > turnsOf(st)) out.push({ key: 'field:' + g.id, on: 'tile', n: 1, src: 'general:' + g.id, title: 'Place ' + generalDef(g.id).name + ' on the board', options: tiles.map((i) => ({ v: i, label: tileLabel(G, i) })) });
     }
-    // uni001 stage D1: The Voice of Command (def.voice) - one of N orders, free, in hand until it is played
+    // uni001 stage D1: The Voice of Command (def.voice) - 2027-01-02, the owner: N of the deck's own orders that can be played at once
+    // (voicePool), one of them played free as the battle starts (voicePlay); with none, no question
     const vg = heldWith(st, 'voice');
-    if (vg && C.ORDER_POOL) {
-      let s = C.RNG.seedFrom(st.seed || 0, 'voice', st.part || 1), pool = C.ORDER_POOL.slice();
-      const options = [];
-      for (let k = heldNum(st, 'voice'); k > 0 && pool.length; k--) { const r = C.RNG.next(s); s = r.s; const d = pool.splice(Math.floor(r.value * pool.length), 1)[0]; options.push({ v: d.id, label: d.name, text: typeof d.text === 'function' ? C.slotOrderText(d.id, st.tun) : d.text }); }   // (2027-01-02: the order's words, not the function that writes them)
-      if (options.length) out.push({ key: 'voice', src: 'general:' + vg.id, title: 'Choose your free order', options });
+    if (vg) {
+      let s = C.RNG.seedFrom(st.seed || 0, 'voice', st.part || 1);
+      const pool = voicePool(st), options = [];
+      for (let k = heldNum(st, 'voice'); k > 0 && pool.length; k--) { const r = C.RNG.next(s); s = r.s; const c = pool.splice(Math.floor(r.value * pool.length), 1)[0]; options.push({ v: c.uid, label: C.slotOrderDef(c.id).name, text: C.slotOrderText(c.id, tunOf(st)), card: { kind: 'order', id: c.id, uid: c.uid } }); }
+      if (options.length) out.push({ key: 'voice', src: 'general:' + vg.id, title: 'Play one of your orders free', options });
     }
     // uni001 stage D3: the Causeway Stones (def.openStones) - one blocked tile opened, or none (q.opt: it may stay unanswered)
     const os = (st.improvements || []).find((g) => (generalDef(g.id) || {}).openStones), ot = os ? openable(st) : [];
@@ -36375,7 +36425,10 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
   }
   /** one002 rules 4: the pre-battle answers applied (st.chosenRow, st.survey); the battle then starts (its blockhouses first). */
   function preDone(st, ans) {
-    const nx = applyChoice(st, ans), b = st.choice.blocks;
+    // (The Voice of Command's order first: it was offered on the board as it stands before the other answers)
+    const v = ans && typeof ans.voice === 'number' ? voicePlay(st, ans.voice) : null;
+    if (v && v.phase !== 'draft') return v;
+    const nx = applyChoice(v ? Object.assign(v, { phase: 'choose', choice: st.choice }) : st, ans), b = st.choice.blocks;
     return (b > 0 && blockAsk(nx, b)) || blockDone(nx);
   }
   /** A tiny seeded stream for the bots' projections ([0, 1) draws). */
@@ -40294,8 +40347,8 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['b2_serried_ranks', 'Serried Ranks', 'rare', 0, 'Infantry in a row filled with Infantry gain ×{N}.', [12, 18, 30]],
     ['b2_iron_king', 'The Iron King', 'legendary', 0, 'Infantry gain ×{N} in a formation that is mostly Infantry.', [5, 8, 12]],
     ['b2_bowyer_general', 'Bowyer General', 'common', 1, 'Archers on hills gain ×{N}.', [4, 6, 10]],
-    ['b2_wind_reader', 'Wind Reader', 'common', 1, 'Archers alone in their row gain ×{N}.', [4, 6, 10]],
-    ['b2_captain_of_the_rear_rank', 'Captain of the Rear Rank', 'uncommon', 1, 'Archers alone in their column gain ×{N}.', [5, 7.5, 12]],
+    ['b2_wind_reader', 'Wind Reader', 'common', 1, 'Archers alone in their row gain ×{N}.', [4, 6, 10]],   // 2027-01-02, the owner, after a run where one Archers unit took every multiplier: "wind reader and second rank and grand council." (was ×8 / ×12 / ×20)
+    ['b2_captain_of_the_rear_rank', 'Captain of the Rear Rank', 'uncommon', 1, 'Archers alone in their column gain ×{N}.', [5, 7.5, 12]],   // 2027-01-02, the owner: "you didn't change captain of the rear rank, which is the biggest offender" (was ×10 / ×15 / ×25)
     ['b2_master_of_the_rolling_volley', 'Master of the Rolling Volley', 'uncommon', 1, 'Archers gain ×{N} for each other Archers unit in their row.', [2, 2.5, 3.2]],
     ['b2_arrow_storm', 'Arrow Storm', 'rare', 1, 'If a row holds three or more Archers, they gain ×{N}.', [12, 18, 30]],
     ['b2_lady_of_arrows', 'The Lady of Arrows', 'legendary', 1, 'Archers gain ×{N}. Every other unit scores half.', [6, 9, 15]],
@@ -40379,7 +40432,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['b2_war_council', 'War Council', 'common', 13, 'Battle total ×{N} for each general you hold.', [1.2, 1.3, 1.5]],
     ['b2_vacant_chair', 'The Vacant Chair', 'uncommon', 13, 'Battle total ×{N} for each empty general seat.', [2, 2.5, 3]],
     ['b2_marshal_of_veterans', 'Marshal of Veterans', 'rare', 13, 'Battle total ×{N} for each rare general you hold.', [1.3, 1.5, 1.8]],
-    ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.4, 1.5, 1.6]],
+    ['b2_grand_council', 'Grand Council', 'rare', 13, 'Battle total ×{N} for each level your generals hold above the first.', [1.4, 1.5, 1.6]],   // 2027-01-02, the owner, after a run where one Archers unit took every multiplier: "wind reader and second rank and grand council." (was ×1.6 / ×1.8 / ×2)
     ['b2_strategist', 'The Strategist', 'legendary', 13, 'He copies your best other general, at his own level.', [1, 2, 3]]
   ];
 
@@ -40749,7 +40802,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
  *   restockOff / freeRestock / waresOff / tally   N gold off a Restock / the first N free / N off a ware; a store lends N gold (Run.servicePrice, C.QM.price, Run.purse)
  *   farSighted / doubleRanks / workHand / swapCards ('any' | 'order')   the hand (rules.js offerSizeOf, stayCheck, workDue, swapCard)
  *   laneLess / gunMore / ordersMore   lib-guns.js gunLane, rules.js greatOf, orderMaxOf
- *   preForts / voice                  asked before the battle (preAsks: tiles tapped on the board, a free order)
+ *   preForts / voice                  asked before the battle (preAsks: tiles tapped on the board, an order of the deck played free)
  *   bossXp / weakUp                   run.js topGroupsOf, endBattle
  *   exchange / shiftMove / undoMore / pathfinder / openFiles / pairUp / edgeTiles   N of what the board lets you do (rules.js
  *                                     moveUse, clearSome, undosLeft, pathLeft, newPiece, growBoard; generals.js lineUpOf)
@@ -40892,7 +40945,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_iron_wall', 'The Iron Wall', 'legendary', 0, 'Infantry add the power of each unit touching them, {N} times over.', [1,2,3], 'b2_iron_king'],
     ['u1_master_of_the_butts', 'Master of the Butts', 'common', 1, 'Archers touching an empty tile gain ×{N}.', [4,6,10], 'b2_bowyer_general'],
     ['u1_captain_of_crossed_volleys', 'Captain of Crossed Volleys', 'common', 1, 'Archers gain ×{N} for each other Archers unit in their column.', [1.6,2,2.5], 'b2_master_of_the_rolling_volley'],
-    ['u1_captain_of_the_second_rank', 'Captain of the Second Rank', 'uncommon', 1, 'Archers touching another unit gain ×{N}.', [3,4.5,7], 'b2_captain_of_the_rear_rank'],
+    ['u1_captain_of_the_second_rank', 'Captain of the Second Rank', 'uncommon', 1, 'Archers touching another unit gain ×{N}.', [3,4.5,7], 'b2_captain_of_the_rear_rank'],   // 2027-01-02, the owner, after a run where one Archers unit took every multiplier: "wind reader and second rank and grand council." (was ×5 / ×7.5 / ×12)
     ['u1_master_of_marksmen', 'Master of Marksmen', 'uncommon', 1, 'Archers on heightened ground gain ×{N}.', [10,15,25], 'b2_wind_reader'],
     ['u1_captain_of_the_long_watch', 'Captain of the Long Watch', 'rare', 1, 'Archers gain ×{N} for each empty tile in their row.', [1.4,1.6,1.8], 'b2_arrow_storm'],
     ['u1_cloud_of_arrows', 'The Cloud of Arrows', 'legendary', 1, 'Archers gain ×{N} for each empty tile on the board.', [1.15,1.17,1.2], 'b2_lady_of_arrows'],
@@ -41005,7 +41058,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     ['u1_aide_with_the_satchel', 'Aide with the Satchel', 'common', 13, '{N} times a battle, you may swap an order in your hand for a new card.', [1,2,3], 'b2_dispatch_rider'],
     ['u1_secretary_at_war', 'Secretary at War', 'uncommon', 13, 'Battle total ×{N} for each order in your deck.', [1.15,1.2,1.3], 'b2_herald_of_dispatches'],   // later the same day, the owner: "bring him down in line" with the other uncommons (1.3^8 = 8.2). Before that:   // 2027-01-02, the owner: "30x at 8 orders on level 3" (1.53^8 = 30.0; was 1.3/1.4/1.6, before rules 7 1.2/1.3/1.5)
     ['u1_master_of_standing_orders', 'Master of Standing Orders', 'rare', 13, 'You may play {N} more orders each battle.', [1,2,3], 'b2_herald_of_dispatches'],
-    ['u1_voice_of_command', 'The Voice of Command', 'legendary', 13, 'Each battle opens with a free order, picked from {N}.', [2,3,4], 'b2_strategist'],
+    ['u1_voice_of_command', 'The Voice of Command', 'legendary', 13, 'Each battle opens with one of your orders played free, picked from {N}.', [2,3,4], 'b2_strategist'],
     ['u1_captain_of_recruits', 'Captain of Recruits', 'common', 14, 'When you win, units placed on turn 1 earn {N} more pips.', [3,5,7], 'b3_drillmaster_of_the_line'],
     ['u1_master_of_novices', 'Master of Novices', 'common', 14, 'Level 1 cards on the board earn {N} more pips when you win.', [2,3,4], 'b2_levy_marshal'],
     ['u1_drill_inspector', 'Drill Inspector', 'uncommon', 14, 'Units in your largest formation earn {N} more pips when you win.', [2,3,4], 'b3_drillmaster_of_the_line'],
@@ -41237,7 +41290,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     u1_aide_with_the_satchel: { short: 'Swap an order: {N}', step: 'turns', desc: '{W} a battle, you may swap an order in your hand for a new card.', words: ['Once', 'Twice', 'Three times'], deckNeeds: 'order', hint: ['cards', 'order'], swapCards: 'order' },
     u1_secretary_at_war: { short: 'Per order in deck ×{N}', deckNeeds: 'order', hint: ['cards', 'order'], r: totalPer((L) => C.armyOfSt(L.st).order || 0) },
     u1_master_of_standing_orders: { short: 'Orders a battle +{N}', step: 'turns', desc: 'You may play {W} each battle.', words: ['1 more order', '2 more orders', '3 more orders'], deckNeeds: 'order', hint: ['cards', 'order'], ordersMore: true },
-    u1_voice_of_command: { short: 'A free order, from {N}', step: 'turns', hint: ['auto'], voice: true },
+    u1_voice_of_command: { short: 'One of your orders, free, from {N}', step: 'turns', deckNeeds: 'openingOrder', hint: ['auto'], voice: true },
     // ---- Experience and levels (r.xp: rules.js pipsOf; the run's: bossXp, weakUp, run.js endBattle)
     u1_captain_of_recruits: { short: 'Turn 1 units: pips +{N}', step: 'run', hint: ['run'], r: { xp: (S, me) => pipsTo(S, me, (p) => p.placed === 0) } },
     u1_master_of_novices: { short: 'Level 1 cards: pips +{N}', step: 'run', desc: 'Level 1 cards on the board earn {W} when you win.', words: ['2 more pips', '3 more pips', '4 more pips'], hint: ['run'], r: { xp: (S, me) => pipsTo(S, me, (p) => levelOf(S, p) === 1) } },
@@ -41323,9 +41376,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     if (d.legendary && C.legendAdd) C.legendAdd('general', d, b.type || null);
   }
   /** Does deck `deck` hold a card of `kind` (a def's deckNeeds: 'gun' | 'order' | 'clergy' | 'engineer' | 'fort', a Sappers
-   *  card that builds one)? */
+   *  card that builds one | 'openingOrder', an order that can be played as a battle starts: C.opensBattle)? */
   C.deckHas = (deck, kind) => (deck || []).some((c) => !!c && (kind === 'order' ? !!(C.isSlotOrder && C.isSlotOrder(c))
-    : kind === 'fort' ? c.kind === 'engineer' && (!c.id || !!((C.worksDef && C.worksDef(c.id)) || {}).fort) : kind === 'clergy' ? C.isClergy(c) : c.kind === kind));
+    : kind === 'openingOrder' ? !!(C.isSlotOrder && C.isSlotOrder(c)) && C.opensBattle(c.id) : kind === 'fort' ? c.kind === 'engineer' && (!c.id || !!((C.worksDef && C.worksDef(c.id)) || {}).fort) : kind === 'clergy' ? C.isClergy(c) : c.kind === kind));
   /** May general def `d` be offered to a run holding `deck` (def.deckNeeds: a card he cannot work without)? */
   C.deckFits = (d, deck) => !d || !d.deckNeeds || C.deckHas(deck, d.deckNeeds);
   /** Is general `id` one of stage D1's? */
@@ -53294,7 +53347,7 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // unit of the type would gain it. Never in the ordinary roll (rarity legendary: not in C.RARITIES); it comes as the
     // legendaries do (the luck roll on a ware, the Royal Armoury, the Legendary Pack; legends.js), once a run.
     { id: 'colours', name: 'Regimental Colours', rarity: 'legendary', legendary: true, pick: { n: 1, what: 'a basic unit that carries a mark', choice: 'mark' },
-      short: "A basic unit's mark to its whole type", text: 'Pick one of 6 marked basic units from your deck and one of its marks: every basic unit of its type gains that mark (one that has it, unchanged).' },
+      short: "A basic unit's mark to its whole type", text: 'Pick one of 6 marked basic units and one of its marks: every basic unit of its type gains that mark (one that has it, unchanged).' },
     // ---- one001 rules 6 (2026-12-07, the owner's approved sheet §4): Gold and Silver (a pick of 6: tun offer) ----------------
     { id: 'silver', name: 'Silver Lace', rarity: 'uncommon', mark: 'silver', pick: { n: 1, what: 'a basic unit' },
       short: 'A basic unit turns Silver: scores double', text: 'Pick one of 6 basic units from your deck: it turns Silver. A Silver card scores double (30 becomes 60).' },
@@ -68103,16 +68156,20 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
     // terrains of the tile tapped on the board (p.surveyTile), with Leave the ground; lit: the pick, else Leave the ground)
     const p = pk || {}, all = (c.asks || []).every((q) => preFull(q, p));
     const chip = (q, o, k, on) => '<button class="btn ghost ktype' + (on ? ' on' : '') + '" data-a="prepick" data-k="' + esc(q.key) + '" data-i="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label || String(o.v)) + (o.text ? '<small>' + esc(o.text) + '</small>' : '') + '</button>';
+    // (2027-01-02, The Voice of Command: an option that is a card of the deck shows as that card; beside a question answered on the
+    // board, as a low row - its name, its words - so the tiles stay in reach)
+    const board = (c.asks || []).some((q) => q.on === 'tile' || q.key === 'row' || q.key === 'col' || q.key === 'survey');
+    const cardOpt = (q, o, k, on) => '<button class="' + (board ? 'prow' : 'kcopt') + (on ? ' on' : '') + '" data-a="prepick" data-k="' + esc(q.key) + '" data-i="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(o.label + '. ' + o.text) + '">' + (board ? '<b>' + esc(o.label) + '</b><span>' + esc(o.text) + '</span>' : globalThis.L1Cards.html(o.card, {})) + '</button>';
     const opts = (q) => {
       // uni001 stage D1: a tile picked on the board (q.on 'tile'): where it stands, or the hint to tap one
       if (q.on === 'tile') { const got = p[q.key] || [], o = q.options.filter((x) => got.indexOf(x.v) >= 0); return (o.length ? '<span class="pre-got">' + esc(o.map((x) => x.label).join(' \u00b7 ')) + '</span>' : '') + '<span class="pre-hint">' + esc(got.length >= q.n ? 'Tap another tile to change it' : (q.n > 1 && got.length ? got.length + ' of ' + q.n + ' chosen. ' : '') + (globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' a lit tile') + '</span>'; }
-      if (q.key !== 'survey') return q.options.map((o, k) => chip(q, o, k, p[q.key] === o.v)).join('');
+      if (q.key !== 'survey') return q.options.map((o, k) => (o.card && globalThis.L1Cards ? cardOpt : chip)(q, o, k, p[q.key] === o.v)).join('');
       const cur = p.survey === undefined ? 'none' : p.survey, ts = p.surveyTile;
       return q.options.map((o, k) => (o.v === 'none' || (typeof ts === 'number' && o.slot === ts) ? chip(q, o, k, cur === o.v) : '')).join('') +
         (typeof ts === 'number' ? '' : '<span class="pre-hint">' + esc((globalThis.L1App && L1App.tapWord ? L1App.tapWord() : 'Tap') + ' a lit tile to change its terrain') + '</span>');
     };
     // (wave 5 UI: the question its own line, who asks it after; the options as light chips that wrap, the one picked gold)
-    const qs = (c.asks || []).map((q) => '<div class="pre-q"><b>' + esc(q.title) + (C.libName && C.libName(q.src) && q.title.indexOf(C.libName(q.src)) < 0 ? '<i>' + esc(C.libName(q.src)) + '</i>' : '') + '</b><div class="ktypes">' +
+    const qs = (c.asks || []).map((q) => '<div class="pre-q"><b>' + esc(q.title) + (C.libName && C.libName(q.src) && q.title.indexOf(C.libName(q.src)) < 0 ? '<i>' + esc(C.libName(q.src)) + '</i>' : '') + '</b><div class="ktypes' + (q.options.some((o) => o.card) ? (board ? ' prows' : ' pcards') : '') + '">' +
       opts(q) + '</div></div>').join('');
     return '<div class="pre-qs">' + qs + '</div><div class="kcbtns"><button class="btn ghost" data-a="skip" data-sfx="none">' + skipLabel(c) + '</button><button class="btn' + (all ? '' : ' off') + '" data-a="prego"' + (all ? '' : ' aria-disabled="true"') + '>Begin the battle</button></div>';
   }
@@ -71618,6 +71675,11 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         commit(nx, { deal: handChanged(S.st, nx), land: [slot], fx, refill: true });
       });
     }
+    // (2027-01-02, The Voice of Command: the order he played as the battle started, off sheet c, said as any order played is)
+    function voiceSaid(c, nx) {
+      const u = c && c.kind === 'pre' && (c.asks || []).some((q) => q.key === 'voice') && (nx.kitUsed || [])[0];
+      if (u && u.free) legendCall(C.slotOrderDef(u.id).name + ': ' + kitSaid(u.id, nx));
+    }
     /** What a used order did, in a few words (its toast). */
     function kitSaid(id, nx) {
       const n = (key) => C.slotOrderNum(T, id, key), c = nx.reserve && nx.reserve.card;
@@ -73428,7 +73490,9 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         const ans = {};
         // (one002 rules 16: the Surveyors' question unanswered leaves the ground as it is)
         for (const q of c.asks) ans[q.key] = q.key === 'survey' && pk.survey === undefined ? 'none' : q.opt && pk[q.key] === undefined ? [] : pk[q.key];
-        commit(C.choose(S.st, ans), { deal: true, refill: true });
+        const nxV = C.choose(S.st, ans);
+        commit(nxV, { deal: true, refill: true });
+        voiceSaid(c, nxV);
         return;
       }
       if (act === 'vespskip') { if (S.st.multi && S.st.multi.kind === 'vespers') { const nxV = C.multiSkip(S.st); guardLoss(nxV, 'End anyway', () => commit(nxV, { refill: true })); } return; }
@@ -73451,11 +73515,12 @@ body:has(#stage.ttf-lean > .screen.ln-land)::after { display: none; }
         // (frm002 rules 4: the Second Wave took the turn again: its skipped copy ends the turn, a new deal)
         const kc = S.st.choice && S.st.choice.kind === 'order', nx = C.skipChoice(S.st);
         // (one001 rules 37, pending: The Twin Blades' copy skipped takes the tile that scores best - it lands there)
-        const twB = S.st.choice && S.st.choice.act === 'twin' ? S.st.choice : null;
+        const twB = S.st.choice && S.st.choice.act === 'twin' ? S.st.choice : null, c0 = S.st.choice;
         // (2026-11-29: a skip that ends the battle lost while another play wins asks first: guardLoss)
         guardLoss(nx, 'Skip anyway', () => {
           commit(nx, Object.assign({ deal: !kc || handChanged(S.st, nx), refill: true }, twB ? { land: [twB.best] } : null));
           if (twB) legendCall((C.libName ? C.libName(twB.src) : 'The Twin Blades') + ': their copy takes the tile that scores best');
+          voiceSaid(c0, nx);
         }, { obj: false });
         return;
       }
